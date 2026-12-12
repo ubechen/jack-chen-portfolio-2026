@@ -84,14 +84,7 @@ const Navigation = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, [isHomePage]);
 
-  const handleLogoClick = () => {
-    setActiveSection("");
-    if (isHomePage) {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    } else {
-      navigate("/");
-    }
-  };
+  const handleLogoClick = () => { setActiveSection(""); navigate("/"); };
 
   const handleNavigation = (href: string, isPage: boolean = false) => {
     if (href.startsWith("/project/") || href === "/about" || href === "/resume") {
@@ -170,7 +163,7 @@ const Navigation = () => {
       <div className="container mx-auto px-6 py-0 md:py-4">
         <div className="flex items-center justify-between">
           <button
-            aria-label="回到首頁"
+            aria-label="回互動展館" title="回互動展館"
             onClick={handleLogoClick}
             className="text-xl font-semibold flex items-center gap-2 px-3 py-1.5 rounded-md group"
           >

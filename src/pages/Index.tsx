@@ -1,3 +1,4 @@
+import { moldmageStatus } from "@/content/projectStatus";
 import { Head } from "vite-react-ssg";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
@@ -88,7 +89,7 @@ const Index = () => (
               <p className="text-sm leading-relaxed text-foreground">同一位業助處理相同兩張圖，既有工具<strong className="font-semibold">約 9 分鐘</strong>，MoldMage <strong className="font-semibold">不到 6 分鐘</strong>。</p>
               <p className="text-sm leading-relaxed text-muted-foreground">這次計時涵蓋圖面操作，完整翻譯返工工時仍待驗證。</p>
             </div>
-            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">已完成現場初測，正與建名精密做交付前的最後調整。</p>
+            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{moldmageStatus.summary}</p>
             <Button asChild variant="heroOutline" size="lg" className="mt-4 w-full sm:w-auto">
               <Link to="/project/moldmage"><span className="relative z-10">閱讀 MoldMage 案例</span><ArrowRight aria-hidden="true" className="relative z-10" /></Link>
             </Button>

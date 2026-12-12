@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { nextRenderScale } from './renderQuality';
 import { playSound } from './sound';
 import { buildEntrance, entranceFurniture } from './entrance';
 import { buildEnvironment } from './environment';
@@ -18,14 +19,15 @@ type Options = {
     onSelect: (view: View) => void;
     onArrive: () => void;
     onJackHover?: () => void;
+    onInformation?: () => void;
     onFailure: () => void;
     onActionChange?: (action: JackAction | null) => void;
     onActionMessage?: (message: string) => void;
 };
 const labels: Record<string, string> = { 'moldmage': 'MoldMage', 'amr-robot': 'Wifundity AMR', 'ai-pc': 'AI PC', drone: 'Drone System', angleasy: 'Angleasy', 'esg-board-game': 'Wi-Thrive', babyflow: 'BabyFlow' };
 export async function createExhibit(host: HTMLElement, options: Options) {
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'low-power' });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.15;
@@ -47,7 +49,7 @@ export async function createExhibit(host: HTMLElement, options: Options) {
     const sun = new THREE.DirectionalLight('#fff0d7', 2.8);
     sun.position.set(-9, 15, 8);
     sun.castShadow = true;
-    sun.shadow.mapSize.set(2048, 2048);
+    sun.shadow.mapSize.set(1024, 1024);
     Object.assign(sun.shadow.camera, { left: -12, right: 12, top: 15, bottom: -16, near: 1, far: 55 });
     sun.shadow.bias = -.0005;
     sun.shadow.normalBias = .035;
@@ -107,6 +109,12 @@ export async function createExhibit(host: HTMLElement, options: Options) {
     block(0, 6.5, 10.8, 16, .13, .13, '#b9c8cf');
     const environment = await buildEnvironment();
     scene.add(environment.group);
+    const doors=new THREE.Group();doors.name='Automatic entrance doors';scene.add(doors);
+    const doorGlass=new THREE.MeshPhysicalMaterial({color:'#b3d3e0',transparent:true,opacity:.38,roughness:.12,metalness:.25,side:THREE.DoubleSide,depthWrite:false,clearcoat:1});
+    const doorFrame=new THREE.MeshStandardMaterial({color:'#9faeb7',metalness:.55,roughness:.3});
+    const leaves=[-1,1].map(side=>{const leaf=new THREE.Group();leaf.position.set(side*1.5,0,10.73);doors.add(leaf);const pane=new THREE.Mesh(new THREE.BoxGeometry(2.94,4.35,.045),doorGlass);pane.position.y=2.2;leaf.add(pane);for(const x of [-1.47,1.47]){const rail=new THREE.Mesh(new THREE.BoxGeometry(.045,4.4,.085),doorFrame);rail.position.set(x,2.2,0);leaf.add(rail);}for(const y of [.04,4.38]){const rail=new THREE.Mesh(new THREE.BoxGeometry(3,.045,.085),doorFrame);rail.position.y=y;leaf.add(rail);}const band=new THREE.Mesh(new THREE.BoxGeometry(2.92,.055,.05),new THREE.MeshBasicMaterial({color:'#ecf4f5',transparent:true,opacity:.65}));band.position.y=1.4;leaf.add(band);return leaf;});
+    let doorOpen=0;
+    function updateDoors(dt:number){const closeToDoor=Math.abs(camera.position.x)<2.8&&Math.abs(camera.position.z-10.73)<3.2;const target=closeToDoor?1:0;doorOpen=THREE.MathUtils.damp(doorOpen,target,5,dt);if(Math.abs(doorOpen-target)<.002)doorOpen=target;leaves.forEach((leaf,i)=>leaf.position.x=(i===0?-1:1)*(1.5+doorOpen*2.85));host.dataset.doorOpen=doorOpen.toFixed(3);return doorOpen!==target;}
     const rear = plaque('JACK’S PRODUCT GALLERY', 9.6);
     rear.scale.y = 2.2;
     rear.position.set(0, 5.3, -29.43);
@@ -204,7 +212,7 @@ export async function createExhibit(host: HTMLElement, options: Options) {
         scene.add(mesh);
     }
     const interactive: THREE.Object3D[] = [];
-    const entrance = await buildEntrance();scene.add(entrance.group);interactive.push(entrance.kiosk);
+    const entrance = await buildEntrance();scene.add(entrance.group);interactive.push(entrance.kiosk,entrance.desk);
     function target(g: THREE.Group, id: View) { g.traverse(o => { o.userData.target = id; }); interactive.push(g); scene.add(g); }
     function blob(x: number, z: number, w: number, d: number) { const c = document.createElement('canvas'); c.width = c.height = 64; const cc = c.getContext('2d')!; const grad = cc.createRadialGradient(32, 32, 3, 32, 32, 31); grad.addColorStop(0, 'rgba(30,36,49,.40)'); grad.addColorStop(1, 'rgba(30,36,49,0)'); cc.fillStyle = grad; cc.fillRect(0, 0, 64, 64); const t = new THREE.CanvasTexture(c); const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false })); m.rotation.x = -Math.PI / 2; m.position.set(x, .022, z); scene.add(m); return m; }
     const jack = buildJack();
@@ -579,11 +587,20 @@ export async function createExhibit(host: HTMLElement, options: Options) {
         held.add(direction);
         lastFrame = performance.now();
     } request(); }
+    const frameBudget:number[]=[];
+    let lastQualityChange=0;
     function render() {
         raf = 0;
         if (disposed || document.hidden)
             return;
         const now = performance.now(), dt = Math.min(.05, (now - lastFrame) / 1000 || 0);
+        const frameMs=now-lastFrame;
+        const activelyMoving=!!(animation||held.size||down||(action&&!action.complete));
+        if(activelyMoving&&lastFrame&&frameMs<1500){
+            frameBudget.push(frameMs);if(frameBudget.length>16)frameBudget.shift();
+            if(now-lastQualityChange>1000){const scale=nextRenderScale(renderer.getPixelRatio(),frameBudget);if(scale<renderer.getPixelRatio()){renderer.setPixelRatio(scale);host.dataset.quality='adaptive';lastQualityChange=now;frameBudget.length=0;}}
+        }else frameBudget.length=0;
+        host.dataset.renderScale=String(renderer.getPixelRatio());
         lastFrame = now;
         const ambientMoving = environment.update(now, reduce.matches);
         host.dataset.ambientMoving = String(ambientMoving);
@@ -591,10 +608,6 @@ export async function createExhibit(host: HTMLElement, options: Options) {
             if (lastMotionFrame)
                 motionTimes.push(now - lastMotionFrame);
             lastMotionFrame = now;
-            if (motionTimes.length === 16 && motionTimes.reduce((a, b) => a + b, 0) / 16 > 35 && renderer.getPixelRatio() > .8) {
-                renderer.setPixelRatio(.8);
-                host.dataset.quality = 'adaptive';
-            }
             const a = animation, t = Math.min(1, (now - a.start) / a.duration), e = t * t * (3 - 2 * t);
             camera.position.copy(along(a.cameraRoute, e));
             look.lerpVectors(a.fromL, a.toL, e);
@@ -662,6 +675,7 @@ export async function createExhibit(host: HTMLElement, options: Options) {
         const nearLounge = Math.hypot(camera.position.x-loungeLayout.x,camera.position.z-loungeLayout.z)<11.5;
         const loungeLit = phase==='night'&&nearLounge;
         loungeLamp.intensity=loungeLit?55:0;pendantMaterial.emissiveIntensity=loungeLit?1.2:0;host.dataset.loungeLight=String(loungeLit);
+        const doorsMoving=updateDoors(dt);
         renderer.render(scene, camera);
         host.dataset.frames = String(Number(host.dataset.frames || 0) + 1);
         host.dataset.drawCalls = String(renderer.info.render.calls);
@@ -670,7 +684,7 @@ export async function createExhibit(host: HTMLElement, options: Options) {
         host.dataset.camera = JSON.stringify({ x: camera.position.x, y: camera.position.y, z: camera.position.z, yaw, pitch });
         host.dataset.jack = JSON.stringify({ x: jack.group.position.x, z: jack.group.position.z, yaw: jack.group.rotation.y, headYaw: jack.head.rotation.y });
         host.dataset.moving = String(!!animation);
-        if (ambientMoving || animation || held.size || (action && !action.complete))
+        if (doorsMoving || ambientMoving || animation || held.size || (action && !action.complete))
             request();
     }
     function request() { if (!raf && !disposed)
@@ -754,7 +768,10 @@ export async function createExhibit(host: HTMLElement, options: Options) {
     const observer = new ResizeObserver(resize);
     observer.observe(host);
     const ray = new THREE.Raycaster(), pointer = new THREE.Vector2();
-    let hoveringJack = false;
+    let hoveringJack = false, lastHoverHit=0;
+    const touches=new Map<number,{x:number;y:number}>();
+    let pinchDistance=0, multiTouch=false;
+    const touchDistance=()=>{const points=[...touches.values()];return points.length===2?Math.hypot(points[1].x-points[0].x,points[1].y-points[0].y):0;};
     let down: {
         x: number;
         y: number;
@@ -763,18 +780,28 @@ export async function createExhibit(host: HTMLElement, options: Options) {
         button: number;
         distance: number;
     } | null = null;
-    function hit(e: PointerEvent) { const r = canvas.getBoundingClientRect(); pointer.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1); ray.setFromCamera(pointer, camera); return ray.intersectObjects(interactive, true)[0]?.object.userData.target as View | undefined; }
+    function hit(e: PointerEvent) { const r = canvas.getBoundingClientRect(); pointer.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1); ray.setFromCamera(pointer, camera); return ray.intersectObjects(interactive, true)[0]?.object.userData.target as View | 'information' | undefined; }
     function translateCamera(delta: THREE.Vector3) {
         const next = slideMove(camera.position, delta.x, delta.z);
         camera.position.set(next.x, THREE.MathUtils.clamp(camera.position.y + delta.y, .85, 6.4), next.z);
         aim();
         manualLook = true;
         request();
-        saveCamera();
+        clearTimeout(wheelSaveTimer);wheelSaveTimer=window.setTimeout(saveCamera,180);
     }
     const onDown = (e: PointerEvent) => { if (animation || (e.button !== 0 && e.button !== 1))
-        return; e.preventDefault(); down = { x: e.clientX, y: e.clientY, px: e.clientX, py: e.clientY, button: e.button, distance: 0 }; canvas.setPointerCapture(e.pointerId); canvas.focus({ preventScroll: true }); canvas.style.cursor = 'grabbing'; syncAngles(); };
-    const onMove = (e: PointerEvent) => { if (down && !animation) {
+        return; e.preventDefault();
+        if(e.pointerType==='touch'){
+            touches.set(e.pointerId,{x:e.clientX,y:e.clientY});canvas.setPointerCapture(e.pointerId);
+            if(touches.size>1){multiTouch=true;pinchDistance=touchDistance();down=null;syncAngles();return;}
+        }
+        down = { x: e.clientX, y: e.clientY, px: e.clientX, py: e.clientY, button: e.button, distance: 0 }; canvas.setPointerCapture(e.pointerId); canvas.focus({ preventScroll: true }); canvas.style.cursor = 'grabbing'; syncAngles(); };
+    const onMove = (e: PointerEvent) => {
+        if(e.pointerType==='touch'&&touches.has(e.pointerId)){
+            touches.set(e.pointerId,{x:e.clientX,y:e.clientY});
+            if(touches.size>1){const distance=touchDistance();if(!animation&&pinchDistance>0&&distance>0){syncAngles();translateCamera(look.clone().sub(camera.position).normalize().multiplyScalar(THREE.MathUtils.clamp(Math.log(distance/pinchDistance)*4,-.5,.5)));}pinchDistance=distance;return;}
+        }
+        if (down && !animation) {
         manualLook = true;
         const dx = e.clientX - down.px, dy = e.clientY - down.py;
         down.distance += Math.hypot(dx, dy);
@@ -792,25 +819,34 @@ export async function createExhibit(host: HTMLElement, options: Options) {
         aim();
         request();
     }
-    else if (!down) {
+    else if (!down && e.pointerType!=='touch') {
+        const now=performance.now();if(now-lastHoverHit<70)return;lastHoverHit=now;
         const target=hit(e);canvas.style.cursor=target?'pointer':'grab';
         if(target==='jack'&&!hoveringJack&&!animation&&!action)options.onJackHover?.();
         hoveringJack=target==='jack';
     } };
-    const onUp = (e: PointerEvent) => { if (down?.button === 0 && down.distance < 8 && Math.hypot(e.clientX - down.x, e.clientY - down.y) < 8 && !animation) {
+    const onUp = (e: PointerEvent) => {
+        if(e.pointerType==='touch'){
+            touches.delete(e.pointerId);
+            if(multiTouch){if(canvas.hasPointerCapture(e.pointerId))canvas.releasePointerCapture(e.pointerId);const remaining=[...touches.values()][0];down=remaining?{x:remaining.x,y:remaining.y,px:remaining.x,py:remaining.y,button:0,distance:Infinity}:null;if(!touches.size)multiTouch=false;pinchDistance=0;canvas.style.cursor='grab';saveCamera();return;}
+        }
+        if (down?.button === 0 && down.distance < 8 && Math.hypot(e.clientX - down.x, e.clientY - down.y) < 8 && !animation) {
         const id = hit(e);
-        if (id && !(id==='directory' && view==='directory')) {
+        if (id==='information') { options.onInformation?.(); }
+        else if (id && !(id==='directory' && view==='directory')) {
             const r=ray.intersectObjects(entrance.rows,true);
             options.onSelect(r.length && r[0].object.userData.target===id && view!=='directory' ? 'directory' : id);
         }
     } down = null; if (canvas.hasPointerCapture(e.pointerId)) canvas.releasePointerCapture(e.pointerId); canvas.style.cursor = 'grab'; saveCamera(); };
+    let wheelPixels=0,wheelFrame=0,wheelSaveTimer=0;
     const onWheel = (e: WheelEvent) => {
         e.preventDefault();
         if (animation) return;
         syncAngles();
         const pixels = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? host.clientHeight : 1);
         // Dolly through the actual scene, bounded by the same display and room collisions.
-        translateCamera(look.clone().sub(camera.position).normalize().multiplyScalar(THREE.MathUtils.clamp(-pixels * .004, -1.4, 1.4)));
+        wheelPixels+=pixels;
+        if(!wheelFrame)wheelFrame=requestAnimationFrame(()=>{wheelFrame=0;if(disposed||animation){wheelPixels=0;return;}syncAngles();translateCamera(look.clone().sub(camera.position).normalize().multiplyScalar(THREE.MathUtils.clamp(-wheelPixels*.004,-1.4,1.4)));wheelPixels=0;});
     };
     const onAuxClick = (e: MouseEvent) => { if (e.button === 1) e.preventDefault(); };
     const keyMap: Record<string, MovementDirection> = { ArrowUp: 'forward', ArrowDown: 'backward', ArrowLeft: 'left', ArrowRight: 'right', w: 'forward', s: 'backward', a: 'left', d: 'right' };
@@ -820,7 +856,8 @@ export async function createExhibit(host: HTMLElement, options: Options) {
     } };
     const onKeyUp = (e: KeyboardEvent) => { const key = keyMap[e.key] ?? keyMap[e.key.toLowerCase()]; if (key)
         move(key, false); };
-    const stop = () => { held.clear(); down = null; saveCamera(); };
+    const stop = () => { held.clear(); down = null; touches.clear();multiTouch=false;pinchDistance=0;saveCamera(); };
+    const onCancel=(e:PointerEvent)=>{stop();if(canvas.hasPointerCapture(e.pointerId))canvas.releasePointerCapture(e.pointerId);canvas.style.cursor='grab';};
     const lost = (e: Event) => { e.preventDefault(); options.onFailure(); };
     const visibility = () => { if (document.hidden) {
         stop();
@@ -843,6 +880,8 @@ export async function createExhibit(host: HTMLElement, options: Options) {
     canvas.addEventListener('pointermove', onMove);
     canvas.addEventListener('pointerleave', () => { hoveringJack=false; });
     canvas.addEventListener('pointerup', onUp);
+    canvas.addEventListener('pointercancel', onCancel);
+    canvas.addEventListener('lostpointercapture', e=>{if(touches.has(e.pointerId))onCancel(e);});
     canvas.addEventListener('wheel', onWheel, { passive: false });
     canvas.addEventListener('auxclick', onAuxClick);
     canvas.addEventListener('pointercancel', stop);
@@ -881,7 +920,7 @@ export async function createExhibit(host: HTMLElement, options: Options) {
         }
     }
     return { goTo, move, setLighting, act, rest() { clearAction(); request(); }, captureEntry, dispose() { if (disposed)
-            return; clearTimeout(actionReturnTimer); saveCamera(); environment.dispose(); disposed = true; cancelAnimationFrame(raf); clearInterval(lightTimer); observer.disconnect(); document.removeEventListener('visibilitychange', visibility); window.removeEventListener('keyup', onKeyUp); window.removeEventListener('blur', stop); canvas.removeEventListener('webglcontextlost', lost); const gs = new Set<THREE.BufferGeometry>(), ms = new Set<THREE.Material>(), ts = new Set<THREE.Texture>([ft, nightFt]); scene.traverse(o => { if (o instanceof THREE.Mesh) {
+            return; cancelAnimationFrame(wheelFrame);clearTimeout(wheelSaveTimer);clearTimeout(actionReturnTimer); saveCamera(); environment.dispose(); disposed = true; cancelAnimationFrame(raf); clearInterval(lightTimer); observer.disconnect(); document.removeEventListener('visibilitychange', visibility); window.removeEventListener('keyup', onKeyUp); window.removeEventListener('blur', stop); canvas.removeEventListener('webglcontextlost', lost); const gs = new Set<THREE.BufferGeometry>(), ms = new Set<THREE.Material>(), ts = new Set<THREE.Texture>([ft, nightFt]); scene.traverse(o => { if (o instanceof THREE.Mesh) {
             gs.add(o.geometry);
             for (const m of Array.isArray(o.material) ? o.material : [o.material]) {
                 ms.add(m);

@@ -1,3 +1,4 @@
+import { moldmageStatus } from "@/content/projectStatus";
 import { Link } from "react-router-dom";
 import { Head } from "vite-react-ssg";
 import { ArrowRight, Download, Linkedin, Mail, MapPin } from "lucide-react";
@@ -8,7 +9,7 @@ import { Button } from "@/components/ui/button";
 
 const title = "陳泰運 Jack Chen 履歷｜B2B／AI 產品經理求職作品集";
 const description = "陳泰運具 8 年以上科技產品設計經驗，帶領 MoldMage 團隊與建名精密合作，負責需求定義、PRD、開發協作及現場驗證。";
-const summary = "我有 8 年以上科技產品設計經驗，在緯創參與服務型機器人、穿戴裝置與 AI PC 的研究及開發。近期帶領六人團隊與建名精密合作，從業務助理的報價流程選題，訂出第一版範圍、撰寫產品需求文件（PRD），並帶回現場實測。我想把這些經驗用在企業軟體與 AI 產品，從需求定義一路參與到客戶實際使用。";
+const summary = "我有 8 年以上科技產品設計經驗，做過服務型機器人、穿戴裝置與 AI PC。近期帶領六人團隊與建名精密合作，從報價流程選題到現場實測。希望加入能直接接觸企業使用者的 B2B／AI 產品團隊。";
 const sectionClass = "border-t border-border py-10 md:py-12 print:break-inside-auto print:py-6";
 const headingClass = "mb-7 text-balance text-2xl font-bold leading-snug text-foreground md:text-3xl md:leading-snug print:break-after-avoid";
 
@@ -159,7 +160,7 @@ const Resume = () => {
             <p className="text-base font-semibold text-foreground">六人團隊組長 · 產品規劃與 UX</p>
             <p>緯育 TibaMe 企業合作專題 × 建名精密</p>
             <p>2026.07–10 課程專題，結訓後持續與企業迭代</p>
-            <p><span className="inline-block rounded-md bg-primary/5 px-3 py-1 font-medium text-primary">交付前最後調整</span></p>
+            <p><span className="inline-block rounded-md bg-primary/5 px-3 py-1 font-medium text-primary">{moldmageStatus.label}</span><small className="ml-3 text-muted-foreground">核對日 {moldmageStatus.checkedAt}</small></p>
           </div>
           <ul className="space-y-5 text-base leading-relaxed text-muted-foreground">
             <li><strong className="font-semibold text-foreground">選題與取捨：</strong>透過兩次企業訪談和流程觀察，發現圖面整理不及會延後送估價。我和團隊將第一版定在「業助能交出可供估價的檔案」，先把客戶追蹤與其他行政需求往後排。</li>
