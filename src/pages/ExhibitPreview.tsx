@@ -11,6 +11,7 @@ import { VisitorActivities, type Activity } from '@/components/exhibit/VisitorAc
 import { enableSound, playSound } from '@/components/exhibit/sound';
 import type { JackAction } from '@/components/exhibit/jack-types';
 import { SiteMenu } from '@/components/exhibit/SiteMenu';
+import { Reception } from '@/components/exhibit/Reception';
 import { AskJack } from '@/components/exhibit/AskJack';
 import { useJackIdle } from '@/components/exhibit/useJackIdle';
 import '@/components/exhibit/exhibit.css';
@@ -54,9 +55,15 @@ const ExhibitPreview = () => {
   const [phase, setPhase] = useState<'day' | 'night'>('day');
   const [view, setView] = useState<View>('entry');
   const [activity, setActivity] = useState<Activity>(null);
+  const [receptionOpen,setReceptionOpen]=useState(false);
+  const [introIndex,setIntroIndex]=useState(0);
+  const [introPaused,setIntroPaused]=useState(false);
+  const introductions=[{id:'moldmage' as View,name:'MoldMage',text:'想看看我怎麼和模具廠一起改報價流程嗎？'},{id:'angleasy' as View,name:'Angleasy',text:'想看看感測器如何搭配居家運動體驗嗎？'},{id:'babyflow' as View,name:'BabyFlow',text:'想看看我怎麼設計寶寶的日常照護紀錄嗎？'}];
+  const introduction=introductions[introIndex];
   const [sound, setSound] = useState(false);
   const [chatOpen, setChatOpen] = useState(false);
   const [siteMenuOpen,setSiteMenuOpen]=useState(false);
+  useEffect(()=>{if(view!=='entry'||introPaused||chatOpen||siteMenuOpen||receptionOpen||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;const timer=setInterval(()=>{if(!document.hidden)setIntroIndex(i=>(i+1)%3);},12000);return()=>clearInterval(timer);},[view,introPaused,chatOpen,siteMenuOpen,receptionOpen]);
   useEffect(() => () => enableSound(false), []);
   const [actionMessage, setActionMessage] = useState('');
   const [action, setAction] = useState<JackAction | null>(null);
@@ -64,7 +71,7 @@ const ExhibitPreview = () => {
   const [moving, setMoving] = useState(false);
   const [listOpen, setListOpen] = useState(false);
   
-  const {bubble: idleBubble, trigger: hoverJack} = useJackIdle(status === 'ready' && !moving && !activity && !listOpen && !chatOpen && !siteMenuOpen, controller);
+  const {bubble: idleBubble, trigger: hoverJack} = useJackIdle(status === 'ready' && !moving && !activity && !listOpen && !chatOpen && !siteMenuOpen && !receptionOpen, controller);
   const hoverJackRef = useRef(hoverJack);hoverJackRef.current=hoverJack;
   const selectedIndex = exhibits.findIndex(exhibit => exhibit.id === view);
   const selected = exhibits[selectedIndex];
@@ -135,6 +142,7 @@ const ExhibitPreview = () => {
         onActionChange: (next: JackAction | null) => { if (!cancelled && (currentView.current === 'jack' || currentView.current === 'lounge')) setAction(next); },
         onSelect: (next: View) => { if (!cancelled) selectRef.current(next); },
         onArrive: () => { if (!cancelled) arrive(); },
+        onInformation: () => { if(!cancelled)setReceptionOpen(true); },
         onJackHover: () => { if (!cancelled) hoverJackRef.current(); },
         onFailure: fail,
       });
@@ -167,7 +175,7 @@ const ExhibitPreview = () => {
   useEffect(() => {
     const escape = (event: KeyboardEvent) => {
       if (event.key !== 'Escape' || event.defaultPrevented) return;
-      if (chatOpen || siteMenuOpen) return;
+      if (chatOpen || siteMenuOpen || receptionOpen) return;
       if (activity) {setActivity(null);return;}
       if (listOpen) { setListOpen(false); listButton.current?.focus(); return; }
       if (currentView.current === 'entry') return;
@@ -177,7 +185,7 @@ const ExhibitPreview = () => {
     };
     window.addEventListener('keydown', escape);
     return () => window.removeEventListener('keydown', escape);
-  }, [listOpen, choose, activity, chatOpen, siteMenuOpen]);
+  }, [listOpen, choose, activity, chatOpen, siteMenuOpen, receptionOpen]);
 
   const returnHome = () => { movingRef.current = false; restoreFocus.current = true; choose('entry'); };
   const panelNavigation = (<><button className="exhibit-panel-close" aria-label="關閉面板並自由探索" onClick={()=>choose('free')}><X aria-hidden="true"/></button><nav className="exhibit-panel-nav" aria-label="展品導覽">
@@ -193,8 +201,7 @@ const ExhibitPreview = () => {
 
   return (
     <div className={`exhibit-page exhibit-view-${view} ${moving ? 'is-travelling' : ''} ${action === 'coffee' ? 'is-serving-coffee' : ''}`} data-render-mode={status} data-lighting={phase}>
-      <SiteMenu open={siteMenuOpen} onOpenChange={open=>{stopMovement();setSiteMenuOpen(open);}}/>
-      <AskJack open={chatOpen} onOpenChange={open=>{stopMovement();setChatOpen(open);}} />
+
       <VisitorActivities activity={activity} onClose={()=>{setActivity(null);controller.current?.rest();}} onPhoto={()=>controller.current?.rest()} onCoffee={()=>{controller.current?.act('coffee');setActivity(null);}} night={phase==='night'} background={()=>controller.current?.captureEntry()} />
       <Head>
         <title>Jack Chen Portfolio 2026｜互動產品展館</title>
@@ -204,10 +211,11 @@ const ExhibitPreview = () => {
       <header className="exhibit-header">
         <Link to="/" className="exhibit-brand" aria-label="回作品集首頁"><span aria-hidden="true" className="exhibit-monogram">J<span /></span></Link>
         <div className="exhibit-identity">
-          <h1>Jack Chen <span>陳泰運</span></h1>
+          <h1>Jack Chen <span>陳泰運</span></h1><p className="exhibit-job-direction">求職方向 · B2B／AI 產品經理</p>
         </div>
 
-      </header>
+      <div className="exhibit-header-actions"><Link className="exhibit-resume-link" to="/resume">履歷</Link>      <SiteMenu open={siteMenuOpen} onOpenChange={open=>{stopMovement();setSiteMenuOpen(open);}}/>
+      <AskJack open={chatOpen} onOpenChange={open=>{stopMovement();setChatOpen(open);}} /></div></header>
 
       <main className="exhibit-main" aria-label="Jack 產品展館">
         <div className="exhibit-stage" aria-label="可互動的 3D 展館">
@@ -216,6 +224,7 @@ const ExhibitPreview = () => {
             <img src={`${import.meta.env.BASE_URL}exhibit/entry-desktop${phase === 'night' ? '-night' : ''}.png`} alt="Jack 站在展館入口左側，MoldMage 圖面處理展台在他身後，右側是服務型機器人展台。" />
           </picture>
           <div ref={host} className="exhibit-canvas-host" />
+          <Reception open={receptionOpen} onOpenChange={open=>{stopMovement();setReceptionOpen(open);}}/>
           <div className="exhibit-toolbar" role="toolbar" aria-label="展館控制">
             <span className="sr-only" role="status">{status === 'ready' ? '3D 展館已就緒' : status === 'static' ? '靜態瀏覽' : '正在開啟展館…'}</span>
             <button className="exhibit-tool" title={sound?'關閉音效':'開啟音效'} aria-label={sound?'關閉音效':'開啟音效'} aria-pressed={sound} onClick={()=>{enableSound(!sound);setSound(!sound);if(!sound)playSound('arrival');}}>{sound?<Volume2/>:<VolumeX/>}</button>
@@ -225,10 +234,10 @@ const ExhibitPreview = () => {
           {listOpen && <aside id="exhibit-list" className="exhibit-list" aria-label="展品清單">
             <div className="exhibit-list-heading"><strong>選一件作品</strong><button onClick={() => { setListOpen(false); listButton.current?.focus(); }} aria-label="關閉展品清單"><X size={18} /></button></div>
             {exhibits.map(exhibit => <button key={exhibit.id} disabled={moving} onClick={() => choose(exhibit.id)}><img src={exhibit.thumbnail} alt="" width={48} height={38}/><span>{exhibit.title}</span><ArrowRight aria-hidden="true" size={16} /></button>)}
-            <div className="exhibit-list-lounge"><button disabled={moving} onClick={() => choose('directory')}><span>入口導覽機</span><ArrowRight size={16}/></button><button disabled={moving} onClick={() => choose('lounge')}><span><Coffee aria-hidden="true" size={16} />展館休息區</span><ArrowRight aria-hidden="true" size={16} /></button></div>
+            <div className="exhibit-list-lounge"><button disabled={moving} onClick={() => choose('directory')}><span>完整展館導覽 · 入口導覽機</span><ArrowRight size={16}/></button><button disabled={moving} onClick={() => choose('lounge')}><span><Coffee aria-hidden="true" size={16} />展館休息區</span><ArrowRight aria-hidden="true" size={16} /></button></div>
           </aside>}
           {view === 'free' && <>
-            <p className="exhibit-pan-hint"><Move aria-hidden="true" size={15} />{status === 'ready' ? <><span className="exhibit-desktop-instructions">↑↓ 前後 · ←→ 左右 · WASD · 左鍵環看 · 滾輪縮放 · 中鍵平移</span><span className="exhibit-mobile-instructions">按住方向鍵移動 · 拖曳轉頭</span></> : '從展品清單選擇案例'}</p>
+            <p className="exhibit-pan-hint"><Move aria-hidden="true" size={15} />{status === 'ready' ? <><span className="exhibit-desktop-instructions">↑↓ 前後 · ←→ 左右 · WASD · 左鍵環看 · 滾輪縮放 · 中鍵平移</span><span className="exhibit-mobile-instructions">單指環看 · 雙指縮放 · 方向鍵移動</span></> : '從展品清單選擇案例'}</p>
             {status === 'ready' && <div className="exhibit-move-pad" role="group" aria-label="展館移動控制">
               {([{ direction: 'forward', label: '向前移動', Icon: ArrowUp }, { direction: 'left', label: '向左移動', Icon: ArrowLeft }, { direction: 'backward', label: '向後移動', Icon: ArrowDown }, { direction: 'right', label: '向右移動', Icon: ArrowRight }] as const).map(({ direction, label, Icon }) => <button
                 key={direction} className={`exhibit-move-${direction}`} aria-label={label}
@@ -242,7 +251,7 @@ const ExhibitPreview = () => {
               ><Icon aria-hidden="true" size={20} /></button>)}
             </div>}
           </>}
-          {(selected || view === 'lounge') && !moving && status === 'ready' && <p className="exhibit-dock-hint"><Move aria-hidden="true" size={14} /><span className="exhibit-desktop-instructions">左鍵環看 · 滾輪縮放 · 中鍵平移</span><span className="exhibit-mobile-instructions">拖曳可環看</span></p>}
+          {(selected || view === 'lounge') && !moving && status === 'ready' && <p className="exhibit-dock-hint"><Move aria-hidden="true" size={14} /><span className="exhibit-desktop-instructions">左鍵環看 · 滾輪縮放 · 中鍵平移</span><span className="exhibit-mobile-instructions">單指環看 · 雙指縮放</span></p>}
         </div>
           {(actionMessage || idleBubble) && <aside className="exhibit-idle-bubble" aria-label="Jack 的小提醒"><span>Jack</span>{actionMessage || idleBubble}</aside>}
 
@@ -273,10 +282,10 @@ const ExhibitPreview = () => {
                   <Button variant="contactLink" onClick={() => choose('free')}><span className="relative z-10">自由探索</span></Button>
                 </div>
                 {status === 'ready' && !moving && <JackInteractions actions={['photo', 'coffee', 'cycle']} action={action} onAct={act} />}
-              </section> : <section className={`exhibit-dialog ${view === 'jack' ? 'exhibit-plaque' : ''}`} aria-labelledby="exhibit-dialog-title">
+              </section> : <section onMouseEnter={()=>setIntroPaused(true)} onMouseLeave={()=>setIntroPaused(false)} onFocusCapture={()=>setIntroPaused(true)} onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget))setIntroPaused(false);}} className={`exhibit-dialog ${view === 'jack' ? 'exhibit-plaque' : ''}`} aria-labelledby="exhibit-dialog-title">
                 {view === 'jack' && panelNavigation}
                 {view !== 'entry' && <p className="exhibit-eyebrow">{view === 'jack' ? 'MEET YOUR GUIDE' : 'PROJECT EXHIBIT'}</p>}
-                <h2 id="exhibit-dialog-title" ref={heading} tabIndex={-1}>{view === 'entry' ? '嗨，我是 Jack。你想先看什麼？' : '認識 Jack'}</h2>
+                <h2 id="exhibit-dialog-title" ref={heading} tabIndex={-1}>{view === 'entry' ? `嗨，我是 Jack。${introduction.text}` : '認識 Jack'}</h2>
                 {view === 'jack' && <>
                   <div className="exhibit-jack-direction"><span>目前求職方向</span><strong>B2B／AI 產品經理</strong></div>
                   <p className="exhibit-description">{jackIntroduction}</p>
@@ -285,8 +294,8 @@ const ExhibitPreview = () => {
                 <div className="exhibit-actions">
                   {view === 'entry' ? <>
                     <div className="exhibit-entry-explore" role="group" aria-label="選擇導覽方式">
-                      <Button ref={entryButton} variant="heroOutline" onClick={() => choose('moldmage')}><span className="relative z-10 flex items-center gap-2">帶我導覽<ArrowRight aria-hidden="true" /></span></Button>
-                      <Button variant="contactLink" onClick={() => choose('free')}><span className="relative z-10">我自己逛</span></Button>
+                      <Button ref={entryButton} variant="heroOutline" onClick={() => choose(introduction.id)}><span className="relative z-10 flex items-center gap-2">看 {introduction.name}<ArrowRight aria-hidden="true" /></span></Button>
+                      <Button variant="contactLink" onClick={() => choose('free')}><span className="relative z-10">自己逛</span></Button>
                     </div>
                     <div className="exhibit-entry-intro"><Button variant="contactLink" onClick={() => choose('jack')}><span className="relative z-10">認識 Jack</span></Button></div>
                   </> : view === 'jack' ? <>

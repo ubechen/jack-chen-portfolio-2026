@@ -1,3 +1,4 @@
+import { moldmageStatus } from "@/content/projectStatus";
 import moldmageThumbnail from '@/assets/moldmage-generic-final-review.jpg';
 import aiPcThumbnail from '@/assets/bg_index_hero_aipc.webp';
 import wiThriveThumbnail from '@/assets/bg_index_hero_esg.webp';
@@ -12,7 +13,7 @@ export const exhibits: Exhibit[] = [
   {
     id: 'moldmage', title: 'MoldMage 模法具人', subtitle: '製造業 AI 圖面處理助手',
     summary: '我帶領六人團隊，從業務助理的報價工作中選出圖面整理，作為第一版優先改善的流程。',
-    description: '我帶領六人團隊與建名精密合作，從圖面處理、客戶追蹤和行政作業中，選擇先改善報價前的圖面整理。我負責產品規劃、需求文件與 UX，讓匯入、遮蔽、註記核對與匯出接成一段工作。團隊帶回現場試用後，持續調整工程翻譯與 PDF 匯出，目前正在進行廠商專用版本的優化調整。',
+    description: '我帶領六人團隊與建名精密合作，從圖面處理、客戶追蹤和行政作業中，選擇先改善報價前的圖面整理。我負責產品規劃、需求文件與 UX，讓匯入、遮蔽、註記核對與匯出接成一段工作。團隊帶回現場試用後，持續調整工程翻譯與 PDF 匯出。' + moldmageStatus.summary,
     thumbnail: moldmageThumbnail, thumbnailAlt: 'MoldMage 圖面工作台，Generic 1.1 示範資料', path: '/project/moldmage',
   },
   {

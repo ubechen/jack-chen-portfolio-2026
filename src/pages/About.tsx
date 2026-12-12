@@ -49,7 +49,7 @@ const About = () => (
             </div>
             <img src={portraitImage} alt="陳泰運 Jack Chen" width={112} height={112} className="h-16 w-16 shrink-0 rounded-full object-cover md:h-28 md:w-28" />
           </div>
-          <p className={`${paragraphClass} mt-6`}>我是陳泰運 Jack，有 8 年以上科技產品設計經驗，現在想做的是 <span className="whitespace-nowrap">B2B／AI 產品經理</span>。我習慣請客戶拿一件最近做過的工作，帶我從頭走一次。看見誰在等、誰得重做、最後由誰確認，才比較有把握和團隊決定第一版該做什麼。</p>
+          <p className={`${paragraphClass} mt-6`}>我習慣請客戶拿一件最近做過的工作，帶我從頭走一次。看見誰在等、誰得重做、最後由誰確認，我才比較有把握和團隊決定第一版該做什麼。</p>
           <Button asChild variant="heroOutline" size="lg" className="mt-5 text-lg">
             <Link to="/resume"><span className="relative z-10 flex items-center gap-2">查看履歷<ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" /></span></Link>
           </Button>

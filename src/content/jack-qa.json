@@ -1,0 +1,282 @@
+{
+  "featuredIds": [
+    "team",
+    "scope",
+    "validation",
+    "closure"
+  ],
+  "fallback": "這題我還沒整理成公開答案。你可以先看看下方相關題目，或從履歷頁直接聯絡我。",
+  "entries": [
+    {
+      "id": "career",
+      "project": "jack",
+      "question": "你現在想找什麼工作？",
+      "aliases": [
+        "求職方向與專長",
+        "想應徵什麼職位"
+      ],
+      "answer": "我想做 B2B 軟體或 AI 應用的產品經理。過去 8 年多，我在科技產品裡做研究和設計。最近和建名精密合作，我也帶團隊選題、訂第一版範圍，再把產品帶回現場試。",
+      "source": "/resume",
+      "relatedIds": [
+        "team",
+        "role"
+      ]
+    },
+    {
+      "id": "team",
+      "project": "jack",
+      "question": "你想找什麼樣的團隊？",
+      "aliases": [
+        "期待的工作環境",
+        "理想團隊"
+      ],
+      "answer": "我想加入能直接接觸企業使用者的團隊，和工程、設計、業務一起決定先做什麼。交付後，我也希望能回現場看看客戶怎麼用，哪一步還是得繞路。",
+      "source": "/about",
+      "relatedIds": [
+        "career",
+        "method"
+      ]
+    },
+    {
+      "id": "representative",
+      "project": "moldmage",
+      "question": "最能代表你目前方向的是哪個專案？",
+      "aliases": [
+        "你的代表作",
+        "最具代表性的專案"
+      ],
+      "answer": "我會先帶你看 MoldMage。我帶六人團隊和建名精密合作，從幾個都值得處理的需求裡，選定報價前的圖面整理。這個案子最能看到我怎麼做取捨，以及產品進到現場後，我們又改了什麼。",
+      "source": "/project/moldmage",
+      "relatedIds": [
+        "scope",
+        "iteration"
+      ]
+    },
+    {
+      "id": "method",
+      "project": "jack",
+      "question": "設計背景怎麼幫助你做 PM？",
+      "aliases": [
+        "UX 轉 PM",
+        "研究如何影響決策"
+      ],
+      "answer": "我習慣請使用者拿最近做過的一件工作，從頭帶我走一次。在建名精密，我看到業助整理圖面的時間，也決定了下一位同事何時能開始估價。這個觀察直接影響了第一版要做什麼。",
+      "source": "/about",
+      "relatedIds": [
+        "scope",
+        "review"
+      ]
+    },
+    {
+      "id": "alignment",
+      "project": "ai-pc",
+      "question": "團隊對產品方向還沒共識時，你怎麼幫忙？",
+      "aliases": [
+        "AI PC 怎麼排優先順序",
+        "跨部門如何對齊"
+      ],
+      "answer": "我會把功能放進具體情境，讓大家有同一件事可以討論。做 AI PC 前期研究時，我把 10 項功能排出優先順序，整理成 3 個使用情境。PM 能拿去提案，設計和工程也能判斷哪個值得先試。",
+      "source": "/project/ai-pc",
+      "relatedIds": [
+        "method",
+        "team"
+      ]
+    },
+    {
+      "id": "scope",
+      "project": "moldmage",
+      "question": "你在 MoldMage 做了哪些決定？",
+      "aliases": [
+        "為什麼先做報價圖面",
+        "你怎麼和團隊排優先順序"
+      ],
+      "answer": "當時還有客戶追蹤和行政作業兩個方向。圖面整理一慢，後面的估價就得等，而且業助手邊就有圖面能測。考量團隊時間，我們先把範圍定在收到圖面到交出能估價的檔案。",
+      "source": "/project/moldmage",
+      "relatedIds": [
+        "role",
+        "iteration"
+      ]
+    },
+    {
+      "id": "adoption",
+      "project": "moldmage",
+      "question": "做 MoldMage 時，最難的是什麼？",
+      "aliases": [
+        "你遇過最有挑戰的專案是什麼",
+        "怎麼改變使用習慣"
+      ],
+      "answer": "對我來說，最難的是讓已經有一套做法的人，願意把下一張圖也交給新工具處理。第一次可以由我們陪著做。下次接到真正的詢價，他還願不願意打開 MoldMage，才是我最在意的。",
+      "source": "/project/moldmage",
+      "relatedIds": [
+        "scale",
+        "status"
+      ]
+    },
+    {
+      "id": "role",
+      "project": "moldmage",
+      "question": "你在六人團隊裡實際負責什麼？",
+      "aliases": [
+        "MoldMage 你的角色",
+        "誰負責 PRD"
+      ],
+      "answer": "我是組長，負責產品規劃、需求文件和 UX，也跟團隊排開發順序、協調測試。我需要跟企業端確認一件很具體的事：業助做到哪一步，手上的檔案才算能交給下一個人估價？",
+      "source": "/resume",
+      "relatedIds": [
+        "scope",
+        "validation"
+      ]
+    },
+    {
+      "id": "quotation",
+      "project": "moldmage",
+      "question": "MoldMage 會自動幫工廠算報價嗎？",
+      "aliases": [
+        "會自動估價嗎",
+        "模法具人做什麼"
+      ],
+      "answer": "我們第一版處理的是估價前的工程圖面。業助可以匯入圖面、遮蔽指定內容、核對工程註記，再匯出給下一位同事。估價仍由後續負責的人進行。",
+      "source": "/project/moldmage",
+      "relatedIds": [
+        "review",
+        "scope"
+      ]
+    },
+    {
+      "id": "review",
+      "project": "moldmage",
+      "question": "你怎麼決定哪些事交給 AI？",
+      "aliases": [
+        "工程翻譯錯了怎麼辦",
+        "誰確認譯文"
+      ],
+      "answer": "我會看誰有能力發現錯誤，以及他能不能在交件前改回來。工程註記翻譯就是一例。我們把原文和建議譯文放在一起，讓負責圖面的人核對後再匯出。一個詞翻錯，就可能影響下一個人怎麼讀圖。",
+      "source": "/about",
+      "relatedIds": [
+        "iteration",
+        "validation"
+      ]
+    },
+    {
+      "id": "validation",
+      "project": "moldmage",
+      "question": "現場測試真的比較快嗎？",
+      "aliases": [
+        "真的有省時間嗎",
+        "快了多久",
+        "九分鐘怎麼測的"
+      ],
+      "answer": "初測時，一位建名業助用相同兩張工程圖比較兩種工具。兩張合計，原工具約 9 分鐘，MoldMage 不到 6 分鐘。當時譯文還需要修正，完整修正和核對工時仍要另外驗證。",
+      "source": "/project/moldmage",
+      "relatedIds": [
+        "review",
+        "scale"
+      ]
+    },
+    {
+      "id": "iteration",
+      "project": "moldmage",
+      "question": "有哪個功能是看了現場才改的？",
+      "aliases": [
+        "為什麼改審核流程",
+        "現場回饋後改了什麼"
+      ],
+      "answer": "原先流程考慮了多人分工審核。到現場才看到，有些圖就是同一位業助從整理、確認一路做到匯出。我們因此調整客製版，讓負責這份圖的人可以自己完成最後確認。",
+      "source": "/project/moldmage",
+      "relatedIds": [
+        "review",
+        "adoption"
+      ]
+    },
+    {
+      "id": "status",
+      "project": "moldmage",
+      "question": "MoldMage 現在用到什麼程度？",
+      "aliases": [
+        "交付進度",
+        "已經全面導入了嗎"
+      ],
+      "answer": "建名的業助已經在現場操作過，團隊也依回饋持續修改，目前正做交付前的最後調整。原本的流程仍在使用。我想繼續觀察日常案件裡哪些步驟用得起來，哪些還得切回舊工具。",
+      "source": "/project/moldmage",
+      "relatedIds": [
+        "validation",
+        "scale"
+      ]
+    },
+    {
+      "id": "scale",
+      "project": "moldmage",
+      "question": "要怎麼判斷能不能推給整個部門？",
+      "aliases": [
+        "怎麼擴大試用",
+        "如何驗證下一階段"
+      ],
+      "answer": "我會先看一位業助能否獨立完成下一筆真實詢價，再把切回舊工具和人工修正的時間一起算進去。知道哪些案件真的受益後，才適合跟部門討論下一批由誰試用、由誰帶同事上手。",
+      "source": "/about",
+      "relatedIds": [
+        "adoption",
+        "validation"
+      ]
+    },
+    {
+      "id": "origin",
+      "project": "angleasy",
+      "question": "Angleasy 為什麼一開始叫「每日膝」？",
+      "aliases": [
+        "每日膝的由來",
+        "最初為什麼做抬腿"
+      ],
+      "answer": "我在緯創黑客松提出的起點，是替需要膝部復健或受膝痛困擾的人設計抬腿訓練課程，所以叫「每日膝」。後來團隊才把它發展成結合兩顆穿戴式感測器和 App 的動作訓練系統。",
+      "source": "/project/angleasy",
+      "relatedIds": [
+        "angle-role",
+        "closure"
+      ]
+    },
+    {
+      "id": "angle-role",
+      "project": "angleasy",
+      "question": "你是 Angleasy 的 PM 嗎？",
+      "aliases": [
+        "Angleasy 的分工",
+        "是誰發起每日膝"
+      ],
+      "answer": "我是概念發起人，當時的角色是設計師。後來有專案經理和研發同事加入。我參與研究、App 和網站體驗，也一路跟到外部合作試用及專案結束。",
+      "source": "/project/angleasy",
+      "relatedIds": [
+        "origin",
+        "closure"
+      ]
+    },
+    {
+      "id": "closure",
+      "project": "angleasy",
+      "question": "一個最後收掉的產品，讓你學到什麼？",
+      "aliases": [
+        "Angleasy 結束後你怎麼看失敗",
+        "每日膝的挫折"
+      ],
+      "answer": "Angleasy 走了大約四年，公司最後停止後續投入。現在回頭看，我會在安排試用時就跟夥伴約好，要看哪個行為決定下一步。像治療師下次帶訓練時，會不會主動打開上一次的紀錄？這比只問好不好用更能幫我判斷。",
+      "source": "/project/angleasy",
+      "relatedIds": [
+        "angle-role",
+        "scale"
+      ]
+    },
+    {
+      "id": "baby",
+      "project": "babyflow",
+      "question": "工作之外，有什麼題目讓你想自己做產品？",
+      "aliases": [
+        "BabyFlow 的起點",
+        "為什麼做育兒助手"
+      ],
+      "answer": "照顧女兒時，我很在意換人照顧那一刻：上一餐喝多少、什麼時候睡，常常得重新交代。我做 BabyFlow，就是想試試用語音或文字整理照護紀錄，讓下一個人比較容易接手。目前還在開發與驗證。",
+      "source": "https://babyflow-app.vercel.app/official",
+      "relatedIds": [
+        "method",
+        "career"
+      ]
+    }
+  ]
+}

@@ -13,6 +13,13 @@ export async function buildEntrance() {
   box(desk,0,.18,.49,2.45,.035,.02,'#efbc56');
   const sign=plaque('WELCOME',1.45);sign.position.set(0,.65,.51);desk.add(sign);
   box(desk,.65,1.35,-.1,.55,.4,.05,'#23394e');box(desk,.65,1.14,-.05,.35,.03,.3,'#53697b');box(desk,-.7,1.18,.15,.55,.08,.35,'#e5b750');
+  // The whole reception counter is an accessible information hit target.
+  const stem=new THREE.Mesh(new THREE.CylinderGeometry(.035,.045,.95,12),new THREE.MeshStandardMaterial({color:'#ac8845',metalness:.6,roughness:.3}));stem.position.set(1.05,1.62,-.25);desk.add(stem);
+  const globe=new THREE.Mesh(new THREE.SphereGeometry(.28,24,16),new THREE.MeshStandardMaterial({color:'#fff4ce',emissive:'#ffdc83',emissiveIntensity:.8,roughness:.3}));globe.position.set(1.05,2.18,-.25);desk.add(globe);
+  const icon=document.createElement('canvas');icon.width=icon.height=128;const ic=icon.getContext('2d')!;ic.fillStyle='#19334f';ic.font='bold 100px Georgia';ic.textAlign='center';ic.fillText('i',64,100);const iconTexture=new THREE.CanvasTexture(icon);const info=new THREE.Sprite(new THREE.SpriteMaterial({map:iconTexture,depthTest:true}));info.position.copy(globe.position).add(new THREE.Vector3(0,0,.29));info.scale.set(.33,.33,1);desk.add(info);
+  const card=plaque('Jack Chen',.65);card.rotation.x=-Math.PI/2;card.position.set(-.35,1.145,.12);desk.add(card);
+  const exchange=plaque('LET’S CONNECT',1.1);exchange.position.set(.45,1.38,.2);desk.add(exchange);
+  desk.traverse(object=>{object.userData.target='information';});
   const kiosk=new THREE.Group();kiosk.position.set(2.9,0,5.7);kiosk.rotation.y=-Math.PI/4;group.add(kiosk);
   box(kiosk,0,.07,0,1.65,.14,.65,'#dfd5c3');box(kiosk,0,.55,-.18,.44,.96,.35,'#c0cbd0');
   box(kiosk,0,1.75,0,1.5,2.5,.22,'#24394f');box(kiosk,0,1.75,.12,1.39,2.38,.025,'#faf7f0');
@@ -25,5 +32,5 @@ export async function buildEntrance() {
     const mesh=panel(canvas,2.43-index*.275,.255);mesh.userData.target=exhibit.id;mesh.name=`Directory ${exhibit.id}`;rows.push(mesh);
   }));
   kiosk.traverse(object=>{if(!object.userData.target)object.userData.target='directory';});
-  return {group,rows,kiosk};
+  return {group,rows,kiosk,desk};
 }

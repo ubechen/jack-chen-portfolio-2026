@@ -16,7 +16,7 @@ const AngleasyContent = () => (
             1. Overview
             <span className={subtitleClass}>「每日膝」為什麼從抬腿練習開始</span>
           </h2>
-          <div className="space-y-8">
+          <div className="space-y-8"><ZoomableImage src={`${import.meta.env.BASE_URL}exhibit/angleasy-reference.jpg`} alt="Angleasy 兩顆感測器、綁帶與手機實物" figcaption="我在黑客松提出『每日膝』，後來以設計師身分，跟著它走到穿戴裝置、場域試用和專案結束。" />
             <p className={paragraphClass}>「每日膝」起初聚焦在膝部訓練。對需要膝部復健或受膝痛困擾的人，我們想把抬腿練習編成可以跟著做的課程。這個具體的對象和動作，是整個產品的起點。</p>
             <p className={paragraphClass}>後來，團隊把應用延伸到更多動作訓練情境。Angleasy 把兩顆穿戴式感測器和 App 接在一起。練習時可以看到角度與次數，專業人員也能標記特定位置，回看前後紀錄。這讓同一組動作資料，在訓練當下和訓練結束後各有用途。</p>
           </div>

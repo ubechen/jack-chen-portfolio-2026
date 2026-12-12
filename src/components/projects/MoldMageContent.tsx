@@ -1,3 +1,4 @@
+import { moldmageStatus } from "@/content/projectStatus";
 import ScrollReveal from "@/components/ScrollReveal";
 import ZoomableImage from "@/components/ZoomableImage";
 import finalReview from "@/assets/moldmage-generic-final-review.jpg";
@@ -56,7 +57,7 @@ const MoldMageContent = () => (
               <ZoomableImage
                 src={finalReview}
                 alt="MoldMage 圖面工作台，呈現工程圖面、註記與完稿確認功能；Generic 1.1 示範資料"
-                figcaption="業務助理在匯出前確認遮蔽範圍與圖面內容（Generic 1.1 示範資料）"
+                figcaption="原先規劃多人審核。看到建名有些圖由同一位業助整理到交件後，我們讓負責人能直接核對、確認並匯出。（公開示範畫面）"
               />
               <ol aria-label="圖面處理流程" className="flex flex-col md:flex-row md:items-center gap-3 rounded-xl bg-secondary/50 p-6 md:p-8">
                 {workflow.map((step, index) => (
@@ -125,7 +126,7 @@ const MoldMageContent = () => (
                 figcaption="由使用者確認是否保留譯文（Generic 1.1 示範資料）"
               />
             </div>
-            <p className={paragraphClass}>目前做到的是，業助已經在現場操作過 MoldMage，建名也願意繼續嘗試把 AI 放進報價前的工作。我們帶著現場碰到的問題繼續修改，現在正與建名做交付前的最後調整。既有流程仍在使用，日常案件的使用頻率、更多同事接手後的效果，都還需要觀察。</p>
+            <p className={paragraphClass}>{moldmageStatus.answer}<small className="block mt-3 text-sm">資訊核對日：{moldmageStatus.checkedAt}</small></p>
           </div>
         </div>
       </section>

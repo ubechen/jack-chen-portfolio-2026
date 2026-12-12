@@ -1,3 +1,4 @@
+import { moldmageStatus } from "@/content/projectStatus";
 import { useParams, useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { Head } from "vite-react-ssg";
@@ -175,7 +176,7 @@ const projectData = {
     type: "B2B 製造業 · 企業合作專題",
     duration: "2026 年，持續迭代中",
     tags: ["AI 產品規劃", "使用者研究", "企業現場驗證"],
-    summary: "客戶來詢價時，建名精密的業務助理得先整理工程圖面，才能把資料交給下一位估價的人。我帶領六人團隊，從圖面處理、客戶追蹤和行政作業三個方向中，選擇先縮短整理圖面的時間。我們帶著 MoldMage 回到現場實測，兩張圖的操作時間從約九分鐘縮短到不到六分鐘。目前正和建名精密進行交付前的最後調整。",
+    summary: "客戶來詢價時，建名精密的業務助理得先整理工程圖面，才能把資料交給下一位估價的人。我帶領六人團隊，從圖面處理、客戶追蹤和行政作業三個方向中，選擇先縮短整理圖面的時間。我們帶著 MoldMage 回到現場實測，一位業助使用相同兩張圖的操作初測，原工具約 9 分鐘，MoldMage 不到 6 分鐘；完整譯文修正與核對工時仍待驗證。" + moldmageStatus.summary,
     prevProject: { id: "esg-board-game", title: "Wi-Thrive" },
     nextProject: { id: "ai-pc", title: "AI PC" },
     sections: [

@@ -1,3 +1,5 @@
+> 本文件為上一版暫定問答的歷史紀錄。2026-12-11 已依 Jack 提供的 handoff 18 題正式取代；目前答案以 `src/content/jack-qa.json` 為準，不再使用本文件的暫定回覆。
+
 # 問問 Jack：待確認的面試問答
 
 2026-12-11。本機知識庫位於 src/components/exhibit/knowledge.ts。未串生成式 AI；語音僅為選用的瀏覽器文字辨識，可能由瀏覽器線上服務處理。

@@ -109,7 +109,7 @@ export async function buildEnvironment() {
     const texture=new THREE.CubeTexture(faces);texture.colorSpace=THREE.SRGBColorSpace;texture.needsUpdate=true;return texture;
   }
   const [dayReflection,nightReflection]=await Promise.all([reflectionProbe(false),reflectionProbe(true)]);
-  const glassMaterial=new THREE.MeshPhysicalMaterial({color:'#c2dce8',metalness:.12,roughness:.16,envMap:dayReflection,envMapIntensity:.75,transparent:true,opacity:.14,side:THREE.DoubleSide,depthWrite:false,clearcoat:1,clearcoatRoughness:.12});
+  const glassMaterial=new THREE.MeshPhysicalMaterial({color:'#c2dce8',metalness:.12,roughness:.16,envMap:dayReflection,envMapIntensity:.75,transparent:true,opacity:.27,side:THREE.DoubleSide,depthWrite:false,clearcoat:1,clearcoatRoughness:.12});
   for(const side of [-1,1]){
     const wall=new THREE.Mesh(new THREE.PlaneGeometry(88,6.4),glassMaterial);wall.rotation.y=Math.PI/2;wall.position.set(side*8.04,3.3,-33);group.add(wall);
     const roof=new THREE.Mesh(new THREE.PlaneGeometry(Math.hypot(8,1.9),88),glassMaterial);roof.rotation.set(-Math.PI/2,side*Math.atan(1.9/8),0);roof.position.set(side*4,7.65,-33);group.add(roof);
@@ -144,8 +144,8 @@ export async function buildEnvironment() {
   const stars=new THREE.Points(starGeometry,starMaterial);group.add(stars);
   const moon=new THREE.Mesh(new THREE.SphereGeometry(3,24,16),new THREE.MeshBasicMaterial({color:'#fff2ce',fog:false}));moon.position.set(-24,48,38);group.add(moon);
   function setPhase(night:boolean){
-    sheenMaterial.opacity=night?.08:.3;
-    glassMaterial.envMap=night?nightReflection:dayReflection;glassMaterial.envMapIntensity=night?.5:.75;glassMaterial.needsUpdate=true;
+    sheenMaterial.opacity=night?.24:.34;
+    glassMaterial.envMap=night?nightReflection:dayReflection;glassMaterial.opacity=night?.34:.27;glassMaterial.envMapIntensity=night?1.1:1.0;glassMaterial.needsUpdate=true;
     const top=new THREE.Color(night?'#071327':'#429cda'),horizon=new THREE.Color(night?'#263952':'#c8e8fa'),color=new THREE.Color();
     for(let i=0;i<skyColors.length/3;i++){const t=THREE.MathUtils.clamp(skyGeometry.attributes.position.getY(i)/130,0,1);color.copy(horizon).lerp(top,night?t:Math.sqrt(t));color.toArray(skyColors,i*3);}
     skyGeometry.attributes.color.needsUpdate=true;cloudMesh.visible=!night;stars.visible=moon.visible=night;
