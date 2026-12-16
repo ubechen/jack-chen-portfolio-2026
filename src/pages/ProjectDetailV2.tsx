@@ -166,6 +166,7 @@ const projectData = {
       { id: "my-role", label: "My Role" },
       { id: "what-we-did", label: "What We Did" },
       { id: "learnings", label: "Outcome & Reflection" },
+      { id: "resources", label: "Videos & Patents" },
     ],
   },
   "moldmage": {
@@ -691,6 +692,12 @@ const ProjectDetailV2 = () => {
                 <h2 className="text-sm font-semibold text-muted-foreground mb-2 tracking-wider">簡述</h2>
                 <p className="text-foreground text-base md:text-lg leading-relaxed">{project.summary}</p>
               </div>
+            )}
+            {isAngleasy && (
+              <a href="#resources" className="mt-2 inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-background px-5 text-sm font-semibold hover:text-primary">
+                <Play aria-hidden="true" className="size-4" />
+                產品影片與專利
+              </a>
             )}
             {/* Video Button for ESG project */}
             {'heroVideo' in project && project.heroVideo && (

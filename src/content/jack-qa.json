@@ -241,11 +241,43 @@
         "Angleasy 的分工",
         "是誰發起每日膝"
       ],
-      "answer": "我是概念發起人，當時的角色是設計師。後來有專案經理和研發同事加入。我參與研究、App 和網站體驗，也一路跟到外部合作試用及專案結束。",
+      "answer": "我是概念發起人，當時的角色是設計師。後來有專案經理和研發同事加入。我參與研究、App 和網站體驗，也一路跟到外部合作試用及專案結束。我是關節彎曲狀態判定和運動器材智慧升級兩項專利的共同發明人。",
       "source": "/project/angleasy",
       "relatedIds": [
         "origin",
         "closure"
+      ]
+    },
+    {
+      "id": "angle-resources",
+      "project": "angleasy",
+      "question": "在哪裡看 Angleasy 的影片和相關專利？",
+      "aliases": [
+        "Angleasy 的 Facebook",
+        "每日膝的影片",
+        "Angleasy 的專利"
+      ],
+      "answer": "你可以在案例頁找到 Angleasy 的 Facebook 和兩支影片《健康促進解決方案》、《運動器材智慧升級服務》。我也是關節彎曲狀態判定和運動器材智慧升級這兩項專利的共同發明人。影片下方可以查閱專利紀錄。",
+      "source": "/project/angleasy#resources",
+      "relatedIds": [
+        "angle-role",
+        "patents"
+      ]
+    },
+    {
+      "id": "patents",
+      "project": "jack",
+      "question": "你參與過哪些產品發明？",
+      "aliases": [
+        "你有幾項專利",
+        "履歷裡的專利",
+        "沖泡引導專利"
+      ],
+      "answer": "我是三項產品發明的共同發明人，分別是關節彎曲狀態判定、運動器材智慧升級和沖泡引導。這三個專利家族合計在台灣、美國、歐洲、日本和中國取得專利。履歷列有各地的專利號碼與美國專利紀錄連結。",
+      "source": "/resume#patents",
+      "relatedIds": [
+        "angle-resources",
+        "angle-role"
       ]
     },
     {

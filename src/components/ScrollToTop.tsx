@@ -2,23 +2,22 @@ import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 
 const ScrollToTop = () => {
-  const location = useLocation();
+  const { pathname, hash } = useLocation();
 
   useEffect(() => {
-    const { hash } = location;
-    
-    if (hash) {
-      // 等待 DOM 更新後再滾動到錨點
-      setTimeout(() => {
-        const element = document.querySelector(hash);
-        if (element) {
-          element.scrollIntoView({ behavior: 'smooth' });
-        }
-      }, 100);
-    } else {
+    if (!hash) {
       window.scrollTo(0, 0);
+      return;
     }
-  }, [location.pathname, location.hash]);
+
+    const target = document.getElementById(hash.slice(1));
+    if (!target) return;
+    const frame = requestAnimationFrame(() => {
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      target.scrollIntoView({ behavior: reduced ? "instant" : "smooth" });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [pathname, hash]);
 
   return null;
 };

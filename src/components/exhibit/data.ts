@@ -1,3 +1,4 @@
+import { angleasyFacebook, angleasyVideos } from "@/content/productReferences";
 import { moldmageStatus } from "@/content/projectStatus";
 import moldmageThumbnail from '@/assets/moldmage-generic-final-review.jpg';
 import aiPcThumbnail from '@/assets/bg_index_hero_aipc.webp';
@@ -37,8 +38,12 @@ export const exhibits: Exhibit[] = [
   {
     id: 'angleasy', title: 'Angleasy', subtitle: '穿戴式動作訓練系統',
     summary: '我在緯創黑客松發起「每日膝」，以設計師身分參與它發展成 Angleasy 的研究、開發與場域試用。',
-    description: '我在緯創黑客松提出「每日膝」，為需要膝部復健或受膝痛困擾的人構想抬腿訓練課程。後來 Angleasy 將穿戴式感測器與 App 串接，提供角度、次數與訓練紀錄。我負責研究並參與 App、網站與對外溝通，從概念驗證一路參與到合作試用，直到公司停止後續投入。',
+    description: '我在緯創黑客松提出「每日膝」，讓需要膝部復健的人能跟著課程練習抬腿。後來，Angleasy 串接穿戴式感測器與 App，讓使用者看見動作角度、次數與訓練紀錄。我參與了產品研究、App 與網站設計及場域試用，也是關節彎曲狀態判定與運動器材智慧升級兩項專利的共同發明人。',
     thumbnail: `${import.meta.env.BASE_URL}exhibit/angleasy-reference.jpg`, thumbnailAlt: 'Angleasy 穿戴式動作訓練系統', path: '/project/angleasy',
+    externalLinks: [
+      ...angleasyVideos.map(({ label, href }) => ({ label, href })),
+      { label: 'Angleasy Facebook', href: angleasyFacebook },
+    ],
   },
   {
     id: 'esg-board-game', title: 'Wi-Thrive', subtitle: '緯你同行 ESG 桌遊',

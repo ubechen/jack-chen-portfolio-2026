@@ -1,0 +1,29 @@
+{
+  "units": "metres",
+  "axes": "地面 [x,z]，Y 向上，入口在南側 +Z。區域中心為構圖參考，approach 為角色可走到的停靠位置。",
+  "bounds": [-15,-15,15,15],
+  "spawn": {"visitor":[1,11],"jack":[-1,9],"tree":[3,1],"bike":[-0.58,-7.4]},
+  "zones": [
+    {"id":"plaza","label":"接待廣場","center":[0,6],"approach":[0,7],"items":["入口導覽機","資訊與名片","拍貼機","長椅"]},
+    {"id":"lab","label":"AI 實驗室","center":[-7,-8],"approach":[-5,-4],"items":["MoldMage","BabyFlow"]},
+    {"id":"gallery","label":"產品展覽館","center":[7,-8],"approach":[6,-4],"items":["Wifundity AMR","AI PC","Drone System","Wi-Thrive"]},
+    {"id":"media","label":"影音互動區","center":[-1.76,0.52],"approach":[-1.76,2.77],"items":["AI 賽車遊戲（規劃中）","小工具（規劃中）"]},
+    {"id":"studio","label":"Jack 工作室","center":[-10,4],"approach":[-6,4],"items":["Angleasy","履歷","工作方式"]},
+    {"id":"cafe","label":"咖啡庭院","center":[10,5],"approach":[7,6],"items":["咖啡","冰飲","模型車","座椅"]}
+  ],
+  "decision": {
+    "question":"如果第一版的時間只夠改善一段工作，你會先從哪裡開始？",
+    "options":[
+      {"label":"整理報價圖面","reply":"我們也選了這一步。圖面還沒整理好，下一位同事就得等，業助手邊也有熟悉的圖可以直接試。"},
+      {"label":"追蹤客戶","reply":"這是建名當時提出的需求之一。我們先看眼前的交接，發現估價的人還在等業助整理圖面。"},
+      {"label":"減少行政作業","reply":"這也是當時討論的方向。為了在有限時間內回現場驗證，我們先找了一件業助能從頭做到尾的工作。"}
+    ],
+    "takeaway":"我和六人團隊把第一版定在收到工程圖，到業助交出能送估價的檔案。AI 協助處理註記，最後由業助核對。",
+    "evidence":"一位業助用相同兩張圖初測，原工具合計約 9 分鐘，MoldMage 不到 6 分鐘。完整譯文修正與核對工時仍待驗證。",
+    "cta":"看完整案例",
+    "route":"/project/moldmage"
+  },
+  "bikeTourSeconds":60,
+  "bikeStory":"很喜歡和朋友一起騎山路看美景。有看到後面的嬰兒車嗎？我也是一個孩子的爸爸。",
+  "stampMessage":"這次參觀的印章，已經放進你的紀念卡。"
+}

@@ -1,6 +1,6 @@
 # Jack Chen Portfolio 2026
 
-Interactive Three.js portfolio gallery, built with React, TypeScript and Vite React SSG.
+Jack’s Product Campus, an interactive Three.js portfolio, built with React, TypeScript and Vite React SSG.
 
 ## Preview
 
@@ -10,10 +10,12 @@ This repository deploys only to the GitHub Pages test URL. No custom domain is a
 
 ## Pages
 
-- `/`: interactive gallery (current homepage)
+- `/`: Jack’s Product Campus (current homepage)
+- `/archive/gallery-2026-v1.html`: previous interactive gallery, also available at `/archive/gallery-2026-v1/`
+- `/campus-preview`: campus preview alias
 - `/index-backup`: previous portfolio homepage
 - `/index-v1`: earlier homepage backup
-- `/exhibit-preview`: compatibility alias for the gallery
+- `/exhibit-preview`: compatibility alias for the previous interactive gallery
 - `/about`, `/about-v1`, `/resume`, `/project/*`: existing content
 
 ## Develop

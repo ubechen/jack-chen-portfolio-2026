@@ -4,7 +4,7 @@ import { legacyAnswerQuestion, type KnowledgeAnswer } from './knowledge';
 
 export const qaEntries = qa.entries;
 export const featuredQuestions = qa.featuredIds.map(id => qa.entries.find(entry => entry.id === id)!);
-const sourceLabels: Record<string,string> = {'/about':'工作方式與現場驗證','/resume':'履歷','/project/moldmage':'MoldMage 案例','/project/angleasy':'Angleasy 案例','/project/ai-pc':'AI PC 案例','https://babyflow-app.vercel.app/official':'BabyFlow 官方介紹'};
+const sourceLabels: Record<string,string> = {'/about':'工作方式與現場驗證','/resume':'履歷','/resume#patents':'履歷中的三項發明','/project/angleasy#resources':'Angleasy 影片與專利','/project/moldmage':'MoldMage 案例','/project/angleasy':'Angleasy 案例','/project/ai-pc':'AI PC 案例','https://babyflow-app.vercel.app/official':'BabyFlow 官方介紹'};
 const simplified = '么为团队职专长应环境历经设计研习现现场实验证间钟测时会价图发语译错谁认审馈后过扩阶结败来头顾录资隐码联络简体问难挑战负责优顺义复当变与从关见帮动层选择业处学龄证书爱兴游车门书气数岁厂态进汇档导开处';
 const traditional = '麼為團隊職專長應環境歷經設計研習現現場實驗證間鐘測時會價圖發語譯錯誰認審饋後過擴階結敗來頭顧錄資隱碼聯絡簡體問難挑戰負責優順義復當變與從關見幫動層選擇業處學齡證書愛興遊車門書氣數歲廠態進匯檔導開處';
 const extraChars:Record<string,string>={'准':'準','确':'確','采':'採','营':'營','财':'財','话':'話','识':'識','联':'聯','系':'繫','试':'試','买':'買','卖':'賣','报':'報','术':'術','软':'軟','开':'開','进':'進','议':'議','蓝':'藍','简':'簡','单':'單'};
@@ -49,6 +49,13 @@ export function answerQuestion(question:string,context?:string):KnowledgeAnswer 
   const exact=qa.entries.find(e=>[e.question,...e.aliases].some(t=>normalizeQuestion(t)===q));
   if(exact)return answerById(exact.id);
   const explicit=Object.keys(projectNames).find(project=>projectNames[project].some(name=>q.includes(normalizeQuestion(name))));
+  const previous=qa.entries.find(e=>e.id===context)?.project??(context?.startsWith('related-')?context.slice(8):context);
+  const patents = /專利|专利|發明|发明|patent|inventor/.test(q);
+  const angleasy = explicit === 'angleasy' || (!explicit && previous === 'angleasy' && !/履歷|全部|jack|沖泡|冲泡/.test(q));
+  if (angleasy && (patents || /影片|視頻|视频|粉專|粉专|臉書|脸书|facebook|fb|youtube|video/.test(q))) {
+    return answerById('angle-resources');
+  }
+  if (!explicit && patents && !/證照|認證/.test(q)) return answerById('patents');
   // Explicit project wins over previous context, even if its intent is ambiguous.
   const candidates=qa.entries.filter(e=>!explicit||e.project===explicit);
   const named=candidates.flatMap(e=>[e.question,...e.aliases].map(t=>({id:e.id,term:normalizeQuestion(t)}))).filter(e=>q.includes(e.term)).sort((a,b)=>b.term.length-a.term.length)[0];
@@ -57,7 +64,6 @@ export function answerQuestion(question:string,context?:string):KnowledgeAnswer 
   // Standalone specific intent is understood without requiring knowledge of project names.
   const specific=order.filter(id=>!['team','scope','role','angle-role','origin','closure','adoption'].includes(id)).find(id=>intents[id].test(q));
   if(specific)return answerById(specific);
-  const previous=qa.entries.find(e=>e.id===context)?.project??(context?.startsWith('related-')?context.slice(8):context);
   if(previous&&/^(那|它|這個|該)|角色|分工|進度|最難|失敗|挑戰/.test(q)){
     const id=order.find(id=>qa.entries.some(e=>e.id===id&&e.project===previous)&&intents[id].test(q));
     if(id)return answerById(id);

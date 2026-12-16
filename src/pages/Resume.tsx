@@ -1,7 +1,8 @@
+import { patents } from "@/content/productReferences";
 import { moldmageStatus } from "@/content/projectStatus";
 import { Link } from "react-router-dom";
 import { Head } from "vite-react-ssg";
-import { ArrowRight, Download, Linkedin, Mail, MapPin } from "lucide-react";
+import { ArrowRight, Download, ExternalLink, Linkedin, Mail, MapPin } from "lucide-react";
 import { toast } from "sonner";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
@@ -35,7 +36,7 @@ const wistronProjects = [
     title: "Angleasy 穿戴式動作訓練系統",
     label: "Angleasy",
     path: "/project/angleasy",
-    description: "在緯創黑客松發起「每日膝」，為需要膝部復健或受膝痛困擾的人構想抬腿訓練課程。以概念發起人和設計師身分，從研究、App／Web 設計一路參與到合作試用及專案結束；研究過程拜訪 19 位以上專業人士及 10 家以上廠商。",
+    description: "在緯創黑客松發起「每日膝」，為需要膝部復健或受膝痛困擾的人構想抬腿訓練課程。以概念發起人和設計師身分，從研究、App／Web 設計一路參與到合作試用及專案結束。研究過程中拜訪 19 位以上專業人士及 10 家以上廠商。我也是關節彎曲狀態判定和運動器材智慧升級兩項專利的共同發明人。",
   },
   {
     title: "AI PC 前期研究",
@@ -69,21 +70,6 @@ const otherExperience = [
     role: "UI／UX Design Mentor",
     period: "2021.09–2022.03",
     description: "透過工作坊、一對一諮詢與作品集回饋，指導學生練習產品設計流程與跨部門溝通。",
-  },
-];
-
-const patents = [
-  {
-    title: "Joint Bending State Determining Device and Method",
-    numbers: "TW I710355 (2020)｜EP 3825647 (2021)｜US 11,672,443 (2023)｜CN ZL201911248385.2 (2024)",
-  },
-  {
-    title: "Systems and Methods for Retrofitting Exercise Machines with Smart Functions",
-    numbers: "TW I783663 (2022)｜JP 7241147 (2023)｜US 11,857,839 (2024)｜EP 4108301 (2024)",
-  },
-  {
-    title: "Brewing Guide Device and Method and Computer-readable Media Thereof",
-    numbers: "TW I768508 (2022)｜US 11,751,719 (2023)｜EP 3984419 (2023)｜CN ZL202011330044.2 (2024)",
   },
 ];
 
@@ -238,12 +224,22 @@ const Resume = () => {
                 <li>資策會｜生成式 AI 能力認證（2025.11）</li>
               </ul>
             </div>
-            <div>
-              <h3 className="mb-4 text-lg font-semibold text-foreground">Patents｜專利</h3>
+            <div id="patents" className="scroll-mt-28 md:scroll-mt-44">
+              <h3 className="mb-2 text-lg font-semibold text-foreground">Patents｜專利</h3>
+              <p className="font-medium text-foreground">三項產品發明的共同發明人</p>
+              <p className="mb-5 text-sm leading-relaxed text-muted-foreground" lang="en">
+                Co-inventor of 3 product invention families. Patents granted across Taiwan, the United States, Europe, Japan and China.
+              </p>
               <ul className="space-y-5">
                 {patents.map((patent) => (
                   <li key={patent.title} className="break-words print:break-inside-avoid">
-                    <p className="text-sm font-medium leading-relaxed text-foreground">{patent.title}</p>
+                    <a href={patent.href} target="_blank" rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 text-sm font-semibold text-primary underline-offset-4 hover:underline">
+                      {patent.label}
+                      <ExternalLink aria-hidden="true" className="h-4 w-4 print:hidden" />
+                      <span className="sr-only">美國專利紀錄（另開分頁）</span>
+                    </a>
+                    <p lang="en" className="mt-1 text-sm font-medium leading-relaxed text-foreground">{patent.title}</p>
                     <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{patent.numbers}</p>
                   </li>
                 ))}

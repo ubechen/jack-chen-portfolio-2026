@@ -99,19 +99,26 @@ export function buildHangingDrone():THREE.Group {
 }
 
 /** A baby cot and larger upright phone showing the screenshot supplied by Jack. */
-export function buildBabyflow(texture?:THREE.Texture):THREE.Group {
+export function buildBabyflow(texture?:THREE.Texture, frontRail?:THREE.Group):THREE.Group {
   const group=new THREE.Group();group.name='Babyflow-cot-and-app';
   const crib=new THREE.Group();crib.position.set(-.52,0,.12);group.add(crib);
+  if(frontRail){
+    crib.scale.setScalar(.79);
+    crib.position.z=.262;
+    frontRail.position.copy(crib.position);
+    frontRail.scale.copy(crib.scale);
+  }
   for(const x of [-.73,.73])for(const z of [-.49,.49])box(crib,x,.61,z,.085,1.22,.085,'paleWood',.025);
   box(crib,0,.40,0,1.52,.10,1.03,'paleWood',.025);
   box(crib,0,.48,0,1.37,.09,.87,'cream',.04);
-  // Empty folded bedding: no implied monitoring or medical capabilities.
+  // Folded bedding and pillow.
   box(crib,-.39,.545,0,.42,.045,.73,'#dd987d',.02);
   box(crib,.40,.55,0,.28,.045,.59,'#e4cfba',.025);
   for(const z of [-.49,.49]){
-    box(crib,0,1.14,z,1.52,.075,.075,'white',.025);
-    box(crib,0,.58,z,1.47,.055,.06,'white',.018);
-    for(let i=0;i<11;i++)box(crib,-.65+i*.13,.86,z,.037,.52,.042,'white',.012);
+    const side = z>0 && frontRail ? frontRail : crib;
+    box(side,0,1.14,z,1.52,.075,.075,'white',.025);
+    box(side,0,.58,z,1.47,.055,.06,'white',.018);
+    for(let i=0;i<11;i++)box(side,-.65+i*.13,.86,z,.037,.52,.042,'white',.012);
   }
   for(const x of [-.73,.73]){
     box(crib,x,1.14,0,.075,.075,1.03,'white',.025);

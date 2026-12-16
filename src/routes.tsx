@@ -1,6 +1,7 @@
 import { lazy, Suspense } from "react";
 import type { RouteRecord } from "vite-react-ssg";
 import App from "./App";
+import ScrollToTop from "./components/ScrollToTop";
 
 // Lazy load all pages for code splitting
 const Index = lazy(() => import("./pages/Index"));       // 正式版（原 IndexV2）
@@ -8,6 +9,7 @@ const IndexV1 = lazy(() => import("./pages/IndexV1"));   // 舊版備份
 const About = lazy(() => import("./pages/About"));       // 新版 V2 內容
 const AboutV1 = lazy(() => import("./pages/AboutV1"));   // 舊版備份
 const ExhibitPreview = lazy(() => import("./pages/ExhibitPreview"));
+const Campus = lazy(() => import("./pages/Campus"));
 const Resume = lazy(() => import("./pages/Resume"));
 const ProjectDetail = lazy(() => import("./pages/ProjectDetail"));
 const NotFound = lazy(() => import("./pages/NotFound"));
@@ -23,6 +25,8 @@ const PageLoader = () => (
 const withSuspense = (Component: React.ComponentType) => (
   <Suspense fallback={<PageLoader />}>
     <Component />
+    {/* Resolve fragment links only once the lazy page has mounted. */}
+    <ScrollToTop />
   </Suspense>
 );
 
@@ -35,11 +39,23 @@ export const routes: RouteRecord[] = [
     children: [
       {
         index: true,
-        element: withSuspense(ExhibitPreview),
+        element: withSuspense(Campus),
       },
       {
         path: "index-backup",
         element: withSuspense(Index),
+      },
+      {
+        path: "campus-preview",
+        element: withSuspense(Campus),
+      },
+      {
+        path: "cinematic",
+        element: withSuspense(ExhibitPreview),
+      },
+      {
+        path: "archive/gallery-2026-v1",
+        element: withSuspense(ExhibitPreview),
       },
       {
         path: "exhibit-preview",
@@ -75,6 +91,12 @@ export const routes: RouteRecord[] = [
           'project/angleasy',
         ],
       },
+      // Pages also serves the generated files directly. Match those URLs on
+      // hydration without asking the static generator for a second .html suffix.
+      ...(import.meta.env.SSR ? [] : [
+        { path: "index.html", element: withSuspense(Campus) },
+        { path: "archive/gallery-2026-v1.html", element: withSuspense(ExhibitPreview) },
+      ]),
       {
         path: "*",
         element: withSuspense(NotFound),

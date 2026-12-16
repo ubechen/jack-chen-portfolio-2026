@@ -26,6 +26,7 @@ type Options = {
 };
 const labels: Record<string, string> = { 'moldmage': 'MoldMage', 'amr-robot': 'Wifundity AMR', 'ai-pc': 'AI PC', drone: 'Drone System', angleasy: 'Angleasy', 'esg-board-game': 'Wi-Thrive', babyflow: 'BabyFlow' };
 export async function createExhibit(host: HTMLElement, options: Options) {
+    const cinema = /\/cinematic\/?$/.test(location.pathname) ? await import('./cinematic') : null;
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -107,7 +108,20 @@ export async function createExhibit(host: HTMLElement, options: Options) {
     block(0, 4.62, 10.8, 16, .24, .36, '#e4dfd4');
     for (const x of [-6, -3, 0, 3, 6]) block(x, 5.65, 10.8, .07, 1.82, .12, '#bdcbd2');
     block(0, 6.5, 10.8, 16, .13, .13, '#b9c8cf');
-    const environment = await buildEnvironment();
+    if (cinema) {
+        for (const side of [-1,1]) {
+            for(let i=0;i<13;i++) block(side*(4.5+i*.26),6.43,-34,.115,.27,88,'#855036');
+            block(side*2.65,6.48,-34,.13,.10,88,'#38414d');
+            block(side*2.65,6.42,-34,.085,.03,88,'#ffe7ae');
+            for(let z=10;z>=-80;z-=10)
+                block(side*7.84,3.3,z,.036,6.5,.065,'#ffe7ae');
+        }
+        for(const key of ['#b9c8cf','#c4cfd4','#bdcbd2','#d7dfe0']){
+            const steel=material(key);
+            steel.color.set('#495867');steel.metalness=.38;steel.roughness=.33;
+        }
+    }
+    const environment = await buildEnvironment(cinema?.skyTexture());
     scene.add(environment.group);
     const doors=new THREE.Group();doors.name='Automatic entrance doors';scene.add(doors);
     const doorGlass=new THREE.MeshPhysicalMaterial({color:'#b3d3e0',transparent:true,opacity:.38,roughness:.12,metalness:.25,side:THREE.DoubleSide,depthWrite:false,clearcoat:1});
@@ -160,17 +174,22 @@ export async function createExhibit(host: HTMLElement, options: Options) {
         ctx.lineTo(x + 580, 2048);
         ctx.fill();
     }
+    if(cinema){
+        cinema.limestone(floorCanvas,false);
+        cinema.limestone(nightFloorCanvas,true);
+    }
     const ft = new THREE.CanvasTexture(floorCanvas);
     ft.colorSpace = THREE.SRGBColorSpace;
     ft.anisotropy = 4;
     ft.wrapT = THREE.RepeatWrapping;
-    ft.repeat.y = 94 / 52;
+    ft.repeat.y = cinema ? 1 : 94 / 52;
     const nightFt = new THREE.CanvasTexture(nightFloorCanvas);
     nightFt.colorSpace = THREE.SRGBColorSpace;
     nightFt.anisotropy = 4;
     nightFt.wrapT = THREE.RepeatWrapping;
-    nightFt.repeat.y = 94 / 52;
+    nightFt.repeat.y = cinema ? 1 : 94 / 52;
     const floor = new THREE.Mesh(new THREE.PlaneGeometry(18, 94), new THREE.MeshStandardMaterial({ map: ft, roughness: .63, metalness: .08 }));
+    const dusk = cinema?.polishedFloor(floor.material);
     floor.rotation.x = -Math.PI / 2;
     floor.position.set(0, -.015, -34);
     floor.receiveShadow = true;
@@ -207,7 +226,7 @@ export async function createExhibit(host: HTMLElement, options: Options) {
     for (const [color, matrices] of Object.entries(batches)) {
         const mesh = new THREE.InstancedMesh(unit, material(color), matrices.length);
         matrices.forEach((m, i) => mesh.setMatrixAt(i, m));
-        mesh.castShadow = !['#52677f', '#687d93', '#b9c8cf', '#c4cfd4', '#bdcbd2'].includes(color);
+        mesh.castShadow = !(cinema && ['#855036', '#38414d', '#ffe7ae'].includes(color)) && !['#52677f', '#687d93', '#b9c8cf', '#c4cfd4', '#bdcbd2'].includes(color);
         mesh.receiveShadow = true;
         scene.add(mesh);
     }
@@ -215,8 +234,8 @@ export async function createExhibit(host: HTMLElement, options: Options) {
     const entrance = await buildEntrance();scene.add(entrance.group);interactive.push(entrance.kiosk,entrance.desk);
     function target(g: THREE.Group, id: View) { g.traverse(o => { o.userData.target = id; }); interactive.push(g); scene.add(g); }
     function blob(x: number, z: number, w: number, d: number) { const c = document.createElement('canvas'); c.width = c.height = 64; const cc = c.getContext('2d')!; const grad = cc.createRadialGradient(32, 32, 3, 32, 32, 31); grad.addColorStop(0, 'rgba(30,36,49,.40)'); grad.addColorStop(1, 'rgba(30,36,49,0)'); cc.fillStyle = grad; cc.fillRect(0, 0, 64, 64); const t = new THREE.CanvasTexture(c); const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false })); m.rotation.x = -Math.PI / 2; m.position.set(x, .022, z); scene.add(m); return m; }
-    const jack = buildJack();
-    const upperBody = new THREE.Group();
+    const jack = cinema ? cinema.buildStudioJack() : buildJack();
+    const upperBody = cinema ? new THREE.Bone() : new THREE.Group();
     upperBody.name = 'Jack-upper-body-lean';
     upperBody.position.y = .78;
     jack.group.add(upperBody);
@@ -224,7 +243,7 @@ export async function createExhibit(host: HTMLElement, options: Options) {
     jack.group.position.set(-3.25, 0, 2.9);
     target(jack.group, 'jack');
     const handCamera = buildHandCamera(), coffeeCup = buildCoffeeCup(), rideBike = buildRideBike();
-    handCamera.scale.setScalar(1.65);
+    handCamera.scale.setScalar(cinema ? 1.18 : 1.65);
     for (const prop of [handCamera, coffeeCup]) {
         prop.visible = false;
         prop.traverse(o => { o.userData.target = 'jack'; });
@@ -269,6 +288,7 @@ export async function createExhibit(host: HTMLElement, options: Options) {
     physicalMold.scale.setScalar(.62);
     physicalMold.position.set(2.65, .38, .25);
     mold.add(physicalMold);
+    cinema?.finishProduct(mold);
     target(mold, 'moldmage');
     blob(layout.moldmage.x, layout.moldmage.z, 5.6, 4);
     for (const id of ['amr-robot', 'ai-pc', 'drone', 'angleasy', 'esg-board-game', 'babyflow'] as const) {
@@ -276,7 +296,7 @@ export async function createExhibit(host: HTMLElement, options: Options) {
         const group = new THREE.Group();
         group.position.set(x, 0, z);
         group.rotation.y = yaw;
-        const stone = new THREE.MeshStandardMaterial({ color: '#e4dccb', roughness: .85 });
+        const stone = new THREE.MeshStandardMaterial({ color: cinema ? '#444952' : '#e4dccb', roughness: cinema ? .36 : .85 });
         for (const [w, h, d, y] of [[layout[id].w, .42, layout[id].d, .29], [layout[id].w - .25, .15, layout[id].d - .2, .575]] as number[][]) {
             const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), stone);
             mesh.position.y = y;
@@ -296,6 +316,7 @@ export async function createExhibit(host: HTMLElement, options: Options) {
         const sign = plaque(labels[id], 2.5);
         sign.position.set(0, .32, layout[id].d / 2 + .015);
         group.add(sign);
+        if(id!=='esg-board-game') cinema?.finishProduct(group);
         target(group, id);
         blob(x, z, 4, 3);
     }
@@ -378,6 +399,10 @@ export async function createExhibit(host: HTMLElement, options: Options) {
         if(v==='directory'){const item=entranceFurniture[1],center=new THREE.Vector3(item.x,1.8,item.z),n=new THREE.Vector3(Math.sin(item.yaw),0,Math.cos(item.yaw));return{p:center.clone().addScaledVector(n,mobile?3.3:4.3),l:center.clone().add(new THREE.Vector3(mobile?0:.7,0,mobile?0:.7)),j:new THREE.Vector3(1.2,0,3.7)};}
         if (v === 'entry' || v === 'free')
             return { p: mobile ? new THREE.Vector3(-1.6, 3.25, 9.8) : new THREE.Vector3(0, 3.4, 10), l: mobile ? new THREE.Vector3(-4, 1.3, 0) : new THREE.Vector3(0, -.5, -5), j: mobile ? new THREE.Vector3(-4.2, 0, 3.8) : new THREE.Vector3(-2.9, 0, 4.1) };
+        if (v === 'jack' && cinema && !mobile) {
+            const j=jack.group.position.clone();
+            return {p:j.clone().add(new THREE.Vector3(.38,1.99,2.72)),l:j.clone().add(new THREE.Vector3(.85,1.55,0)),j};
+        }
         if (v === 'jack')
             return { p: jack.group.position.clone().add(new THREE.Vector3(1.3, 2.5, 5.1)), l: jack.group.position.clone().add(new THREE.Vector3(0, 1.5, 0)), j: jack.group.position.clone() };
         if (v === 'lounge') {
@@ -425,7 +450,7 @@ export async function createExhibit(host: HTMLElement, options: Options) {
         options.onActionChange?.(kind);
         request();
     }
-    function solveLeg(upper: THREE.Group, lower: THREE.Group, targetY: number, targetZ: number) {
+    function solveLeg(upper: THREE.Object3D, lower: THREE.Object3D, targetY: number, targetZ: number) {
         const l1 = Math.abs(lower.position.y), l2 = .32;
         const down = upper.position.y - targetY, back = -targetZ;
         const distance = THREE.MathUtils.clamp(Math.hypot(down, back), .08, l1 + l2 - .005);
@@ -433,7 +458,7 @@ export async function createExhibit(host: HTMLElement, options: Options) {
         upper.rotation.x = Math.atan2(back, down) - Math.atan2(l2 * Math.sin(bend), l1 + l2 * Math.cos(bend));
         lower.rotation.x = bend;
     }
-    function solveArm(upper: THREE.Group, lower: THREE.Group, worldTarget: THREE.Vector3, side: number) {
+    function solveArm(upper: THREE.Object3D, lower: THREE.Object3D, worldTarget: THREE.Vector3, side: number) {
         const goal = upper.parent!.worldToLocal(worldTarget.clone()), start = upper.position.clone(), delta = goal.sub(start);
         const l1 = .28, l2 = .315, d = Math.min(delta.length(), l1 + l2 - .003), direction = delta.normalize();
         const a = (l1 * l1 - l2 * l2 + d * d) / (2 * d), height = Math.sqrt(Math.max(0, l1 * l1 - a * a));
@@ -443,7 +468,7 @@ export async function createExhibit(host: HTMLElement, options: Options) {
         const lowerAim = direction.multiplyScalar(d).sub(elbow).applyQuaternion(upper.quaternion.clone().invert()).normalize();
         lower.quaternion.setFromUnitVectors(new THREE.Vector3(0, -1, 0), lowerAim);
     }
-    function palmPosition(forearm: THREE.Group) { jack.group.updateWorldMatrix(true, true); return jack.group.worldToLocal(forearm.localToWorld(new THREE.Vector3(0, -.315, .015))); }
+    function palmPosition(forearm: THREE.Object3D) { jack.group.updateWorldMatrix(true, true); return jack.group.worldToLocal(forearm.localToWorld(new THREE.Vector3(0, -.315, .015))); }
     function animateAction(now: number) {
         if (!action) return;
         const a = action, t = THREE.MathUtils.clamp((now - a.start) / a.duration, 0, 1), blend = THREE.MathUtils.smoothstep(t, 0, .22);
@@ -461,7 +486,8 @@ export async function createExhibit(host: HTMLElement, options: Options) {
         } else if (a.kind === 'photo') {
             // A full-sized DSLR: right palm wraps its grip, left palm supports the lens.
             // The two known contact points drive the arms instead of placing a prop on one hand.
-            handCamera.position.set(.12, 1.04 + .38 * blend, .25 + .06 * blend);
+            if(cinema) handCamera.position.set(.06,1.04+.48*blend,.21+.055*blend);
+            else handCamera.position.set(.12, 1.04 + .38 * blend, .25 + .06 * blend);
             jack.group.updateWorldMatrix(true, true);
             const grips = [new THREE.Vector3(-.117, -.083, .09), new THREE.Vector3(.035, -.015, .04)];
             for (const [index, arm, elbow, side] of [[0, jack.leftArm, jack.leftForearm, -1], [1, jack.rightArm, jack.rightForearm, 1]] as const) {
@@ -569,6 +595,19 @@ export async function createExhibit(host: HTMLElement, options: Options) {
             mats['#ffe7ae'].emissiveIntensity = next === 'night' ? 2 : .4;
         }
         renderer.shadowMap.needsUpdate = true;
+        if (dusk) {
+            const dark=next==='night';
+            dusk.value=Number(dark);
+            scene.fog=new THREE.FogExp2(dark?'#172238':'#e7cfb6',dark?.021:.016);
+            ambient.intensity=dark?.68:1.22;
+            ambient.color.set(dark?'#96b6ff':'#c0d8ff');
+            sun.position.set(-16,dark?14:8,1);
+            sun.color.set(dark?'#adc8ff':'#ffcb91');
+            sun.intensity=dark?.62:3.3;
+            fill.intensity=dark?.42:.58;
+            jackKey.intensity=dark?9:4;
+            mats['#ffe7ae'].emissiveIntensity=dark?3:1.7;
+        }
         host.dataset.lighting = next;
         options.onLightingChange?.(next);
         request();
@@ -658,7 +697,7 @@ export async function createExhibit(host: HTMLElement, options: Options) {
         camera.lookAt(look);
         camera.updateMatrixWorld();
         // Anchor dialogue above Jack in screen space, also while the camera moves.
-        const anchor = jack.head.getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(0, 1.0, 0)).project(camera);
+        const anchor = jack.head.getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(0, cinema ? .52 : 1.0, 0)).project(camera);
         const stage = host.parentElement!, main = stage.parentElement!;
         const width = host.clientWidth, height = host.clientHeight;
         const panel = main.querySelector<HTMLElement>('.exhibit-dialog-wrap');
@@ -921,6 +960,7 @@ export async function createExhibit(host: HTMLElement, options: Options) {
     }
     return { goTo, move, setLighting, act, rest() { clearAction(); request(); }, captureEntry, dispose() { if (disposed)
             return; cancelAnimationFrame(wheelFrame);clearTimeout(wheelSaveTimer);clearTimeout(actionReturnTimer); saveCamera(); environment.dispose(); disposed = true; cancelAnimationFrame(raf); clearInterval(lightTimer); observer.disconnect(); document.removeEventListener('visibilitychange', visibility); window.removeEventListener('keyup', onKeyUp); window.removeEventListener('blur', stop); canvas.removeEventListener('webglcontextlost', lost); const gs = new Set<THREE.BufferGeometry>(), ms = new Set<THREE.Material>(), ts = new Set<THREE.Texture>([ft, nightFt]); scene.traverse(o => { if (o instanceof THREE.Mesh) {
+            if(o instanceof THREE.SkinnedMesh) o.skeleton.dispose();
             gs.add(o.geometry);
             for (const m of Array.isArray(o.material) ? o.material : [o.material]) {
                 ms.add(m);

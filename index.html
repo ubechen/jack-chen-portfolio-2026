@@ -94,7 +94,8 @@
     <!-- Loading Screen Script -->
     <script>
       (function() {
-        if (['', 'exhibit-preview'].includes(window.location.pathname.slice('%BASE_URL%'.length).replace(/\/$/, ''))) {
+        const page = window.location.pathname.slice('%BASE_URL%'.length).replace(/\/$/, '').replace(/\.html$/, '');
+        if (['', 'index', 'archive/gallery-2026-v1', 'exhibit-preview', 'campus-preview'].includes(page)) {
           document.getElementById('loader-wrapper').classList.add('hidden');
           return;
         }

@@ -85,7 +85,10 @@ export function buildCoffeeCup(): THREE.Group {
  * Animate wheels and crank with rotation.x. Wheel centres y=.4, z=±.725.
  * Saddle centre (0,1.1,-.3), bar grip (±.18,1.12,.65), crank centre (0,.38,-.08).
  */
-export function buildRideBike(): { group: THREE.Group; frontWheel: THREE.Group; rearWheel: THREE.Group; crank: THREE.Group } {
+// Contact dimensions in the bike's local frame, shared with the rider rig.
+export const roadBike = { barY: 1.12, barZ: .65, seatZ: -.3, halfPad: .0225,
+  crankY: .38, crankZ: -.08, crankRadius: .14, wheelRadius: .4 };
+export function buildRideBike(saddleY = 1.1, { bottleCage = true } = {}): { group: THREE.Group; frontWheel: THREE.Group; rearWheel: THREE.Group; crank: THREE.Group } {
   const group = new THREE.Group(); group.name = 'Jack-ride-bike';
   const frame = new THREE.Group(); frame.name = 'Jack-bike-frame'; group.add(frame);
   const rear = new THREE.Vector3(0, .4, -.725), front = new THREE.Vector3(0, .4, .725);
@@ -99,44 +102,61 @@ export function buildRideBike(): { group: THREE.Group; frontWheel: THREE.Group; 
       const angle = i * Math.PI / 8, side = i % 2 ? -.023 : .023;
       rod(part, new THREE.Vector3(side, 0, 0), new THREE.Vector3(0, Math.sin(angle) * .336, Math.cos(angle) * .336), .0026, 'silver', .45);
     }
+    if(!bottleCage) {
+      const rotor = ring(part, -.047, 0, 0, .073, .009, 'silver', 18);
+      rotor.rotation.y = Math.PI / 2;
+      for(let i=0;i<6;i++){
+        const angle=i*Math.PI/3;
+        rod(part, new THREE.Vector3(-.047,0,0), new THREE.Vector3(-.047,.073*Math.cos(angle),.073*Math.sin(angle)),.005,'graphite');
+      }
+    }
     // Valve makes rotation visibly readable without dense moving geometry.
     rod(part, new THREE.Vector3(0, .315, 0), new THREE.Vector3(0, .344, 0), .005, 'black');
     batchModel(part); return part;
   };
   const frontWheel = wheel('Jack-bike-front-wheel', front), rearWheel = wheel('Jack-bike-rear-wheel', rear);
-  const bottom = new THREE.Vector3(0, .38, -.08), seat = new THREE.Vector3(0, .985, -.29), head = new THREE.Vector3(0, 1.01, .49);
+  const { barY, barZ, seatZ, halfPad, crankY, crankZ, crankRadius } = roadBike;
+  const bottom = new THREE.Vector3(0, crankY, crankZ), seat = new THREE.Vector3(0, bottleCage ? saddleY - .115 : .88, bottleCage ? -.29 : -.231), head = new THREE.Vector3(0, 1.01, .49);
+  const cobalt = bottleCage ? 'blue' : '#1255ca';
   // Sloping top tube and broad down tube follow a compact TCR road-frame silhouette.
-  rod(frame, bottom, seat, .031, 'blue', .22);
-  rod(frame, seat, head, .027, 'blue', .22);
-  rod(frame, bottom, head, .040, 'blue', .22);
+  rod(frame, bottom, seat, .031, cobalt, .22);
+  rod(frame, seat, head, .027, cobalt, .22);
+  rod(frame, bottom, head, .040, cobalt, .22);
   for (const side of [-1, 1]) {
     const dropout = rear.clone().add(new THREE.Vector3(side * .055, 0, 0));
-    rod(frame, dropout, seat, .015, 'blue', .22);
-    rod(frame, dropout, bottom, .017, 'blue', .22);
-    rod(frame, head.clone().add(new THREE.Vector3(side * .034, -.11, .025)), front.clone().add(new THREE.Vector3(side * .055, 0, 0)), .021, 'blue', .22);
+    rod(frame, dropout, seat, .015, cobalt, .22);
+    rod(frame, dropout, bottom, .017, cobalt, .22);
+    rod(frame, head.clone().add(new THREE.Vector3(side * .034, -.11, .025)), front.clone().add(new THREE.Vector3(side * .055, 0, 0)), .021, cobalt, .22);
   }
-  rod(frame, new THREE.Vector3(0, .89, .51), new THREE.Vector3(0, 1.06, .47), .029, 'blue', .22);
-  rod(frame, seat, new THREE.Vector3(0, 1.08, -.3), .018, 'graphite');
-  box(frame, 0, 1.1, -.3, .18, .045, .27, 'rubber', .017);
-  box(frame, 0, 1.106, -.195, .092, .027, .15, 'rubber', .009);
+  rod(frame, new THREE.Vector3(0, .89, .51), new THREE.Vector3(0, 1.06, .47), .029, cobalt, .22);
+  rod(frame, seat, new THREE.Vector3(0, saddleY - .02, seatZ), .018, 'graphite');
+  box(frame, 0, saddleY, seatZ, .18, halfPad * 2, .27, 'rubber', .017);
+  box(frame, 0, saddleY + .006, seatZ + .105, .092, .027, .15, 'rubber', .009);
   rod(frame, head, new THREE.Vector3(0, 1.12, .5), .019, 'graphite');
-  rod(frame, new THREE.Vector3(0, 1.12, .5), new THREE.Vector3(0, 1.12, .65), .018, 'graphite');
-  rod(frame, new THREE.Vector3(-.18, 1.12, .65), new THREE.Vector3(.18, 1.12, .65), .017, 'rubber');
+  rod(frame, new THREE.Vector3(0, 1.12, .5), new THREE.Vector3(0, barY, barZ), .018, 'graphite');
+  rod(frame, new THREE.Vector3(-.18, barY, barZ), new THREE.Vector3(.18, barY, barZ), .017, 'rubber');
   for (const side of [-1, 1]) {
-    const points = [[side * .18, 1.12, .65], [side * .18, 1.095, .72], [side * .18, 1.015, .745], [side * .18, .94, .70], [side * .18, .935, .60], [side * .18, .95, .55]].map(p => new THREE.Vector3(...p));
+    const points = [[side * .18, barY, barZ], [side * .18, 1.095, .72], [side * .18, 1.015, .745], [side * .18, .94, .70], [side * .18, .935, .60], [side * .18, .95, .55]].map(p => new THREE.Vector3(...p));
     for (let i = 1; i < points.length; i++) rod(frame, points[i - 1], points[i], .019, 'rubber');
+    if(!bottleCage){
+      rod(frame,new THREE.Vector3(side*.18,1.147,.722),new THREE.Vector3(side*.18,1.06,.705),.025,'black');
+      rod(frame,new THREE.Vector3(side*.18,1.107,.735),new THREE.Vector3(side*.18,1.017,.768),.009,'graphite');
+      rod(frame,new THREE.Vector3(side*.18,1.08,.688),new THREE.Vector3(side*.07,.93,.629),.004,'black');
+      rod(frame,new THREE.Vector3(side*.07,.93,.629),head,.004,'black');
+    }
     box(frame, side * .18, 1.09, .69, .038, .083, .055, 'black', .009);
   }
-  // Bottle and cage stay clear of the animated crank.
-  const bottle = cylinder(frame, 0, .64, .115, .034, .20, 'white', 12); bottle.rotation.x = -.42;
-  rod(frame, new THREE.Vector3(-.038, .55, .06), new THREE.Vector3(-.038, .72, .14), .005, 'graphite');
+  if (bottleCage) {
+    const bottle = cylinder(frame, 0, .64, .115, .034, .20, 'white', 12); bottle.rotation.x = -.42;
+    rod(frame, new THREE.Vector3(-.038, .55, .06), new THREE.Vector3(-.038, .72, .14), .005, 'graphite');
+  }
   const crank = new THREE.Group(); crank.name = 'Jack-bike-crank'; crank.position.copy(bottom); group.add(crank);
   const chainring = cylinder(crank, .073, 0, 0, .105, .018, 'graphite', 20, .3); chainring.rotation.z = Math.PI / 2;
   const ringCut = cylinder(crank, .084, 0, 0, .068, .020, 'silver', 16, .5); ringCut.rotation.z = Math.PI / 2;
   for (const side of [-1, 1]) {
-    const end = new THREE.Vector3(side * .09, side * .14, 0);
+    const end = new THREE.Vector3(side * .09, side * crankRadius, 0);
     rod(crank, new THREE.Vector3(side * .09, 0, 0), end, .012, 'graphite', .25);
-    box(crank, side * .145, side * .14, 0, .11, .028, .085, 'rubber', .006);
+    box(crank, side * .145, side * crankRadius, 0, .11, .028, .085, 'rubber', .006);
   }
   rod(frame, new THREE.Vector3(.085, .482, -.08), new THREE.Vector3(.085, .455, -.725), .005, 'graphite', .3);
   rod(frame, new THREE.Vector3(.085, .278, -.08), new THREE.Vector3(.085, .345, -.725), .005, 'graphite', .3);

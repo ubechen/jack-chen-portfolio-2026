@@ -149,7 +149,7 @@ function fitMouthToFace(object:THREE.Mesh,offset:number){
   geometry.computeVertexNormals();object.geometry=geometry;object.position.z=0;object.receiveShadow=false;
 }
 
-function expressionGeometry(expression:JackExpression):THREE.Group {
+function expressionGeometry(expression:JackExpression, natural=false):THREE.Group {
   const group=new THREE.Group();group.name=`expression-${expression}`;
   const isClosed=expression==='delight';
   for(const s of [-1,1]){
@@ -157,13 +157,14 @@ function expressionGeometry(expression:JackExpression):THREE.Group {
     if(isClosed){
       curve(group,`closed-eye/${s}`,[new THREE.Vector3(x-.081,.407,faceFront(x-.081,.407)+.008),new THREE.Vector3(x,.454,faceFront(x,.454)+.008),new THREE.Vector3(x+.081,.407,faceFront(x+.081,.407)+.008)],.012,'hair');
     }else{
+      const aperture=natural?.68:1;
       const eyeY=expression==='sad'?.402:.418;
-      eyePatch(group,`v5-socket/${expression}/${s}`,x,eyeY,.200,.173,.001,'#e3ad82',true);
-      eyePatch(group,`v5-eye-white/${expression}/${s}`,x,eyeY,.174,.140,.004,'#f2eadd',true);
-      eyePatch(group,`v5-iris/${expression}/${s}`,x+.006,eyeY-.003,.102,.119,.007,'#3c3028');
-      eyePatch(group,`v5-pupil/${expression}/${s}`,x+.008,eyeY-.003,.078,.107,.010,'#232527');
-      eyePatch(group,`v5-highlight/${expression}/${s}`,x-.014,eyeY+.039,.026,.031,.013,'#fffdf4');
-      const eyelid=[[-.092,0],[-.060,.054],[.005,.073],[.065,.051],[.092,0]].map(([u,v])=>new THREE.Vector3(x+u,eyeY+v,faceFront(x+u,eyeY+v)+.007));
+      eyePatch(group,`v5-socket/${expression}/${s}`,x,eyeY,.200,.173*aperture,.001,'#e3ad82',true);
+      eyePatch(group,`v5-eye-white/${expression}/${s}`,x,eyeY,.174,.140*aperture,.004,'#f2eadd',true);
+      eyePatch(group,`v5-iris/${expression}/${s}`,x+.006,eyeY-.003,natural?.079:.102,.119*aperture,.007,'#3c3028');
+      eyePatch(group,`v5-pupil/${expression}/${s}`,x+.008,eyeY-.003,natural?.049:.078,.107*aperture,.010,'#232527');
+      eyePatch(group,`v5-highlight/${expression}/${s}`,x-.014,eyeY+.039*aperture,natural?.021:.026,.031*aperture,.013,'#fffdf4');
+      const eyelid=[[-.092,0],[-.060,.054],[.005,.073],[.065,.051],[.092,0]].map(([u,v])=>new THREE.Vector3(x+u,eyeY+v*aperture,faceFront(x+u,eyeY+v*aperture)+.007));
       curve(group,`v5-upper-lid/${expression}/${s}`,eyelid,.0055,'#785944');
       if(expression==='sad'){
         const lid=box(group,x,.487,faceFront(x,.487)+.005,.182,.033,.012,'skin',.008);lid.rotation.z=-s*.10;
@@ -171,7 +172,7 @@ function expressionGeometry(expression:JackExpression):THREE.Group {
 
     }
     const browY=expression==='joy'||isClosed?.586:.560;
-    const brow=box(group,x,browY,faceFront(x,browY)+.013,.225,.040,.027,'hair',.011);
+    const brow=box(group,x,browY,faceFront(x,browY)+.013,.225,natural?.029:.040,.027,'hair',.011);
     brow.rotation.z=expression==='angry'?s*.34:expression==='sad'?-s*.26:s*.035;
   }
   if(expression==='angry'||expression==='sad'){
@@ -195,11 +196,11 @@ function hand(parent:THREE.Group,side:number){
   }
   const thumb=box(parent,-side*.098,-.32,.055,.058,.12,.08,'skinLight',.017);thumb.rotation.z=-side*.32;
 }
-export function buildJack(){
+export function buildJack(natural=false){
   const group=new THREE.Group();group.name='Jack-reference-sculpt';
   const torso=new THREE.Group();torso.name='Jack-jacket';group.add(torso);
   box(torso,0,.79,0,.62,.17,.34,'pants',.023);
-  jacket(torso,0,1.065,-.035,.70,.55,.355,.04);
+  jacket(torso,0,1.065,-.035,.70,.55,.355,natural?.108:.04);
   box(torso,0,1.067,.157,.264,.53,.04,'tee',.012);
   box(torso,0,.827,.18,.25,.035,.02,'#b3b5b4',.005);
   for(const side of [-1,1]){
@@ -215,21 +216,26 @@ export function buildJack(){
   const head=new THREE.Group();head.name='Jack-head-pivot';head.position.y=1.43;group.add(head);
   const headStatic=new THREE.Group();headStatic.name='Jack-head-sculpt';head.add(headStatic);makeHeadVolume(headStatic);batchModel(headStatic);headStatic.scale.set(.96,1.14,.97);
   const expressions=new Map<JackExpression,THREE.Group>();
-  for(const expression of ['smile','joy','angry','sad','delight'] as const){const facial=expressionGeometry(expression);facial.scale.set(.96,1.14,.97);facial.visible=expression==='smile';head.add(facial);expressions.set(expression,facial);}
+  for(const expression of ['smile','joy','angry','sad','delight'] as const){const facial=expressionGeometry(expression,natural);facial.scale.set(.96,1.14,.97);facial.visible=expression==='smile';head.add(facial);expressions.set(expression,facial);}
   const leftArm=new THREE.Group(),rightArm=new THREE.Group(),leftForearm=new THREE.Group(),rightForearm=new THREE.Group();
   [leftArm,rightArm].forEach((arm,i)=>{
     const side=i===0?-1:1;arm.name=side<0?'left-shoulder':'right-shoulder';arm.position.set(side*.405,1.30,-.018);group.add(arm);
-    const upper=new THREE.Group();arm.add(upper);jacket(upper,0,-.13,0,.245,.29,.29,.028);batchModel(upper);
+    const upper=new THREE.Group();arm.add(upper);
+    if(natural){
+      const shoulder=oval(upper,-side*.046,-.042,0,.298,.236,.28,'navy');
+      shoulder.material=plaid();
+    }
+    jacket(upper,0,-.13,0,.245,.29,.29,natural?.09:.028);batchModel(upper);
     const forearm=i===0?leftForearm:rightForearm;forearm.name=side<0?'left-elbow':'right-elbow';forearm.position.y=-.28;arm.add(forearm);
-    jacket(forearm,0,-.115,0,.224,.255,.275,.021);jacket(forearm,0,-.235,.008,.245,.073,.286,.015);hand(forearm,side);batchModel(forearm);
+    jacket(forearm,0,-.115,0,.224,.255,.275,natural?.083:.021);jacket(forearm,0,-.235,.008,.245,.073,.286,.015);hand(forearm,side);batchModel(forearm);
   });
   const leftLeg=new THREE.Group(),rightLeg=new THREE.Group(),leftShin=new THREE.Group(),rightShin=new THREE.Group();
   [leftLeg,rightLeg].forEach((leg,i)=>{
     const side=i===0?-1:1;leg.name=side<0?'left-hip':'right-hip';leg.position.set(side*.171,.78,0);group.add(leg);
-    const thigh=new THREE.Group();leg.add(thigh);box(thigh,0,-.16,0,.28,.33,.31,'pants',.021);box(thigh,side*.139,-.15,.005,.008,.27,.20,'pantsDark',.002);batchModel(thigh);
+    const thigh=new THREE.Group();leg.add(thigh);box(thigh,0,-.16,0,.28,.33,.31,'pants',natural?.09:.021);box(thigh,side*.139,-.15,.005,.008,.27,.20,'pantsDark',.002);batchModel(thigh);
     const shin=i===0?leftShin:rightShin;shin.name=side<0?'left-knee':'right-knee';shin.position.y=-.32;leg.add(shin);
-    box(shin,0,-.15,.005,.256,.30,.283,'pants',.018);box(shin,0,-.292,.018,.28,.068,.30,'pantsDark',.012);
-    box(shin,0,-.365,.075,.305,.15,.445,'white',.026);box(shin,0,-.433,.083,.325,.054,.463,'sole',.009);
+    box(shin,0,-.15,.005,.256,.30,.283,'pants',natural?.081:.018);box(shin,0,-.292,.018,.28,.068,.30,'pantsDark',.012);
+    box(shin,0,-.365,.075,.305,.15,.445,'white',natural?.049:.026);box(shin,0,-.433,.083,.325,.054,.463,'sole',.009);
     box(shin,0,-.413,.09,.321,.024,.46,'white',.005);box(shin,0,-.267,.023,.19,.105,.055,'white',.008);
     for(let k=0;k<4;k++)box(shin,0,-.278,.087+k*.045,.224,.019,.022,'#dedfdb',.003);
     box(shin,side*.151,-.354,.02,.009,.078,.12,'sole',.003);batchModel(shin);

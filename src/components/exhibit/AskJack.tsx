@@ -33,7 +33,7 @@ export function AskJack({ open, onOpenChange }: { open: boolean; onOpenChange(op
       <div className="jack-chat-scroll">
         <div className="jack-chat-suggestions" aria-label="推薦問題">{featuredQuestions.map(q=>questionButton(q.id))}</div>
         <details className="jack-chat-help"><summary>這裡如何回答？</summary><p>答案整理自公開作品與履歷，依題名、別名、專案與題意在本機查找，不使用生成式 AI。對話僅保留在此頁面記憶體，不儲存、不上傳。語音辨識另由瀏覽器處理，啟用前會先說明。</p></details>
-        <details className="jack-chat-help"><summary>瀏覽全部 18 題</summary><div className="jack-chat-suggestions">{qaEntries.map(q=>questionButton(q.id))}</div></details>
+        <details className="jack-chat-help"><summary>瀏覽全部 {qaEntries.length} 題</summary><div className="jack-chat-suggestions">{qaEntries.map(q=>questionButton(q.id))}</div></details>
         {search.length>0&&<div className="jack-chat-suggestions" aria-label="符合輸入的題目">{search.map(q=>questionButton(q.id))}</div>}
         <div role="log" aria-label="與 Jack 的文字問答" aria-live="polite" aria-relevant="additions">{turns.map((t,i)=><article key={i} className="jack-chat-turn" data-answer-id={t.answer.id}><p className="jack-chat-question"><span className="sr-only">你：</span>{t.question}</p><div className="jack-chat-answer"><strong>Jack</strong><p>{t.answer.text}</p>{t.answer.sources.slice(0,1).map(s=>s.href.startsWith('/')?<Link key={s.href} to={s.href}>查看來源：{s.label} ↗</Link>:<a key={s.href} href={s.href} target="_blank" rel="noopener noreferrer">查看來源：{s.label}（另開分頁）↗</a>)}<div className="jack-chat-suggestions jack-chat-related" aria-label="延伸問題">{t.answer.relatedIds?.slice(0,2).map(questionButton)}</div></div></article>)}</div><div ref={end}/>
       </div>

@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 
 /** Instanced neighbourhood with brief, bounded ambient animation bursts. */
-export async function buildEnvironment() {
+export async function buildEnvironment(panorama?: THREE.Texture) {
   const group=new THREE.Group();group.name='Gallery neighbourhood';
   const boxes=new Map<string,THREE.Matrix4[]>(),trees:THREE.Matrix4[]=[],clouds:THREE.Matrix4[]=[];
   const transform=new THREE.Object3D();
@@ -149,6 +149,15 @@ export async function buildEnvironment() {
     const top=new THREE.Color(night?'#071327':'#429cda'),horizon=new THREE.Color(night?'#263952':'#c8e8fa'),color=new THREE.Color();
     for(let i=0;i<skyColors.length/3;i++){const t=THREE.MathUtils.clamp(skyGeometry.attributes.position.getY(i)/130,0,1);color.copy(horizon).lerp(top,night?t:Math.sqrt(t));color.toArray(skyColors,i*3);}
     skyGeometry.attributes.color.needsUpdate=true;cloudMesh.visible=!night;stars.visible=moon.visible=night;
+    if(panorama){
+      sky.material.vertexColors=night;
+      sky.material.map=night?null:panorama;
+      sky.material.needsUpdate=true;
+      cloudMesh.visible=false;
+      foliage.material.color.set('#42634b');
+      glassMaterial.opacity=night?.28:.14;
+      sheenMaterial.opacity=.1;
+    }
     windowMaterials.forEach(m=>{m.color.set(night?'#d8b981':'#adc9d3');m.emissive.set('#ffd295');m.emissiveIntensity=night?.65:0;});
     streetBulbs.forEach(m=>{m.emissive.set('#ffdc9b');m.emissiveIntensity=night?1.5:0;});
   }
@@ -162,5 +171,5 @@ export async function buildEnvironment() {
     if(t===1){motionStart=null;return false;}return true;
   }
   setPhase(false);
-  return {group,setPhase,beginMotion,update,dispose(){starGeometry.dispose();starMaterial.dispose();dayReflection.dispose();nightReflection.dispose();}};
+  return {group,setPhase,beginMotion,update,dispose(){panorama?.dispose();starGeometry.dispose();starMaterial.dispose();dayReflection.dispose();nightReflection.dispose();}};
 }
