@@ -73,7 +73,7 @@ const Contact = ({
             </div>
           )}
           <p className="text-sm text-muted-foreground">
-            © 2025 Jack Chen Portfolio. All rights reserved.
+            © 2026 Jack Chen Portfolio. All rights reserved.
           </p>
         </div>
       </div>
