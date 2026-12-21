@@ -1,11 +1,11 @@
-<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="data:,"><title>空中環線 · Jack’s Garage</title>
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="data:,"><title>極速天際 SKY RUSH · Jack’s Garage</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f3f4ef;color:#172d2c;font:14px/1.55 system-ui,sans-serif}header,nav,.row,.tabs{display:flex;align-items:center;gap:9px}header{padding:18px 3%;justify-content:space-between}header b,small,.num,#progress{font:600 12px ui-monospace,monospace;letter-spacing:.06em}a{color:#18685a;text-underline-offset:4px}main{display:grid;grid-template-columns:minmax(0,1fr) 345px;margin:0 2.6% 1rem;gap:16px}article,aside{border:1px solid #d9ded7;background:white;border-radius:20px;overflow:hidden}article{display:flex;flex-direction:column}#map{min-height:490px;flex:1;position:relative;background:#badcf1}canvas{position:absolute;width:100%;height:100%;inset:0}button,select{border-radius:9px;padding:9px 12px;font:inherit;color:inherit;background:#f1f4ef;border:1px solid #dbe1dc;cursor:pointer}button:hover,select:hover{border-color:#157e69}button[aria-pressed=true],#play{background:#123c37;color:white;border-color:#123c37}.tabs{position:absolute;top:14px;left:14px;gap:4px}.tabs button{font-size:13px}#spot{position:absolute;bottom:15px;left:14px;right:14px;display:flex;align-items:center;gap:12px;padding:13px 17px;color:white;background:#102724ee;border-radius:12px;width:fit-content;max-width:calc(100% - 28px)}#spot b{display:block;font-size:17px;color:#fff}#tip{color:#d8e7df;font-size:13px}.num{background:#f9bc53;color:#172925;border-radius:50%;padding:9px}footer,aside{padding:18px 20px}small{color:#287565}h1{font-size:26px;margin:4px 0}p{margin:5px 0 12px;color:#566b68;font-size:13px}.row{justify-content:space-between}#progress{margin-left:auto}select{min-width:0;flex:1;font-size:13px;padding:9px 4px}#stops{display:grid;margin:12px 0;gap:3px}#stops button{display:flex;align-items:center;text-align:left;border:0;background:white;padding:8px 10px;gap:10px}#stops button:hover{background:#eff4ed}#stops small{margin-left:auto;font-size:11px;font-weight:400;color:#576661}#stops button[aria-pressed=true]{background:#dff0e7;color:#124e43}#stops button span:first-child{font:600 12px monospace;color:#16816a}#people{border-bottom:1px solid #dce6de;padding:10px 0;font-size:13px}#people b{color:#157e69}#people b+br+b{color:#ae591d}.profile{position:relative;height:52px;margin:8px 0 3px}.profile svg{width:100%;height:100%;display:block}#cursor{position:absolute;height:100%;width:2px;top:0;background:#cf6027}input{width:100%;accent-color:#156752;margin:0;display:block;cursor:pointer}#play{min-width:110px}#stamp{font-size:13px;background:#ffecbc;border-color:#ffdc8b}#stamp:disabled{color:#646d5c;background:#f4f4f0;border-color:#dce3dc;cursor:default}.legend{margin-top:6px;font-size:12px;color:#536864}details{font-size:13px}summary{cursor:pointer;color:#18685a}.dot{display:inline-block;width:10px;height:10px;background:#1acaba;border-radius:50%;margin-right:6px}.dot.orange{background:#fb8b2d}
 @media(max-width:930px){main{grid-template-columns:1fr}#map{min-height:clamp(370px,60vh,680px)}header b{font-size:10px}header{font-size:12px}footer{padding:12px}.row,nav{gap:6px}.tabs button,#play,button{padding:8px;font-size:12px}#play{min-width:78px}#spot{padding:8px;gap:6px;bottom:8px}#spot b{font-size:14px}#tip{font-size:11px}.num{padding:6px}#progress{font-size:11px}aside{padding:15px}}
-</style><link rel="stylesheet" href="race.css?v=grid4"><link rel="stylesheet" href="showroom.css?v=grid4"><body data-page="race" data-picking>
+</style><link rel="stylesheet" href="race.css?v=sky-rush"><link rel="stylesheet" href="showroom.css?v=sky-rush"><body data-page="race" data-picking>
 <section id="picker" aria-label="賽前選車">
  <div class="pickerBar">
-  <div class="wordmark"><svg width="32" height="22" viewBox="0 0 32 22" fill="currentColor" aria-hidden="true"><path d="M6 1h7L7 21H0zM16 1h7l-6 20h-7zM26 1h6l-6 20h-6z"/></svg> JACK’S GARAGE</div>
+  <div class="wordmark"><svg width="32" height="22" viewBox="0 0 32 22" fill="currentColor" aria-hidden="true"><path d="M6 1h7L7 21H0zM16 1h7l-6 20h-7zM26 1h6l-6 20h-6z"/></svg> 極速天際 SKY RUSH</div>
   <div class="segments" role="group" aria-label="遊戲模式">
    <button id="duelMode" aria-pressed="true">雙車競賽</button>
    <button id="roamMode" aria-pressed="false">自由探索</button>
@@ -58,7 +58,7 @@
  <div id="fleet" aria-label="車款列表"></div>
 </section>
 
-<header><b>JACK’S GARAGE　/　02</b><nav><a id="freeMode" href="route.html?mode=explore">自由探索</a><button id="switchMode">賽道導覽</button><a id="chooseAgain" href="route.html">換車或賽道</a><a class="garageNav" href="case.html">模型櫃</a><button id="endExplore" class="solo">結束探索</button></nav></header>
+<header><b>極速天際 SKY RUSH</b><nav><a id="freeMode" href="route.html?mode=explore">自由探索</a><button id="switchMode">賽道導覽</button><a id="chooseAgain" href="route.html">換車或賽道</a><a class="garageNav" href="case.html">模型櫃</a><button id="endExplore" class="solo">結束探索</button></nav></header>
 <main><article>
 <div id="map"><div class="tabs tourOnly"><button id="overview" aria-pressed="true">全景</button><button id="chase" aria-pressed="false">跟車</button><button id="visit" aria-pressed="false">看展</button><button id="photo" hidden>紀念照</button></div>
 <div id="hud" class="raceOnly">
@@ -105,7 +105,7 @@
   <path fill="#a05b18" d="m70 23 4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z"/>
   <path fill="#fff3bd" d="m13 47 2 6 6 2-6 2-2 6-2-6-6-2 6-2zM120 1l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/>
  </svg>
- <small>SKY CIRCUIT　/　01</small><h2 id="result" role="status"></h2><p id="summary"></p>
+ <small>極速天際 SKY RUSH</small><h2 id="result" role="status"></h2><p id="summary"></p>
  <div id="scores"><div>總成績<b id="total"></b></div><div><span id="timeLabel"></span><b id="timeGap"></b></div><div><span id="metersLabel"></span><b id="metersGap"></b></div></div><button id="resume"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path fill="currentColor" class="play" d="M6 4v16l13-8Z"/></svg><span id="resumeLabel">繼續比賽</span></button></div></div>
 </div>
 <div id="spot" class="tourOnly"><span class="num" id="number">01</span><div><b id="landmark">載入展場</b><div id="tip"></div></div></div></div>
@@ -128,7 +128,7 @@
 <div class="profile"><svg viewBox="0 0 640 50" preserveAspectRatio="none" aria-label="路線高度剖面"><path id="fill" fill="#daf0e6"/><path id="curve" fill="none" stroke="#17806c" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><div id="cursor"></div></div>
 <input type="range" id="seek" min="0" max="10000" value="0" aria-label="拖曳到賽道位置">
 <div class="row legend"><span id="elevation"></span><span>拖曳看路段 · 展場單位</span></div></footer></article>
-<aside><small>SKY CIRCUIT　/　01</small><h1>空中展場環線</h1><p class="tourOnly">賽道串起園區的 10 個展區。北側留出長直線讓你超車，中庭的彎道繞開樹冠，讓你放慢速度看展。點站名跳到該路段，切換「看展」就能看見作品。</p>
+<aside><small>極速天際 SKY RUSH　/　01</small><h1>展場賽道</h1><p class="tourOnly">賽道串起園區的 10 個展區。北側留出長直線讓你超車，中庭的彎道繞開樹冠，讓你放慢速度看展。點站名跳到該路段，切換「看展」就能看見作品。</p>
 <div class="row tourOnly"><select id="pace" aria-label="導覽速度"><option value="90">初訪 · 90 秒</option><option value="65">熟悉 · 65 秒</option><option value="46">挑戰 · 46 秒</option></select><select id="tier" aria-label="車輛配對"></select><button id="swap">交換</button></div>
 <fieldset id="difficulty" class="raceOnly duel" aria-label="比賽難度">
  <label><input type="radio" name="level" id="easy" value="easy" checked><span>簡單</span></label>
@@ -161,4 +161,4 @@
  <p id="leaveNote">開啟連結將離開遊戲，返回時需重新載入。</p>
  <div id="guideLinks"></div>
  <button id="driveOn">繼續探索</button>
-</dialog><script src="route.js?v=grid4"></script></html>
+</dialog><script src="route.js?v=sky-rush"></script></html>

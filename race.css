@@ -66,7 +66,7 @@ kbd{display:inline-block;min-width:25px;background:#fff;border:1px solid #0002;b
 #driverPanel details p{margin:8px 0}
 @media(max-width:1100px){body[data-page="race"] main{grid-template-columns:minmax(0,1fr) 270px}body[data-page="race"] aside{padding:14px}#controls button{font-size:12px;flex-direction:column;gap:2px;padding:6px 2px}#controls button kbd{font-size:11px}}
 @media(max-width:930px){body[data-page="race"] main{grid-template-columns:minmax(0,1fr)}body[data-page="race"] #map{height:clamp(330px,58dvh,620px);min-height:300px}header nav{gap:8px}#miniMap{height:120px}#driverPanel{gap:5px}#controls button{min-height:46px}#controls kbd{display:none}.console{padding:9px 11px}#positionBox{top:9px;left:9px;padding:7px 9px;gap:6px}#positionBox div{padding-left:7px}#positionBox strong{font-size:21px}#positionBox span{font-size:12px}#hud small{font-size:9px}#controls{gap:4px}#zone{font-size:12px}#split{font-size:12px}}
-@media(max-width:575px){header{padding:9px 3%}header b{font-size:0}header b:before{content:"JACK’S GARAGE";font:650 11px monospace}#switchMode{font-size:12px;padding:6px 9px}#overlay>div{padding:14px}#controls button{font-size:13px}}
+@media(max-width:575px){header{padding:9px 3%}header b{font-size:0}header b:before{content:"SKY RUSH";font:650 11px monospace}#switchMode{font-size:12px;padding:6px 9px}#overlay>div{padding:14px}#controls button{font-size:13px}}
 @media(max-width:930px) and (orientation:landscape){body[data-page=race] #map{height:calc(100dvh - 129px);min-height:240px}body[data-page=race] header{padding:5px 3%}#controls button{min-height:37px}.console{padding:4px 10px}#lapLine{margin:4px 6px 9px}}
 .racer{display:grid;gap:1px}
 .racer+.racer{margin-top:7px}
