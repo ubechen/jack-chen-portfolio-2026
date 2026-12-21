@@ -211,7 +211,7 @@ export default function PlayLab({ initial, audio, night }: Props) {
               className="pl-tour"
               onClick={() => launch('tour')}
               aria-label="賽道導覽"
-              title="查看《極速天際》展場賽道的 10 個展區與高度變化"
+              title="查看展場賽道與四彎外圈的路段、展品與高度變化"
             >
               <Circuit points={catalog.points} />
               <span>
