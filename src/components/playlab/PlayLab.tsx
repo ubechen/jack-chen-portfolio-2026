@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
 import {
   ArrowLeft,
-  ArrowUpRight,
   CarFront,
   ChevronRight,
   Flag,
@@ -66,6 +65,8 @@ export default function PlayLab({ initial, audio, night }: Props) {
   const [code, choose] = useState('F40');
   const [page, show] = useState(initial === 'collection' ? 'case.html' : '');
   const [loading, setLoading] = useState(false);
+  const [inCollection, setInCollection] = useState(false);
+  const [session, restart] = useState(0);
   const player = useRef<HTMLIFrameElement>(null);
   const [expanded, setExpanded] = useState(false);
   useEffect(() => {
@@ -118,7 +119,7 @@ export default function PlayLab({ initial, audio, night }: Props) {
     return () => audio?.game(false);
   }, [audio, playing]);
   const car = catalog?.cars.find((v) => v.code === code) ?? catalog?.cars[0];
-  const isCase = page === 'case.html';
+  const isCase = page === 'case.html' || inCollection;
   const close = (
     <Dialog.Close aria-label="關閉並回到園區" className="pl-close">
       <X />
@@ -129,34 +130,42 @@ export default function PlayLab({ initial, audio, night }: Props) {
     if (mode !== 'garage') query.set('quick', '1');
     if (mode === 'explore') query.set('mode', 'explore');
     setLoading(true);
+    setInCollection(false);
+    // Re-open the showroom even if the game navigated to the case inside the iframe.
+    restart((n) => n + 1);
     show('route.html?' + query);
   }
 
   if (playing) {
-    const src = gameURL(page).href;
+    const src = gameURL(page === 'case.html' ? 'case.html?v=2' : page).href;
     return (
       <section className="pl-player">
         <header hidden={expanded}>
-          <button onClick={() => show('')}>
-            <ArrowLeft />
-            Play Lab
-          </button>
+          {isCase ? (
+            <button onClick={() => launch('garage')}>
+              <Gamepad2 aria-hidden />
+              開啟賽車遊戲
+            </button>
+          ) : (
+            <button onClick={() => show('')}>
+              <ArrowLeft aria-hidden />
+              返回遊戲選單
+            </button>
+          )}
           <span>
             {isCase ? '模型車櫃' : '空中環線'}
             {isCase && <small>拖曳旋轉 · 滾輪或雙指縮放</small>}
           </span>
-          <a href={src} target="_blank" rel="noopener noreferrer" title="另開視窗" aria-label="另開視窗">
-            <ArrowUpRight />
-          </a>
           {close}
         </header>
-        {loading && <p role="status">載入中…</p>}
+        {loading && !isCase && <p role="status">載入中…</p>}
         <iframe
           ref={player}
-          key={src}
+          key={session}
           title={isCase ? '模型車櫃' : '空中環線賽車'}
           src={src}
           onLoad={(e) => {
+            setInCollection(!!e.currentTarget.contentDocument?.location.pathname.endsWith('/case.html'));
             setLoading(false);
             setExpanded(false);
             e.currentTarget.focus();

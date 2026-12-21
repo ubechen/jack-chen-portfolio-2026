@@ -139,6 +139,7 @@ export type Status = {
 };
 export type View = 'custom' | 'front' | 'side' | 'back' | 'close' | 'spin';
 type Hooks = {
+  loading: (step: 2 | 3 | 4) => Promise<void>;
   state: (s: Status) => void;
   open: (id: Stop | 'christmas') => void;
   step: () => void;
@@ -189,6 +190,7 @@ export async function createCampus(canvas: HTMLCanvasElement, hooks: Hooks) {
     alpha: false,
     powerPreference: 'high-performance',
   });
+  await hooks.loading(2);
   const scene = new T.Scene(),
     camera = new T.PerspectiveCamera(44, 1, 0.075, 125);
   const campus = world();
@@ -202,8 +204,10 @@ export async function createCampus(canvas: HTMLCanvasElement, hooks: Hooks) {
   holiday(readHoliday());
   scene.onBeforeRender = (_renderer, _scene, camera) => campus.landscape.view(camera);
   const meal = tableBreak(campus);
+  await hooks.loading(3);
   const visitor = person(await actor(true), spec.spawn.visitor, Math.PI + 0.27);
   const jack = person(await actor(), spec.spawn.jack, 0.21);
+  await hooks.loading(4);
   const service = tableService(campus, jack);
   const care = cradle(campus, jack.rig);
   const hemi = new T.HemisphereLight(0xfffaff, 0xffe7d1, 1.76);

@@ -629,7 +629,7 @@ const white = '#ffffff',
   tire = '#141925';
 const flat: UV = [0.956, 0.235];
 const palette = ['#ef8433', '#1c6870', '#e9f1f3', '#e2b63c', '#c03736', '#68acb0', '#733550', '#4170bb'];
-export function carCollection() {
+export function carCollection(miniaturesOnly = false) {
   const positions: number[] = [],
     colors: number[] = [],
     uv: number[] = [],
@@ -908,7 +908,7 @@ export function carCollection() {
       const id = 2 * row + column,
         x = (column ? 1 : -1) * 0.361;
       const turn = (column !== row % 2 ? Math.PI : 0) + 0.105;
-      model(id, x, shelf + 0.0695, -0.126, turn);
+      if (!miniaturesOnly) model(id, x, shelf + 0.0695, -0.126, turn);
       for (let k = 0; k < 3; k++) {
         const v = id * 3 + k;
         model(

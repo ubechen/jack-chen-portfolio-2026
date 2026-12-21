@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { Link, useLocation } from 'react-router-dom';
 import { Head } from 'vite-react-ssg';
 import * as Dialog from '@radix-ui/react-dialog';
@@ -130,12 +131,38 @@ function ViewingTip() {
     </p>
   );
 }
+const loadingSteps = ['載入園區資源', '建立 3D 展區', '準備參觀角色', '準備開場畫面'];
+
+function CampusProgress({ step }: { step: number }) {
+  const [seconds, setSeconds] = useState(0);
+  useEffect(() => {
+    const start = performance.now();
+    const timer = window.setInterval(() => setSeconds(Math.floor((performance.now() - start) / 1000)), 1000);
+    return () => window.clearInterval(timer);
+  }, []);
+  return (
+    <div className="cp-progress">
+      <div role="status">
+        <span>{loadingSteps[step - 1]}…</span>
+        <strong>{step} / {loadingSteps.length}</strong>
+      </div>
+      <div className="cp-steps" aria-hidden="true">
+        {loadingSteps.map((label, i) => (
+          <i key={label} className={i + 1 < step ? 'complete' : i + 1 === step ? 'active' : ''} />
+        ))}
+      </div>
+      {seconds >= 6 && <small>已等待 {seconds} 秒，可先閱讀下方內容。</small>}
+    </div>
+  );
+}
+
 const albumKey = 'campus-stamps-v1';
 let album: string[] = [];
 export default function Campus() {
   const canvas = useRef<HTMLCanvasElement>(null),
     engine = useRef<Controller>(),
     audio = useRef<ReturnType<typeof soundtrack>>();
+  const [loadingStep, setLoadingStep] = useState(1);
   const [render, ready] = useState('loading'),
     [panel, setPanel] = useState<Panel>(null);
   const [status, set] = useState<Status>({ mode: 'entry' });
@@ -287,6 +314,13 @@ export default function Campus() {
       .then(async ({ createCampus }) => {
         if (!alive) return;
         controller = await createCampus(canvas.current, {
+          loading: async (step) => {
+            if (!alive) return;
+            flushSync(() => setLoadingStep(step));
+            // Let the browser paint the new step before synchronous 3D scene construction.
+            if (step !== 3 && !document.hidden)
+              await new Promise<void>((resolve) => requestAnimationFrame(() => window.setTimeout(resolve, 0)));
+          },
           state: (s) => alive && set(s),
           open: (id) => openRef.current(id),
           step: sound.step,
@@ -634,7 +668,11 @@ export default function Campus() {
             <Compass />
             <h1>Jack’s Product Campus</h1>
           </div>
-          <p>{render === 'loading' ? '正在準備園區…' : '這台裝置無法顯示 3D，歡迎直接閱讀。'}</p>
+          {render === 'loading' ? (
+            <CampusProgress step={loadingStep} />
+          ) : (
+            <p>這台裝置無法顯示 3D，歡迎直接閱讀。</p>
+          )}
           <div className="cp-row">
             <Link to="/about">關於我</Link>
             <button onClick={() => open('directory')}>全部作品</button>

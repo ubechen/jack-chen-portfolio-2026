@@ -31,8 +31,7 @@
       canvas:active {
         cursor: grabbing;
       }
-      nav,
-      #status {
+      nav {
         position: absolute;
         left: 50%;
         transform: translateX(-50%);
@@ -67,15 +66,77 @@
       #glass {
         color: #166651;
       }
+      #stage:not([data-ready='true']) nav {
+        visibility: hidden;
+      }
+      #cover {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        padding: 14px;
+        overflow: auto;
+        background: linear-gradient(#c8e7f6, #f6f5ec 64%, #f8e7d1);
+      }
+      #stage[data-ready='true'] #cover {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+      #card {
+        width: min(100%, 390px);
+        padding: clamp(18px, 6vw, 30px);
+        background: #fffdf6;
+        border-radius: 24px;
+        box-shadow: 0 14px 44px #2037481c;
+      }
       #status {
-        top: 16px;
-        padding: 8px 16px;
-        font-size: 13px;
-        max-width: 96%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        font-size: clamp(16px, 4.6vw, 19px);
+        font-weight: 700;
+      }
+      #count {
+        font-size: 22px;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+        color: #116550;
+      }
+      #meter {
+        height: 11px;
+        background: #e2eaea;
+        margin: 16px 0 10px;
+        border-radius: 8px;
         overflow: hidden;
       }
-      #stage[data-ready='true'] #status {
-        display: none;
+      #fill {
+        width: 0;
+        height: 100%;
+        border-radius: inherit;
+        background: #ffbf21;
+      }
+      #hint {
+        margin: 0;
+        color: #496178;
+        font-weight: 500;
+      }
+      #retry {
+        margin-top: 18px;
+        background: #ffca32;
+        font-weight: 700;
+        min-height: 44px;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        #stage[data-ready='true'] #cover {
+          transition:
+            opacity 420ms ease-out,
+            visibility 0s 420ms;
+        }
+        #fill {
+          transition: width 200ms ease-out;
+        }
       }
       @media (max-width: 410px) {
         button {
@@ -87,35 +148,38 @@
   </head>
   <body>
     <main id="stage">
-      <div id="status" role="status">準備模型車櫃…</div>
       <nav aria-label="模型櫃視角">
         <button data-view="front" aria-pressed="true">正面</button>
         <button data-view="angle" aria-pressed="false">斜側</button>
         <button data-view="wide" aria-pressed="false">遠景</button>
         <button id="glass">隱藏玻璃</button>
       </nav>
+      <div id="cover">
+        <section id="card" aria-label="模型車櫃載入進度">
+          <div id="status" role="status" aria-atomic="true">
+            <span id="label">準備模型車櫃…</span>
+            <strong id="count">0 / 12</strong>
+          </div>
+          <div id="meter" aria-hidden="true"><div id="fill"></div></div>
+          <p id="hint">模型全部備妥後，會一起展示。</p>
+          <button id="retry" hidden>重新載入</button>
+        </section>
+      </div>
     </main>
-    <!-- Output nodes expected by the standalone viewer's comparison mode. -->
-    <aside hidden>
-      <div id="tabs"></div>
-      <div id="metrics"></div>
-      <h2 id="caption"></h2>
-      <div id="list"></div>
-      <p id="help"></p>
-    </aside>
     <script>
-      const views = document.querySelectorAll('[data-view]');
-      views.forEach((view) =>
-        view.addEventListener('click', () =>
-          views.forEach((button) => button.setAttribute('aria-pressed', String(button === view))),
-        ),
-      );
       function unavailable() {
-        document.getElementById('status').textContent =
-          '無法載入 3D 模型，請重新開啟或換用支援 WebGL 的瀏覽器。';
+        const stage = document.getElementById('stage');
+        stage.dataset.ready = 'false';
+        stage.dataset.error = 'true';
+        document.getElementById('label').textContent = '無法顯示模型車櫃';
+        document.getElementById('hint').textContent = '請重新載入，或換用支援 3D 的瀏覽器。';
+        const button = document.getElementById('retry');
+        button.textContent = '重新載入';
+        button.onclick = () => location.reload();
+        button.hidden = false;
       }
       window.addEventListener('error', unavailable);
     </script>
-    <script src="case.js" onerror="unavailable()"></script>
+    <script src="case.js?v=2" onerror="unavailable()"></script>
   </body>
 </html>

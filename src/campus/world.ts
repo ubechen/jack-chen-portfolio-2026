@@ -220,7 +220,7 @@ function fitBikeLights(frame: T.Group) {
   return lights;
 }
 
-export function world() {
+export function world({ detailedCabinet = false } = {}) {
   const root = new T.Group(),
     loader = new T.TextureLoader();
   const targets = new Map<Stop, T.Group>();
@@ -1121,7 +1121,7 @@ export function world() {
     box(charcoal, side * 0.019, 1.182, 0.389, 0.034, 2.09, 0.036);
     box(alloy, side * 0.057, 1.23, 0.42, 0.018, 0.266, 0.037);
   }
-  cabinet.add(carCollection());
+  cabinet.add(carCollection(detailedCabinet));
   for (let row = 0; row < 6; row++) {
     const y = 0.168 + row * 0.34;
     box('#92a9b0', 0, y - 0.011, 0, 1.418, 0.017, 0.68);

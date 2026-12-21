@@ -114,7 +114,7 @@ async function gameFiles(root: string) {
   // reference audio database, engineering notes or unused download URLs.
   const outputDir = join(root, 'play-lab.local');
   const result = await build({
-    entryPoints: { route: join(dir, 'route-source.js'), case: join(dir, 'case-source.js') },
+    entryPoints: { route: join(dir, 'route-source.js'), case: join(root, 'server/play-lab-case.js') },
     absWorkingDir: root,
     outdir: outputDir,
     write: false,
@@ -194,7 +194,10 @@ export function localPlayLab(server: ViteDevServer | PreviewServer) {
           readdirSync(directory)
             .filter((file) => /\.(js|html|json)$/.test(file))
             .map((file) => statSync(join(directory, file)).mtimeMs)
-            .join('/') + statSync(join(root, 'src/campus/world.ts')).mtimeMs;
+            .join('/') +
+          ['src/campus/world.ts', 'src/campus/diecast.ts', 'server/play-lab-case.js']
+            .map((file) => statSync(join(root, file)).mtimeMs)
+            .join('/');
         if (key !== revision || !snapshot) snapshot = gameFiles(root);
         revision = key;
       }
