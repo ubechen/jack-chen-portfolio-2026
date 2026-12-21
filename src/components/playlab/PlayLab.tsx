@@ -7,14 +7,14 @@ import {
   Flag,
   Gamepad2,
   Map as MapIcon,
+  Palette,
   Play,
-  SlidersHorizontal,
   Wrench,
   X,
 } from 'lucide-react';
 import './play-lab.css';
 
-type Vehicle = { code: string; name: string; tier: string };
+type Vehicle = { code: string; tier: string };
 type Catalog = { cars: Vehicle[]; points: [number, number][] };
 type Props = {
   initial: 'media' | 'collection';
@@ -82,10 +82,7 @@ export default function PlayLab({ initial, audio, night }: Props) {
         if (
           !data.cars?.length ||
           !data.points?.length ||
-          !data.cars.every(
-            (car) =>
-              /^[\w-]+$/.test(car.code) && typeof car.name === 'string' && typeof car.tier === 'string',
-          ) ||
+          !data.cars.every((car) => /^[\w-]+$/.test(car.code) && typeof car.tier === 'string') ||
           !data.points.every((p) => p.length === 2 && p.every(Number.isFinite))
         )
           throw Error();
@@ -207,7 +204,7 @@ export default function PlayLab({ initial, audio, night }: Props) {
               <img src={gameURL('lineup/' + car.code + '.webp').href} alt="" />
               <figcaption aria-live="polite">
                 <b>{car.tier}</b>
-                {car.name}
+                {car.code}
               </figcaption>
             </figure>
             <button
@@ -236,17 +233,16 @@ export default function PlayLab({ initial, audio, night }: Props) {
               選擇車款 <span>{catalog.cars.length}</span>
             </h3>
             <button onClick={() => launch('garage')}>
-              <SlidersHorizontal />
-              車色與車牌
-              <ChevronRight />
+              <Palette aria-hidden />
+              選車色、填車牌
+              <ChevronRight aria-hidden />
             </button>
           </div>
           <div className="pl-fleet" role="group" aria-label="選擇車款">
             {catalog.cars.map((v) => (
               <button
                 key={v.code}
-                aria-label={v.name}
-                title={v.name}
+                title={v.code}
                 onClick={() => choose(v.code)}
                 aria-pressed={v.code === car.code}
               >

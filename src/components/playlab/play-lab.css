@@ -221,7 +221,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin: 13px 0 7px;
+  margin: 16px 0 12px;
 }
 .pl-fleet-title h3 {
   font-size: 17px;
@@ -233,11 +233,23 @@
   margin-left: 4px;
 }
 .pl-fleet-title button {
-  color: #13695e;
-  gap: 5px;
-  font-size: 13px;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px 0 18px;
+  border-radius: 24px;
+  background: #12665c;
+  color: white;
+  font-weight: 700;
+  white-space: nowrap;
 }
-.pl-fleet-title button svg:not(.pl-track) {
+.pl-fleet-title button:hover {
+  background: #0b514a;
+  color: white;
+}
+.pl-fleet-title button svg:first-child {
+  color: #a5f4e1;
+}
+.pl-fleet-title button svg:last-child {
   width: 16px;
 }
 .pl-fleet {
@@ -470,7 +482,12 @@
     min-height: 42px;
   }
   .pl-fleet-title {
-    margin: 6px 0 2px;
+    margin: 12px 0 9px;
+  }
+  .pl-fleet-title button {
+    padding: 0 10px 0 13px;
+    gap: 5px;
+    font-size: 13px;
   }
   .pl-fleet-title h3 {
     font-size: 15px;
