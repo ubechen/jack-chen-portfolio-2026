@@ -63,7 +63,7 @@ export default function PlayLab({ initial, audio, night }: Props) {
   const [catalog, setCatalog] = useState<Catalog>();
   const [error, setError] = useState(false);
   const [attempt, retry] = useState(0);
-  const [code, choose] = useState('F40');
+  const [code, choose] = useState('Revuelto');
   const [page, show] = useState(initial === 'collection' ? 'case.html' : '');
   const [loading, setLoading] = useState(false);
   const [inCollection, setInCollection] = useState(false);
