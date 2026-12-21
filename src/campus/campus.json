@@ -7,7 +7,7 @@
     {"id":"plaza","label":"接待廣場","center":[0,6],"approach":[0,7],"items":["入口導覽機","資訊與名片","拍貼機","長椅"]},
     {"id":"lab","label":"AI 實驗室","center":[-7,-8],"approach":[-5,-4],"items":["MoldMage","BabyFlow"]},
     {"id":"gallery","label":"產品展覽館","center":[7,-8],"approach":[6,-4],"items":["Wifundity AMR","AI PC","Drone System","Wi-Thrive"]},
-    {"id":"media","label":"Play Lab","center":[-1.76,0.52],"approach":[-1.76,2.77],"items":["空中環線賽車","小工具（規劃中）"]},
+    {"id":"media","label":"Play Lab","center":[-1.76,0.52],"approach":[-1.76,2.77],"items":["極速天際 SKY RUSH","小工具（規劃中）"]},
     {"id":"collection","label":"模型車櫃","center":[7.95,7],"approach":[7.78,8.48],"items":["模型車近看"]},
     {"id":"studio","label":"Jack 工作室","center":[-10,4],"approach":[-6,4],"items":["Angleasy","履歷","工作方式"]},
     {"id":"cafe","label":"咖啡庭院","center":[10,5],"approach":[7,6],"items":["咖啡","冰飲","模型車","座椅"]}

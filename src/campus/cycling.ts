@@ -132,7 +132,7 @@ export const rideNotes: RideNote[] = [
   },
   { at: 15.2, title: '中央廣場', text: '穿過林蔭小徑，下一站是咖啡庭院。' },
   { at: 19, title: '咖啡庭院', text: '桌邊有我的模型車收藏。下車後來喝一杯吧！', exhibit: 'cafe' },
-  { at: 23.5, title: 'Play Lab', text: '看見街機了嗎？選一台車，來空中環線跟我比兩圈！', exhibit: 'media' },
+  { at: 23.5, title: 'Play Lab', text: '看見街機了嗎？來玩《極速天際》，選一台車跟我比兩圈！', exhibit: 'media' },
   { at: 27.5, title: 'Jack 工作室', text: '工作室裡可以認識我的專長和求職方向。', exhibit: 'studio' },
   { at: 30.7, title: 'Angleasy', text: '這對穿戴式感測器，能記錄抬腿的角度。', exhibit: 'angleasy' },
   { at: 34.4, title: '休息長椅', text: '繞過長椅，接下來會看到拍貼機和資訊台。', exhibit: 'bench' },

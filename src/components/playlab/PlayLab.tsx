@@ -37,7 +37,7 @@ function Circuit({ points }: Pick<Catalog, 'points'>) {
     top = Math.min(...ys) - 14;
   const box = [left, top, Math.max(...xs) - left + 14, Math.max(...ys) - top + 19];
   return (
-    <svg className="pl-track" viewBox={box.join(' ')} role="img" aria-label="空中環線賽道圖">
+    <svg className="pl-track" viewBox={box.join(' ')} role="img" aria-label="極速天際 SKY RUSH 賽道圖">
       <path d={path} stroke="#071b2f" strokeWidth="15" fill="none" />
       <path d={path} stroke="#8de4d3" strokeWidth="8" fill="none" />
       <path d={path} stroke="#36757b" strokeDasharray="4 5" strokeWidth="1.7" fill="none" />
@@ -135,7 +135,7 @@ export default function PlayLab({ initial, audio, night }: Props) {
   }
 
   if (playing) {
-    const src = gameURL(page === 'case.html' ? 'case.html?v=4' : page).href;
+    const src = gameURL(page === 'case.html' ? 'case.html?v=sky-rush' : page).href;
     return (
       <section className="pl-player">
         <header hidden={expanded}>
@@ -151,7 +151,7 @@ export default function PlayLab({ initial, audio, night }: Props) {
             </button>
           )}
           <span>
-            {isCase ? '模型車櫃' : '空中環線'}
+            {isCase ? '模型車櫃' : '極速天際 SKY RUSH'}
             {isCase && <small>拖曳旋轉 · 滾輪或雙指縮放</small>}
           </span>
           {close}
@@ -160,7 +160,7 @@ export default function PlayLab({ initial, audio, night }: Props) {
         <iframe
           ref={player}
           key={session}
-          title={isCase ? '模型車櫃' : '空中環線賽車'}
+          title={isCase ? '模型車櫃' : '極速天際 SKY RUSH 賽車'}
           src={src}
           onLoad={(e) => {
             setInCollection(!!e.currentTarget.contentDocument?.location.pathname.endsWith('/case.html'));
@@ -195,9 +195,9 @@ export default function PlayLab({ initial, audio, night }: Props) {
           <div className="pl-hero">
             <div className="pl-title">
               <small>
-                <Flag /> SKY CIRCUIT
+                <Flag /> SKY RUSH
               </small>
-              <h3>空中環線</h3>
+              <h3>極速天際</h3>
               <p>在園區上空，和 Jack 比兩圈。</p>
             </div>
             <figure>
@@ -211,7 +211,7 @@ export default function PlayLab({ initial, audio, night }: Props) {
               className="pl-tour"
               onClick={() => launch('tour')}
               aria-label="賽道導覽"
-              title="查看空中展場環線的 10 個展區與高度變化"
+              title="查看《極速天際》展場賽道的 10 個展區與高度變化"
             >
               <Circuit points={catalog.points} />
               <span>

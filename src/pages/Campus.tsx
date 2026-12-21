@@ -1105,7 +1105,7 @@ export default function Campus() {
                   </>
                 )}
                 <button className="cp-studio-map" onClick={() => open('media')}>
-                  <MonitorPlay /><strong>Play Lab</strong><span>試玩空中環線、近看模型車櫃</span><ChevronRight />
+                  <MonitorPlay /><strong>Play Lab</strong><span>試玩《極速天際》、近看模型車櫃</span><ChevronRight />
                 </button>
                 <details open={!ok}>
                   <summary>
