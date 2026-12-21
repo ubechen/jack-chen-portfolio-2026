@@ -449,3 +449,5 @@ html.drive-mode,.drive-mode body{overflow:hidden;overscroll-behavior:none;backgr
 #overlay .card{max-width:min(92vw,410px)}
 @media(max-height:450px){#overlay #assistPanel{margin:6px auto}}
 #assistPanel button:disabled{cursor:default;opacity:.75}
+
+#mapTools #recover.rescue{color:#2b1a0a;background:#ffc569;box-shadow:0 0 0 2px #48261366}

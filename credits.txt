@@ -6,42 +6,15 @@ Objaverse · Allen Institute for AI · https://huggingface.co/datasets/allenai/o
 
 Chassis Lab · https://github.com/GeorgeAndreouGA/chassis-lab
 
-MINI Cooper S
-navix11
-https://sketchfab.com/3d-models/mini-london-197e9c3d1d424f4dada87725cfb3b730
+Lamborghini Revuelto
+ALIEEEN
+https://sketchfab.com/3d-models/free-lamborghini-revuelto-cf52245eb68f48daa909c7ad2a8deaa3
 CC BY 4.0
 https://creativecommons.org/licenses/by/4.0/
 
-Fiat 500
-Katerina Novakova
-https://sketchfab.com/3d-models/fiat-500-2016-c2fd07f3ec3e4294aed96fdce666fe3e
-CC BY-NC-SA 4.0
-https://creativecommons.org/licenses/by-nc-sa/4.0/
-
-Toyota Supra A80
-David_Holiday
-David_Holiday (https://sketchfab.com/David_Holiday)
-https://sketchfab.com/3d-models/toyota-supra-1997-9d5567162cc44e70a3b6cb7279e09d1e
-CC BY 4.0
-https://creativecommons.org/licenses/by/4.0/
-
-Subaru Impreza WRX STi
-Mona x Supercars
-Mona x Supercars (https://sketchfab.com/Car2022)
-https://sketchfab.com/3d-models/subaru-impreza-wrx-sti-version-vi-gc8-457f01e7e8d14b088e3f092c1be9e75c
-CC BY 4.0
-https://creativecommons.org/licenses/by/4.0/
-
-Porsche 959
-Yakpower
-Alexios Apokaukos (https://sketchfab.com/Alexios_Apokaukos)
-https://sketchfab.com/3d-models/porsche-959-0530aa8fa4b74427a71c961a5bdd7087
-CC BY-SA 4.0
-https://creativecommons.org/licenses/by-sa/4.0/
-
-Pagani Zonda C12
-jpo1703
-https://sketchfab.com/3d-models/pagani-zonda-c12-de954b33bc8e4552903f98941ae41be2
+Bugatti Chiron
+ALIEEEN
+https://sketchfab.com/3d-models/free-bugatti-chiron-374890e62c5a44e9a739ca638b6e0a18
 CC BY 4.0
 https://creativecommons.org/licenses/by/4.0/
 
@@ -59,17 +32,44 @@ https://sketchfab.com/3d-models/jaguar-xj220-1991-d99bb7b0fc0e4e3c9553246679dd06
 CC BY 4.0
 https://creativecommons.org/licenses/by/4.0/
 
-Lamborghini Revuelto
-ALIEEEN
-https://sketchfab.com/3d-models/free-lamborghini-revuelto-cf52245eb68f48daa909c7ad2a8deaa3
+Porsche 959
+Yakpower
+Alexios Apokaukos (https://sketchfab.com/Alexios_Apokaukos)
+https://sketchfab.com/3d-models/porsche-959-0530aa8fa4b74427a71c961a5bdd7087
+CC BY-SA 4.0
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Pagani Zonda C12
+jpo1703
+https://sketchfab.com/3d-models/pagani-zonda-c12-de954b33bc8e4552903f98941ae41be2
 CC BY 4.0
 https://creativecommons.org/licenses/by/4.0/
 
-Bugatti Chiron
-ALIEEEN
-https://sketchfab.com/3d-models/free-bugatti-chiron-374890e62c5a44e9a739ca638b6e0a18
+Toyota Supra A80
+David_Holiday
+David_Holiday (https://sketchfab.com/David_Holiday)
+https://sketchfab.com/3d-models/toyota-supra-1997-9d5567162cc44e70a3b6cb7279e09d1e
 CC BY 4.0
 https://creativecommons.org/licenses/by/4.0/
+
+Subaru Impreza WRX STi
+Mona x Supercars
+Mona x Supercars (https://sketchfab.com/Car2022)
+https://sketchfab.com/3d-models/subaru-impreza-wrx-sti-version-vi-gc8-457f01e7e8d14b088e3f092c1be9e75c
+CC BY 4.0
+https://creativecommons.org/licenses/by/4.0/
+
+MINI Cooper S
+navix11
+https://sketchfab.com/3d-models/mini-london-197e9c3d1d424f4dada87725cfb3b730
+CC BY 4.0
+https://creativecommons.org/licenses/by/4.0/
+
+Fiat 500
+Katerina Novakova
+https://sketchfab.com/3d-models/fiat-500-2016-c2fd07f3ec3e4294aed96fdce666fe3e
+CC BY-NC-SA 4.0
+https://creativecommons.org/licenses/by-nc-sa/4.0/
 
 Mazda RX-7
 Lexyc16
