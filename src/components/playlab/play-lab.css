@@ -304,6 +304,9 @@
   min-height: 50px;
   flex-shrink: 0;
 }
+.pl-player header[hidden] {
+  display: none;
+}
 .pl-player header span {
   margin: auto;
   font-size: 15px;

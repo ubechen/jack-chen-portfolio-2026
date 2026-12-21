@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
 import {
   ArrowLeft,
@@ -66,6 +66,8 @@ export default function PlayLab({ initial, audio, night }: Props) {
   const [code, choose] = useState('F40');
   const [page, show] = useState(initial === 'collection' ? 'case.html' : '');
   const [loading, setLoading] = useState(false);
+  const player = useRef<HTMLIFrameElement>(null);
+  const [expanded, setExpanded] = useState(false);
   useEffect(() => {
     const controller = new AbortController();
     const timer = window.setTimeout(() => controller.abort(), 10000);
@@ -101,6 +103,17 @@ export default function PlayLab({ initial, audio, night }: Props) {
   const playing = !!page && !!catalog;
   useEffect(() => {
     if (!playing) return;
+    const origin = gameURL(page).origin;
+    function onScreenChange(event: MessageEvent) {
+      if (event.origin !== origin || !player.current || event.source !== player.current.contentWindow) return;
+      if (event.data?.type === 'play-lab:fullscreen' && typeof event.data.active === 'boolean')
+        setExpanded(event.data.active);
+    }
+    window.addEventListener('message', onScreenChange);
+    return () => window.removeEventListener('message', onScreenChange);
+  }, [playing, page]);
+  useEffect(() => {
+    if (!playing) return;
     audio?.game(true);
     return () => audio?.game(false);
   }, [audio, playing]);
@@ -123,7 +136,7 @@ export default function PlayLab({ initial, audio, night }: Props) {
     const src = gameURL(page).href;
     return (
       <section className="pl-player">
-        <header>
+        <header hidden={expanded}>
           <button onClick={() => show('')}>
             <ArrowLeft />
             Play Lab
@@ -139,11 +152,13 @@ export default function PlayLab({ initial, audio, night }: Props) {
         </header>
         {loading && <p role="status">載入中…</p>}
         <iframe
+          ref={player}
           key={src}
           title={isCase ? '模型車櫃' : '空中環線賽車'}
           src={src}
           onLoad={(e) => {
             setLoading(false);
+            setExpanded(false);
             e.currentTarget.focus();
           }}
           allow="fullscreen; gamepad; autoplay"
