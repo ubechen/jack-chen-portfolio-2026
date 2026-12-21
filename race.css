@@ -94,7 +94,7 @@ body[data-page=race] aside{gap:9px}
 .paints{grid-row:1}
 #freeMode{display:inline-flex;align-items:center;text-decoration:none;background:#d8eee4;color:#105647;border-radius:9px;padding:7px 14px;font-weight:650}
 #endExplore{background:#fff4ea;border-color:#eadac7;color:#8e421d;padding:7px 12px}
-body:not([data-solo=true]) .solo,body[data-solo=true] :is(.duel,#freeMode,.garageNav,#difficulty,#swap,#positionBox,#split,#raceProgress,#lapLine,#cpu,#dotCPU,#past){display:none!important}
+body:not([data-solo=true]) .solo,body[data-solo=true] :is(.duel,#freeMode,.garageNav,#swap,#positionBox,#split,#raceProgress,#lapLine,#cpu,#dotCPU,#past){display:none!important}
 #wanderLabel{position:absolute;left:14px;top:14px;padding:9px 14px;font-size:14px;font-weight:650;color:white;background:#113331ef;border-radius:11px}
 #wanderLabel:before{display:inline-block;content:"";width:8px;height:8px;border-radius:50%;background:#82f7bd;margin-right:7px}
 body[data-solo=true] .console>.row:first-child{display:none}
@@ -451,3 +451,37 @@ html.drive-mode,.drive-mode body{overflow:hidden;overscroll-behavior:none;backgr
 #assistPanel button:disabled{cursor:default;opacity:.75}
 
 #mapTools #recover.rescue{color:#2b1a0a;background:#ffc569;box-shadow:0 0 0 2px #48261366}
+
+/* Keep both routes discoverable above the map, even on a narrow phone. */
+#tourCourses{margin:0 2.6% 12px;justify-content:space-between;gap:10px}
+#tourCourses div{display:flex;align-items:stretch;padding:4px;background:#e3eae5;border-radius:14px;gap:3px}
+#tourCourses a{display:flex;gap:10px;align-items:center;justify-content:center;padding:7px 16px;min-height:40px;color:#2d544f;text-decoration:none;font-weight:680;border-radius:10px}
+#tourCourses svg{width:36px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7}
+#tourCourses small{font:600 12px system-ui;color:inherit;opacity:.85}
+#tourCourses a:hover{background:#f9fcf8}
+#tourCourses a[aria-current=true]{background:#133d38;color:white}
+#tourCourses a[aria-current=true] svg{color:#93ebd2}
+#tourCourses a:focus-visible{outline:3px solid #dc8216}
+@media(max-width:680px){
+ #tourCourses a{gap:5px;font-size:13px;padding:5px 8px}
+ #tourCourses svg{width:26px;height:21px}
+ #tourCourses small{display:none}
+ #tourCourses{gap:4px}
+}
+@media(max-width:440px){
+ #tourCourses{flex-wrap:wrap}
+ #tourCourses div{flex:1 0 100%}
+ #tourCourses a{flex:1;padding:5px 2px;min-height:34px}
+ #tourCourses small{display:inline;font-size:11px}
+}
+body[data-solo=true] #overlay .card{width:min(365px,86vw);padding:14px 18px}
+body[data-solo=true] #overlay #difficulty{max-width:285px;margin:0 auto}
+body[data-solo=true] #overlay #summary{font-size:13px}
+@media(max-height:555px) and (orientation:landscape){
+ body[data-solo=true] #overlay .card{padding:6px 14px;width:min(540px,94vw)}
+ body[data-solo=true] #overlay .card :is(small,#summary){display:none}
+ body[data-solo=true] #overlay #result{font-size:16px;margin:0 0 3px}
+ body[data-solo=true] #overlay #assistPanel{margin:4px auto}
+ body[data-solo=true] #overlay #difficulty span{padding:3px}
+ body[data-solo=true] #overlay #resume{padding:5px 17px}
+}
