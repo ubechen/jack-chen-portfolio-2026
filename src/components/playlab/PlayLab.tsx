@@ -6,6 +6,7 @@ import {
   ChevronRight,
   Flag,
   Gamepad2,
+  Map as MapIcon,
   Play,
   SlidersHorizontal,
   Wrench,
@@ -125,10 +126,10 @@ export default function PlayLab({ initial, audio, night }: Props) {
       <X />
     </Dialog.Close>
   );
-  function launch(mode: 'duel' | 'explore' | 'garage') {
+  function launch(mode: 'duel' | 'explore' | 'garage' | 'tour') {
     const query = new URLSearchParams({ car: car.code, lighting: night ? 'night' : 'day' });
-    if (mode !== 'garage') query.set('quick', '1');
-    if (mode === 'explore') query.set('mode', 'explore');
+    if (mode === 'duel' || mode === 'explore') query.set('quick', '1');
+    if (mode === 'explore' || mode === 'tour') query.set('mode', mode);
     setLoading(true);
     setInCollection(false);
     // Re-open the showroom even if the game navigated to the case inside the iframe.
@@ -209,7 +210,19 @@ export default function PlayLab({ initial, audio, night }: Props) {
                 {car.name}
               </figcaption>
             </figure>
-            <Circuit points={catalog.points} />
+            <button
+              className="pl-tour"
+              onClick={() => launch('tour')}
+              aria-label="賽道導覽"
+              title="查看空中展場環線的 10 個展區與高度變化"
+            >
+              <Circuit points={catalog.points} />
+              <span>
+                <MapIcon aria-hidden />
+                賽道導覽
+                <ChevronRight aria-hidden />
+              </span>
+            </button>
             <div className="pl-actions">
               <button className="pl-start" onClick={() => launch('duel')}>
                 <Play fill="currentColor" />
