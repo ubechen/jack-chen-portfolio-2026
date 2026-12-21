@@ -563,3 +563,54 @@ body:has(#photoRoom[open]){overflow:hidden}
  #photoTools .photoGroup:last-child span{display:none}
 }
 #photoRoom #exitPhoto{grid-column:3}
+
+/* Photo settings stay outside the image and disappear in the print preview. */
+#photoBody{display:flex;min-height:0;min-width:0;flex-direction:column;gap:10px}
+#photoStage{flex:1}
+#shotSettings,.shotLine{display:flex;align-items:center;justify-content:center;gap:6px}
+#shotSettings{gap:18px;margin:0;padding:0;min-width:0;border:0}
+#shotSettings .shotLine+.shotLine{padding-left:18px;border-left:1px solid #ffffff29}
+#photoRoom #shotSettings :is(button,select,input){font:600 14px system-ui,sans-serif;color:#f5fffa;height:38px;border-radius:10px;padding:0 11px}
+#photoRoom #shotHours button{height:32px}
+#photoRoom #shotSettings button[aria-pressed=true]{background:#acf0dc;color:#103932}
+#photoRoom #shotSettings :is(#shotPerson,#shotLights)[aria-pressed=true]{color:#d0f38a;background:#d0f38a17;border-color:#d0f38a75}
+#shotSettings svg{height:17px;width:17px}
+#shotSettings b{font-weight:650;font-size:12px}
+#shotSettings [aria-pressed=true] b:before{content:'開'}
+#shotSettings [aria-pressed=false] b:before{content:'關'}
+#photoRoom #shotSettings :is(input,select){color-scheme:dark;border:1px solid #ffffff30;background:#0a2026;min-width:0}
+#shotVisitor{width:140px}
+#shotVisitor::placeholder{color:#b5cecb;font-weight:460}
+#photoRoom #shotSettings :disabled{opacity:.45;cursor:default}
+#photoRoom #shotSettings :focus-visible{outline-offset:1px}
+@media(max-width:905px){
+ #photoRoom #shotSettings :is(button,select,input){padding-inline:8px;font-size:13px}
+ #shotSettings{gap:8px}
+ #shotSettings .shotLine+.shotLine{padding-left:8px}
+ #shotVisitor{width:112px}
+}
+@media(max-width:790px) and (min-height:501px), (orientation:portrait){
+ #shotSettings{flex-direction:column;gap:5px}
+ #shotSettings .shotLine+.shotLine{padding:0;border:0}
+ #shotSettings .shotLine{width:min(100%,440px);gap:5px}
+ #shotHours,#shotVisitor{flex:1}
+ #shotHours button{flex:1}
+ #photoRoom #shotSettings :is(button,select,input){padding-inline:6px;gap:4px}
+ #photoRoom #shotSettings input{font-size:16px}
+ #shotVisitor::placeholder{font-size:13px}
+}
+@media(max-width:365px){
+ #photoRoom #shotSettings svg{display:none}
+ #photoRoom #shotSettings :is(button,select){font-size:12px;padding-inline:4px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ #photoBody{flex-direction:row-reverse;gap:7px}
+ #shotSettings{flex:0 0 190px;flex-direction:column;gap:5px;overflow:auto;justify-content:safe center}
+ #shotSettings .shotLine{display:grid;grid-template-columns:1fr 1fr;gap:4px;width:100%}
+ #shotSettings .shotLine+.shotLine{padding:0;border:none}
+ #photoRoom #shotSettings :is(button,select,input){font-size:13px;min-width:0;padding-inline:5px;height:32px}
+ #shotHours,#shotVisitor,#shotPerson,#shotLights{grid-column:1/-1}
+ #shotHours button{flex:1}
+ #shotHours svg{display:none}
+ #photoRoom #shotSettings input{width:100%;font-size:16px}
+}
