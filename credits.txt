@@ -1,0 +1,151 @@
+Jack’s Play Lab · 非商用展示
+
+模型與縮圖依場景調整比例、材質、車色、車牌與輪軸，部分模型經過壓縮。各車的調整版本與縮圖沿用下列各自的授權。
+
+Objaverse · Allen Institute for AI · https://huggingface.co/datasets/allenai/objaverse · https://opendatacommons.org/licenses/by/1-0/
+
+Chassis Lab · https://github.com/GeorgeAndreouGA/chassis-lab
+
+MINI Cooper S
+navix11
+https://sketchfab.com/3d-models/mini-london-197e9c3d1d424f4dada87725cfb3b730
+CC BY 4.0
+https://creativecommons.org/licenses/by/4.0/
+
+Fiat 500
+Katerina Novakova
+https://sketchfab.com/3d-models/fiat-500-2016-c2fd07f3ec3e4294aed96fdce666fe3e
+CC BY-NC-SA 4.0
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+Toyota Supra A80
+David_Holiday
+David_Holiday (https://sketchfab.com/David_Holiday)
+https://sketchfab.com/3d-models/toyota-supra-1997-9d5567162cc44e70a3b6cb7279e09d1e
+CC BY 4.0
+https://creativecommons.org/licenses/by/4.0/
+
+Subaru Impreza WRX STi
+Mona x Supercars
+Mona x Supercars (https://sketchfab.com/Car2022)
+https://sketchfab.com/3d-models/subaru-impreza-wrx-sti-version-vi-gc8-457f01e7e8d14b088e3f092c1be9e75c
+CC BY 4.0
+https://creativecommons.org/licenses/by/4.0/
+
+Porsche 959
+Yakpower
+Alexios Apokaukos (https://sketchfab.com/Alexios_Apokaukos)
+https://sketchfab.com/3d-models/porsche-959-0530aa8fa4b74427a71c961a5bdd7087
+CC BY-SA 4.0
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Pagani Zonda C12
+jpo1703
+https://sketchfab.com/3d-models/pagani-zonda-c12-de954b33bc8e4552903f98941ae41be2
+CC BY 4.0
+https://creativecommons.org/licenses/by/4.0/
+
+Ferrari F40
+Black Snow
+Black Snow (https://sketchfab.com/BlackSnow02)
+https://sketchfab.com/3d-models/ferrari-f40-52a66c41cfcd4f999fb1b1c49bf24d70
+CC BY 4.0
+https://creativecommons.org/licenses/by/4.0/
+
+Jaguar XJ220
+Comrade1280
+Comrade1280 (https://sketchfab.com/comrade1280)
+https://sketchfab.com/3d-models/jaguar-xj220-1991-d99bb7b0fc0e4e3c9553246679dd067f
+CC BY 4.0
+https://creativecommons.org/licenses/by/4.0/
+
+Lamborghini Revuelto
+ALIEEEN
+https://sketchfab.com/3d-models/free-lamborghini-revuelto-cf52245eb68f48daa909c7ad2a8deaa3
+CC BY 4.0
+https://creativecommons.org/licenses/by/4.0/
+
+Bugatti Chiron
+ALIEEEN
+https://sketchfab.com/3d-models/free-bugatti-chiron-374890e62c5a44e9a739ca638b6e0a18
+CC BY 4.0
+https://creativecommons.org/licenses/by/4.0/
+
+Mazda RX-7
+Lexyc16
+https://sketchfab.com/3d-models/mazda-rx-7-fd-d35ff630df614771b82e7b2f59035b1e
+CC BY 4.0
+https://creativecommons.org/licenses/by/4.0/
+
+Nissan Skyline GT-R
+Lexyc16
+Lexyc16 (https://sketchfab.com/Lexyc16)
+https://sketchfab.com/3d-models/nissan-skyline-r34-gt-r-ff8fb2251dfa4bb9979e7022c5a6666c
+CC BY 4.0
+https://creativecommons.org/licenses/by/4.0/
+
+Audi TT Roadster
+razor24
+https://sketchfab.com/3d-models/2015-audi-tt-convertible-80cc29628e1b407d8e14d5ae0710f6fe
+CC BY 4.0
+https://creativecommons.org/licenses/by/4.0/
+
+Mazda MX-5
+Lexyc16
+https://sketchfab.com/3d-models/mazda-miata-mx-5-na-d51fcd44b74f4daf8012c41e0400c041
+CC BY 4.0
+https://creativecommons.org/licenses/by/4.0/
+
+Audio · CC0 · https://creativecommons.org/publicdomain/zero/1.0/
+
+Engine · domasx2 · https://opengameart.org/content/racing-car-engine-sound-loops
+
+Tires · Maximilian Feix / PlinkFX · https://github.com/Robj1925/free-sfx-library
+
+Impact · HoBoTrails · https://freesound.org/people/HoBoTrails/sounds/426021/
+
+MeshoptDecoder
+
+The MIT License
+
+Copyright (C) 2016-2024, by Arseny Kapoulkine (arseny.kapoulkine@gmail.com)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+The MIT License
+
+Copyright © 2010-2025 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
