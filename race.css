@@ -436,3 +436,16 @@ html.drive-mode,.drive-mode body{overflow:hidden;overscroll-behavior:none;backgr
  .drive-mode #mapTools button{width:36px;min-width:36px}
  .drive-mode #mapTools #driveScreen{padding:0 5px}
  .drive-mode}
+
+/* Live switches move into the pause card, including in fullscreen. */
+#assistPanel{display:flex;gap:6px}
+#assistPanel button{display:flex;align-items:center;justify-content:space-between;gap:5px;flex:1;padding:7px 9px;border:1px solid #c7d3cc;border-radius:10px;background:#f8faf7;color:#546660;font-size:13px;white-space:nowrap;font-weight:600}
+#assistPanel b{font-size:11px;line-height:20px;width:24px;border-radius:7px;background:#dce3de;color:#465750}
+#assistPanel button[aria-pressed=true]{background:#e1f4eb;border-color:#afdbca;color:#13534b}
+#assistPanel [aria-pressed=true] b{background:#146652;color:white}
+#assistPanel button:focus-visible{outline:3px solid #ec962b}
+#overlay #assistPanel{margin:10px auto 16px;max-width:285px}
+#overlay #assistPanel button{min-height:38px}
+#overlay .card{max-width:min(92vw,410px)}
+@media(max-height:450px){#overlay #assistPanel{margin:6px auto}}
+#assistPanel button:disabled{cursor:default;opacity:.75}

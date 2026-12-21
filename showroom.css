@@ -106,3 +106,21 @@ body[data-picking] > :is(main,header),body:not([data-picking]) #picker{display:n
 #picker #lamps:hover{box-shadow:0 0 0 2px #1b655645}
 @media(max-width:930px){#picker #lamps{height:36px;padding:0 11px;font-size:12px}}
 @media(max-width:410px){#picker #lamps span{display:none}#picker #lamps{width:36px;padding:0;margin-right:5px}}
+#picker #doors{pointer-events:auto;display:flex;align-items:center;gap:5px;margin-left:auto;background:#ffffffed;color:#133f37;border:1px solid #1536271f;border-radius:22px;font-size:13px;font-weight:640;height:42px;padding:0 13px}
+#picker #doors[aria-pressed=true]{color:white;background:#103c34}
+#picker #doors:not([hidden])+#lamps{margin-left:7px}
+@media(max-width:930px){#picker #doors{height:36px;padding:0 9px}}
+@media(max-width:490px){#picker #doors span,#picker #doors:not([hidden])+#lamps span{display:none}#picker #doors{padding:0 8px}}
+@media(max-width:365px){#picker .shopTools .segments button{padding-inline:6px}#picker .shopTools{gap:2px;left:6px;right:6px}}
+
+#courses{display:grid;gap:7px}
+#courses .courseRow{display:flex;gap:6px}
+#courses button{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;padding:7px 3px;background:#0a2e2b73;border:1px solid #ffffff33;color:#d6ebe5;border-radius:10px;font-weight:650;font-size:13px}
+#courses button[aria-pressed=true]{border-color:#88e5d2;color:#b5f9ed;background:#1f5752}
+#courses button:hover{border-color:#91ffe5}
+#courses svg{width:36px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linejoin:round}
+#courses .directionRow button{padding-block:4px}
+#courses .directionRow button[aria-pressed=true]{background:#e1f2e9;color:#123b33}
+#picker .specPanel:has(#courses:not([hidden])){gap:8px}
+#picker #courses:not([hidden])~#match{margin-top:0;padding-top:1px}
+#picker #courses:not([hidden])~#difficulty{margin-top:0}
