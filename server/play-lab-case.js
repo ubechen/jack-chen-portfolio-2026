@@ -18,7 +18,7 @@ const palette = {
   'subaru-impreza-gc8': '#175ee6',
   'mini-cooper-s-f56': '#d40b13',
   'fiat-500-2016': '#ee4c00',
-  'mazda-rx7-fd': '#ec1211',
+  'mazda-rx7-fd': '#ffbb00',
   'nissan-skyline-gt-r-r34': '#1449c1',
   'audi-tt-roadster': '#009cee',
   'mazda-mx5-na': '#06432e',

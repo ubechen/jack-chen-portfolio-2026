@@ -138,7 +138,7 @@ export default function PlayLab({ initial, audio, night }: Props) {
   }
 
   if (playing) {
-    const src = gameURL(page === 'case.html' ? 'case.html?v=3' : page).href;
+    const src = gameURL(page === 'case.html' ? 'case.html?v=4' : page).href;
     return (
       <section className="pl-player">
         <header hidden={expanded}>
