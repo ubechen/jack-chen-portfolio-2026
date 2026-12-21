@@ -257,3 +257,182 @@ body[data-solo=true] #map{height:clamp(390px,calc(100dvh - 239px),830px)}
 @keyframes launchExit{0%,57%{opacity:1}100%{opacity:0}}
 @media(max-aspect-ratio:1/1){#gridStart{padding-bottom:8%}}
 @media(prefers-reduced-motion:reduce){#gridStart[data-count="0"]{animation:none}}
+/* Driving controls: one set of buttons, including while the canvas resizes. */
+#controls svg{display:none;pointer-events:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#mapTools #driveScreen{border-left:1px solid #ffffff38;border-radius:0 8px 8px 0;color:#baf6db}
+#driveScreen[aria-pressed=false] .shrink,#driveScreen[aria-pressed=true] .expand{display:none}
+#mapTools button{touch-action:manipulation}
+@media(max-width:930px),(pointer:coarse){
+ #mapTools button{height:44px;min-width:44px}
+ #controls{gap:12px}
+ #controls button{min-height:54px;border-radius:14px;font-size:14px;flex-direction:row;gap:5px}
+ #controls button[data-key=gas]{flex:1.45}
+ #controls kbd,#controls button:is([data-key=left],[data-key=right]) span{display:none}
+ #controls svg{display:block;width:21px;height:22px}
+ #controls button:is([data-key=left],[data-key=right]) svg{width:28px;height:28px;stroke-width:3}
+ #controls button[data-key=gas] svg{height:27px}
+ .console{padding:9px 12px 13px}
+}
+@media(max-width:750px){
+ #mapTools button span{display:none}
+ #mapTools button{width:clamp(38px,11vw,44px);min-width:0;padding:0}
+ #mapTools #driveScreen{position:absolute;right:0;top:calc(100% + 8px);display:flex;gap:5px;padding:0 12px;width:auto;border:1px solid #ffffff45;border-radius:14px;background:#092428ed;color:#c1ffe2;box-shadow:0 3px 9px #11303a35}
+ #mapTools #driveScreen span{display:block}
+}
+@media(max-width:580px) and (orientation:portrait){
+ body[data-page=race] #map{flex:none;height:clamp(285px,calc(100dvh - 267px),620px);min-height:0}
+ #controls{display:grid;grid-template-columns:1fr 1fr 1fr 1.35fr;grid-template-rows:44px 65px;gap:12px}
+ #controls button{min-height:0}
+ #controls [data-key=nitro]{grid-area:1/1/2/3}
+ #controls [data-key=hand]{grid-area:1/3/2/4}
+ #controls [data-key=hand] svg{display:none}
+ #controls [data-key=gas]{grid-area:1/4/3/5;flex-direction:column;font-size:16px}
+ #controls button[data-key=gas] svg{width:29px;height:39px}
+ #controls [data-key=brake]{flex-direction:column;gap:2px}
+ #controls button:is([data-key=hand],[data-key=brake]){font-size:13px}
+}
+@media(max-height:550px) and (orientation:landscape){
+ body[data-page=race] main{grid-template-columns:minmax(0,1fr)}
+ body[data-page=race] header{padding:5px 3%}
+ body[data-page=race] #map{flex:none;height:calc(100dvh - 147px);min-height:166px}
+ body[data-solo=true] #map{height:calc(100dvh - 164px)}
+ #lapLine{margin:4px 6px 8px}
+ .console{padding:5px 12px 9px}
+ #mapTools button{height:40px;padding:0 7px}
+ #mapTools button span{display:none}
+ #mapTools #driveScreen{position:static;padding:0 10px;width:auto;border:0;background:#ffffff14;border-radius:10px}
+ #mapTools #driveScreen span{display:block}
+ #telemetry{width:clamp(85px,27dvh,114px)}
+}
+@media(max-width:580px) and (orientation:landscape){
+ #controls{gap:9px}
+ #controls button{font-size:12px;gap:2px}
+ #controls :is([data-key=hand],[data-key=brake]) svg{display:none}
+}
+
+@media(max-height:335px) and (orientation:landscape){
+ body[data-page=race] #map{height:calc(100dvh - 130px);min-height:139px}
+ body[data-solo=true] #map{height:calc(100dvh - 155px)}
+ body[data-page=race] .console>.row:first-child{display:none}
+ #controls button{min-height:48px}
+ .console{padding-block:3px 5px}
+ #telemetry{width:76px}
+ #message span{display:none}
+ #gridStart{padding-bottom:0}
+}
+
+/* Full-viewport fallback also works inside the campus player without native fullscreen. */
+html.drive-mode,.drive-mode body{overflow:hidden;overscroll-behavior:none;background:#10252b}
+.drive-mode body>header,.drive-mode main>aside{display:none}
+.drive-mode body[data-page=race] main{display:block;margin:0}
+.drive-mode article{
+ --left:max(14px,env(safe-area-inset-left));--right:max(14px,env(safe-area-inset-right));
+ --top:max(10px,env(safe-area-inset-top));--bottom:max(16px,env(safe-area-inset-bottom));
+ --key:clamp(56px,min(18vw,19dvh),92px);--gap:clamp(12px,2vw,22px);
+ --aux:clamp(45px,12dvh,58px);--gas:calc(var(--key)*1.42);
+ --pad:calc(var(--bottom) + var(--gas) + var(--gap) + var(--aux));
+ position:fixed;inset:0;height:100dvh;border:0;border-radius:0;isolation:isolate;touch-action:none;
+}
+.drive-mode body[data-page=race] #map{height:100%;min-height:0}
+.drive-mode #map:after{content:"";position:absolute;inset:0;background:linear-gradient(#031a3040,transparent 22%,transparent 64%,#04142162);pointer-events:none}
+.drive-mode #hud{z-index:1}
+.drive-mode :is(#positionBox,#wanderLabel){left:var(--left);top:var(--top)}
+.drive-mode #mapTools{right:var(--right);top:var(--top);gap:3px}
+.drive-mode #mapTools button{min-width:44px;height:44px}
+.drive-mode #mapTools button:not(#driveScreen) span{display:none}
+.drive-mode #mapTools #driveScreen{color:#fff;background:#ffffff1a;border-radius:10px;border:0}
+.drive-mode #map[data-state=finished] #mapTools{z-index:2}
+.drive-mode article .console{position:absolute;inset:0;padding:0;pointer-events:none;z-index:2;background:none}
+.drive-mode #map:is([data-state=reading],[data-state=paused],[data-state=finished])+.console{visibility:hidden}
+.drive-mode #controls{
+ display:grid;position:absolute;left:var(--left);right:var(--right);bottom:var(--bottom);
+ grid-template-columns:var(--key) var(--key) 1fr var(--key) calc(var(--key)*1.23);
+ grid-template-rows:var(--aux) var(--gas);gap:var(--gap);align-items:end;
+}
+.drive-mode #controls button{
+ pointer-events:auto;-webkit-tap-highlight-color:transparent;min-height:0;height:var(--key);padding:0;
+ color:white;border-radius:30%;border:2px solid #ffffffa6;box-shadow:inset 0 1px 2px #ffffff55,0 4px 12px #00151f45;
+ background:#082333c9;font:700 clamp(13px,2.1vmin,17px)/1.1 system-ui;flex-direction:column;gap:6px;
+}
+.drive-mode #controls kbd,.drive-mode #controls button:is([data-key=left],[data-key=right]) span{display:none}
+.drive-mode #controls button svg{display:block;width:24px;height:24px}
+.drive-mode #controls button:is([data-key=left],[data-key=right]) svg{width:52%;height:52%;stroke-width:3.3}
+.drive-mode #controls button[data-key=left]{grid-area:2/1}
+.drive-mode #controls button[data-key=right]{grid-area:2/2}
+.drive-mode #controls button:is([data-key=hand],[data-key=nitro]){
+ height:var(--aux);border-radius:99px;font-size:14px;flex-direction:row;gap:6px;padding:0 15px;
+}
+.drive-mode #controls button[data-key=nitro]{grid-area:1/1/2/3;justify-self:start;border-color:#7eeaff;color:#c9faff;background:#003a5be6}
+.drive-mode #controls button[data-key=nitro] svg{color:#65eaff;width:19px}
+.drive-mode #controls button[data-key=hand]{grid-area:1/4/2/6;justify-self:end}
+.drive-mode #controls button[data-key=brake]{grid-area:2/4;border-color:#ffb396;color:#ffe8dd;background:#602517e3}
+.drive-mode #controls button[data-key=gas]{grid-area:2/5;height:var(--gas);border-radius:26%;font-size:17px;color:#052f29;background:#82f4bded;border-color:#e0ffed;gap:9px}
+.drive-mode #controls button[data-key=gas] svg{width:41%;height:46%}
+.drive-mode #controls button.down{transform:scale(.94);color:#0a272d;background:#fff;box-shadow:0 0 20px #ffffff85,inset 0 3px 6px #05233340}
+.drive-mode #controls button[data-key=gas].down{background:#36ffc1;box-shadow:0 0 22px #00ffa991}
+.drive-mode #controls button[data-key=brake].down{background:#ff9467}
+.drive-mode #controls button[data-key=nitro].down{background:#6deaff;color:#04253d;box-shadow:0 0 20px #00cbff85}
+.drive-mode #controls button[data-key=nitro].down svg{color:inherit}
+.drive-mode .console>.row,.drive-mode #lapLine{display:none}
+.drive-mode #exploreBar{position:absolute;left:var(--left);top:calc(var(--top) + 50px);gap:10px;pointer-events:auto}
+.drive-mode #exploreBar button{min-height:44px;padding:0 13px;font-weight:700;box-shadow:0 2px 7px #07152130}
+.drive-mode #areaName{display:none}
+.drive-mode #message{left:50%;bottom:calc(var(--pad) + 12px);max-width:92%;width:max-content;transform:translateX(-50%);text-align:center}
+
+.drive-mode #telemetry{width:clamp(108px,31vw,152px);aspect-ratio:auto;left:50%;transform:translateX(-50%);bottom:var(--bottom);height:58px;padding:7px;background:#071c29df;border:1px solid #fff5;border-radius:16px}
+.drive-mode #dial,.drive-mode #charge{display:none}
+.drive-mode #readout{left:54%;top:5px;display:flex;align-items:baseline;justify-content:center;gap:5px}
+.drive-mode #velocity{font-size:25px;margin:0}
+.drive-mode #telemetry .units{font-size:10px;letter-spacing:.04em}
+.drive-mode #gear{left:12%;font-size:10px;top:22%}
+.drive-mode #tank{top:auto;bottom:5px;width:74%;height:4px}
+.drive-mode #pedal{top:61%;font-size:11px}
+@media(orientation:portrait){
+ .drive-mode article{--aux:56px;--key:clamp(53px,18vw,92px);--gap:clamp(10px,3.3vw,20px);--gas:calc(var(--key)*1.45)}
+ .drive-mode #telemetry{left:calc(50% - 8px);bottom:calc(var(--pad) - var(--aux));height:var(--aux)}
+ .drive-mode #controls button:is([data-key=nitro],[data-key=hand]){padding-inline:11px}
+ .drive-mode #mapTools{gap:1px}
+ .drive-mode #mapTools button{min-width:0}
+ .drive-mode #mapTools #driveScreen{background:#092428ed;border:1px solid #fff6}
+}
+@media(orientation:landscape){
+ .drive-mode article{--left:max(3.5vw,env(safe-area-inset-left));--right:max(3.5vw,env(safe-area-inset-right));--bottom:max(5dvh,env(safe-area-inset-bottom))}
+ .drive-mode #mapTools #driveScreen{position:static;width:auto;padding:0 12px}
+ .drive-mode #positionBox{padding:7px 12px}
+ .drive-mode #message{bottom:calc(var(--bottom) + 66px);max-width:36%}
+ .drive-mode #hint{display:none}
+ .drive-mode #gridStart{padding-bottom:8dvh}
+ .drive-mode #exploreBar{top:calc(var(--top) + 44px)}
+}
+@media(orientation:landscape) and (max-width:700px){
+ .drive-mode article{--key:clamp(53px,11vw,68px);--gap:12px;--left:max(12px,env(safe-area-inset-left));--right:max(12px,env(safe-area-inset-right))}
+ .drive-mode #mapTools button{min-width:40px;width:40px}
+ .drive-mode #message{bottom:calc(var(--bottom) + 63px);max-width:39%;padding:4px 8px}
+ .drive-mode #exploreBar{gap:5px}
+ .drive-mode #exploreBar button{padding:0 9px}
+}
+
+@media(max-width:410px) and (orientation:portrait){
+ #positionBox,.drive-mode #positionBox{padding:6px;gap:4px}
+ #positionBox div{padding-left:5px}
+ #positionBox em{display:none}
+ #mapTools button{width:clamp(36px,10.7vw,44px)}
+ #mapTools{gap:1px}
+ .drive-mode #controls button:is([data-key=hand],[data-key=nitro]){padding-inline:10px;font-size:13px}
+}
+@media(max-width:359px) and (orientation:portrait){
+ .drive-mode article{--left:10px;--right:10px}
+ .drive-mode #controls button[data-key=hand] svg{display:none}
+ .drive-mode #telemetry{left:50%}
+ #mapTools button{width:35px}
+ .drive-mode #positionBox,#positionBox{padding:5px}
+ #positionBox span{font-size:11px}
+ .drive-mode #exploreBar button{padding:0 8px}
+}
+@media(max-height:350px) and (orientation:landscape){
+ .drive-mode article{--gas:calc(var(--key)*1.27)}
+ .drive-mode #exploreBar{gap:6px;top:var(--top);left:calc(var(--left) + 94px)}
+ .drive-mode #exploreBar button{padding:0 7px}
+ .drive-mode #mapTools button{width:36px;min-width:36px}
+ .drive-mode #mapTools #driveScreen{padding:0 5px}
+ .drive-mode}
