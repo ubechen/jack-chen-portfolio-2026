@@ -2,7 +2,7 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f3f4ef;color:#172d2c;font:14px/1.55 system-ui,sans-serif}header,nav,.row,.tabs{display:flex;align-items:center;gap:9px}header{padding:18px 3%;justify-content:space-between}header b,small,.num,#progress{font:600 12px ui-monospace,monospace;letter-spacing:.06em}a{color:#18685a;text-underline-offset:4px}main{display:grid;grid-template-columns:minmax(0,1fr) 345px;margin:0 2.6% 1rem;gap:16px}article,aside{border:1px solid #d9ded7;background:white;border-radius:20px;overflow:hidden}article{display:flex;flex-direction:column}#map{min-height:490px;flex:1;position:relative;background:#badcf1}canvas{position:absolute;width:100%;height:100%;inset:0}button,select{border-radius:9px;padding:9px 12px;font:inherit;color:inherit;background:#f1f4ef;border:1px solid #dbe1dc;cursor:pointer}button:hover,select:hover{border-color:#157e69}button[aria-pressed=true],#play{background:#123c37;color:white;border-color:#123c37}.tabs{position:absolute;top:14px;left:14px;gap:4px}.tabs button{font-size:13px}#spot{position:absolute;bottom:15px;left:14px;right:14px;display:flex;align-items:center;gap:12px;padding:13px 17px;color:white;background:#102724ee;border-radius:12px;width:fit-content;max-width:calc(100% - 28px)}#spot b{display:block;font-size:17px;color:#fff}#tip{color:#d8e7df;font-size:13px}.num{background:#f9bc53;color:#172925;border-radius:50%;padding:9px}footer,aside{padding:18px 20px}small{color:#287565}h1{font-size:26px;margin:4px 0}p{margin:5px 0 12px;color:#566b68;font-size:13px}.row{justify-content:space-between}#progress{margin-left:auto}select{min-width:0;flex:1;font-size:13px;padding:9px 4px}#stops{display:grid;margin:12px 0;gap:3px}#stops button{display:flex;align-items:center;text-align:left;border:0;background:white;padding:8px 10px;gap:10px}#stops button:hover{background:#eff4ed}#stops small{margin-left:auto;font-size:11px;font-weight:400;color:#576661}#stops button[aria-pressed=true]{background:#dff0e7;color:#124e43}#stops button span:first-child{font:600 12px monospace;color:#16816a}#people{border-bottom:1px solid #dce6de;padding:10px 0;font-size:13px}#people b{color:#157e69}#people b+br+b{color:#ae591d}.profile{position:relative;height:52px;margin:8px 0 3px}.profile svg{width:100%;height:100%;display:block}#cursor{position:absolute;height:100%;width:2px;top:0;background:#cf6027}input{width:100%;accent-color:#156752;margin:0;display:block;cursor:pointer}#play{min-width:110px}#stamp{font-size:13px;background:#ffecbc;border-color:#ffdc8b}#stamp:disabled{color:#646d5c;background:#f4f4f0;border-color:#dce3dc;cursor:default}.legend{margin-top:6px;font-size:12px;color:#536864}details{font-size:13px}summary{cursor:pointer;color:#18685a}.dot{display:inline-block;width:10px;height:10px;background:#1acaba;border-radius:50%;margin-right:6px}.dot.orange{background:#fb8b2d}
 @media(max-width:930px){main{grid-template-columns:1fr}#map{min-height:clamp(370px,60vh,680px)}header b{font-size:10px}header{font-size:12px}footer{padding:12px}.row,nav{gap:6px}.tabs button,#play,button{padding:8px;font-size:12px}#play{min-width:78px}#spot{padding:8px;gap:6px;bottom:8px}#spot b{font-size:14px}#tip{font-size:11px}.num{padding:6px}#progress{font-size:11px}aside{padding:15px}}
-</style><link rel="stylesheet" href="race.css?v=aurora3"><link rel="stylesheet" href="showroom.css?v=depart1"><body data-page="race" data-picking>
+</style><link rel="stylesheet" href="race.css?v=photo1"><link rel="stylesheet" href="showroom.css?v=depart1"><body data-page="race" data-picking>
 <section id="picker" aria-label="選車與出發">
  <div class="pickerBar">
   <div class="wordmark"><svg width="32" height="22" viewBox="0 0 32 22" fill="currentColor" aria-hidden="true"><path d="M6 1h7L7 21H0zM16 1h7l-6 20h-7zM26 1h6l-6 20h-6z"/></svg> 極速天際 SKY RUSH</div>
@@ -125,6 +125,7 @@
 <div id="lapLine"><i id="cpu"></i><i id="me"></i></div>
 <div class="solo" id="exploreBar">
  <b id="areaName"></b><button id="turnBack" title="停穩後按 U 迴轉" disabled>↶ 迴轉</button>
+ <button id="openPhoto" title="拍照（C）" aria-label="拍照" aria-haspopup="dialog" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg>拍照</button>
  <button id="readStop" disabled>低速看導覽</button>
 </div>
 <div id="controls" aria-label="按住操控，支援多指觸控">
@@ -160,16 +161,53 @@
 <div class="row"><button id="start" disabled>載入中…</button><button id="again" disabled>重新起跑</button></div>
 <details><summary>操作方式與過彎技巧</summary>
 
-<p class="duel">倒數時可先按住 ↑，GO！才會起跑計時。簡單模式看到「收油」就放開油門，出彎看到「補油」再加速，不必踩煞車。按 H 切換轉向輔助，按 B 切換煞車輔助。也可以暫停後分別切換。前者會微調行車路線，後者會在彎前減少推力並加強收油減速。右下儀表提示收油和補油時機。太快入彎會往外滑，必要時輕按 ↓。困難模式全手動轉向、煞車，彎前請自行減速。Jack 在困難模式會維持自己的配速。</p><p class="solo">簡單模式輔助轉向和彎前減速，可按 H、B 或暫停後分別關閉。困難模式自行操控。低速迴轉與倒車時由你掌舵。不限時間與圈數。展區 24 公尺內降到 20 km/h 以下，按 E 自動停車並閱讀導覽，Esc 關閉。停穩再按 ↓，搭配左右鍵倒車。按 ↑ 煞停後反打方向前進，或停妥按 U 快速迴轉。R 回入口。離開頁面會結束探索。</p><p>全車自動換檔。↑ 加速，↓ 煞車，← 和 → 轉向，可與加速或煞車同時按。停穩後放開再按 ↓ 倒車，按住 ↑ 煞停並前進。競賽限倒退 12 公尺，自由探索可往兩個方向行駛。輔助開啟時，輕點左右調整車道，關閉後自行掌舵。按住空白鍵拉手煞車，配合方向短按起漂，鬆開後反打回穩。</p>
+<p class="duel">倒數時可先按住 ↑，GO！才會起跑計時。簡單模式看到「收油」就放開油門，出彎看到「補油」再加速，不必踩煞車。按 H 切換轉向輔助，按 B 切換煞車輔助。也可以暫停後分別切換。前者會微調行車路線，後者會在彎前減少推力並加強收油減速。右下儀表提示收油和補油時機。太快入彎會往外滑，必要時輕按 ↓。困難模式全手動轉向、煞車，彎前請自行減速。Jack 在困難模式會維持自己的配速。</p><p class="solo">簡單模式輔助轉向和彎前減速，可按 H、B 或暫停後分別關閉。困難模式自行操控。低速迴轉與倒車時由你掌舵。不限時間與圈數。按 C 或點「拍照」暫停取景，可旋轉、平移、縮放並下載合照。展區 24 公尺內降到 20 km/h 以下，按 E 自動停車並閱讀導覽，Esc 關閉。停穩再按 ↓，搭配左右鍵倒車。按 ↑ 煞停後反打方向前進，或停妥按 U 快速迴轉。R 回入口。離開頁面會結束探索。</p><p>全車自動換檔。↑ 加速，↓ 煞車，← 和 → 轉向，可與加速或煞車同時按。停穩後放開再按 ↓ 倒車，按住 ↑ 煞停並前進。競賽限倒退 12 公尺，自由探索可往兩個方向行駛。輔助開啟時，輕點左右調整車道，關閉後自行掌舵。按住空白鍵拉手煞車，配合方向短按起漂，鬆開後反打回穩。</p>
 <p>按住 Shift 和 ↑ 持續使用氮氣，不限次數或秒數。在北側大直線對正車頭，可短暫逼近極速。藍色亮格越多，推力越強。彎前放開 ↑，出彎再加速，Shift 可以一直按住。V 切換跟車、座艙、車頭與高空視角，T 回到車道中央，P 或 Esc 暫停，R 重來。手機點「全螢幕」可放大賽道，橫拿時左手轉向，右手按住油門。氮氣可和油門一起按。</p>
 <p>車牌最多八字，留白不加掛。車名下方是實車參考規格，0–100 表示從靜止加速至 100 km/h 所需的秒數。要更改車款或車色，請回到「重新選車」。<span class="duel">連續兩圈，先過終點獲勝。</span>碰撞會失速和回彈。路線與車輛採縮尺，速度和距離為遊戲模擬值。</p></details></div>
 <div class="tourOnly"><div id="stops"></div><div class="row"><button id="stamp" disabled>蓋紀念章</button><strong id="score">0 / 3</strong></div>
 <p id="reward">在拍貼機、無人機與咖啡庭院收集紀念章。</p>
 <a href="credits.txt" target="_blank" rel="noopener">模型來源</a></div></aside></main>
+<dialog id="photoRoom" aria-labelledby="photoTitle" aria-describedby="photoHint">
+ <div class="photoHead">
+  <strong id="photoTitle">賽道攝影</strong>
+  <div id="formats" role="group" aria-label="相片比例">
+   <button id="wideShot" aria-pressed="true"><i></i>16:9</button>
+   <button id="tallShot" aria-pressed="false"><i></i>4:5</button>
+  </div>
+  <button id="exitPhoto" aria-label="返回探索"><span>返回探索</span><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+ </div>
+ <div id="photoStage">
+  <div id="photoFrame">
+   <canvas id="signature" aria-hidden="true"></canvas>
+   <div id="thirds" hidden></div>
+   <img id="photoPrint" alt="座車與展場的合照，附有遊戲名稱、作品集名稱與 QR Code" hidden>
+  </div>
+ </div>
+ <div id="photoHint" role="status"></div>
+ <div id="photoTools">
+  <div class="photoGroup">
+   <div class="photoSwitch" role="group" aria-label="拖曳方式">
+    <button id="orbitShot" aria-pressed="true" aria-label="旋轉"><svg viewBox="0 0 24 24"><path d="M18 8c3 1 4 2 4 4 0 3-4 5-10 5S2 15 2 12s4-5 10-5h2m-3-3 3 3-3 3"/></svg>旋轉</button>
+    <button id="panShot" aria-pressed="false" aria-label="平移"><svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M9 5l3-3 3 3M5 9l-3 3 3 3m4 7 3 3 3-3m4-7 3-3-3-3"/></svg>平移</button>
+   </div>
+   <button id="zoomOut" aria-label="縮小" title="縮小"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+   <button id="zoomIn" aria-label="放大" title="放大"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+  </div>
+  <button id="shutter" disabled aria-label="拍下照片" title="拍下照片（空白鍵）"><svg viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg></button>
+  <div class="photoGroup">
+   <button id="gridShot" aria-label="構圖格線" aria-pressed="false" title="構圖格線"><svg viewBox="0 0 24 24"><path d="M8 3v18M16 3v18M3 8h18M3 16h18"/></svg><span>格線</span></button>
+   <button id="resetShot" aria-label="重設視角" title="重設視角"><svg viewBox="0 0 24 24"><path d="M4 5v5h5M4 10a8.5 8.5 0 1 1 1 7"/></svg><span>重設</span></button>
+  </div>
+ </div>
+ <div id="photoActions" hidden>
+  <button id="retake"><svg viewBox="0 0 24 24"><path d="M4 5v5h5M4 10a8.5 8.5 0 1 1 1 7"/></svg>重新取景</button>
+  <a id="savePhoto" download><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>下載照片</a>
+ </div>
+</dialog>
 <dialog id="guide" aria-labelledby="guideTitle">
  <div class="row"><small id="guideNo"></small><button id="closeGuide" autofocus>關閉 ✕</button></div>
  <h2 id="guideTitle"></h2><div id="guideBody"></div>
  <p id="leaveNote">開啟連結將離開遊戲，返回時需重新載入。</p>
  <div id="guideLinks"></div>
  <button id="driveOn">繼續探索</button>
-</dialog><script src="route.js?v=depart1"></script></html>
+</dialog><script src="route.js?v=photo1"></script></html>
