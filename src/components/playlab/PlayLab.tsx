@@ -1,0 +1,247 @@
+import { useEffect, useState } from 'react';
+import * as Dialog from '@radix-ui/react-dialog';
+import {
+  ArrowLeft,
+  ArrowUpRight,
+  CarFront,
+  ChevronRight,
+  Flag,
+  Gamepad2,
+  Play,
+  SlidersHorizontal,
+  Wrench,
+  X,
+} from 'lucide-react';
+import './play-lab.css';
+
+type Vehicle = { code: string; name: string; tier: string };
+type Catalog = { cars: Vehicle[]; points: [number, number][] };
+type Props = {
+  initial: 'media' | 'collection';
+  audio?: { game: (active: boolean) => void };
+  night: boolean;
+};
+
+function gameURL(file: string) {
+  const directory = import.meta.env.VITE_PLAY_LAB_URL || import.meta.env.BASE_URL + 'play-lab/';
+  const base = new URL(directory.endsWith('/') ? directory : directory + '/', location.origin);
+  return new URL(file, base);
+}
+
+function Circuit({ points }: Pick<Catalog, 'points'>) {
+  const path = 'M' + points.map((point) => point.join(',')).join('L') + 'Z';
+  const xs = points.map((p) => p[0]),
+    ys = points.map((p) => p[1]);
+  const [x, y] = points[0];
+  const left = Math.min(...xs) - 14,
+    top = Math.min(...ys) - 14;
+  const box = [left, top, Math.max(...xs) - left + 14, Math.max(...ys) - top + 19];
+  return (
+    <svg className="pl-track" viewBox={box.join(' ')} role="img" aria-label="空中環線賽道圖">
+      <path d={path} stroke="#071b2f" strokeWidth="15" fill="none" />
+      <path d={path} stroke="#8de4d3" strokeWidth="8" fill="none" />
+      <path d={path} stroke="#36757b" strokeDasharray="4 5" strokeWidth="1.7" fill="none" />
+      <path d={`M${x},${y + 10}v-32h18v12h-18`} stroke="white" strokeWidth="2" fill="#162f49" />
+      {[0, 1, 2, 3, 4, 5].map((i) => (
+        <rect
+          key={i}
+          x={x + (i % 3) * 6}
+          y={y - 22 + Math.floor(i / 3) * 6}
+          width="6"
+          height="6"
+          fill={i % 2 ? '#162f49' : 'white'}
+        />
+      ))}
+      <circle className="pl-dot" r="6.5" fill="#ffcc3f" stroke="#112c46" strokeWidth="2">
+        <animateMotion dur="14s" repeatCount="indefinite" path={path} />
+      </circle>
+    </svg>
+  );
+}
+
+export default function PlayLab({ initial, audio, night }: Props) {
+  const [catalog, setCatalog] = useState<Catalog>();
+  const [error, setError] = useState(false);
+  const [attempt, retry] = useState(0);
+  const [code, choose] = useState('F40');
+  const [page, show] = useState(initial === 'collection' ? 'case.html' : '');
+  const [loading, setLoading] = useState(false);
+  useEffect(() => {
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), 10000);
+    let active = true;
+    setError(false);
+    fetch(gameURL('catalog.json'), { signal: controller.signal, cache: 'no-cache' })
+      .then(async (res) => {
+        if (!res.ok) throw Error();
+        const data: Catalog = await res.json();
+        if (
+          !data.cars?.length ||
+          !data.points?.length ||
+          !data.cars.every(
+            (car) =>
+              /^[\w-]+$/.test(car.code) && typeof car.name === 'string' && typeof car.tier === 'string',
+          ) ||
+          !data.points.every((p) => p.length === 2 && p.every(Number.isFinite))
+        )
+          throw Error();
+        if (active) setCatalog(data);
+      })
+      .catch(() => {
+        if (active) setError(true);
+      })
+      .finally(() => window.clearTimeout(timer));
+    return () => {
+      active = false;
+      controller.abort();
+      window.clearTimeout(timer);
+    };
+  }, [attempt]);
+
+  const playing = !!page && !!catalog;
+  useEffect(() => {
+    if (!playing) return;
+    audio?.game(true);
+    return () => audio?.game(false);
+  }, [audio, playing]);
+  const car = catalog?.cars.find((v) => v.code === code) ?? catalog?.cars[0];
+  const isCase = page === 'case.html';
+  const close = (
+    <Dialog.Close aria-label="關閉並回到園區" className="pl-close">
+      <X />
+    </Dialog.Close>
+  );
+  function launch(mode: 'duel' | 'explore' | 'garage') {
+    const query = new URLSearchParams({ car: car.code, lighting: night ? 'night' : 'day' });
+    if (mode !== 'garage') query.set('quick', '1');
+    if (mode === 'explore') query.set('mode', 'explore');
+    setLoading(true);
+    show('route.html?' + query);
+  }
+
+  if (playing) {
+    const src = gameURL(page).href;
+    return (
+      <section className="pl-player">
+        <header>
+          <button onClick={() => show('')}>
+            <ArrowLeft />
+            Play Lab
+          </button>
+          <span>
+            {isCase ? '模型車櫃' : '空中環線'}
+            {isCase && <small>拖曳旋轉 · 滾輪或雙指縮放</small>}
+          </span>
+          <a href={src} target="_blank" rel="noopener noreferrer" title="另開視窗" aria-label="另開視窗">
+            <ArrowUpRight />
+          </a>
+          {close}
+        </header>
+        {loading && <p role="status">載入中…</p>}
+        <iframe
+          key={src}
+          title={isCase ? '模型車櫃' : '空中環線賽車'}
+          src={src}
+          onLoad={(e) => {
+            setLoading(false);
+            e.currentTarget.focus();
+          }}
+          allow="fullscreen; gamepad; autoplay"
+        />
+      </section>
+    );
+  }
+
+  return (
+    <section className="pl-lobby">
+      <header>
+        <Gamepad2 aria-hidden />
+        <h2>Play Lab</h2>
+        {close}
+      </header>
+      {error ? (
+        <div className="pl-message" role="alert">
+          <strong>暫時無法連上遊戲與模型櫃</strong>
+          <button onClick={() => retry((n) => n + 1)}>重新連線</button>
+        </div>
+      ) : !catalog ? (
+        <p role="status" className="pl-message">
+          載入車款與賽道…
+        </p>
+      ) : (
+        <>
+          <div className="pl-hero">
+            <div className="pl-title">
+              <small>
+                <Flag /> SKY CIRCUIT
+              </small>
+              <h3>空中環線</h3>
+              <p>在園區上空，和 Jack 比兩圈。</p>
+            </div>
+            <figure>
+              <img src={gameURL('lineup/' + car.code + '.webp').href} alt="" />
+              <figcaption aria-live="polite">
+                <b>{car.tier}</b>
+                {car.name}
+              </figcaption>
+            </figure>
+            <Circuit points={catalog.points} />
+            <div className="pl-actions">
+              <button className="pl-start" onClick={() => launch('duel')}>
+                <Play fill="currentColor" />
+                立即試玩
+              </button>
+              <button onClick={() => launch('explore')}>自由探索</button>
+            </div>
+          </div>
+          <div className="pl-fleet-title">
+            <h3>
+              選擇車款 <span>{catalog.cars.length}</span>
+            </h3>
+            <button onClick={() => launch('garage')}>
+              <SlidersHorizontal />
+              車色與車牌
+              <ChevronRight />
+            </button>
+          </div>
+          <div className="pl-fleet" role="group" aria-label="選擇車款">
+            {catalog.cars.map((v) => (
+              <button
+                key={v.code}
+                aria-label={v.name}
+                title={v.name}
+                onClick={() => choose(v.code)}
+                aria-pressed={v.code === car.code}
+              >
+                <img src={gameURL('lineup/' + v.code + '.webp').href} alt="" />
+                {v.code}
+              </button>
+            ))}
+          </div>
+        </>
+      )}
+      <footer>
+        {catalog && (
+          <button
+            onClick={() => {
+              setLoading(true);
+              show('case.html');
+            }}
+          >
+            <CarFront />
+            <span>
+              模型車櫃<small>近看 Jack 的收藏</small>
+            </span>
+            <ChevronRight />
+          </button>
+        )}
+        <div>
+          <Wrench />
+          <span>
+            日常小工具<small>規劃中</small>
+          </span>
+        </div>
+      </footer>
+    </section>
+  );
+}

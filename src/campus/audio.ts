@@ -175,9 +175,10 @@ export function soundtrack(notify?: (state: SoundState) => void, initialChristma
 
   // Wait for the browser to start the audio clock. A blocked resume() can
   // stay pending until a gesture, and must not consume the opening bars.
+  let gameActive = false;
   function update() {
     if (disposed) return;
-    if (enabled && !document.hidden && ctx?.state === 'running') {
+    if (!gameActive && enabled && !document.hidden && ctx?.state === 'running') {
       if (timer === undefined) {
         musicBus = ctx.createGain();
         musicBus.connect(ctx.destination);
@@ -189,7 +190,7 @@ export function soundtrack(notify?: (state: SoundState) => void, initialChristma
     }
     stopMusic();
     courtyard.silence();
-    if (!enabled || document.hidden) {
+    if (gameActive || !enabled || document.hidden) {
       hushPets();
       if (ctx?.state === 'running') void ctx.suspend().catch(() => {});
     }
@@ -198,7 +199,7 @@ export function soundtrack(notify?: (state: SoundState) => void, initialChristma
 
   function sync() {
     if (disposed) return;
-    if (enabled && !document.hidden && window.AudioContext) {
+    if (!gameActive && enabled && !document.hidden && window.AudioContext) {
       try {
         if (!ctx || ctx.state === 'closed') {
           ctx = new AudioContext();
@@ -229,6 +230,10 @@ export function soundtrack(notify?: (state: SoundState) => void, initialChristma
   sync();
   return {
     ready: () => loading,
+    game(active: boolean) {
+      gameActive = active;
+      sync();
+    },
     christmas(value: boolean) {
       if (value === festive) return;
       festive = value;
@@ -238,6 +243,9 @@ export function soundtrack(notify?: (state: SoundState) => void, initialChristma
     },
     hushPets,
     light: courtyard.light,
+    chirp() {
+      if (enabled && !document.hidden && ctx?.state === 'running') courtyard.tick(ctx, true);
+    },
     on(b: boolean) {
       enabled = b;
       if (!enabled) hushPets();

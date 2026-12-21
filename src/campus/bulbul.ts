@@ -104,8 +104,15 @@ function makeBulbul() {
   return { torso, head, limbs };
 }
 
-type Phase = 'away' | 'landing' | 'perched' | 'walking' | 'looking' | 'departing';
-const durations = { landing: 2.16, perched: 1.36, walking: 2.22, looking: 1.87, departing: 2.06 };
+type Phase = 'away' | 'landing' | 'perched' | 'walking' | 'looking' | 'greeting' | 'departing';
+const durations = {
+  landing: 2.16,
+  perched: 2.8,
+  walking: 2.22,
+  looking: 3.4,
+  greeting: 2.3,
+  departing: 2.06,
+};
 export function gateBird(shadow: T.Mesh<T.PlaneGeometry, T.MeshBasicMaterial>) {
   const group = new T.Group();
   const { torso, head, limbs } = makeBulbul();
@@ -125,13 +132,21 @@ export function gateBird(shadow: T.Mesh<T.PlaneGeometry, T.MeshBasicMaterial>) {
     phase = next;
     time = 0;
   };
+  function hide() {
+    group.visible = false;
+    change('away');
+    wait = 1.2;
+  }
+  function approachable(guest: Point) {
+    const { x, z } = group.position;
+    return (
+      (phase === 'perched' || phase === 'walking' || phase === 'looking') &&
+      Math.hypot(guest[0] - x, guest[1] - z) < 4.2
+    );
+  }
   function update(dt: number, guest: Point, host: Point, allowed: boolean, portrait: boolean) {
     if (!allowed) {
-      if (group.visible) {
-        group.visible = false;
-        change('away');
-        wait = 1.2;
-      }
+      if (group.visible) hide();
       return;
     }
     if (phase === 'away') {
@@ -164,14 +179,21 @@ export function gateBird(shadow: T.Mesh<T.PlaneGeometry, T.MeshBasicMaterial>) {
     const step = phase === 'walking' ? sin(6 * PI * t) : 0;
     const incoming = flightIn ? 1 - t : 0,
       outgoing = flightOut ? t : 0;
-    const flight = smooth(incoming, 0, 0.16) + smooth(outgoing, 0, 0.14);
+    const greeting = phase === 'greeting';
+    const hop = greeting ? Math.max(0, sin((t - 0.12) * PI * 4)) : 0;
+    const flight = 0.58 * hop + smooth(incoming, 0, 0.16) + smooth(outgoing, 0, 0.14);
     const rise = incoming ** 2 * 7.6 + (flightOut ? liftOff + outgoing ** 1.52 * 7.6 : 0);
     const inPath = flightOut ? approachLeft : incoming;
     const x = direction * (-runIn + progress * 1.26 - 5.6 * inPath ** 1.55 + 7.1 * outgoing ** 1.73);
     const z = startZ + progress * 0.42 - 4.3 * inPath ** 2 - 3.4 * outgoing ** 2;
     group.position.set(x, 0, z);
     group.rotation.y = direction * (1.24 - 0.34 * incoming + 0.87 * smooth(outgoing, 0, 0.52));
-    torso.position.y = rise + 0.022 * Math.abs(step) + 0.018 * flight * sin(clock * 32);
+    if (greeting) {
+      const facing = Math.atan2(guest[0] - x, guest[1] - z);
+      const turn = facing - group.rotation.y;
+      group.rotation.y += Math.atan2(sin(turn), cos(turn)) * smooth(t, 0, 0.22) * (1 - smooth(t, 0.8, 1));
+    }
+    torso.position.y = rise + 0.17 * hop + 0.022 * Math.abs(step) + 0.018 * flight * sin(clock * 32);
     torso.rotation.x = 0.18 * incoming - 0.19 * flight - 0.31 * outgoing + 0.046 * Math.abs(step);
     const peck = phase === 'looking' ? Math.pow(Math.max(0, sin(t * PI * 2)), 4) : 0;
     torso.rotation.x += peck * 0.63;
@@ -181,6 +203,7 @@ export function gateBird(shadow: T.Mesh<T.PlaneGeometry, T.MeshBasicMaterial>) {
       (1 - flight) * (-0.21 + 0.47 * sin(clock * 3)) * direction,
       0.15 * sin(clock * 5) * (1 - flight),
     );
+    if (greeting) head.rotation.z += 0.45 * sin(PI * t);
     head.position.z = 0.096 + 0.023 * Math.abs(step);
     for (const { s, wing, foot } of limbs) {
       const fold = 1 - flight;
@@ -202,7 +225,7 @@ export function gateBird(shadow: T.Mesh<T.PlaneGeometry, T.MeshBasicMaterial>) {
       if (flightIn) change('perched');
       else if (phase === 'perched') change('walking');
       else if (phase === 'walking') change('looking');
-      else if (phase === 'looking') {
+      else if (phase === 'looking' || greeting) {
         liftOff = 0;
         change('departing');
       } else {
@@ -216,6 +239,9 @@ export function gateBird(shadow: T.Mesh<T.PlaneGeometry, T.MeshBasicMaterial>) {
   return {
     group,
     update,
+    hide,
+    approachable,
+    greet: () => change('greeting'),
     stats: () => ({ phase, x: group.position.x, y: torso.position.y, z: group.position.z, progress }),
   };
 }

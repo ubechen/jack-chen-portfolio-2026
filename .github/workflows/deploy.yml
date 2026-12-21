@@ -24,7 +24,21 @@ jobs:
       - run: npm run build
         env:
           GITHUB_PAGES: "true"
+          VITE_WISH_API_URL: ${{ vars.VITE_WISH_API_URL }}
       - run: node scripts/prepare-pages.mjs
+      # The game can be released independently and republished via workflow_dispatch.
+      - uses: actions/checkout@v4
+        with:
+          ref: codex/play-lab
+          path: play-lab.local/current
+          persist-credentials: false
+      - name: Include Play Lab
+        run: |
+          mkdir -p dist/play-lab
+          git -C play-lab.local/current archive HEAD | tar -x -C dist/play-lab
+          for asset in catalog.json route.html route.js case.html case.js; do
+            test -s "dist/play-lab/$asset"
+          done
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

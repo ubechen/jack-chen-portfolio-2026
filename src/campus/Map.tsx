@@ -8,6 +8,7 @@ import {
   Laptop,
   Gamepad2,
   MonitorPlay,
+  CarFront,
   Blocks,
   ScanLine,
   createLucideIcon,
@@ -53,7 +54,8 @@ const pins: [keyof typeof pinLocations, string, LucideIcon][] = [
   ['drone', 'Drone', Drone],
   ['esg-board-game', 'Wi-Thrive', Gamepad2],
   ['angleasy', 'Angleasy', ScanLine],
-  ['media', '影音區', MonitorPlay],
+  ['media', 'Play Lab', MonitorPlay],
+  ['collection', '模型櫃', CarFront],
   ['studio', '工作室', LampDesk],
   ['bike', '腳踏車', Bike],
   ['bar', '吧台椅', Stool],
@@ -231,6 +233,7 @@ export function CampusMap({
             className="cp-pin"
             data-station={id}
             data-kind={kind}
+            title={id === 'studio' ? 'Jack 工作室 · 認識 Jack、免費資源與產品諮詢' : undefined}
             aria-label={project ? byId(id).name : name}
             aria-current={near === id ? 'location' : undefined}
             style={{ left: x + '%', top: y + '%' }}

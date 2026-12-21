@@ -9,8 +9,8 @@ const Navigation = () => {
   const [expandedMobile, setExpandedMobile] = useState<string | null>(null);
   const navigate = useNavigate();
   const location = useLocation();
-  const isHomePage = location.pathname === "/index-backup";
-  const isAboutPage = location.pathname === "/about";
+  const isHomePage = location.pathname.replace(/\/$/, "") === "/index-backup";
+  const isAboutPage = location.pathname.replace(/\/$/, "") === "/about";
   const isProjectPage = location.pathname.startsWith("/project/");
   const aboutAnchor = "#about-me";
 
@@ -30,7 +30,8 @@ const Navigation = () => {
       isPage: false,
       subItems: [
         { label: "How I Work", href: "/about" },
-        { label: "Resume", href: "/resume" }
+        { label: "Resume", href: "/resume" },
+        { label: "Jack 工作室", href: "/workshop" }
       ]
     },
     { 
@@ -87,8 +88,8 @@ const Navigation = () => {
   const handleLogoClick = () => { setActiveSection(""); navigate("/"); };
 
   const handleNavigation = (href: string, isPage: boolean = false) => {
-    if (href.startsWith("/project/") || href === "/about" || href === "/resume") {
-      navigate(href);
+    if (href.startsWith("/project/") || href === "/about" || href === "/resume" || href === "/workshop") {
+      navigate(href, href === "/workshop" ? { state: { source: "site_menu" } } : undefined);
       setIsMenuOpen(false);
       return;
     }
@@ -99,7 +100,7 @@ const Navigation = () => {
       return;
     }
 
-    const currentIsHomePage = location.pathname === "/index-backup";
+    const currentIsHomePage = isHomePage;
     
     if (!currentIsHomePage) {
       navigate(`/index-backup${href}`);

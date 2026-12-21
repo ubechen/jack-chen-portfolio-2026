@@ -116,6 +116,9 @@ const Index = () => (
           <Button asChild variant="heroOutline" size="lg" className="mt-8">
             <Link to="/about"><span className="relative z-10">了解我的工作方式</span><ArrowRight aria-hidden="true" className="relative z-10" /></Link>
           </Button>
+          <Link to="/workshop" state={{ source: 'traditional_home' }} className="mt-3 flex w-fit items-center gap-2 min-h-11 text-sm font-semibold text-muted-foreground hover:underline">
+            Jack 工作室 · 資源與合作 <ArrowRight size={16} aria-hidden="true" />
+          </Link>
         </div>
       </section>
     </main>

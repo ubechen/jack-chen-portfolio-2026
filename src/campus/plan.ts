@@ -19,6 +19,7 @@ export const pinLocations = {
   bench: [11, 73],
   booth: [29, 73],
   card: [46, 73],
+  collection: [66, 73],
   terrace: [85, 73],
   dog: [34, 91],
   cat: [70, 91],
@@ -52,7 +53,8 @@ const plaza: Point[] = [
   anchor('booth'),
   anchor('card'),
   [0, 54.4],
-  [4.3, 67],
+  [4.3, 61],
+  anchor('collection'),
   anchor('terrace'),
   [13, 97],
 ];

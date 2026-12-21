@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Head } from 'vite-react-ssg';
 import * as Dialog from '@radix-ui/react-dialog';
@@ -28,8 +28,6 @@ import {
   Facebook,
   Youtube,
   LocateFixed,
-  Flag,
-  Wrench,
   Camera,
   ArrowRight,
   Ban,
@@ -45,6 +43,7 @@ import {
   Footprints,
   Shirt,
   PawPrint,
+  Bird,
   Cat,
   Dog,
   Clock3,
@@ -52,6 +51,7 @@ import {
   X,
   Stamp,
   Compass,
+  MessageCircle,
   ChevronRight,
   Coffee,
   Bike,
@@ -63,6 +63,7 @@ import { angleasyFacebook } from '../content/productReferences';
 import { PhotoDownload } from '../campus/PhotoDownload';
 import { AskJack } from '../components/exhibit/AskJack';
 import { SiteMenu } from '../components/exhibit/SiteMenu';
+import { useSharedWishes } from '../campus/sharedWishes';
 import { Christmas } from '../campus/WishPanel';
 import { readHoliday, saveHoliday, type Holiday } from '../campus/season';
 import { Reception } from '../components/exhibit/Reception';
@@ -82,6 +83,11 @@ import spec from '../campus/campus.json';
 import '../components/exhibit/exhibit.css';
 import '../campus/campus.css';
 
+import type { StudioView } from '../content/studioRoutes';
+import type { Entry } from '../components/studio/events';
+
+const PlayLab = lazy(() => import('../components/playlab/PlayLab'));
+const Studio = lazy(() => import('../components/studio/Studio'));
 const { decision } = spec;
 const viewpoints = [
   ['plan', '全園俯視', LayoutGrid],
@@ -138,6 +144,10 @@ export default function Campus() {
     [sound, setSound] = useState<SoundState>('waiting'),
     [guest, choose] = useState(false);
   const [holiday, setHoliday] = useState<Holiday>({ enabled: false, music: false, wish: '' });
+  const board = useSharedWishes(holiday.enabled, panel === 'christmas');
+  useEffect(() => {
+    if (holiday.enabled) engine.current?.sharedWishes(board.cards.slice(0, 6).map((card) => card.message));
+  }, [board.cards, holiday.enabled, render]);
   const [persistent, setPersistent] = useState(true);
   function updateHoliday(value: Holiday, play = false) {
     setHoliday(value);
@@ -189,7 +199,7 @@ export default function Campus() {
   const [coffee, brew] = useState<Drink | ''>(''),
     [stamps, collect] = useState<string[]>([]),
     [outfit, change] = useState(defaults);
-  const { pathname } = useLocation();
+  const { pathname, hash, key: routeKey } = useLocation();
   const opener = useRef<HTMLElement>(),
     openRef = useRef<(id: Panel) => void>();
   const { mode, going, near } = status,
@@ -197,12 +207,24 @@ export default function Campus() {
     ok = render === 'ready';
   const sleeping = bedtime(minute / 60);
   const item = exhibits.find((e) => e.id === panel);
-  function open(id: Panel) {
+  const [studioView, setStudioView] = useState<StudioView>('studio');
+  const [studioSource, setStudioSource] = useState<Entry>('3d_studio');
+  const returnFromChat = useRef(false);
+  function open(id: Panel, destination: StudioView = 'studio', source: Entry = '3d_studio') {
+    if (id === 'studio') {
+      setStudioView(destination);
+      setStudioSource(source);
+      returnFromChat.current = false;
+    }
     if (id === 'bench' || id === 'terrace') {
       if (ok && !status.activity && near === id) engine.current.act('sit');
       return;
     }
-    if (!panel && id) opener.current = document.activeElement as HTMLElement;
+    if (!panel && id) {
+      opener.current = id === 'studio'
+        ? document.querySelector<HTMLButtonElement>('.cp-arrival') ?? canvas.current
+        : document.activeElement as HTMLElement;
+    }
     if (id === 'directory' && ok) setMapPosition(engine.current.location());
     if (id === 'moldmage') select(-1);
     if (id === 'cafe') brew('');
@@ -269,6 +291,7 @@ export default function Campus() {
           open: (id) => openRef.current(id),
           step: sound.step,
           greet: sound.greet,
+          chirp: sound.chirp,
           hushPets: sound.hushPets,
           lost,
         });
@@ -292,6 +315,10 @@ export default function Campus() {
       sound.dispose();
     };
   }, []);
+  useEffect(() => {
+    if (hash === '#play-lab') openRef.current('media');
+    if (hash === '#collection') openRef.current('collection');
+  }, [hash, routeKey]);
   const [mapPosition, setMapPosition] = useState<Point>(spec.spawn.visitor as Point);
   const [mapHelp, setMapHelp] = useState(false);
   const [viewpoint, setViewpoint] = useState<GuideView>();
@@ -367,12 +394,20 @@ export default function Campus() {
   function props(id: Panel) {
     return { open: panel === id, onOpenChange: (v: boolean) => open(v ? id : null) };
   }
+  const lab = panel === 'media' || panel === 'collection';
   const standard = panel && !['chat', 'menu', 'card'].includes(panel);
   return (
     <main
       data-activity={status.activity}
       data-viewpoint={preview}
       className="campus"
+      onKeyDownCapture={panel === 'studio' ? (event) => {
+        // Handle a quick E → Escape even before the lazy panel has received focus.
+        if (event.key === 'Escape' && !event.defaultPrevented && !event.nativeEvent.isComposing) {
+          event.preventDefault();
+          open(null);
+        }
+      } : undefined}
       data-render-mode={render}
       data-mobile-device={touchDevice || undefined}
       data-night={night || undefined}
@@ -432,8 +467,11 @@ export default function Campus() {
             履歷
             <ArrowUpRight />
           </Link>
-          <AskJack {...props('chat')} />
-          <SiteMenu {...props('menu')} />
+          <AskJack open={panel === 'chat'} onOpenChange={active => {
+            if (!active && returnFromChat.current) open('studio', studioView, studioSource);
+            else open(active ? 'chat' : null);
+          }} onStudio={view => open('studio', view, 'ask_jack')} />
+          <SiteMenu {...props('menu')} onWorkshop={() => open('studio', 'workshop', 'site_menu')} />
         </nav>
       </header>
       {!check && (
@@ -679,7 +717,11 @@ export default function Campus() {
           )}
           {!(sleeping && status.atBed) && (!status.friend || near || going || status.activity) && (
             <div className="cp-prompt" aria-live="polite">
-              {status.activity ? (
+              {status.birdNearby && !near && !going && !status.activity ? (
+                <button className="hot" onClick={() => engine.current.greetBird()}>
+                  <Bird /> 跟小鳥打招呼
+                </button>
+              ) : status.activity ? (
                 status.activity === 'coffee' ? (
                   <button className="hot" onClick={() => engine.current.acceptCoffee()}>
                     <DrinkIcon type={coffee || '美式咖啡'} />
@@ -734,7 +776,7 @@ export default function Campus() {
                 </>
               ) : near ? (
                 <button key={near} className="hot cp-arrival" onClick={() => open(near)}>
-                  {near === 'bench' || near === 'terrace' ? '坐下休息' : '開啟 ' + title(near)} <kbd>E</kbd>
+                  {near === 'bench' || near === 'terrace' ? '坐下休息' : near === 'collection' ? '靠近看模型櫃' : '開啟 ' + title(near)} {!touchDevice && <kbd>E</kbd>}
                   <ChevronRight />
                 </button>
               ) : (
@@ -756,14 +798,14 @@ export default function Campus() {
           <Dialog.Overlay className={preview ? 'cp-guide-shade' : 'cp-shade'} />
           <Dialog.Content
             className={
-              preview
+              lab ? 'pl-modal' : preview
                 ? 'cp-panel cp-aerial'
                 : 'cp-panel' +
                   (panel === 'directory'
                     ? ' cp-directory'
-                    : panel === 'jack' || panel === 'studio'
+                    : panel === 'jack'
                       ? ' cp-profile'
-                      : '')
+                      : panel === 'studio' ? ' cp-workroom' : '')
             }
             key={preview ? 'viewpoints' : panel}
             aria-describedby={undefined}
@@ -772,7 +814,27 @@ export default function Campus() {
               (opener.current?.isConnected ? opener.current : canvas.current)?.focus({ preventScroll: true });
             }}
           >
-            {preview ? (
+            {lab ? (
+              <>
+                <Dialog.Title className="sr-only">{title(panel)}</Dialog.Title>
+                <Suspense fallback={<Dialog.Close className="cp-close" aria-label="關閉"><X /></Dialog.Close>}>
+                  <PlayLab initial={panel} audio={audio.current} night={night} />
+                </Suspense>
+              </>
+            ) : panel === 'studio' ? (
+              <>
+                <Dialog.Title className="sr-only">Jack 工作室</Dialog.Title>
+                <Suspense fallback={<Dialog.Close className="cp-close" aria-label="關閉工作室"><X /></Dialog.Close>}>
+                  <Studio view={studioView} go={setStudioView} source={studioSource}
+                    close={<Dialog.Close aria-label="關閉工作室" className="ws-close"><X /></Dialog.Close>}
+                    ask={<button className="ws-button" onClick={() => {
+                      returnFromChat.current = true;
+                      open('chat');
+                    }}><MessageCircle />問問 Jack</button>}
+                  />
+                </Suspense>
+              </>
+            ) : preview ? (
               <>
                 <div className="cp-aerial-top">
                   <button onClick={() => setViewpoint(undefined)}>
@@ -815,6 +877,7 @@ export default function Campus() {
             )}
             {panel === 'christmas' && (
               <Christmas
+                board={board}
                 value={holiday}
                 change={updateHoliday}
                 persistent={persistent}
@@ -998,14 +1061,14 @@ export default function Campus() {
                         engine.current.entrance();
                       }}
                     />
+                    <button className="cp-studio-map" onClick={() => go('studio')}>
+                      <Armchair /><strong>Jack 工作室</strong><span>認識 Jack、免費資源與產品諮詢</span><ChevronRight />
+                    </button>
                   </>
                 )}
-                {!ok && (
-                  <button onClick={() => open('media')}>
-                    <MonitorPlay />
-                    影音互動區 · 規劃中
-                  </button>
-                )}
+                <button className="cp-studio-map" onClick={() => open('media')}>
+                  <MonitorPlay /><strong>Play Lab</strong><span>試玩空中環線、近看模型車櫃</span><ChevronRight />
+                </button>
                 <details open={!ok}>
                   <summary>
                     直接閱讀作品 · {stamps.length} / {exhibits.length}
@@ -1042,7 +1105,7 @@ export default function Campus() {
                 </details>
               </>
             )}
-            {(panel === 'jack' || panel === 'studio') && (
+            {panel === 'jack' && (
               <>
                 <div className="cp-bio">
                   <h3>求職方向 · B2B / AI 產品經理</h3>
@@ -1095,27 +1158,6 @@ export default function Campus() {
                   </button>
                 </div>
               </>
-            )}
-            {panel === 'media' && (
-              <section className="cp-lab">
-                <div>
-                  <small>JACK’S PLAY LAB / 規劃中</small>
-                  <h3>下一站，來玩點新東西。</h3>
-                </div>
-                <p>這裡預留給我用 AI 做的小實驗。第一批構想有兩個，還在規劃，之後可以在這裡直接試玩。</p>
-                <details open>
-                  <summary>
-                    <Flag /> 賽車遊戲
-                  </summary>
-                  <p>我想把模型櫃裡的小車搬上螢幕，讓你挑一輛愛車，在園區裡挑戰單圈紀錄。</p>
-                </details>
-                <details>
-                  <summary>
-                    <Wrench /> 日常小工具
-                  </summary>
-                  <p>從工作中常常重複的小事開始，例如把一段零散筆記整理成可勾選的待辦清單。</p>
-                </details>
-              </section>
             )}
             {panel === 'bar' && (
               <div className="cp-bites">

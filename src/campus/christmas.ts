@@ -190,14 +190,20 @@ export function christmas(campus: ReturnType<typeof world>) {
     c.fillStyle = grad;
     c.fillRect(0, 0, 64, 64);
   });
-  const lights = new T.BufferGeometry();
-  lights.setAttribute('position', new T.Float32BufferAttribute(bulbs, 3));
-  fir.add(
-    new T.Points(
-      lights,
-      new T.PointsMaterial({ map: lightMap, size: 0.54, transparent: true, depthWrite: false }),
-    ),
-  );
+  // Interleave adjacent bulbs, so a whole ring never blinks off at once.
+  const strings = Array.from({ length: 4 }, (_, offset) => {
+    const vertices = bulbs.filter((_, i) => Math.floor(i / 3) % 4 === offset);
+    const geometry = new T.BufferGeometry();
+    geometry.setAttribute('position', new T.Float32BufferAttribute(vertices, 3));
+    const material = new T.PointsMaterial({
+      map: lightMap,
+      size: 0.54,
+      transparent: true,
+      depthWrite: false,
+    });
+    fir.add(new T.Points(geometry, material));
+    return material;
+  });
   const halo = new T.Sprite(
     new T.SpriteMaterial({ map: lightMap, opacity: 0.54, blending: T.AdditiveBlending, depthWrite: false }),
   );
@@ -211,34 +217,45 @@ export function christmas(campus: ReturnType<typeof world>) {
     );
   }
   const label = panel(
-    paint(768, 144, (c) => {
-      c.fillStyle = '#aa1835';
-      c.beginPath();
-      c.roundRect(4, 5, 760, 134, 54);
-      c.fill();
-      c.strokeStyle = '#ffda89';
-      c.lineWidth = 5;
-      c.stroke();
-      c.fillStyle = snow;
-      c.font = 'italic bold 85px Georgia,serif';
+    paint(896, 426, (c) => {
       c.textAlign = 'center';
-      c.fillText('Merry Christmas', 384, 99, 692);
+      c.lineJoin = 'round';
+      c.lineWidth = 13;
+      c.strokeStyle = '#6d1730';
+      for (const [text, baseline, size] of [
+        ['Merry', 169, 180],
+        ['Christmas', 353, 162],
+      ] as const) {
+        c.font = 'italic bold ' + size + 'px Georgia, serif';
+        c.strokeText(text, 448, baseline, 850);
+        c.fillStyle = text === 'Merry' ? '#fffbe3' : '#ffdc83';
+        c.fillText(text, 448, baseline, 850);
+      }
     }),
-    2.04,
-    0.383,
+    1.94,
+    0.92,
   );
-  label.position.set(0, 1.98, 1.22);
+  label.position.set(0, 3.73, 0.78);
   fir.add(label);
+  function update(time: number, reducedMotion: boolean) {
+    if (!fir.visible || !campus.planter.visible) return;
+    strings.forEach((material, i) => {
+      const glow = reducedMotion ? 0.85 : 0.5 + 0.5 * Math.sin(time * (2.35 + i * 0.29) + i * 2.1);
+      material.opacity = 0.28 + 0.72 * glow;
+      material.size = 0.37 + 0.32 * glow;
+    });
+    halo.material.opacity = reducedMotion ? 0.54 : 0.56 + 0.16 * Math.sin(time * 2.2);
+  }
   const wishMap = paint(480, 340, () => {});
   const tag = panel(wishMap, 1.11, 0.786);
-  tag.position.set(0.11, 2.78, 1.06);
+  tag.position.set(0, 2.68, 1.08);
   tag.rotation.z = -0.11;
   fir.add(tag);
   const lace = new T.Mesh(
     new T.CylinderGeometry(0.009, 0.009, 0.375, 5),
     new T.MeshBasicMaterial({ color: gold }),
   );
-  lace.position.set(0.068, 3.288, 0.86);
+  lace.position.set(0.04, 3.16, 0.91);
   lace.rotation.x = -1.15;
   fir.add(lace);
   function write(wish: string) {
@@ -266,6 +283,45 @@ export function christmas(campus: ReturnType<typeof world>) {
     c.fillText('♥', 240, 304);
     wishMap.needsUpdate = true;
   }
+  // The latest public wishes in the scene; full text stays legible in the panel.
+  const cards = Array.from({ length: 6 }, (_, i) => {
+    const map = paint(320, 220, () => {});
+    const mesh = panel(map, 0.56, 0.385);
+    const angle = (i % 2 ? 1 : -1) * [0.32, 0.95, 1.65][Math.floor(i / 2)];
+    mesh.position.set(1.28 * Math.sin(angle), 1.98 - (i % 3) * 0.065, 1.28 * Math.cos(angle));
+    mesh.rotation.set(0, angle, (i % 2 ? 1 : -1) * 0.14, 'YXZ');
+    mesh.visible = false;
+    fir.add(mesh);
+    return { map, mesh };
+  });
+  function share(messages: string[]) {
+    cards.forEach(({ map, mesh }, i) => {
+      const message = messages[i];
+      mesh.visible = !!message;
+      if (!message || mesh.userData.message === message) return;
+      mesh.userData.message = message;
+      const c = map.image.getContext('2d') as CanvasRenderingContext2D;
+      c.clearRect(0, 0, 320, 220);
+      c.lineWidth = 8;
+      c.strokeStyle = '#e4a444';
+      c.fillStyle = ['#ffedde', '#d2f3de', '#fff6d6'][i % 3];
+      c.beginPath();
+      c.roundRect(5, 5, 310, 210, 18);
+      c.fill();
+      c.stroke();
+      c.fillStyle = '#b52542';
+      c.textAlign = 'center';
+      c.font = 'bold 35px Georgia,serif';
+      c.fillText('✦  ♥  ✦', 160, 54);
+      c.font = 'bold 25px sans-serif';
+      c.fillStyle = '#17493d';
+      const letters = Array.from(message);
+      const rows = Math.ceil(letters.length / 12);
+      for (let r = 0; r < rows; r++)
+        c.fillText(letters.slice(r * 12, r * 12 + 12).join(''), 160, 143 + (r - (rows - 1) / 2) * 37, 287);
+      map.needsUpdate = true;
+    });
+  }
   const boughMap = garland();
   function swag(parent: T.Group, w: number, y: number, z: number, large = false) {
     const count = large ? Math.round(w / 3.25) : 1;
@@ -292,7 +348,7 @@ export function christmas(campus: ReturnType<typeof world>) {
     bar: [1.02, -0.35],
   };
   for (const { id, width } of places) {
-    if (['bike', 'bench', 'terrace', 'jack'].includes(id)) continue;
+    if (['bike', 'bench', 'terrace', 'jack', 'collection'].includes(id)) continue;
     const h = id === 'amr-robot' ? 0.4 : id === 'cafe' || id === 'card' ? 1.08 : 0.79;
     const [y, z] = special[id] ?? [h - 0.063, id === 'ai-pc' ? 1.023 : 0.808];
     swag(campus.targets.get(id), width * 0.97, y, z);
@@ -306,5 +362,5 @@ export function christmas(campus: ReturnType<typeof world>) {
     trim.forEach((o) => (o.visible = value.enabled));
     last = value;
   }
-  return { apply, fir, tag };
+  return { apply, fir, tag, update, share, brightness: () => strings.map((m) => m.opacity) };
 }

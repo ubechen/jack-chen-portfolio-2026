@@ -10,6 +10,7 @@ const About = lazy(() => import("./pages/About"));       // 新版 V2 內容
 const AboutV1 = lazy(() => import("./pages/AboutV1"));   // 舊版備份
 const ExhibitPreview = lazy(() => import("./pages/ExhibitPreview"));
 const Campus = lazy(() => import("./pages/Campus"));
+const StudioPage = lazy(() => import("./pages/StudioPage"));
 const Resume = lazy(() => import("./pages/Resume"));
 const ProjectDetail = lazy(() => import("./pages/ProjectDetail"));
 const NotFound = lazy(() => import("./pages/NotFound"));
@@ -73,6 +74,10 @@ export const routes: RouteRecord[] = [
         path: "about-v1",
         element: withSuspense(AboutV1),    // 舊版備份
       },
+      ...["studio", "workshop", "workshop/resources", "workshop/services", "workshop/services/contact"].map(path => ({
+        path,
+        element: withSuspense(StudioPage),
+      })),
       {
         path: "resume",
         element: withSuspense(Resume),

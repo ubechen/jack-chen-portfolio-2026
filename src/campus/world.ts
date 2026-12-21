@@ -1303,6 +1303,7 @@ export function world() {
     t.anisotropy = 4;
     return t;
   };
+  const tentSign = { x: 1.105, z: 0.114, scale: 0.78 };
   function workbench() {
     const steel = '#9faebb',
       ink = '#1d2939',
@@ -1318,6 +1319,21 @@ export function world() {
       box(bone, 0.904, y, 0.635, 0.608, 0.302, 0.062, 0, true);
       box(navy, 0.904, y + 0.046, 0.678, 0.205, 0.038, 0.045, 0, true);
     }
+    // A small freestanding plaque shares the existing workbench interaction.
+    box(wood, 1.01, h + 0.026, 0.631, 0.73, 0.052, 0.146, 0, true);
+    box(navy, 1.01, h + 0.177, 0.631, 0.696, 0.262, 0.044);
+    plane(paint(512, 184, (c) => {
+      c.fillStyle = navy;
+      c.fillRect(0, 0, 512, 184);
+      c.fillStyle = gold;
+      c.fillRect(221, 19, 70, 8);
+      c.textAlign = 'center';
+      c.fillStyle = paper;
+      c.font = 'bold 45px Arial, sans-serif';
+      c.fillText("JACK'S WORKSHOP", 256, 88, 478);
+      c.font = '35px Arial, sans-serif';
+      c.fillText('Resources & Services', 256, 142);
+    }), 1.01, h + 0.177, 0.657, 0.685, 0.246);
     // Monitor with a cast-metal pedestal, camera and 16:9 design canvas.
     box(steel, 0, h + 0.035, -0.345, 0.674, 0.07, 0.424, 0, true);
     box(steel, 0, h + 0.218, -0.419, 0.149, 0.38, 0.11);
@@ -1382,20 +1398,70 @@ export function world() {
     for (let i = 0; i < 5; i++)
       box('#93a6b0', -1.001 - i * 0.008, h + 0.079, 0.241 + i * 0.054, 0.316, 0.004, 0.011, -0.15);
     part(post, gold, -1.016, h + 0.1, 0.569, 0.019, 0.467, 0.019, 0, 0, 1.82);
+    // A two-sided LED tent sign. Both faces share the same backlit artwork.
+    const poster = paint(384, 512, (c) => {
+      c.fillStyle = '#fffdee';
+      c.fillRect(0, 0, 384, 512);
+      c.shadowColor = '#ffaf53';
+      c.shadowBlur = 16;
+      c.fillStyle = '#fff4dc';
+      c.fillRect(16, 16, 352, 480);
+      c.shadowBlur = 0;
+      for (const x of [16, 280]) {
+        c.fillStyle = '#ff6427';
+        c.fillRect(x, 16, 88, 480);
+      }
+      c.fillStyle = '#211b16';
+      c.strokeStyle = c.fillStyle;
+      c.lineWidth = 7;
+      c.textAlign = 'center';
+      c.textBaseline = 'middle';
+      c.font = '900 206px "PingFang TC", "Noto Sans TC", sans-serif';
+      for (const [i, letter] of ['洋', '流'].entries()) {
+        c.strokeText(letter, 192, 141 + i * 222);
+        c.fillText(letter, 192, 141 + i * 222);
+      }
+      c.font = 'bold 20px Arial';
+      for (const side of [-1, 1]) {
+        c.save();
+        c.translate(192 + side * 165, 256);
+        c.rotate((side * Math.PI) / 2);
+        for (const x of [-150, 0, 150]) {
+          c.fillStyle = '#201d19';
+          c.fillRect(x - 55, -11, 110, 22);
+          c.fillStyle = '#fff4dc';
+          c.fillText('20261128', x, 1);
+        }
+        c.restore();
+      }
+    });
+    const { x: cx, z: cz, scale: s } = tentSign;
+    const tilt = 0.26, frameColor = '#242323';
+    for (const side of [1, -1]) {
+      const angle = side === 1 ? 0 : Math.PI;
+      const z = cz + side * 0.069 * s;
+      part(soft, frameColor, cx, h + 0.318 * s, z, 0.428 * s, 0.538 * s, 0.036 * s, angle, -tilt);
+      const face = plane(poster, cx, h + 0.323 * s, z + side * 0.02 * s, 0.367 * s, 0.47 * s, angle);
+      face.rotation.set(-tilt, angle, 0, 'YXZ');
+      for (const x of [cx - 0.172 * s, cx + 0.172 * s])
+        part(soft, frameColor, x, h + 0.037 * s, cz + side * 0.143 * s, 0.082 * s, 0.075 * s, 0.042 * s, angle, -tilt);
+    }
+    part(post, frameColor, cx, h + 0.575 * s, cz, 0.018 * s, 0.416 * s, 0.018 * s, 0, 0, Math.PI / 2);
+    box(frameColor, cx, h + 0.072 * s, cz, 0.394 * s, 0.02 * s, 0.253 * s);
     // Desktop planter and a ceramic cup with drawing pens.
     column(bone, 1.097, h + 0.138, -0.394, 0.183, 0.278);
     column('#68412b', 1.097, h + 0.276, -0.394, 0.162, 0.013);
     for (let i = 0; i < 7; i++)
       part(ball, i % 2 ? leaf : pine, 1.097, h + 0.367, -0.394, 0.061, 0.222, 0.074, i * 2.39, 0.8);
-    column('#447b80', 1.116, h + 0.14, 0.14, 0.117, 0.28);
-    column(ink, 1.116, h + 0.281, 0.14, 0.096, 0.008);
+    column('#447b80', -0.628, h + 0.14, -0.066, 0.117, 0.28);
+    column(ink, -0.628, h + 0.281, -0.066, 0.096, 0.008);
     for (let i = -1; i <= 1; i++)
       part(
         post,
         [gold, navy, clay][i + 1],
-        1.116 + i * 0.061,
+        -0.628 + i * 0.061,
         h + 0.338,
-        0.14,
+        -0.066,
         0.017,
         0.355 + i * 0.065,
         0.017,
@@ -1410,6 +1476,10 @@ export function world() {
     width: w,
     name,
   } of places) {
+    if (id === 'collection') {
+      targets.set(id, cabinet);
+      continue;
+    }
     if (id === 'bar') {
       targets.set(id, rearBar);
       displays.set(rearBar, id);
@@ -1457,10 +1527,10 @@ export function world() {
         }
         c.font = '900 62px Arial';
         c.fillStyle = '#fff9eb';
-        c.fillText('NEXT LAP', 40, 148);
+        c.fillText('SKY CIRCUIT', 40, 148);
         c.fillStyle = '#ffce45';
         c.font = 'bold 34px sans-serif';
-        c.fillText('影音互動區  /  規劃中', 42, 207);
+        c.fillText('空中環線  /  雙車競賽', 42, 207);
         for (let i = 0; i < 10; i++)
           for (let j = 0; j < 3; j++) if ((i + j) % 2 === 0) c.fillRect(43 + 15 * i, 32 + 15 * j, 15, 15);
         c.translate(467, 278);
@@ -1487,7 +1557,7 @@ export function world() {
         for (let i = 0; i < 2; i++)
           column(i ? gold : pine, side * 0.55 + 0.172 + i * 0.142, 1.008, 0.399, 0.057, 0.038);
       }
-      sign('COMING SOON', 0, 0.545, 0.449, 1.49, 0.29, '#1c5756', bone);
+      sign('PLAY NOW', 0, 0.545, 0.449, 1.49, 0.29, '#1c5756', bone);
     } else if (id === 'booth') {
       box(navy, 0, 1.24, 0, 1.55, 2.48, 1.16, 0, true);
       box('#47a395', 0, 1.26, 0.535, 1.42, 2.32, 0.15, 0, true);
@@ -1933,7 +2003,10 @@ export function world() {
   const deskPool = new T.Mesh(new T.PlaneGeometry(0.94, 0.9), deskWash);
   deskPool.rotation.x = -Math.PI / 2;
   deskPool.position.set(-0.934, 0.944, 0.321);
-  desk.add(halo, deskPool);
+  const signPool = deskPool.clone();
+  signPool.scale.set(0.62 * tentSign.scale, 0.48 * tentSign.scale, 1);
+  signPool.position.set(tentSign.x, 0.861, tentSign.z + 0.24 * tentSign.scale);
+  desk.add(halo, deskPool, signPool);
   const spot = new T.SpotLight(0xffdfb0, 0, 7, 0.64, 0.63, 1.7);
   // One shared pool of reflected light for the occupied plinth. It needs no
   // additional light or shadow pass during the day.

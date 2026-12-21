@@ -2,7 +2,7 @@ export type Holiday = { enabled: boolean; music: boolean; wish: string };
 export const seasonKey = 'campus-christmas-v1';
 export const limit = 36;
 export function readHoliday(): Holiday {
-  const defaults = { enabled: new Date().getMonth() === 11, music: false, wish: '' };
+  const defaults = { enabled: true, music: false, wish: '' };
   try {
     const saved = JSON.parse(localStorage.getItem(seasonKey) || '{}');
     // A manual preference is local to this season. The card is kept across years.

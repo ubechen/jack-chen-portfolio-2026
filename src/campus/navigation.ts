@@ -13,6 +13,7 @@ export type Stop =
   | 'directory'
   | 'jack'
   | 'media'
+  | 'collection'
   | 'booth'
   | 'bench'
   | 'terrace';
@@ -45,7 +46,8 @@ place('ai-pc', 7.5, -8, 3.5, 2.4);
 place('drone', 11.05, -8, 3.2, 3.2, undefined, 2.65, 11.52);
 place('esg-board-game', 5.75, -3.4, 3.4, 2, undefined, 2.3, 5.15);
 place('angleasy', -11, 1.4, 3.2, 2.8);
-place('media', -1.76, 0.52, 2.04, 2.42, '影音互動區', 2.25);
+place('media', -1.76, 0.52, 2.04, 2.42, 'Play Lab', 2.25);
+place('collection', 7.95, 7, 1.56, 2.37, '模型車櫃', 1.48, 7.78);
 place('studio', -7.8, 1.4, 2.7, 2.6, 'Jack 工作室');
 export const rackYaw = 1.06;
 export const strollerSpot: Point = [-1.76, -9.1];
@@ -72,6 +74,7 @@ export const terraceDocks: Point[] = [
   [11.99, 8.37],
 ];
 export function approachPoint(p: Place, from: Point) {
+  if (p.id === 'collection' && from[1] < p.target[1]) return [p.at[0], 5.52] as Point;
   if (p.id === 'bar') return barDock(stoolIndex(from[0]));
   if (p.id !== 'terrace') return p.at;
   return terraceDocks.reduce((best, q) => (distance(from, q) < distance(from, best) ? q : best));
@@ -127,6 +130,12 @@ const interactionRadius = 1.42;
 const plinthDepth = 0.83;
 function interactionScore(p: Place, pos: Point) {
   if (p.id === 'bar' && (pos[1] > -1.75 || pos[1] < -3 || Math.abs(pos[0] - 10) > 2.54)) return Infinity;
+  if (p.id === 'collection') {
+    // Both glass faces are accessible. Keep the adjacent seats and café independent.
+    const dx = Math.abs(pos[0] - p.target[0]), dz = Math.abs(pos[1] - p.target[1]);
+    if (dx > 1.58 || dz > 2.06) return Infinity;
+    return Math.hypot(Math.max(0, dx - 0.75), Math.max(0, dz - 0.72));
+  }
   if (!isProject(p.id)) return distance(pos, approachPoint(p, pos));
   const side = Math.max(0, Math.abs(pos[0] - p.target[0]) - p.width / 2);
   const depth = Math.max(0, pos[1] - p.at[1]);
@@ -184,7 +193,7 @@ const perimeter: Rect[] = [
 ];
 const obstacles: Rect[] = [
   ...places
-    .filter((p) => p.id !== 'bar')
+    .filter((p) => p.id !== 'bar' && p.id !== 'collection')
     .map(({ target: [x, z], width, id }): Rect => [
       x,
       z,
@@ -446,7 +455,79 @@ export function guideSpot(id: Stop, goal: Point, visitor: Point): Point | undefi
 }
 
 type Walker = { pos: Point; dir: number; look: number; path: Point[]; moved: number };
-export function advancePath(p: Walker, other: Walker, dt: number, speed: number, guiding: boolean) {
+// Give the visitor priority along the next walkable segment. Step into a
+// clear pocket without consuming Jack's own waypoints, then resume the tour.
+export function yieldToVisitor(host: Walker, visitor: Point, target: Point, dt: number, speed: number) {
+  const length = distance(visitor, target);
+  if (length < 0.01 || distance(visitor, host.pos) > 3.65) return false;
+  const ux = (target[0] - visitor[0]) / length,
+    uz = (target[1] - visitor[1]) / length;
+  const x = host.pos[0] - visitor[0],
+    z = host.pos[1] - visitor[1];
+  const ahead = x * ux + z * uz,
+    side = z * ux - x * uz;
+  const horizon = Math.min(2.85, length);
+  if (ahead < -0.03 || ahead > horizon + spacing) return false;
+  const next = host.path[0];
+  if (next) {
+    const dx = next[0] - host.pos[0],
+      dz = next[1] - host.pos[1];
+    const distanceToTurn = Math.max(Math.hypot(dx, dz), 0.01);
+    const stride = Math.min(1, (speed * dt) / distanceToTurn);
+    const forward = dx * ux + dz * uz;
+    const nextSide = Math.abs(side + stride * (dz * ux - dx * uz));
+    // When heading for the same corner Jack runs ahead. A sidestep here
+    // would move him off the path and into the visitor's line on the next turn.
+    if (
+      speed >= 6 &&
+      forward > 0.75 * distanceToTurn &&
+      (ahead > 1.18 || Math.cos(host.dir - Math.atan2(dx, dz)) > 0.6)
+    )
+      return false;
+    if (nextSide > Math.abs(side) + 0.01 && forward >= 0) return false;
+    // Don't walk back into the visitor's lane while they are passing.
+    if (Math.abs(side) >= 1.02 && nextSide < 1.02) {
+      host.look = Math.atan2(-x, -z);
+      return true;
+    }
+  }
+  if (Math.hypot(side, Math.max(0, ahead - horizon)) >= 1.02) return false;
+  const preferred = side < 0 ? -1 : 1;
+  function stepAside(dx: number, dz: number, speed: number) {
+    const pocket: Point = [host.pos[0] + dx, host.pos[1] + dz];
+    if (!clear(host.pos, pocket, visitor)) return false;
+    const d = Math.hypot(dx, dz);
+    if (d < 0.001) {
+      host.look = Math.atan2(-x, -z);
+      return true;
+    }
+    const step = Math.min(d, dt * speed);
+    host.pos = [host.pos[0] + (dx * step) / d, host.pos[1] + (dz * step) / d];
+    host.moved = step;
+    host.look = Math.atan2(dx, dz);
+    return true;
+  }
+  // The aisle behind Information is too narrow for a full stride.
+  for (const width of [1.13, spacing + 0.01]) {
+    for (const sign of [preferred, -preferred]) {
+      const across = width * sign - side;
+      for (const along of [0, 0.63, -0.63, 1.16]) {
+        if (stepAside(ux * along - uz * across, uz * along + ux * across, 4.6)) return true;
+      }
+    }
+  }
+  // Single-file sections: keep walking ahead until there is room to pass.
+  return stepAside(ux * 0.48, uz * 0.48, 6.1);
+}
+
+export function advancePath(
+  p: Walker,
+  other: Walker,
+  dt: number,
+  speed: number,
+  guiding: boolean,
+  waitingForJack = false,
+) {
   const target = p.path[0],
     dist = distance(target, p.pos);
   if (dist < 0.02 && walkable(target, other.pos)) {
@@ -458,6 +539,7 @@ export function advancePath(p: Walker, other: Walker, dt: number, speed: number,
   const d = Math.min(dist, dt * speed * Math.max(0, Math.cos(p.look - p.dir)));
   const next: Point = [p.pos[0] + d * Math.sin(p.look), p.pos[1] + d * Math.cos(p.look)];
   if (!clear(p.pos, next, other.pos)) {
+    if (waitingForJack) return;
     // At a shared corner, let the walker ahead clear it instead of
     // diverting the other person around a building for a one-frame block.
     if (guiding && other.path.length) {

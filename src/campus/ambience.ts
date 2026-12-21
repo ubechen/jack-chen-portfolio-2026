@@ -16,11 +16,11 @@ export function courtyardSounds() {
     night = dark;
     phrase = 0;
   }
-  function tick(ctx: AudioContext) {
+  function tick(ctx: AudioContext, reply = false) {
     if (night === undefined) return;
     const now = ctx.currentTime;
     if (!next) next = now + 1.15;
-    if (now < next) return;
+    if (reply ? night : now < next) return;
     const t = now + 0.03;
     const output = ctx.createStereoPanner();
     output.pan.value = Math.random() * 0.94 - 0.47;
@@ -46,6 +46,12 @@ export function courtyardSounds() {
       voice.stop(end + 0.005);
     }
 
+    if (reply) {
+      call(0, 0.19, 0.009, [2080, 2750, 3170, 2750]);
+      call(0.24, 0.31, 0.008, [2630, 3400, 3150, 2530, 2050]);
+      next = now + 9;
+      return;
+    }
     if (!night) {
       const pitch = 0.92 + Math.random() * 0.15;
       const notes =
