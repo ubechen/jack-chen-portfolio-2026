@@ -81,7 +81,7 @@
   </svg>
   <div id="readout"><b id="velocity">0</b><div class="units">KM/H</div></div>
   <b id="gear">D1</b>
-  <div id="charge"><span><svg viewBox="0 0 12 16" fill="currentColor" aria-hidden="true"><path d="M7 0 0 10h5l-1 6 8-10H7Z"/></svg>N₂O</span><span id="seconds">4.0 s</span></div>
+  <div id="charge"><span><svg viewBox="0 0 12 16" fill="currentColor" aria-hidden="true"><path d="M7 0 0 10h5l-1 6 8-10H7Z"/></svg>N₂O</span><span id="unlimited" aria-label="氮氣不限次數">∞</span></div>
   <div id="tank"><div id="energy"></div></div>
   <div id="pedal" hidden></div>
  </div>
@@ -132,8 +132,8 @@
 <div class="row"><button id="start" disabled>載入中…</button><button id="again" disabled>重新起跑</button></div>
 <details><summary>操作方式與過彎技巧</summary>
 <label id="manualSteering" hidden><input type="checkbox" id="assist" checked>轉向輔助</label>
-<p class="duel">倒數時可先按住 ↑，GO！才會起跑計時。簡單模式協助轉向，右下儀表提示收油和補油時機。太快入彎會往外滑，必要時輕按 ↓。困難模式要自己控制入彎速度，彎前先放開 ↑，仍太快就按 ↓。Jack 在困難模式會開得更快。</p><p class="solo">不限時間與圈數。展區 24 公尺內降到 20 km/h 以下，按 E 自動停車並閱讀導覽，Esc 關閉。錯過展區可停車按 U 迴轉。R 回入口。離開頁面會結束探索。</p><p>全車自動換檔。↑ 加速，↓ 煞車，← 和 → 轉向，可與加速或煞車同時按。停穩後放開再按 ↓ 倒車，按住 ↑ 煞停並前進。競賽限倒退 12 公尺，自由探索可往兩個方向行駛。輔助開啟時，輕點左右調整車道，關閉後自行掌舵。按住空白鍵拉手煞車，配合方向短按起漂，鬆開後反打回穩。</p>
-<p>直線按住 Shift 和油門使用氮氣，簡單模式會在需要減速時暫停噴射，每圈 4 秒，可分段使用。<span class="solo">探索時每行駛一圈的距離即可補滿。</span>V 切換跟車、座艙、車頭與高空視角，T 回到車道中央，P 或 Esc 暫停，R 重來。手機可同時按住多個按鍵。</p>
+<p class="duel">倒數時可先按住 ↑，GO！才會起跑計時。簡單模式協助轉向，右下儀表提示收油和補油時機。太快入彎會往外滑，必要時輕按 ↓。困難模式要自己控制入彎速度，彎前先放開 ↑，仍太快就按 ↓。Jack 在困難模式會維持自己的配速。</p><p class="solo">不限時間與圈數。展區 24 公尺內降到 20 km/h 以下，按 E 自動停車並閱讀導覽，Esc 關閉。錯過展區可停車按 U 迴轉。R 回入口。離開頁面會結束探索。</p><p>全車自動換檔。↑ 加速，↓ 煞車，← 和 → 轉向，可與加速或煞車同時按。停穩後放開再按 ↓ 倒車，按住 ↑ 煞停並前進。競賽限倒退 12 公尺，自由探索可往兩個方向行駛。輔助開啟時，輕點左右調整車道，關閉後自行掌舵。按住空白鍵拉手煞車，配合方向短按起漂，鬆開後反打回穩。</p>
+<p>按住 Shift 和 ↑ 持續使用氮氣，不限次數或秒數。藍色亮格越多，推力越強。彎前放開 ↑，出彎再加速，Shift 可以一直按住。V 切換跟車、座艙、車頭與高空視角，T 回到車道中央，P 或 Esc 暫停，R 重來。手機可同時按住多個按鍵。</p>
 <p>車牌最多八字，留白不加掛。車名下方是實車參考規格，0–100 表示從靜止加速至 100 km/h 所需的秒數。要更改車款或車色，請回到「重新選車」。<span class="duel">連續兩圈，先過終點獲勝。</span>碰撞會失速和回彈。路線與車輛採縮尺，速度和距離為遊戲模擬值。</p></details></div>
 <div class="tourOnly"><div id="stops"></div><div class="row"><button id="stamp" disabled>蓋紀念章</button><strong id="score">0 / 3</strong></div>
 <p id="reward">在拍貼機、無人機與咖啡庭院收集紀念章。</p>

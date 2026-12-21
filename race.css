@@ -40,6 +40,7 @@ body[data-page="race"] #people b{display:inline-block;min-width:58px}
 #controls button[data-key=brake]{background:#ffe5d4;color:#8a3511}
 #controls button[data-key=nitro]{background:#cef2f6;color:#095363}
 #controls button.down{background:#ffd66f;color:#14272c;transform:translateY(2px);box-shadow:inset 0 2px 5px #0002}
+#controls button[data-key=nitro].down{background:#48caff;color:#052f55}
 kbd{display:inline-block;min-width:25px;background:#fff;border:1px solid #0002;border-bottom-width:2px;color:#213b37;padding:2px 5px;border-radius:5px;font:600 12px/1.45 ui-monospace,monospace;text-align:center}
 #miniPanel{background:#eff3ec;border-radius:13px;padding:10px 14px}
 #miniMap{display:block;width:100%;height:137px}
@@ -198,14 +199,17 @@ body[data-solo=true] #map{height:clamp(390px,calc(100dvh - 239px),830px)}
 #velocity{display:block;width:max-content;margin:auto;font:italic 790 25.8cqw/.96 system-ui;letter-spacing:-.055em;padding-right:.06em}
 #telemetry .units{font-size:5.1cqw;letter-spacing:.18em;font-weight:640;color:#ff9a51;margin-top:1.5%}
 #gear{top:20.5%;font:italic 680 7.4cqw/1.25 system-ui;border-radius:1.5cqw;color:#dfd4ce;background:#ffffff12;min-width:17%;padding-right:1%}
-#charge{top:72%;width:49%;display:flex;justify-content:space-between;color:#ffb66b;font-size:6.5cqw;font-weight:700}
+#charge{top:72%;width:49%;display:flex;justify-content:space-between;align-items:center;color:#77dfff;font-size:6.5cqw;font-weight:700}
+#unlimited{font:750 10cqw/.65 system-ui}
 #charge svg{width:5cqw;vertical-align:bottom;margin-right:1.5cqw}
-#tank{top:81%;height:4.6%;width:56%;transform:translateX(-50%) skewX(-20deg);background:#49322a;mask-image:repeating-linear-gradient(to right,#000 0 8%,transparent 8% 10%)}
-#energy{width:100%;height:100%;background:linear-gradient(90deg,#ff4523,#ffac30);transform-origin:left}
+#tank{top:81%;height:4.6%;width:56%;transform:translateX(-50%) skewX(-20deg);background:linear-gradient(90deg,#1457bd,#249ce5);mask-image:repeating-linear-gradient(to right,#000 0 8%,transparent 8% 10%)}
+#energy{width:100%;height:100%;background:linear-gradient(90deg,#228fff,#81faff);transform-origin:left;transform:scaleX(0);transition:transform .09s linear}
 #pedal{top:89%;font-size:5cqw;letter-spacing:.08em;font-weight:680;color:#c5d2d5;white-space:nowrap}
 #pedal[data-kind=brake]{color:#ff967c}
-#pedal[data-kind=boost]{color:#ffbd6c}
-#hud[data-flash=boost] #energy{background:linear-gradient(90deg,#ff521b,#ffe07b)}
+#pedal[data-kind=boost]{color:#7deaff}
+#hud[data-flash=boost] #tank{background:#153d65}
+#hud[data-flash=boost] #charge{color:#b4faff;text-shadow:0 0 6px #119eff}
+#hud[data-flash=boost] #charge svg{filter:drop-shadow(0 0 3px #119eff)}
 @media(max-width:930px){
  #mapTools{right:9px;top:9px;padding:3px}
  #mapTools button{padding:0 8px;font-size:12px}
