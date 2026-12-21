@@ -1497,58 +1497,94 @@ export function world({ detailedCabinet = false } = {}) {
     } else if (id === 'terrace') {
       // Furniture stays in view when the umbrella blocks the camera.
     } else if (id === 'media') {
-      // Retro arcade kiosk with an original illustrated track poster.
+      // Play Lab arcade kiosk.
       box(navy, 0, 0.107, 0, w, 0.216, 1.09, 0, true);
       box('#1c5756', 0, 0.528, 0, w - 0.19, 0.842, 0.881, 0, true);
       box(navy, 0, 1.495, -0.175, w, 1.65, 0.51, 0, true);
       box(gold, 0, 2.207, -0.132, w + 0.039, 0.314, 0.65, 0, true);
       sign('PLAY LAB', 0, 2.21, 0.199, 1.52, 0.232, gold, navy);
       box('#f1ede0', 0, 0.927, 0.31, w, 0.131, 0.623, 0, true);
-      const screen = paint(720, 414, (c) => {
-        const grad = c.createLinearGradient(0, 0, 540, 414);
-        grad.addColorStop(0, '#102941');
-        grad.addColorStop(1, '#197a74');
+      // One canvas and a single draw, using the same two SS previews as the garage.
+      const previews: HTMLImageElement[] = [];
+      function arcade(c: CanvasRenderingContext2D) {
+        c.save();
+        c.scale(1.5, 1.5);
+        const grad = c.createLinearGradient(0, 0, 570, 410);
+        grad.addColorStop(0, '#081831');
+        grad.addColorStop(0.56, '#143758');
+        grad.addColorStop(1, '#17646b');
         c.fillStyle = grad;
         c.fillRect(0, 0, 720, 414);
-        c.lineCap = 'round';
-        c.beginPath();
-        c.moveTo(94, 434);
-        c.bezierCurveTo(200, 232, 550, 342, 608, 175);
-        c.bezierCurveTo(668, 13, 451, 149, 465, -25);
-        for (const [color, width] of [
-          ['#80d9ce', 123],
-          ['#14273d', 111],
-          ['#fff6d7', 5],
-        ] as const) {
-          c.lineWidth = width;
-          c.strokeStyle = color;
-          if (width === 5) c.setLineDash([23, 17]);
-          c.stroke();
+        c.fillStyle = '#96e7fc14';
+        for (let i = 0; i < 720; i += 38) {
+          c.fillRect(i, 0, 1.5, 414);
+          c.fillRect(0, i, 720, 1.5);
         }
-        c.font = '900 62px Arial';
-        c.fillStyle = '#fff9eb';
-        c.fillText('SKY CIRCUIT', 40, 148);
-        c.fillStyle = '#ffce45';
-        c.font = 'bold 34px sans-serif';
-        c.fillText('空中環線  /  雙車競賽', 42, 207);
-        for (let i = 0; i < 10; i++)
-          for (let j = 0; j < 3; j++) if ((i + j) % 2 === 0) c.fillRect(43 + 15 * i, 32 + 15 * j, 15, 15);
-        c.translate(467, 278);
-        c.rotate(-0.285);
-        for (const side of [-1, 1])
-          for (const axle of [-1, 1]) {
-            c.fillStyle = '#091726';
-            c.fillRect(axle * 34 - 14, side * 24 - 9, 27, 18);
-          }
-        c.fillStyle = '#ffb929';
-        c.fillRect(-55, -16, 111, 32);
-        c.fillRect(-47, -23, 48, 46);
-        c.fillRect(44, -29, 11, 58);
-        c.fillRect(-60, -29, 12, 58);
-        c.fillStyle = '#162f4e';
-        c.fillRect(-22, -14, 32, 28);
-        c.fillStyle = '#fff';
-        c.fillRect(-11, -9, 15, 18);
+        c.save();
+        c.transform(1, -0.19, -0.42, 1, 0, 0);
+        for (const [y, h, color] of [
+          [246, 5, '#16e9db'], [260, 24, '#1f95ae'], [291, 4, '#6ffff1'],
+          [303, 112, '#0e1a31'], [420, 12, '#ffb721'], [439, 3, '#fbe595'],
+        ] as const) {
+          c.fillStyle = color;
+          c.fillRect(0, y, 1090, h);
+        }
+        c.restore();
+        c.save();
+        c.translate(556, 102);
+        c.scale(10.4, 9);
+        c.translate(0, -2);
+        const track = new Path2D('M0 9.5L-0.6 9.4L-1.1 9.5L-1.7 9.5L-2.2 9.5L-2.8 9.5L-3.3 9.5L-3.9 9.5L-4.4 9.4L-5 9.4L-5.5 9.4L-6.1 9.4L-6.6 9.3L-7.2 9.3L-7.7 9.2L-8.3 9.2L-8.8 9.2L-9.4 9.2L-10 9.1L-10.5 9L-11 8.8L-11.4 8.4L-11.7 7.9L-11.9 7.4L-12 6.9L-12 6.3L-11.8 5.8L-11.6 5.3L-11.3 4.8L-11 4.4L-10.5 4.1L-10 3.9L-9.4 3.8L-8.8 3.8L-8.3 3.7L-7.7 3.6L-7.2 3.6L-6.6 3.6L-6.1 3.5L-5.5 3.4L-5 3.1L-4.7 2.8L-4.4 2.3L-4.1 1.8L-4 1.3L-4 0.7L-4.1 0.2L-4.3 -0.3L-4.6 -0.8L-5 -1.2L-5.4 -1.5L-5.9 -1.7L-6.5 -1.8L-7 -1.9L-7.6 -2L-8.2 -2.1L-8.7 -2.2L-9.2 -2.4L-9.7 -2.7L-10.2 -2.9L-10.6 -3.3L-10.9 -3.7L-10.8 -4.2L-10.6 -4.7L-10.3 -5.1L-9.8 -5.4L-9.3 -5.6L-8.8 -5.6L-8.2 -5.6L-7.7 -5.6L-7.1 -5.6L-6.5 -5.6L-6 -5.6L-5.4 -5.6L-4.9 -5.6L-4.3 -5.6L-3.7 -5.6L-3.2 -5.6L-2.6 -5.6L-2.1 -5.6L-1.5 -5.6L-0.9 -5.6L-0.4 -5.6L0.2 -5.6L0.8 -5.6L1.3 -5.6L1.9 -5.6L2.4 -5.6L3 -5.6L3.6 -5.6L4.1 -5.6L4.7 -5.6L5.2 -5.6L5.8 -5.6L6.4 -5.6L6.9 -5.6L7.5 -5.6L8 -5.6L8.6 -5.7L9.1 -5.7L9.7 -5.7L10.2 -5.6L10.7 -5.4L11.1 -5.1L11.5 -4.7L11.7 -4.2L11.6 -3.6L11.4 -3.1L11.1 -2.7L10.7 -2.3L10.2 -2L9.7 -1.8L9.1 -1.7L8.6 -1.6L8 -1.5L7.5 -1.5L6.9 -1.4L6.4 -1.4L5.8 -1.3L5.2 -1.3L4.7 -1.2L4.2 -1.2L3.6 -1.2L3.1 -1.1L2.6 -1L2.1 -0.8L1.6 -0.5L1.1 -0.3L0.6 0.1L0.3 0.5L0.2 1.1L0.2 1.6L0.4 2.2L0.6 2.7L0.9 3.1L1.3 3.5L1.8 3.8L2.3 3.9L2.9 4L3.4 4.1L3.9 4.2L4.5 4.3L5 4.4L5.6 4.4L6.2 4.4L6.7 4.4L7.3 4.4L7.8 4.5L8.4 4.5L8.9 4.5L9.5 4.6L10 4.7L10.5 4.9L11 5.3L11.3 5.7L11.6 6.2L11.8 6.7L11.8 7.3L11.5 7.8L11.2 8.3L10.9 8.7L10.4 9.1L10 9.4L9.4 9.5L8.9 9.6L8.3 9.7L7.8 9.7L7.2 9.7L6.7 9.7L6.1 9.7L5.6 9.7L5 9.7L4.5 9.6L3.9 9.6L3.4 9.5L2.8 9.5L2.2 9.5L1.7 9.5L1.1 9.5L0.6 9.5L0 9.5Z');
+        c.lineJoin = 'round';
+        c.lineWidth = 2.3;
+        c.strokeStyle = '#081a2b';
+        c.stroke(track);
+        c.lineWidth = 1.05;
+        c.strokeStyle = '#7cf9df';
+        c.stroke(track);
+        c.fillStyle = '#ffc837';
+        c.beginPath();
+        c.arc(0, 9.45, 1.6, 0, Math.PI * 2);
+        c.fill();
+        c.restore();
+        c.save();
+        c.transform(1, 0, -0.15, 1, 0, 0);
+        c.font = '1000 90px Arial, sans-serif';
+        c.fillStyle = '#fffaf0';
+        c.fillText('SKY', 45, 100);
+        c.fillStyle = '#ffcb36';
+        c.fillText('CIRCUIT', 52, 183, 340);
+        for (let i = 0; i < 9; i++)
+          for (let j = 0; j < 3; j++)
+            if ((i + j) % 2 === 0) c.fillRect(270 + 16 * i, 50 + 16 * j, 16, 16);
+        c.restore();
+        for (const [i, x, y, width] of [[0, 358, 139, 354], [1, -4, 132, 522]]) {
+          if (!previews[i]) continue;
+          c.save();
+          c.shadowColor = '#03091eee';
+          c.shadowOffsetY = 14;
+          c.shadowBlur = 18;
+          c.drawImage(previews[i], x, y, width, width * 0.525);
+          c.restore();
+        }
+        c.fillStyle = '#ffcb36';
+        c.fillRect(0, 358, 720, 56);
+        c.fillStyle = '#0e263c';
+        c.textAlign = 'center';
+        c.font = '900 34px system-ui, sans-serif';
+        c.fillText('10 款車   ×   4 種跑法', 358, 398, 330);
+        c.restore();
+      }
+      const screen = paint(1080, 621, arcade);
+      const base = import.meta.env.BASE_URL;
+      const garage = base === './case-assets/' ? './' : base + 'play-lab/';
+      const images = new T.ImageLoader();
+      ['Chiron', 'Revuelto'].forEach((code, i) => {
+        images.load(garage + 'lineup/' + code + '.webp', (img) => {
+          previews[i] = img;
+          arcade(screen.image.getContext('2d')!);
+          screen.needsUpdate = true;
+        });
       });
       plane(screen, 0, 1.542, 0.085, 1.827, 1.051);
       for (const side of [-1, 1]) {
@@ -1557,7 +1593,7 @@ export function world({ detailedCabinet = false } = {}) {
         for (let i = 0; i < 2; i++)
           column(i ? gold : pine, side * 0.55 + 0.172 + i * 0.142, 1.008, 0.399, 0.057, 0.038);
       }
-      sign('PLAY NOW', 0, 0.545, 0.449, 1.49, 0.29, '#1c5756', bone);
+      sign('▶  立即試玩', 0, 0.545, 0.449, 1.49, 0.29, gold, navy);
     } else if (id === 'booth') {
       box(navy, 0, 1.24, 0, 1.55, 2.48, 1.16, 0, true);
       box('#47a395', 0, 1.26, 0.535, 1.42, 2.32, 0.15, 0, true);

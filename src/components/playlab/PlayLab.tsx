@@ -125,7 +125,7 @@ export default function PlayLab({ initial, audio, night }: Props) {
   );
   function launch(mode: 'duel' | 'explore' | 'garage' | 'tour') {
     const query = new URLSearchParams({ car: car.code, lighting: night ? 'night' : 'day' });
-    if (mode === 'duel' || mode === 'explore') query.set('quick', '1');
+    if (mode === 'explore') query.set('quick', '1');
     if (mode === 'explore' || mode === 'tour') query.set('mode', mode);
     setLoading(true);
     setInCollection(false);
@@ -223,7 +223,7 @@ export default function PlayLab({ initial, audio, night }: Props) {
             <div className="pl-actions">
               <button className="pl-start" onClick={() => launch('duel')}>
                 <Play fill="currentColor" />
-                立即試玩
+                選賽道開跑
               </button>
               <button onClick={() => launch('explore')}>自由探索</button>
             </div>
