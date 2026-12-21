@@ -11,6 +11,10 @@ body[data-picking] > :is(main,header),body:not([data-picking]) #picker{display:n
 .shopLinks{gap:22px;justify-self:end;font-size:13px;font-weight:600}
 .shopLinks a{color:#244841;text-decoration:none}
 .shopLinks a:hover{text-decoration:underline}
+#tourLink{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 15px;border-radius:12px;background:#b8e9d9;color:#113b35;font-size:14px;font-weight:700;white-space:nowrap}
+#tourLink:hover{background:#98dec9;text-decoration:none}
+@media(max-width:575px){#tourLink{min-height:36px;padding:0 10px;gap:5px;font-size:13px}}
+@media(max-width:370px){#tourLink svg{display:none}.pickerBar .wordmark{font-size:11px;gap:4px}.pickerBar .shopLinks{gap:8px}}
 .segments{padding:4px;background:#e0e7e1;border-radius:13px;gap:2px}
 #picker .segments button{background:none;border:none;border-radius:10px;padding:9px 22px;font-size:14px;font-weight:650;color:#45665d}
 #picker .segments [aria-pressed=true]{background:var(--dark);color:white;box-shadow:0 2px 5px #12312a19}
