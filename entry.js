@@ -1,7 +1,7 @@
 // Optional shortcut for visitors who already picked a car in Play Lab.
 // If the showroom changes, leave the regular picker available.
 const query = new URLSearchParams(location.search);
-const enter = document.getElementById('enterTrack');
+const enter = document.getElementById(query.get('mode') === 'explore' ? 'enterExplore' : 'enterTrack');
 if (query.get('quick') === '1' && enter && document.getElementById('picker')) {
   const cover = document.createElement('div');
   cover.setAttribute('role', 'status');
