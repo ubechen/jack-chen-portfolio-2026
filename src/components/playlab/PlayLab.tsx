@@ -3,6 +3,7 @@ import * as Dialog from '@radix-ui/react-dialog';
 import {
   ArrowLeft,
   CarFront,
+  ChevronLeft,
   ChevronRight,
   Flag,
   Gamepad2,
@@ -15,7 +16,14 @@ import {
 import './play-lab.css';
 
 type Vehicle = { code: string; tier: string };
-type Catalog = { cars: Vehicle[]; points: [number, number][] };
+type Course = {
+  id: 'exhibit' | 'outer';
+  name: string;
+  difficulty: string;
+  km: number;
+  points: [number, number][];
+};
+type Catalog = { cars: Vehicle[]; courses: Course[] };
 type Props = {
   initial: 'media' | 'collection';
   audio?: { game: (active: boolean) => void };
@@ -28,7 +36,7 @@ function gameURL(file: string) {
   return new URL(file, base);
 }
 
-function Circuit({ points }: Pick<Catalog, 'points'>) {
+function Circuit({ points, name }: Course) {
   const path = 'M' + points.map((point) => point.join(',')).join('L') + 'Z';
   const xs = points.map((p) => p[0]),
     ys = points.map((p) => p[1]);
@@ -37,7 +45,7 @@ function Circuit({ points }: Pick<Catalog, 'points'>) {
     top = Math.min(...ys) - 14;
   const box = [left, top, Math.max(...xs) - left + 14, Math.max(...ys) - top + 19];
   return (
-    <svg className="pl-track" viewBox={box.join(' ')} role="img" aria-label="極速天際 SKY RUSH 賽道圖">
+    <svg className="pl-track" viewBox={box.join(' ')} role="img" aria-label={name + '路線圖'}>
       <path d={path} stroke="#071b2f" strokeWidth="15" fill="none" />
       <path d={path} stroke="#8de4d3" strokeWidth="8" fill="none" />
       <path d={path} stroke="#36757b" strokeDasharray="4 5" strokeWidth="1.7" fill="none" />
@@ -63,6 +71,7 @@ export default function PlayLab({ initial, audio, night }: Props) {
   const [catalog, setCatalog] = useState<Catalog>();
   const [error, setError] = useState(false);
   const [attempt, retry] = useState(0);
+  const [courseIndex, setCourseIndex] = useState(0);
   const [code, choose] = useState('Revuelto');
   const [page, show] = useState(initial === 'collection' ? 'case.html' : '');
   const [loading, setLoading] = useState(false);
@@ -75,15 +84,20 @@ export default function PlayLab({ initial, audio, night }: Props) {
     const timer = window.setTimeout(() => controller.abort(), 10000);
     let active = true;
     setError(false);
-    fetch(gameURL('catalog.json'), { signal: controller.signal, cache: 'no-cache' })
+    fetch(gameURL('catalog.json?v=courses'), { signal: controller.signal, cache: 'no-cache' })
       .then(async (res) => {
         if (!res.ok) throw Error();
         const data: Catalog = await res.json();
         if (
           !data.cars?.length ||
-          !data.points?.length ||
+          !data.courses?.length ||
           !data.cars.every((car) => /^[\w-]+$/.test(car.code) && typeof car.tier === 'string') ||
-          !data.points.every((p) => p.length === 2 && p.every(Number.isFinite))
+          !data.courses.every(
+            (c) =>
+              (c.id === 'exhibit' || c.id === 'outer') &&
+              c.name && c.difficulty && Number.isFinite(c.km) && c.km > 0 &&
+              c.points?.length && c.points.every((p) => p.length === 2 && p.every(Number.isFinite)),
+          )
         )
           throw Error();
         if (active) setCatalog(data);
@@ -117,6 +131,11 @@ export default function PlayLab({ initial, audio, night }: Props) {
     return () => audio?.game(false);
   }, [audio, playing]);
   const car = catalog?.cars.find((v) => v.code === code) ?? catalog?.cars[0];
+  const course = catalog?.courses[courseIndex];
+  function switchCourse(step: number) {
+    const count = catalog.courses.length;
+    setCourseIndex((i) => (i + step + count) % count);
+  }
   const isCase = page === 'case.html' || inCollection;
   const close = (
     <Dialog.Close aria-label="關閉並回到園區" className="pl-close">
@@ -126,6 +145,7 @@ export default function PlayLab({ initial, audio, night }: Props) {
   function launch(mode: 'duel' | 'explore' | 'garage' | 'tour') {
     const query = new URLSearchParams({ car: car.code, lighting: night ? 'night' : 'day' });
     if (mode === 'explore') query.set('quick', '1');
+    else query.set('course', course.id);
     if (mode === 'explore' || mode === 'tour') query.set('mode', mode);
     setLoading(true);
     setInCollection(false);
@@ -207,19 +227,43 @@ export default function PlayLab({ initial, audio, night }: Props) {
                 {car.code}
               </figcaption>
             </figure>
-            <button
-              className="pl-tour"
-              onClick={() => launch('tour')}
-              aria-label="賽道導覽"
-              title="查看展場賽道與四彎外圈的路段、展品與高度變化"
+            <div
+              className="pl-course"
+              role="group"
+              aria-label="選擇賽道"
+              onKeyDown={(e) => {
+                if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+                e.preventDefault();
+                switchCourse(e.key === 'ArrowLeft' ? -1 : 1);
+              }}
             >
-              <Circuit points={catalog.points} />
-              <span>
-                <MapIcon aria-hidden />
-                賽道導覽
+              <button className="pl-prev" aria-label="上一條賽道" onClick={() => switchCourse(-1)}>
+                <ChevronLeft aria-hidden />
+              </button>
+              <button
+                className="pl-tour"
+                onClick={() => launch('tour')}
+                aria-label={'賽道導覽 · ' + course.name}
+                title={'查看' + course.name + '的路段、展品與高度變化'}
+              >
+                <Circuit key={course.id} {...course} />
+                <span className="pl-course-info" aria-live="polite" aria-atomic="true">
+                  <strong>{course.name}</strong>
+                  <span>
+                    {course.km.toFixed(2)} km
+                    <span className="pl-rating" data-course={course.id}>{course.difficulty}</span>
+                  </span>
+                </span>
+                <span className="pl-guide-label">
+                  <MapIcon aria-hidden />
+                  賽道導覽
+                  <ChevronRight aria-hidden />
+                </span>
+              </button>
+              <button className="pl-next" aria-label="下一條賽道" onClick={() => switchCourse(1)}>
                 <ChevronRight aria-hidden />
-              </span>
-            </button>
+              </button>
+            </div>
             <div className="pl-actions">
               <button className="pl-start" onClick={() => launch('duel')}>
                 <Play fill="currentColor" />

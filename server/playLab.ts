@@ -41,18 +41,23 @@ async function gameFiles(root: string) {
     if (!statSync(path).isFile()) throw Error('Missing Play Lab asset: ' + name);
     files.set(name, { path });
   };
-  // Read the same roster, game-specific GLBs and spline as the showroom.
+  // Read the same roster, game-specific GLBs and courses as the showroom.
   const bundle = await build({
     stdin: {
       resolveDir: dir,
       contents: [
         'import { pairs, grades, inGame } from "./model-types.js"',
         'import { shortName } from "./race-trim.js"',
-        'import { track } from "./circuit.js"',
+        'import { selectCourse, track, len } from "./circuit.js"',
         'import models from "./manifest.json"',
         'const cars = grades.flatMap(tier => pairs[tier].map(id => ({ id, tier, code: shortName({id}), name: models.find(m=>m.id===id).name })))',
-        'const points = track.getSpacedPoints(180).map(({x,z}) => [Math.round(x*10),Math.round(z*10)])',
-        'export default {cars, points, models: models.map(inGame)}',
+        'function course(id, name, difficulty) {',
+        '  selectCourse(id === "outer", false)',
+        '  const points = track.getSpacedPoints(180).map(({x,z}) => [Math.round(x*10),Math.round(z*10)])',
+        '  return {id, name, difficulty, km: len / 100, points}',
+        '}',
+        'const courses = [course("exhibit", "展場賽道", "進階"), course("outer", "四彎外圈", "入門")]',
+        'export default {cars, courses, models: models.map(inGame)}',
       ].join('\n'),
     },
     platform: 'node',
@@ -62,7 +67,7 @@ async function gameFiles(root: string) {
   });
   const url = 'data:text/javascript;base64,' + Buffer.from(bundle.outputFiles[0].contents).toString('base64');
   const {
-    default: { cars, points, models },
+    default: { cars, courses, models },
   } = await import(/* @vite-ignore */ url);
   const ids = new Set<string>();
   for (const { id, code } of cars) {
@@ -163,7 +168,8 @@ async function gameFiles(root: string) {
       read('THREE-LICENSE.txt'),
     ].join('\n\n'),
   });
-  files.set('catalog.json', { body: JSON.stringify({ cars, points }) });
+  // Retain the original map for visitors running a cached lobby bundle.
+  files.set('catalog.json', { body: JSON.stringify({ cars, courses, points: courses[0].points }) });
   files.set('case.html', { path: join(root, 'server/play-lab-case.html') });
   // Keep the engineering garage and its review links out of the visitor experience.
   const body = read('route.html')

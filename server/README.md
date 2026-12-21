@@ -14,7 +14,7 @@
 
 ## Play Lab
 
-園區讀取同站 `play-lab/catalog.json`，以 `route.html` 開啟賽車，以 `case.html` 開啟模型櫃。車款代碼來自遊戲的選車清單，地圖取自同一條三維賽道。可用 `VITE_PLAY_LAB_URL` 指向其他允許跨來源讀取清單與嵌入的靜態目錄。
+園區讀取同站 `play-lab/catalog.json`，以 `route.html` 開啟賽車，以 `case.html` 開啟模型櫃。車款代碼來自遊戲的選車清單，兩條賽道的地圖與單圈長度取自遊戲實際路線。入口選擇會帶入車庫、競賽和導覽，單人自由探索沿用展場賽道。可用 `VITE_PLAY_LAB_URL` 指向其他允許跨來源讀取清單與嵌入的靜態目錄。
 
 在有遊戲工作目錄的電腦執行 `npm run dev` 即可預覽。更新遊戲時，用 Node 22.18 以上執行 `npm run build:play-lab`。檢查指令輸出的獨立目錄，確認模型、聲音與署名一致。只將該目錄的內容同步到 `codex/play-lab` 分支根目錄，保留分支歷史。請勿上傳整個本機車庫。
 
