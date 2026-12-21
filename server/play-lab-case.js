@@ -17,10 +17,10 @@ const palette = {
   'toyota-supra-mk4': '#ffffff',
   'subaru-impreza-gc8': '#175ee6',
   'mini-cooper-s-f56': '#d40b13',
-  'fiat-500-2016': '#ffcf12',
+  'fiat-500-2016': '#ee4c00',
   'mazda-rx7-fd': '#ec1211',
   'nissan-skyline-gt-r-r34': '#1449c1',
-  'audi-tt-roadster': '#ff670b',
+  'audi-tt-roadster': '#009cee',
   'mazda-mx5-na': '#06432e',
 };
 const roster = slots.map((id) => cars.find((car) => car.id === id));
