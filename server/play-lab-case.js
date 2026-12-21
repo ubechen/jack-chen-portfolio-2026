@@ -109,9 +109,49 @@ $('glass').onclick = () => {
   $('glass').textContent = glass.visible ? '隱藏玻璃' : '顯示玻璃';
   schedule();
 };
+// The public GLBs have stable mesh names. Skip only the cabin panes in
+// this viewer. Several cars share a window material with lights or mirrors.
+const cabinPanes = {
+  'ferrari-f40': ['Object_22', 'Object_36'],
+  'jaguar-xj220': ['Object_22'],
+  'porsche-959': ['Object_73'],
+  'toyota-supra-mk4': ['Object_41', 'Object_52', 'Object_74', 'Object_81', 'Object_84', 'Object_115'],
+  'subaru-impreza-gc8': ['Object_25', 'Object_36', 'Object_45'],
+  'mini-cooper-s-f56': ['body_28'],
+  'fiat-500-2016': ['Glass_WindowBack_0', 'Glass_WindowFront_0', 'Glass_WindowSide_0'],
+  'audi-tt-roadster': ['tt_cc15_exterior_glass_0'],
+  'mazda-mx5-na': ['Cube001_Material010_0'],
+};
+
+function clearCabinGlass(mesh, id) {
+  if (cabinPanes[id]?.includes(mesh.name)) {
+    mesh.visible = false;
+    return;
+  }
+  const rx7 = id === 'mazda-rx7-fd' && mesh.name === 'Object_11';
+  const zonda = id === 'pagani-zonda-c12' && mesh.name === 'main_glass_glass_0';
+  if (!rx7 && !zonda) return;
+
+  // These panes share a mesh with the tail lights and instruments. Filter
+  // once in loadCar's normalized coordinates, before shelf placement.
+  const { index, attributes } = mesh.geometry;
+  if (!index) return;
+  const point = new T.Vector3();
+  const keep = [];
+  for (let i = 0; i < index.count; i += 3) {
+    point.fromBufferAttribute(attributes.position, index.getX(i)).applyMatrix4(mesh.matrixWorld);
+    const pane = rx7
+      ? point.y > 0.102 && point.z > -0.21 && point.z < 0.1
+      : i >= 1467 * 3 && point.y > 0.09;
+    if (!pane) keep.push(index.getX(i), index.getX(i + 1), index.getX(i + 2));
+  }
+  mesh.geometry.setIndex(keep);
+}
+
 function place(car, c, index) {
   car.traverse((o) => {
     if (!o.isMesh) return;
+    clearCabinGlass(o, c.id);
     finishWheels(o, c.id);
     const m = o.material;
     if (m.isMeshStandardMaterial) {

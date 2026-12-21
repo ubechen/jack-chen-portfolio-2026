@@ -143,7 +143,7 @@ export default function PlayLab({ initial, audio, night }: Props) {
     </Dialog.Close>
   );
   function launch(mode: 'duel' | 'explore' | 'garage' | 'tour') {
-    const query = new URLSearchParams({ car: car.code, lighting: night ? 'night' : 'day' });
+    const query = new URLSearchParams({ car: car.code, lighting: night ? 'night' : 'day', v: 'mirrors1' });
     if (mode === 'explore') query.set('quick', '1');
     else query.set('course', course.id);
     if (mode === 'explore' || mode === 'tour') query.set('mode', mode);
@@ -155,7 +155,7 @@ export default function PlayLab({ initial, audio, night }: Props) {
   }
 
   if (playing) {
-    const src = gameURL(page === 'case.html' ? 'case.html?v=sky-rush' : page).href;
+    const src = gameURL(page === 'case.html' ? 'case.html?v=clear-glass' : page).href;
     return (
       <section className="pl-player">
         <header hidden={expanded}>
