@@ -40,6 +40,8 @@ export const routes: RouteRecord[] = [
     children: [
       {
         index: true,
+        // Include the campus stylesheet in the initial HTML, before React.lazy resolves.
+        entry: "src/pages/Campus.tsx",
         element: withSuspense(Campus),
       },
       {
@@ -48,6 +50,7 @@ export const routes: RouteRecord[] = [
       },
       {
         path: "campus-preview",
+        entry: "src/pages/Campus.tsx",
         element: withSuspense(Campus),
       },
       {
