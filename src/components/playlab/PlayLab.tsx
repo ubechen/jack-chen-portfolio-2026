@@ -143,9 +143,8 @@ export default function PlayLab({ initial, audio, night }: Props) {
     </Dialog.Close>
   );
   function launch(mode: 'duel' | 'explore' | 'garage' | 'tour') {
-    const query = new URLSearchParams({ car: car.code, lighting: night ? 'night' : 'day', v: 'mirrors1' });
-    if (mode === 'explore') query.set('quick', '1');
-    else query.set('course', course.id);
+    const query = new URLSearchParams({ car: car.code, lighting: night ? 'night' : 'day', v: 'depart1' });
+    query.set('course', course.id);
     if (mode === 'explore' || mode === 'tour') query.set('mode', mode);
     setLoading(true);
     setInCollection(false);
@@ -218,7 +217,7 @@ export default function PlayLab({ initial, audio, night }: Props) {
                 <Flag /> SKY RUSH
               </small>
               <h3>極速天際</h3>
-              <p>在園區上空，和 Jack 比兩圈。</p>
+              <p>和 Jack 比兩圈，或自己開車看展。</p>
             </div>
             <figure>
               <img src={gameURL('lineup/' + car.code + '.webp').href} alt="" />
@@ -267,7 +266,7 @@ export default function PlayLab({ initial, audio, night }: Props) {
             <div className="pl-actions">
               <button className="pl-start" onClick={() => launch('duel')}>
                 <Play fill="currentColor" />
-                選賽道開跑
+                雙車競賽
               </button>
               <button onClick={() => launch('explore')}>自由探索</button>
             </div>

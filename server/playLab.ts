@@ -180,7 +180,7 @@ async function gameFiles(root: string) {
     );
   files.set('entry.js', { path: join(root, 'server/play-lab-entry.js') });
   files.set('route.html', {
-    body: body.replace('</html>', '<script type="module" src="entry.js"></script></html>'),
+    body: body.replace('</html>', '<script type="module" src="entry.js?v=depart1"></script></html>'),
   });
   files.set('index.html', { body });
   return files;
