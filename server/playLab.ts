@@ -119,7 +119,11 @@ async function gameFiles(root: string) {
   // reference audio database, engineering notes or unused download URLs.
   const outputDir = join(root, 'play-lab.local');
   const result = await build({
-    entryPoints: { route: join(dir, 'route-source.js'), case: join(root, 'server/play-lab-case.js') },
+    entryPoints: {
+      route: join(dir, 'route-source.js'),
+      case: join(root, 'server/play-lab-case.js'),
+      turntable: join(root, 'server/play-lab-turntable.js'),
+    },
     absWorkingDir: root,
     outdir: outputDir,
     write: false,
@@ -170,6 +174,7 @@ async function gameFiles(root: string) {
   });
   // Retain the original map for visitors running a cached lobby bundle.
   files.set('catalog.json', { body: JSON.stringify({ cars, courses, points: courses[0].points }) });
+  files.set('turntable.html', { path: join(root, 'server/play-lab-turntable.html') });
   files.set('case.html', { path: join(root, 'server/play-lab-case.html') });
   // Keep the engineering garage and its review links out of the visitor experience.
   const body = read('route.html')
@@ -201,7 +206,7 @@ export function localPlayLab(server: ViteDevServer | PreviewServer) {
             .filter((file) => /\.(js|html|json)$/.test(file))
             .map((file) => statSync(join(directory, file)).mtimeMs)
             .join('/') +
-          ['src/campus/world.ts', 'src/campus/diecast.ts', 'server/play-lab-case.js']
+          ['src/campus/world.ts', 'src/campus/diecast.ts', 'server/play-lab-case.js', 'server/play-lab-turntable.js']
             .map((file) => statSync(join(root, file)).mtimeMs)
             .join('/');
         if (key !== revision || !snapshot) snapshot = gameFiles(root);

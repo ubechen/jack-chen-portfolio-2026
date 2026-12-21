@@ -36,6 +36,59 @@ function gameURL(file: string) {
   return new URL(file, base);
 }
 
+function Turntable({ car }: { car: Vehicle }) {
+  const viewer = useRef<HTMLIFrameElement>(null);
+  const [loaded, setLoaded] = useState('');
+  const [lights, setLights] = useState(true);
+  const url = gameURL('turntable.html?v=spin1');
+  const ready = loaded === car.code;
+
+  function sync() {
+    viewer.current?.contentWindow?.postMessage(
+      { type: 'turntable:select', code: car.code, lights }, url.origin,
+    );
+  }
+  useEffect(() => {
+    function status(event: MessageEvent) {
+      if (event.source !== viewer.current?.contentWindow || event.origin !== url.origin) return;
+      if (event.data?.type === 'turntable:ready') setLoaded(event.data.code);
+      if (event.data?.type === 'turntable:lost') setLoaded('');
+    }
+    window.addEventListener('message', status);
+    return () => window.removeEventListener('message', status);
+  }, [url.origin]);
+  useEffect(() => {
+    setLoaded('');
+  }, [car.code]);
+  useEffect(sync, [car.code, lights, url.origin]);
+
+  return (
+    <figure>
+      <div className="pl-display" data-ready={ready}>
+        <img src={gameURL('lineup/' + car.code + '.webp').href} alt="" draggable={false} />
+        <iframe ref={viewer} src={url.href} onLoad={sync} title={car.code + ' 360° 展示，拖曳旋轉'} />
+      </div>
+      <figcaption>
+        <span aria-live="polite"><b>{car.tier}</b>{car.code}</span>
+        <button
+          type="button"
+          className="pl-headlights"
+          aria-label="展示車燈"
+          title={lights ? '關閉展示車燈' : '開啟展示車燈'}
+          aria-pressed={lights}
+          disabled={!ready}
+          onClick={() => setLights((value) => !value)}
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden>
+            <path d="M10 6Q23 5 22 13q0 6-12 5a14 14 0 0 1 0-12ZM6 7 1 9m5 2-5 2m5 2-5 2" />
+          </svg>
+          <span>車燈</span>
+        </button>
+      </figcaption>
+    </figure>
+  );
+}
+
 function Circuit({ points, name }: Course) {
   const path = 'M' + points.map((point) => point.join(',')).join('L') + 'Z';
   const xs = points.map((p) => p[0]),
@@ -143,7 +196,7 @@ export default function PlayLab({ initial, audio, night }: Props) {
     </Dialog.Close>
   );
   function launch(mode: 'duel' | 'explore' | 'garage' | 'tour') {
-    const query = new URLSearchParams({ car: car.code, lighting: night ? 'night' : 'day', v: 'pose2' });
+    const query = new URLSearchParams({ car: car.code, lighting: night ? 'night' : 'day', v: 'frame1' });
     query.set('course', course.id);
     if (mode === 'explore' || mode === 'tour') query.set('mode', mode);
     setLoading(true);
@@ -219,13 +272,7 @@ export default function PlayLab({ initial, audio, night }: Props) {
               <h3>極速天際</h3>
               <p>和 Jack 比兩圈，或自己開車看展。</p>
             </div>
-            <figure>
-              <img src={gameURL('lineup/' + car.code + '.webp').href} alt="" />
-              <figcaption aria-live="polite">
-                <b>{car.tier}</b>
-                {car.code}
-              </figcaption>
-            </figure>
+            <Turntable car={car} />
             <div
               className="pl-course"
               role="group"
