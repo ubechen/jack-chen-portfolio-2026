@@ -2,7 +2,7 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f3f4ef;color:#172d2c;font:14px/1.55 system-ui,sans-serif}header,nav,.row,.tabs{display:flex;align-items:center;gap:9px}header{padding:18px 3%;justify-content:space-between}header b,small,.num,#progress{font:600 12px ui-monospace,monospace;letter-spacing:.06em}a{color:#18685a;text-underline-offset:4px}main{display:grid;grid-template-columns:minmax(0,1fr) 345px;margin:0 2.6% 1rem;gap:16px}article,aside{border:1px solid #d9ded7;background:white;border-radius:20px;overflow:hidden}article{display:flex;flex-direction:column}#map{min-height:490px;flex:1;position:relative;background:#badcf1}canvas{position:absolute;width:100%;height:100%;inset:0}button,select{border-radius:9px;padding:9px 12px;font:inherit;color:inherit;background:#f1f4ef;border:1px solid #dbe1dc;cursor:pointer}button:hover,select:hover{border-color:#157e69}button[aria-pressed=true],#play{background:#123c37;color:white;border-color:#123c37}.tabs{position:absolute;top:14px;left:14px;gap:4px}.tabs button{font-size:13px}#spot{position:absolute;bottom:15px;left:14px;right:14px;display:flex;align-items:center;gap:12px;padding:13px 17px;color:white;background:#102724ee;border-radius:12px;width:fit-content;max-width:calc(100% - 28px)}#spot b{display:block;font-size:17px;color:#fff}#tip{color:#d8e7df;font-size:13px}.num{background:#f9bc53;color:#172925;border-radius:50%;padding:9px}footer,aside{padding:18px 20px}small{color:#287565}h1{font-size:26px;margin:4px 0}p{margin:5px 0 12px;color:#566b68;font-size:13px}.row{justify-content:space-between}#progress{margin-left:auto}select{min-width:0;flex:1;font-size:13px;padding:9px 4px}#stops{display:grid;margin:12px 0;gap:3px}#stops button{display:flex;align-items:center;text-align:left;border:0;background:white;padding:8px 10px;gap:10px}#stops button:hover{background:#eff4ed}#stops small{margin-left:auto;font-size:11px;font-weight:400;color:#576661}#stops button[aria-pressed=true]{background:#dff0e7;color:#124e43}#stops button span:first-child{font:600 12px monospace;color:#16816a}#people{border-bottom:1px solid #dce6de;padding:10px 0;font-size:13px}#people b{color:#157e69}#people b+br+b{color:#ae591d}.profile{position:relative;height:52px;margin:8px 0 3px}.profile svg{width:100%;height:100%;display:block}#cursor{position:absolute;height:100%;width:2px;top:0;background:#cf6027}input{width:100%;accent-color:#156752;margin:0;display:block;cursor:pointer}#play{min-width:110px}#stamp{font-size:13px;background:#ffecbc;border-color:#ffdc8b}#stamp:disabled{color:#646d5c;background:#f4f4f0;border-color:#dce3dc;cursor:default}.legend{margin-top:6px;font-size:12px;color:#536864}details{font-size:13px}summary{cursor:pointer;color:#18685a}.dot{display:inline-block;width:10px;height:10px;background:#1acaba;border-radius:50%;margin-right:6px}.dot.orange{background:#fb8b2d}
 @media(max-width:930px){main{grid-template-columns:1fr}#map{min-height:clamp(370px,60vh,680px)}header b{font-size:10px}header{font-size:12px}footer{padding:12px}.row,nav{gap:6px}.tabs button,#play,button{padding:8px;font-size:12px}#play{min-width:78px}#spot{padding:8px;gap:6px;bottom:8px}#spot b{font-size:14px}#tip{font-size:11px}.num{padding:6px}#progress{font-size:11px}aside{padding:15px}}
-</style><link rel="stylesheet" href="race.css?v=guest1"><link rel="stylesheet" href="showroom.css?v=depart1"><body data-page="race" data-picking>
+</style><link rel="stylesheet" href="race.css?v=pose2"><link rel="stylesheet" href="showroom.css?v=depart1"><body data-page="race" data-picking>
 <section id="picker" aria-label="選車與出發">
  <div class="pickerBar">
   <div class="wordmark"><svg width="32" height="22" viewBox="0 0 32 22" fill="currentColor" aria-hidden="true"><path d="M6 1h7L7 21H0zM16 1h7l-6 20h-7zM26 1h6l-6 20h-6z"/></svg> 極速天際 SKY RUSH</div>
@@ -192,6 +192,8 @@
     <button id="shotMove" title="切換人物站位">換站位</button>
     <select id="shotPose" aria-label="人物姿勢">
      <option value="peace">比耶</option><option value="wave">揮手</option><option value="idle">站立</option>
+     <option value="cheer">歡呼</option><option value="jump">跳躍</option>
+     <option value="coffee">捧咖啡</option><option value="show">介紹愛車</option>
     </select>
    </div>
   </fieldset>
@@ -209,6 +211,7 @@
    <div class="photoSwitch" role="group" aria-label="拖曳方式">
     <button id="orbitShot" aria-pressed="true" aria-label="旋轉"><svg viewBox="0 0 24 24"><path d="M18 8c3 1 4 2 4 4 0 3-4 5-10 5S2 15 2 12s4-5 10-5h2m-3-3 3 3-3 3"/></svg>旋轉</button>
     <button id="panShot" aria-pressed="false" aria-label="平移"><svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M9 5l3-3 3 3M5 9l-3 3 3 3m4 7 3 3 3-3m4-7 3-3-3-3"/></svg>平移</button>
+    <button id="placeShot" aria-pressed="false" aria-label="移動人物" title="點選賽道上的站位，或直接拖曳人物"><svg viewBox="0 0 24 24"><circle cx="12" cy="6" r="3"/><path d="M7 20v-5a5 5 0 0 1 10 0v5M5 10l-3 3 3 3m14-6 3 3-3 3"/></svg><span>移動</span>人物</button>
    </div>
    <button id="zoomOut" aria-label="縮小" title="縮小"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
    <button id="zoomIn" aria-label="放大" title="放大"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
@@ -230,4 +233,4 @@
  <p id="leaveNote">開啟連結將離開遊戲，返回時需重新載入。</p>
  <div id="guideLinks"></div>
  <button id="driveOn">繼續探索</button>
-</dialog><script src="route.js?v=guest1"></script></html>
+</dialog><script src="route.js?v=pose2"></script></html>

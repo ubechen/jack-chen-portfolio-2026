@@ -614,3 +614,26 @@ body:has(#photoRoom[open]){overflow:hidden}
  #shotHours svg{display:none}
  #photoRoom #shotSettings input{width:100%;font-size:16px}
 }
+
+#photoFrame[data-place=true] canvas{cursor:crosshair}
+#photoFrame[data-placement=moving] canvas{cursor:grabbing}
+#photoFrame[data-placement=blocked] canvas{cursor:not-allowed}
+#photoRoom #placeShot{gap:0}
+#placeShot svg{margin-right:6px}
+#photoRoom #placeShot:disabled{opacity:.42;cursor:default}
+@media(max-width:950px){
+ #photoRoom #photoTools .photoSwitch svg{display:none}
+ #photoRoom #photoTools .photoSwitch button{padding-inline:8px}
+}
+@media(max-width:800px){
+ #photoTools .photoGroup:last-child span{display:none}
+}
+@media(max-width:480px){
+ #photoRoom #photoTools .photoSwitch button{padding-inline:5px}
+ #photoRoom #photoTools .photoGroup{gap:3px}
+}
+@media(max-width:365px){
+ #placeShot span{display:none}
+ #photoRoom #photoTools .photoSwitch button{padding-inline:2px}
+ #photoRoom #photoTools .photoGroup button{min-width:34px}
+}
