@@ -39,13 +39,12 @@ function gameURL(file: string) {
 function Turntable({ car }: { car: Vehicle }) {
   const viewer = useRef<HTMLIFrameElement>(null);
   const [loaded, setLoaded] = useState('');
-  const [lights, setLights] = useState(true);
   const url = gameURL('turntable.html?v=spin1');
   const ready = loaded === car.code;
 
   function sync() {
     viewer.current?.contentWindow?.postMessage(
-      { type: 'turntable:select', code: car.code, lights }, url.origin,
+      { type: 'turntable:select', code: car.code, lights: true }, url.origin,
     );
   }
   useEffect(() => {
@@ -60,7 +59,7 @@ function Turntable({ car }: { car: Vehicle }) {
   useEffect(() => {
     setLoaded('');
   }, [car.code]);
-  useEffect(sync, [car.code, lights, url.origin]);
+  useEffect(sync, [car.code, url.origin]);
 
   return (
     <figure>
@@ -68,22 +67,9 @@ function Turntable({ car }: { car: Vehicle }) {
         <img src={gameURL('lineup/' + car.code + '.webp').href} alt="" draggable={false} />
         <iframe ref={viewer} src={url.href} onLoad={sync} title={car.code + ' 360° 展示，拖曳旋轉'} />
       </div>
-      <figcaption>
-        <span aria-live="polite"><b>{car.tier}</b>{car.code}</span>
-        <button
-          type="button"
-          className="pl-headlights"
-          aria-label="展示車燈"
-          title={lights ? '關閉展示車燈' : '開啟展示車燈'}
-          aria-pressed={lights}
-          disabled={!ready}
-          onClick={() => setLights((value) => !value)}
-        >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden>
-            <path d="M10 6Q23 5 22 13q0 6-12 5a14 14 0 0 1 0-12ZM6 7 1 9m5 2-5 2m5 2-5 2" />
-          </svg>
-          <span>車燈</span>
-        </button>
+      <figcaption aria-live="polite">
+        <b>{car.tier}</b>
+        {car.code}
       </figcaption>
     </figure>
   );

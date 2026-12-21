@@ -174,33 +174,6 @@
   opacity: 0;
   pointer-events: none;
 }
-.pl-hero figcaption > span {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-.pl-hero .pl-headlights {
-  min-height: 32px;
-  min-width: 32px;
-  padding: 0 9px;
-  color: #fffdf6;
-  font-size: 12px;
-  gap: 5px;
-  border-radius: 20px;
-  border: 1px solid #ffffff59;
-  background: #132e48;
-}
-.pl-hero .pl-headlights[aria-pressed='true'] {
-  color: #ffdc77;
-  background: #ffcc3f1c;
-  border-color: #ffdc7780;
-}
-.pl-hero .pl-headlights:enabled:hover { color: white; border-color: currentColor; }
-.pl-hero .pl-headlights:disabled { visibility: hidden; }
-@media (max-width: 860px) {
-  .pl-hero .pl-headlights { padding: 0; }
-  .pl-headlights span { display: none; }
-}
 .pl-hero figcaption {
   display: flex;
   align-items: center;
