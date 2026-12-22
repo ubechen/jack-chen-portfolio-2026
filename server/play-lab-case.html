@@ -52,6 +52,8 @@
         color: inherit;
         background: transparent;
         border: none;
+        min-height: 44px;
+        touch-action: manipulation;
         padding: 10px 16px;
         border-radius: 22px;
         cursor: pointer;
@@ -152,7 +154,7 @@
         <button data-view="front" aria-pressed="true">正面</button>
         <button data-view="angle" aria-pressed="false">斜側</button>
         <button data-view="wide" aria-pressed="false">遠景</button>
-        <button id="glass">隱藏玻璃</button>
+        <button id="glass">隱藏櫃門</button>
       </nav>
       <div id="cover">
         <section id="card" aria-label="模型車櫃載入進度">
@@ -180,6 +182,6 @@
       }
       window.addEventListener('error', unavailable);
     </script>
-    <script src="case.js?v=clear-glass" onerror="unavailable()"></script>
+    <script src="case.js?v=glide1" onerror="unavailable()"></script>
   </body>
 </html>

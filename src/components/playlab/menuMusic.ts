@@ -23,7 +23,7 @@ export function saveMusic(enabled: boolean) {
 
 // Used by the portfolio lobby and the standalone garage. A blocked
 // AudioContext resumes in the next user gesture, without a second player.
-export function menuMusic(notify: (enabled: boolean) => void) {
+export function menuMusic(notify: (enabled: boolean) => void, url = './audio/music/sky-lobby.mp3') {
   let enabled = musicEnabled();
   let ctx: AudioContext | undefined;
   let player: ReturnType<typeof score> | undefined;
@@ -44,7 +44,7 @@ export function menuMusic(notify: (enabled: boolean) => void) {
     try {
       if (!ctx) {
         ctx = new AudioContext();
-        player = score(ctx);
+        player = score(ctx, url);
         ctx.onstatechange = refresh;
       }
       if (ctx.state !== 'running') void ctx.resume().then(refresh, refresh);

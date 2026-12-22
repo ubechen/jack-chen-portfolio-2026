@@ -89,7 +89,7 @@ function resize() {
   if (!innerWidth || !innerHeight) return;
   camera.aspect = innerWidth / innerHeight;
   camera.updateProjectionMatrix();
-  renderer.setPixelRatio(Math.min(2, devicePixelRatio));
+  renderer.setPixelRatio(Math.min(matchMedia('(pointer: coarse)').matches ? 1.6 : 2, devicePixelRatio));
   renderer.setSize(innerWidth, innerHeight, false);
   draw();
 }
@@ -167,7 +167,10 @@ async function select(entry, version) {
     parent.postMessage({ type: 'turntable:ready', code }, host);
   } catch {
     if (model) dispose(model);
-    if (version === revision) car = applyLights = null;
+    if (version === revision) {
+      car = applyLights = null;
+      parent.postMessage({ type: 'turntable:lost' }, host);
+    }
   }
 }
 window.addEventListener('message', (event) => {
@@ -185,7 +188,8 @@ window.addEventListener('message', (event) => {
   if (car) dispose(car);
   car = applyLights = null;
   resume();
-  loadTimer = setTimeout(select, 100, entry, ++revision);
+  if (!revision) void select(entry, ++revision);
+  else loadTimer = setTimeout(select, 90, entry, ++revision);
 });
 canvas.addEventListener('webglcontextlost', () => {
   cancelAnimationFrame(frame);

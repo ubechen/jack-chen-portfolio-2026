@@ -1,6 +1,17 @@
 // Original D-major theme. Campus-style bell overtones, electric piano,
 // syncopated bass and a light breakbeat. Schedule ahead of the render loop.
-export function score(ctx){
+export function score(ctx,url='./audio/music/sky-lobby.mp3'){
+ // Play the rendered 32-bar theme on the audio thread. The original
+ // synthesizer doubles as a fallback for an unavailable recording.
+ let recording,preparing,loop,offset=0,began=0
+ function prepare(){
+  if(preparing)return preparing
+  preparing=fetch(url).then(response=>{
+   if(!response.ok)throw Error('Theme unavailable')
+   return response.arrayBuffer()
+  }).then(bytes=>ctx.decodeAudioData(bytes)).then(buffer=>{recording=buffer}).catch(()=>{})
+  return preparing
+ }
  const mix=.30
  const beat=60/118,noise=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate)
  const data=noise.getChannelData(0)
@@ -29,7 +40,7 @@ export function score(ctx){
  }
  function schedule(){
   if(next<ctx.currentTime)next=ctx.currentTime+.02
-  while(next<ctx.currentTime+.48){
+  while(next<ctx.currentTime+1.65){
    const t=next,bar=step>>4,i=step%16,part=bar>>3
    const index=(bar+(part===2?4:0))%8,chord=bars[index]
    if(i===0||i===10)for(const note of chord.slice(1))voice(t,hz(note),i===0?2.5:1.35,i===0?.028:.018,'sine',0,.039)
@@ -46,6 +57,13 @@ export function score(ctx){
  function stop(){
   clearInterval(timer)
   if(!bus)return
+  if(loop){
+   const source=loop
+   offset=(offset+ctx.currentTime-began)%recording.duration
+   source.onended=()=>source.disconnect()
+   source.stop(ctx.currentTime+.16)
+   loop=null
+  }
   const old=bus
   old.gain.cancelScheduledValues(ctx.currentTime)
   old.gain.setTargetAtTime(0,ctx.currentTime,.025);bus=null
@@ -55,7 +73,20 @@ export function score(ctx){
   stop();bus=ctx.createGain();bus.gain.value=mix;bus.connect(ctx.destination)
   next=ctx.currentTime+.035
   if(win){[62,66,69,74,78,81].forEach((n,i)=>bell(next+i*.095,n,.064));return}
-  schedule();timer=setInterval(schedule,95)
+  const output=bus
+  function play(){
+   if(output!==bus||ctx.state==='closed')return
+   if(!recording){next=ctx.currentTime+.035;schedule();timer=setInterval(schedule,95);return}
+   loop=ctx.createBufferSource()
+   loop.buffer=recording;loop.loop=true
+   loop.connect(bus)
+   began=ctx.currentTime
+   bus.gain.setValueAtTime(0,began)
+   bus.gain.linearRampToValueAtTime(mix,began+.04)
+   loop.start(began,offset)
+  }
+  if(recording)play()
+  else Promise.resolve(prepare()).then(play)
  }
  // Lower only the music bus during a transient. Engine and nitro share
  // the independent effects output and keep their original level.
@@ -69,5 +100,5 @@ export function score(ctx){
  function whoosh(output){
   voice(ctx.currentTime,510,.92,.54,'noise',4100,.09,output)
  }
- return {start,stop,duck,whoosh,reset(){step=0}}
+ return {start,stop,prepare,duck,whoosh,reset(){stop();offset=step=0}}
 }

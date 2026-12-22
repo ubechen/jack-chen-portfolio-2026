@@ -32,7 +32,8 @@ const retry = $('retry');
 const scene = new T.Scene();
 const renderer = new T.WebGLRenderer({ antialias: true });
 renderer.domElement.addEventListener('webglcontextlost', window.unavailable);
-renderer.setPixelRatio(Math.min(1.5, devicePixelRatio));
+const touch = matchMedia('(pointer: coarse)').matches;
+renderer.setPixelRatio(Math.min(touch ? 1.25 : 1.5, devicePixelRatio));
 stage.prepend(renderer.domElement);
 const cam = new T.PerspectiveCamera(40, 1, 0.05, 110);
 const orbit = new OrbitControls(cam, renderer.domElement);
@@ -71,8 +72,11 @@ function draw() {
 }
 function schedule() {
   if (stage.dataset.ready !== 'true') return;
-  cancelAnimationFrame(frame);
-  frame = requestAnimationFrame(draw);
+  if (frame) return;
+  frame = requestAnimationFrame(() => {
+    frame = 0;
+    draw();
+  });
 }
 orbit.addEventListener('change', schedule);
 function camera(key) {
@@ -106,11 +110,15 @@ for (const button of views)
   };
 $('glass').onclick = () => {
   glass.visible = !glass.visible;
-  $('glass').textContent = glass.visible ? '隱藏玻璃' : '顯示玻璃';
+  $('glass').textContent = glass.visible ? '隱藏櫃門' : '顯示櫃門';
   schedule();
 };
-// The public GLBs have stable mesh names. Skip only the cabin panes in
-// this viewer. Several cars share a window material with lights or mirrors.
+// A hint of grey and a soft reflection, without screen-space refraction.
+const windowGlass = new T.MeshStandardMaterial({
+  color: 0x859299, roughness: 0.19, metalness: 0.16, envMap: env,
+  transparent: true, opacity: 0.26, depthWrite: false, side: T.DoubleSide,
+});
+windowGlass.forceSinglePass = true;
 const cabinPanes = {
   'ferrari-f40': ['Object_22', 'Object_36'],
   'jaguar-xj220': ['Object_22'],
@@ -123,9 +131,10 @@ const cabinPanes = {
   'mazda-mx5-na': ['Cube001_Material010_0'],
 };
 
-function clearCabinGlass(mesh, id) {
+function tintCabinGlass(mesh, id) {
   if (cabinPanes[id]?.includes(mesh.name)) {
-    mesh.visible = false;
+    mesh.material = windowGlass;
+    mesh.visible = true;
     return;
   }
   const rx7 = id === 'mazda-rx7-fd' && mesh.name === 'Object_11';
@@ -137,21 +146,27 @@ function clearCabinGlass(mesh, id) {
   const { index, attributes } = mesh.geometry;
   if (!index) return;
   const point = new T.Vector3();
-  const keep = [];
+  const keep = [], windows = [];
   for (let i = 0; i < index.count; i += 3) {
     point.fromBufferAttribute(attributes.position, index.getX(i)).applyMatrix4(mesh.matrixWorld);
     const pane = rx7
       ? point.y > 0.102 && point.z > -0.21 && point.z < 0.1
       : i >= 1467 * 3 && point.y > 0.09;
-    if (!pane) keep.push(index.getX(i), index.getX(i + 1), index.getX(i + 2));
+    (pane ? windows : keep).push(index.getX(i), index.getX(i + 1), index.getX(i + 2));
   }
+  if (!windows.length) return;
   mesh.geometry.setIndex(keep);
+  const panes = new T.BufferGeometry();
+  panes.setAttribute('position', attributes.position);
+  if (attributes.normal) panes.setAttribute('normal', attributes.normal);
+  panes.setIndex(windows);
+  mesh.add(new T.Mesh(panes, windowGlass));
 }
 
 function place(car, c, index) {
   car.traverse((o) => {
     if (!o.isMesh) return;
-    clearCabinGlass(o, c.id);
+    tintCabinGlass(o, c.id);
     finishWheels(o, c.id);
     const m = o.material;
     if (m.isMeshStandardMaterial) {

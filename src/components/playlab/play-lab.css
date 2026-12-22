@@ -160,7 +160,7 @@
   aspect-ratio: 480 / 252;
   position: relative;
 }
-.pl-display :is(img, iframe) {
+.pl-display iframe {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -169,7 +169,6 @@
   transition: opacity .18s;
   filter: drop-shadow(0 14px 7px #06182a9c);
 }
-.pl-display[data-ready='true'] img,
 .pl-display[data-ready='false'] iframe {
   opacity: 0;
   pointer-events: none;
@@ -522,4 +521,23 @@
 @media (max-width: 380px) {
   .pl-lobby header .pl-music { padding: 0 9px; font-size: 12px; gap: 4px; }
   .pl-lobby header > svg:first-child { display: none; }
+}
+
+.pl-loading-car, .pl-display .pl-retry {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: max-content;
+  height: fit-content;
+  color: #c7ebe5;
+  font-size: 12px;
+  letter-spacing: .04em;
+}
+.pl-loading-car { animation: pl-wait .3s .25s both; }
+.pl-display .pl-retry { padding: 0 14px; border-radius: 20px; color: #123943; background: #9ce6d5; }
+@keyframes pl-wait { from { opacity: 0; } to { opacity: 1; } }
+
+@media (max-width: 420px) {
+  .pl-player header .pl-fullname { display: none; }
+  .pl-player header > button:first-child { color: #152f4b; font-size: 13px; }
 }

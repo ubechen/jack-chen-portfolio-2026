@@ -38,7 +38,9 @@ function gameURL(file: string) {
 function Turntable({ car }: { car: Vehicle }) {
   const viewer = useRef<HTMLIFrameElement>(null);
   const [loaded, setLoaded] = useState('');
-  const url = gameURL('turntable.html?v=refit1');
+  const [failed, setFailed] = useState(false);
+  const [attempt, retry] = useState(0);
+  const url = gameURL('turntable.html?v=glide1');
   const ready = loaded === car.code;
 
   function sync() {
@@ -50,21 +52,29 @@ function Turntable({ car }: { car: Vehicle }) {
     function status(event: MessageEvent) {
       if (event.source !== viewer.current?.contentWindow || event.origin !== url.origin) return;
       if (event.data?.type === 'turntable:ready') setLoaded(event.data.code);
-      if (event.data?.type === 'turntable:lost') setLoaded('');
+      if (event.data?.type === 'turntable:lost') {
+        setLoaded('');
+        setFailed(true);
+      }
     }
     window.addEventListener('message', status);
     return () => window.removeEventListener('message', status);
   }, [url.origin]);
   useEffect(() => {
     setLoaded('');
+    setFailed(false);
   }, [car.code]);
   useEffect(sync, [car.code, url.origin]);
 
   return (
     <figure>
       <div className="pl-display" data-ready={ready}>
-        <img src={gameURL('lineup/' + car.code + '.webp').href} alt="" draggable={false} />
-        <iframe ref={viewer} src={url.href} onLoad={sync} title={car.code + ' 360° 展示，拖曳旋轉'} />
+        {failed ? (
+          <button className="pl-retry" onClick={() => { setFailed(false); retry(n => n + 1); }}>
+            重新載入車輛
+          </button>
+        ) : !ready && <span role="status" className="pl-loading-car">載入車輛中…</span>}
+        <iframe key={attempt} ref={viewer} src={url.href} onLoad={sync} title={car.code + ' 360° 展示，拖曳旋轉'} />
       </div>
       <figcaption aria-live="polite">
         <b>{car.tier}</b>
@@ -113,6 +123,7 @@ export default function PlayLab({ initial, audio, night }: Props) {
   const [code, choose] = useState('Revuelto');
   const [page, show] = useState(initial === 'collection' ? 'case.html' : '');
   const [loading, setLoading] = useState(false);
+  const [tour, setTour] = useState(false);
   const [inCollection, setInCollection] = useState(false);
   const [session, restart] = useState(0);
   const player = useRef<HTMLIFrameElement>(null);
@@ -156,7 +167,7 @@ export default function PlayLab({ initial, audio, night }: Props) {
   const [musicOn, setMusicOn] = useState(musicEnabled);
   useEffect(() => {
     if (page || !catalog) return;
-    const instance = menuMusic(setMusicOn);
+    const instance = menuMusic(setMusicOn, gameURL('audio/music/sky-lobby.mp3').href);
     menu.current = instance;
     return () => {
       menu.current = undefined;
@@ -168,6 +179,7 @@ export default function PlayLab({ initial, audio, night }: Props) {
     const origin = gameURL(page).origin;
     function onScreenChange(event: MessageEvent) {
       if (event.origin !== origin || !player.current || event.source !== player.current.contentWindow) return;
+      if (event.data?.type === 'play-lab:tour') setTour(event.data.active === true);
       if (event.data?.type === 'play-lab:fullscreen' && typeof event.data.active === 'boolean')
         setExpanded(event.data.active);
     }
@@ -192,17 +204,18 @@ export default function PlayLab({ initial, audio, night }: Props) {
     </Dialog.Close>
   );
   function launch() {
-    const query = new URLSearchParams({ car: car.code, lighting: night ? 'night' : 'day', v: 'refit1' });
+    const query = new URLSearchParams({ car: car.code, lighting: night ? 'night' : 'day', v: 'glide1' });
     query.set('course', course.id);
     setLoading(true);
     setInCollection(false);
+    setTour(false);
     // Re-open the showroom even if the game navigated to the case inside the iframe.
     restart((n) => n + 1);
     show('route.html?' + query);
   }
 
   if (playing) {
-    const src = gameURL(page === 'case.html' ? 'case.html?v=clear-glass' : page).href;
+    const src = gameURL(page === 'case.html' ? 'case.html?v=glide1' : page).href;
     return (
       <section className="pl-player">
         <header hidden={expanded}>
@@ -212,13 +225,16 @@ export default function PlayLab({ initial, audio, night }: Props) {
               開啟賽車遊戲
             </button>
           ) : (
-            <button onClick={() => show('')}>
+            <button onClick={() => {
+              if (tour) player.current?.contentWindow?.postMessage({ type: 'play-lab:garage' }, gameURL(page).origin);
+              else show('');
+            }}>
               <ArrowLeft aria-hidden />
-              返回遊戲選單
+              {tour ? '回車庫' : '返回遊戲選單'}
             </button>
           )}
           <span>
-            {isCase ? '模型車櫃' : '極速天際 SKY RUSH'}
+            {isCase ? '模型車櫃' : <><span className="pl-fullname">極速天際 </span>SKY RUSH</>}
             {isCase && <small>拖曳旋轉 · 滾輪或雙指縮放</small>}
           </span>
           {close}
@@ -230,6 +246,9 @@ export default function PlayLab({ initial, audio, night }: Props) {
           title={isCase ? '模型車櫃' : '極速天際 SKY RUSH 賽車'}
           src={src}
           onLoad={(e) => {
+            const doc = e.currentTarget.contentDocument;
+            if (doc) setTour(doc.body?.dataset.page === 'tour');
+            e.currentTarget.contentWindow?.postMessage({ type: 'play-lab:host' }, gameURL(page).origin);
             setInCollection(!!e.currentTarget.contentDocument?.location.pathname.endsWith('/case.html'));
             setLoading(false);
             setExpanded(false);

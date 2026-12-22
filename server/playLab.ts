@@ -110,6 +110,7 @@ async function gameFiles(root: string) {
     'showroom.css',
     'explore-ended.html',
     'audio/music/slipstream.mp3',
+    'audio/music/sky-lobby.mp3',
     'audio/engine/rpm2.wav',
     'audio/sfx/tire-screech-1.wav',
     'audio/sfx/crash-stop.mp3',
