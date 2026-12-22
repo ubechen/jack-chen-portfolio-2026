@@ -182,7 +182,7 @@ export default function PlayLab({ initial, audio, night }: Props) {
     </Dialog.Close>
   );
   function launch(mode: 'duel' | 'explore' | 'garage' | 'tour') {
-    const query = new URLSearchParams({ car: car.code, lighting: night ? 'night' : 'day', v: 'needles1' });
+    const query = new URLSearchParams({ car: car.code, lighting: night ? 'night' : 'day', v: 'backlight1' });
     query.set('course', course.id);
     if (mode === 'explore' || mode === 'tour') query.set('mode', mode);
     setLoading(true);
