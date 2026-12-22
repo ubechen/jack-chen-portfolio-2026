@@ -16,7 +16,7 @@ import './play-lab.css';
 
 type Vehicle = { code: string; tier: string };
 type Course = {
-  id: 'exhibit' | 'outer';
+  id: 'exhibit' | 'outer' | 'city';
   name: string;
   difficulty: string;
   km: number;
@@ -134,7 +134,7 @@ export default function PlayLab({ initial, audio, night }: Props) {
     const timer = window.setTimeout(() => controller.abort(), 10000);
     let active = true;
     setError(false);
-    fetch(gameURL('catalog.json?v=kerb1'), { signal: controller.signal, cache: 'no-cache' })
+    fetch(gameURL('catalog.json?v=skyline1'), { signal: controller.signal, cache: 'no-cache' })
       .then(async (res) => {
         if (!res.ok) throw Error();
         const data: Catalog = await res.json();
@@ -144,7 +144,7 @@ export default function PlayLab({ initial, audio, night }: Props) {
           !data.cars.every((car) => /^[\w-]+$/.test(car.code) && typeof car.tier === 'string') ||
           !data.courses.every(
             (c) =>
-              (c.id === 'exhibit' || c.id === 'outer') &&
+              (c.id === 'exhibit' || c.id === 'outer' || c.id === 'city') &&
               c.name && c.difficulty && Number.isFinite(c.km) && c.km > 0 &&
               c.points?.length && c.points.every((p) => p.length === 2 && p.every(Number.isFinite)),
           )
@@ -208,7 +208,7 @@ export default function PlayLab({ initial, audio, night }: Props) {
     </Dialog.Close>
   );
   function launch() {
-    const query = new URLSearchParams({ car: car.code, lighting: night ? 'night' : 'day', v: 'kerb1' });
+    const query = new URLSearchParams({ car: car.code, lighting: night ? 'night' : 'day', v: 'skyline1' });
     query.set('course', course.id);
     setLoading(true);
     setInCollection(false);
@@ -300,7 +300,7 @@ export default function PlayLab({ initial, audio, night }: Props) {
                 <Flag /> SKY RUSH
               </small>
               <h3>極速天際</h3>
-              <p>和 Jack 比兩圈，或自己開車看展</p>
+              <p>{course.id === 'city' ? '穿過樹冠隧道，停車拍下城市風景' : '和 Jack 比兩圈，或自己開車看展'}</p>
             </div>
             <Turntable car={car} />
             <div

@@ -52,11 +52,11 @@ async function gameFiles(root: string) {
         'import models from "./manifest.json"',
         'const cars = grades.flatMap(tier => pairs[tier].map(id => ({ id, tier, code: shortName({id}), name: models.find(m=>m.id===id).name })))',
         'function course(id, name, difficulty) {',
-        '  selectCourse(id === "outer", false)',
+        '  selectCourse(id === "city" ? id : id === "outer", false)',
         '  const points = track.getSpacedPoints(180).map(({x,z}) => [Math.round(x*10),Math.round(z*10)])',
         '  return {id, name, difficulty, km: len / 100, points}',
         '}',
-        'const courses = [course("exhibit", "展場賽道", "進階"), course("outer", "四彎外圈", "入門")]',
+        'const courses = [course("exhibit", "展場賽道", "進階"), course("outer", "四彎外圈", "入門"), course("city", "城市景觀線", "自由探索")]',
         'export default {cars, courses, models: models.map(inGame)}',
       ].join('\n'),
     },
@@ -187,7 +187,7 @@ async function gameFiles(root: string) {
     );
   files.set('entry.js', { path: join(root, 'server/play-lab-entry.js') });
   files.set('route.html', {
-    body: body.replace('</html>', '<script type="module" src="entry.js?v=depart1"></script></html>'),
+    body: body.replace('</html>', '<script type="module" src="entry.js?v=skyline1"></script></html>'),
   });
   files.set('index.html', { body });
   return files;
