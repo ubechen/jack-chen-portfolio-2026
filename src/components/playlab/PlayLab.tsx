@@ -134,7 +134,7 @@ export default function PlayLab({ initial, audio, night }: Props) {
     const timer = window.setTimeout(() => controller.abort(), 10000);
     let active = true;
     setError(false);
-    fetch(gameURL('catalog.json?v=courses'), { signal: controller.signal, cache: 'no-cache' })
+    fetch(gameURL('catalog.json?v=kerb1'), { signal: controller.signal, cache: 'no-cache' })
       .then(async (res) => {
         if (!res.ok) throw Error();
         const data: Catalog = await res.json();
@@ -208,7 +208,7 @@ export default function PlayLab({ initial, audio, night }: Props) {
     </Dialog.Close>
   );
   function launch() {
-    const query = new URLSearchParams({ car: car.code, lighting: night ? 'night' : 'day', v: 'mobile2' });
+    const query = new URLSearchParams({ car: car.code, lighting: night ? 'night' : 'day', v: 'kerb1' });
     query.set('course', course.id);
     setLoading(true);
     setInCollection(false);
