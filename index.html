@@ -7,7 +7,7 @@
 @media(orientation:landscape) and (max-height:500px){
  .cityTour #map{min-height:clamp(205px,calc(100dvh - 144px),370px)}
 }
-</style><link rel="stylesheet" href="race.css?v=skyboard3"><link rel="stylesheet" href="showroom.css?v=skyboard3"><body data-page="race" data-picking>
+</style><link rel="stylesheet" href="race.css?v=coach1"><link rel="stylesheet" href="showroom.css?v=skyboard3"><body data-page="race" data-picking>
 <dialog id="skyBoard" aria-labelledby="rankTitle">
  <div class="rankHeader"><div><small>SKY RUSH　/　TIME ATTACK</small><h2 id="rankTitle">最速排行榜</h2></div>
  <button id="closeBoard" type="button" aria-label="關閉排行榜">×</button></div>
@@ -137,9 +137,13 @@
 <a id="chooseAgain" aria-label="返回車輛賽道選單" href="route.html"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span>返回車輛賽道選單</span></a>
 <div id="raceInfo"><div id="courseLabel"><span id="courseTitle"></span><strong id="levelName"></strong></div></div>
  <div class="solo" id="wanderLabel">自由探索</div><div id="positionBox"><strong id="place">1</strong><em>/ 2</em><div><small id="lap">第 1 / 2 圈</small><span id="clock">0:00.00</span></div></div>
- <div id="gridStart" role="status" aria-live="assertive" aria-atomic="true" hidden>
+ <div id="gridStart" hidden>
   <div class="startLights" aria-hidden="true"><i></i><i></i><i></i></div>
-  <strong id="countDigit"></strong>
+  <strong id="countDigit" aria-live="assertive"></strong>
+  <div id="startCoach" hidden>
+   <span id="startAssist"></span>
+   <div id="startPedals"><b>收油</b>放開油門<b>補油</b>再踩油門</div>
+  </div>
  </div>
  <div id="mapTools" role="group" aria-label="行駛控制">
   <button id="view" aria-label="切換視角，目前跟車" title="V 切換視角"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></svg><span id="viewLabel">跟車</span></button>
@@ -211,7 +215,7 @@
 <div id="controls" aria-label="按住操控，支援多指觸控">
 <button data-key="left" aria-label="左轉"><kbd>←</kbd><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg><span>左轉</span></button>
 <button data-key="right" aria-label="右轉"><kbd>→</kbd><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg><span>右轉</span></button>
-<button data-key="hand"><kbd>空白</kbd><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M4 5q-6 7 0 14M20 5q6 7 0 14M11 15V9h2a2 2 0 0 1 0 4h-2"/></svg>手煞車</button>
+<button data-key="hand" hidden><kbd>空白</kbd><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M4 5q-6 7 0 14M20 5q6 7 0 14M11 15V9h2a2 2 0 0 1 0 4h-2"/></svg>手煞車</button>
 <button data-key="nitro"><kbd>Shift</kbd><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 2 4 14h7l-1 8 10-12h-7z"/></svg>氮氣</button>
 <button data-key="brake"><kbd>↓</kbd><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M7 10h10m-10 4h10"/></svg><span id="brakeLabel">煞車</span></button>
 <button data-key="gas"><kbd>↑</kbd><svg viewBox="0 0 24 32" aria-hidden="true"><rect x="4" y="2" width="16" height="28" rx="4"/><path d="M10 8v16m4-16v16"/></svg><span>油門</span></button></div>
@@ -246,7 +250,19 @@
 <dialog id="drivingHelp" aria-labelledby="helpHeading">
 <h2 id="helpHeading">操作方式與過彎技巧</h2><div class="helpText">
 
-<p class="duel">倒數時可先按住 ↑，GO！才會起跑計時。簡單模式看到「收油」就放開油門，出彎看到「補油」再加速，不必踩煞車。按 H 切換轉向輔助，按 B 切換煞車輔助。也可以暫停後分別切換。前者會微調行車路線，後者會在彎前減少推力並加強收油減速。右下儀表提示收油和補油時機。太快入彎會往外滑，必要時輕按 ↓。困難模式全手動轉向、煞車，彎前請自行減速。Jack 在困難模式會維持自己的配速。</p><p class="solo">簡單模式輔助轉向和彎前減速，可按 H、B 或暫停後分別關閉。困難模式自行操控。低速迴轉與倒車時由你掌舵。不限時間與圈數。按 C 或點「拍照」暫停取景，可旋轉、平移、縮放並下載合照。展區 24 公尺內降到 20 km/h 以下，按 E 自動停車並閱讀導覽，Esc 關閉。停穩再按 ↓，搭配左右鍵倒車。按 ↑ 煞停後反打方向前進，或停妥按 U 快速迴轉。R 回入口。離開頁面會結束探索。</p><p>全車自動換檔。↑ 加速，↓ 煞車，← 和 → 轉向，可與加速或煞車同時按。停穩後放開再按 ↓ 倒車，按住 ↑ 煞停並前進。競賽限倒退 12 公尺，自由探索可往兩個方向行駛。輔助開啟時，輕點左右調整車道，關閉後自行掌舵。按住空白鍵拉手煞車，配合方向短按起漂，鬆開後反打回穩。</p>
+<section class="duel raceTips" aria-labelledby="tipsTitle">
+ <h3 id="tipsTitle">簡單模式必勝秘笈</h3>
+ <p>開啟轉向與煞車輔助，跟著提示收放油門就能挑戰 Jack。</p>
+ <ol>
+  <li><b>起跑</b><span>倒數時先按住油門，GO！就出發。</span></li>
+  <li><b>收油</b><span>看到橘色提示就放開油門，讓車滑過彎，不必踩煞車。</span></li>
+  <li><b>補油</b><span>看到藍色提示就踩回油門，別等到彎道完全結束。</span></li>
+  <li><b>氮氣</b><span>直線上按住油門和氮氣追車。掌握收放節奏，不用氮氣也能贏。</span></li>
+ </ol>
+ <p>起跑落後也別急，還有兩圈可以超車。一直踩到底容易外滑，開氮氣也會損失速度。</p>
+</section>
+<p class="duel">暫停後可分別切換轉向輔助（H）和煞車輔助（B）。困難模式需自行轉向、彎前減速，Jack 會維持自己的配速。</p>
+<p class="solo">簡單模式輔助轉向和彎前減速，可按 H、B 或暫停後分別關閉。困難模式自行操控。低速迴轉與倒車時由你掌舵。不限時間與圈數。按 C 或點「拍照」暫停取景，可旋轉、平移、縮放並下載合照。展區 24 公尺內降到 20 km/h 以下，按 E 自動停車並閱讀導覽，Esc 關閉。停穩再按 ↓，搭配左右鍵倒車。按 ↑ 煞停後反打方向前進，或停妥按 U 快速迴轉。R 回入口。離開頁面會結束探索。</p><p>全車自動換檔。↑ 加速，↓ 煞車，← 和 → 轉向，可與加速或煞車同時按。停穩後放開再按 ↓ 倒車，按住 ↑ 煞停並前進。競賽限倒退 12 公尺，自由探索可往兩個方向行駛。輔助開啟時，輕點左右調整車道，關閉後自行掌舵。</p>
 <p>按住 Shift 和 ↑ 持續使用氮氣，不限次數或秒數。在北側大直線對正車頭，可短暫逼近極速。藍色亮格越多，推力越強。彎前放開 ↑，出彎再加速，Shift 可以一直按住。V 切換跟車、近車尾、座艙、車頭與高空視角，T 回到車道中央，P 或 Esc 暫停，R 重來。手機點「全螢幕」可放大賽道，橫拿時左手轉向，右手按住油門。氮氣可和油門一起按。</p>
 <p>車款、車色及車牌可以回車庫設定。<span class="duel">連續兩圈，先過終點獲勝。</span>碰撞會失速和回彈。路線與車輛採縮尺，速度和距離為遊戲模擬值。</p></div><form method="dialog"><button autofocus>返回駕駛</button></form></dialog>
 <dialog id="photoRoom" aria-labelledby="photoTitle" aria-describedby="photoHint">
@@ -325,4 +341,4 @@
  <p id="leaveNote">開啟連結將離開遊戲，返回時需重新載入。</p>
  <div id="guideLinks"></div>
  <button id="driveOn">繼續探索</button>
-</dialog><script src="route.js?v=skyboard3"></script></html>
+</dialog><script src="route.js?v=coach1"></script></html>
