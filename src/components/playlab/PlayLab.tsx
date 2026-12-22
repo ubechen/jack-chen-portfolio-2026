@@ -40,7 +40,7 @@ function Turntable({ car }: { car: Vehicle }) {
   const [loaded, setLoaded] = useState('');
   const [failed, setFailed] = useState(false);
   const [attempt, retry] = useState(0);
-  const url = gameURL('turntable.html?v=glide1');
+  const url = gameURL('turntable.html?v=wide1');
   const ready = loaded === car.code;
 
   function sync() {
@@ -123,6 +123,7 @@ export default function PlayLab({ initial, audio, night }: Props) {
   const [code, choose] = useState('Revuelto');
   const [page, show] = useState(initial === 'collection' ? 'case.html' : '');
   const [loading, setLoading] = useState(false);
+  const [driving, setDriving] = useState(false);
   const [tour, setTour] = useState(false);
   const [inCollection, setInCollection] = useState(false);
   const [session, restart] = useState(0);
@@ -179,7 +180,10 @@ export default function PlayLab({ initial, audio, night }: Props) {
     const origin = gameURL(page).origin;
     function onScreenChange(event: MessageEvent) {
       if (event.origin !== origin || !player.current || event.source !== player.current.contentWindow) return;
-      if (event.data?.type === 'play-lab:tour') setTour(event.data.active === true);
+      if (event.data?.type === 'play-lab:tour') {
+        setTour(event.data.active === true);
+        setDriving(event.data.driving === true);
+      }
       if (event.data?.type === 'play-lab:fullscreen' && typeof event.data.active === 'boolean')
         setExpanded(event.data.active);
     }
@@ -204,11 +208,12 @@ export default function PlayLab({ initial, audio, night }: Props) {
     </Dialog.Close>
   );
   function launch() {
-    const query = new URLSearchParams({ car: car.code, lighting: night ? 'night' : 'day', v: 'inner2' });
+    const query = new URLSearchParams({ car: car.code, lighting: night ? 'night' : 'day', v: 'wide1' });
     query.set('course', course.id);
     setLoading(true);
     setInCollection(false);
     setTour(false);
+    setDriving(false);
     // Re-open the showroom even if the game navigated to the case inside the iframe.
     restart((n) => n + 1);
     show('route.html?' + query);
@@ -218,7 +223,7 @@ export default function PlayLab({ initial, audio, night }: Props) {
     const src = gameURL(page === 'case.html' ? 'case.html?v=glide1' : page).href;
     return (
       <section className="pl-player">
-        <header hidden={expanded}>
+        <header hidden={expanded || driving}>
           {isCase ? (
             <button onClick={launch}>
               <Gamepad2 aria-hidden />
@@ -237,7 +242,7 @@ export default function PlayLab({ initial, audio, night }: Props) {
             {isCase ? '模型車櫃' : <><span className="pl-fullname">極速天際 </span>SKY RUSH</>}
             {isCase && <small>拖曳旋轉 · 滾輪或雙指縮放</small>}
           </span>
-          {close}
+          {isCase && close}
         </header>
         {loading && !isCase && <p role="status">載入中…</p>}
         <iframe
@@ -247,7 +252,8 @@ export default function PlayLab({ initial, audio, night }: Props) {
           src={src}
           onLoad={(e) => {
             const doc = e.currentTarget.contentDocument;
-            if (doc) setTour(doc.body?.dataset.page === 'tour');
+            setTour(doc?.body?.dataset.page === 'tour');
+            setDriving(doc?.body?.dataset.page === 'race' && !doc.body.hasAttribute('data-picking'));
             e.currentTarget.contentWindow?.postMessage({ type: 'play-lab:host' }, gameURL(page).origin);
             setInCollection(!!e.currentTarget.contentDocument?.location.pathname.endsWith('/case.html'));
             setLoading(false);
@@ -294,7 +300,7 @@ export default function PlayLab({ initial, audio, night }: Props) {
                 <Flag /> SKY RUSH
               </small>
               <h3>極速天際</h3>
-              <p>和 Jack 比兩圈，或自己開車看展。</p>
+              <p>和 Jack 比兩圈，或自己開車看展</p>
             </div>
             <Turntable car={car} />
             <div

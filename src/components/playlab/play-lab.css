@@ -541,3 +541,8 @@
   .pl-player header .pl-fullname { display: none; }
   .pl-player header > button:first-child { color: #152f4b; font-size: 13px; }
 }
+
+.pl-player header > button:first-child:is(:hover, :focus-visible) {
+  color: #175997;
+  background: #e6f1fe;
+}
