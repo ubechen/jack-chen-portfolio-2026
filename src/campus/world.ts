@@ -1572,7 +1572,7 @@ export function world({ detailedCabinet = false } = {}) {
         c.fillStyle = '#0e263c';
         c.textAlign = 'center';
         c.font = '900 34px system-ui, sans-serif';
-        c.fillText('10 款車   ×   4 種跑法', 358, 398, 330);
+        c.fillText('10 款車   ×   6 種跑法', 358, 398, 330);
         c.restore();
       }
       const screen = paint(1080, 621, arcade);
