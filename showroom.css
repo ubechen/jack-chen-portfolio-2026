@@ -136,7 +136,6 @@ body[data-picking] > :is(main,header),body:not([data-picking]) #picker{display:n
 #picker .specPanel{background:none;overflow:visible;gap:10px;padding:0;display:flex;justify-content:center}
 .vehicleBlock,#courses{display:grid;gap:8px;padding:18px 20px;background:linear-gradient(145deg,#204767,#112d48);border-radius:20px}
 #courses{background:#152f4b}
-#courses .pairLabel div{display:grid}
 #tourLink{min-height:34px;padding-inline:12px;text-decoration:none;font-size:13px}
 #tourLink svg{width:17px}
 #picker #difficulty{margin:0}
@@ -215,7 +214,7 @@ body[data-picking] > :is(main,header),body:not([data-picking]) #picker{display:n
 /* Shared baseline for the car and circuit panels. Align the guide with the second column. */
 .vehicleBlock>.pairLabel:first-child,#courses>.pairLabel{font-size:19px;font-weight:750;line-height:1.4}
 .vehicleBlock>.pairLabel:first-child{padding-bottom:3px}
-#courses>.pairLabel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#courses>.pairLabel{gap:8px;flex-wrap:wrap}
 #courses #tourLink{min-height:46px;justify-content:center;gap:9px;font-size:16px;padding-inline:6px;border-radius:12px}
 #courses #tourLink svg{width:20px;height:20px;display:block}
 #courseInfo{margin-top:3px}
@@ -291,19 +290,21 @@ body[data-picking] > :is(main,header),body:not([data-picking]) #picker{display:n
 #systemBar:not([hidden]){display:flex;align-items:center;justify-content:flex-end;grid-column:1/-1;margin-bottom:6px}
 #picker:has(#systemBar:not([hidden])){grid-template-rows:auto 1fr auto}
 #picker #systemBar[hidden],#skyBoard [hidden],#courses #garageBoard[hidden],#overlay #finishRank[hidden],#overlay #publishRun[hidden]{display:none}
-#courses:not(.scenic)>.pairLabel{grid-template-columns:minmax(0,1fr) auto auto;gap:6px}
-#courses #garageBoard,#courses:not(.scenic) #tourLink{
- display:inline-flex;align-items:center;gap:5px;justify-content:center;min-height:44px;
- padding:0 10px;border:0;border-radius:12px;white-space:nowrap;font-weight:750;font-size:14px
+#courses .courseActions{display:grid;grid-template-columns:1.16fr 1fr;gap:10px;margin-top:3px}
+#courses.scenic .courseActions{grid-template-columns:1fr}
+#courses .courseActions :is(#tourLink,#garageBoard){
+ display:inline-flex;align-items:center;gap:7px;justify-content:center;min-height:46px;
+ padding:0 6px;border:0;border-radius:12px;white-space:nowrap;font-weight:750;font-size:15px
 }
+#courses .courseActions #tourLink{font-size:16px}
 #courses #garageBoard{background:#ffd260;color:#132e49}
 #courses #garageBoard:hover,#skyBoard #rankSend:hover{background:#ffe496}
-#courseInfo{display:block}
-@media(max-width:365px),(min-width:901px) and (max-width:1350px){
- #courses #garageBoard,#courses:not(.scenic) #tourLink{font-size:13px;padding-inline:7px}
- #courses:not(.scenic) #tourLink svg{display:none}
- #courses:not(.scenic) #courseInfo{font-size:11px;letter-spacing:0}
+#courseInfo{display:block;text-align:right}
+@media(max-width:365px){
+ #courses .courseActions{gap:7px}
+ #courses .courseActions :is(#tourLink,#garageBoard){gap:5px;font-size:14px}
 }
+
 #skyBoard{
  color:#f6fbff;background:#102b47;width:min(560px,95vw);max-height:94dvh;padding:20px;
  border-radius:22px;border:1px solid #759ec0;margin:auto;box-shadow:0 18px 65px #00132a55;

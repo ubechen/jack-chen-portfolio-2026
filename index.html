@@ -7,7 +7,7 @@
 @media(orientation:landscape) and (max-height:500px){
  .cityTour #map{min-height:clamp(205px,calc(100dvh - 144px),370px)}
 }
-</style><link rel="stylesheet" href="race.css?v=skyboard1"><link rel="stylesheet" href="showroom.css?v=skyboard1"><body data-page="race" data-picking>
+</style><link rel="stylesheet" href="race.css?v=skyboard2"><link rel="stylesheet" href="showroom.css?v=skyboard2"><body data-page="race" data-picking>
 <dialog id="skyBoard" aria-labelledby="rankTitle">
  <div class="rankHeader"><div><small>SKY RUSH　/　TIME ATTACK</small><h2 id="rankTitle">最速排行榜</h2></div>
  <button id="closeBoard" type="button" aria-label="關閉排行榜">×</button></div>
@@ -61,7 +61,7 @@
   </div>
   <section class="specPanel" aria-label="車輛規格與設定">
    <section class="vehicleBlock" aria-label="車輛設定">
-   <div class="pairLabel">車輛設定 <span id="gearLabel">自排　AT</span></div>
+   <div class="pairLabel">車輛設定</div>
    <div class="idRow" aria-live="polite"><h1 id="carTitle"></h1><b id="grade"></b></div>
    <div id="layoutInfo"></div>
    <div id="numbers">
@@ -75,7 +75,7 @@
    <input id="playerName" placeholder="留白不掛牌" autocomplete="off" spellcheck="false" autocapitalize="off">
    </section>
    <section id="courses" aria-label="賽道與方向">
-    <div class="pairLabel"><div>選擇賽道 <span id="courseInfo"></span></div><button id="garageBoard" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 3h10v7a5 5 0 0 1-10 0zM7 5H3a6 6 0 0 0 4 6m10-6h4a6 6 0 0 1-4 6m-5 4v5m-4 1h8"/></svg>排行榜</button><a id="tourLink" href="route.html?mode=tour"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m3 5 6-3 6 3 6-3v17l-6 3-6-3-6 3zM9 2v17M15 5v17"/></svg>賽道導覽</a></div>
+    <div class="pairLabel">選擇賽道 <span id="courseInfo"></span></div>
     <div class="courseRow">
      <button id="exhibitCourse" aria-pressed="true"><svg viewBox="-14 -8 28 20" aria-hidden="true"><path id="exhibitLine"/></svg>展場賽道</button>
      <button id="outerCourse" aria-pressed="false"><svg viewBox="-14 -8 28 20" aria-hidden="true"><rect x="-12" y="-7" width="24" height="16.4" rx="3.8"/></svg>四彎外圈</button>
@@ -87,6 +87,10 @@
   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="7.5" r="1.2" fill="currentColor" stroke="none"/><path d="M10.5 11H12v5.5M10 16.5h4" stroke-linecap="round" stroke-linejoin="round"/></svg>
  </button>
 </div>
+    <div class="courseActions">
+     <a id="tourLink" href="route.html?mode=tour"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m3 5 6-3 6 3 6-3v17l-6 3-6-3-6 3zM9 2v17M15 5v17"/></svg>賽道導覽</a>
+     <button id="garageBoard" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 3h10v7a5 5 0 0 1-10 0zM7 5H3a6 6 0 0 0 4 6m10-6h4a6 6 0 0 1-4 6m-5 4v5m-4 1h8"/></svg>排行榜</button>
+    </div>
 <dialog id="levelGuide" aria-labelledby="levelTitle">
  <h2 id="levelTitle">難度有什麼不同？</h2>
  <h3>簡單</h3>
@@ -321,4 +325,4 @@
  <p id="leaveNote">開啟連結將離開遊戲，返回時需重新載入。</p>
  <div id="guideLinks"></div>
  <button id="driveOn">繼續探索</button>
-</dialog><script src="route.js?v=skyboard1"></script></html>
+</dialog><script src="route.js?v=skyboard2"></script></html>
