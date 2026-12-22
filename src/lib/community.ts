@@ -17,6 +17,7 @@ export async function community(name: 'sky_board' | 'sky_cards', args: object) {
   });
   const body = await response.json();
   if (!response.ok) {
+    if (body?.message === 'blocked' || body?.message === 'unavailable entry') throw new Error(body.message);
     if (response.status === 429 || body?.message === 'cooldown') throw new Error('cooldown');
     throw new Error('unavailable');
   }

@@ -103,7 +103,9 @@ export function useSharedWishes(enabled: boolean, open: boolean) {
       const result = await request(remove ? 'DELETE' : 'POST', { ...input, key });
       const owned = { ...keys };
       if (!remove) owned[result[0].id] = key;
-      const next = Object.fromEntries(result.filter((c) => owned[c.id]).map((c) => [c.id, owned[c.id]]));
+      // A hidden card can be restored later. Keep its removal key on the original device.
+      if (remove) delete owned[input.id];
+      const next = Object.fromEntries(Object.entries(owned).slice(-240));
       setKeys(next);
       setCards(result);
       setOnline(true);
@@ -116,7 +118,9 @@ export function useSharedWishes(enabled: boolean, open: boolean) {
       return true;
     } catch (error) {
       setFeedback(
-        error instanceof Error && error.message === 'cooldown'
+        error instanceof Error && error.message === 'blocked'
+          ? '署名或卡片含有不當文字、廣告或網址，請修改後再送出。'
+          : error instanceof Error && error.message === 'cooldown'
           ? '請稍等幾秒再掛下一張卡片。'
           : '未能確認結果，請重新整理卡片再試。',
       );

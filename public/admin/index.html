@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self' https://*.supabase.co; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<title>訪客內容管理 · Jack Chen</title>
+<link rel="stylesheet" href="./admin.css">
+<script type="module" src="./admin.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
+ <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12Q12 -4 22 12Q12 28 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+ <symbol id="hide" viewBox="0 0 24 24"><path d="m3 3 18 18M9 5q7-2 13 7l-3 4M6 6l-4 6q6 9 15 6M10 10a3 3 0 0 0 4 4"/></symbol>
+ <symbol id="edit" viewBox="0 0 24 24"><path d="m3 21 1-5L17 3q4-1 4 4L8 20zM14 6l4 4"/></symbol>
+ <symbol id="delete" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></symbol>
+ <symbol id="reload" viewBox="0 0 24 24"><path d="M21 10a9 9 0 1 0-1 7M21 4v6h-6"/></symbol>
+ <symbol id="cup" viewBox="0 0 24 24"><path d="M7 3h10v6a5 5 0 0 1-10 0ZM7 5H3q0 6 4 6m10-6h4q0 6-4 6m-5 3v6m-5 1h10"/></symbol>
+ <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></symbol>
+</svg>
+<header><div class="wrap"><b><i>J</i> Jack Chen</b><div id="account" hidden><button id="password">改密碼</button><button id="logout">登出</button></div></div></header>
+<main class="wrap">
+ <section id="entry">
+  <div class="stripe"></div><small>PORTFOLIO ADMIN</small><h1>訪客內容管理</h1>
+  <p>登入後管理賽車排行榜和聖誕樹卡片</p>
+  <form id="login" method="post">
+   <label>管理員信箱<input required type="email" id="email" autocomplete="username" autocapitalize="off" inputmode="email"></label>
+   <label>後台密碼<input required type="password" id="pass" autocomplete="current-password"></label>
+   <button class="primary" id="loginButton">登入後台</button>
+   <p id="loginNote" role="status"></p>
+  </form>
+ </section>
+ <section id="workspace" hidden>
+  <div class="bar"><div><small>PORTFOLIO ADMIN</small><h1>訪客內容管理</h1></div><button id="refresh"><svg><use href="#reload"/></svg>重新整理</button></div>
+  <nav aria-label="管理項目">
+   <button data-kind="scores"><svg><use href="#cup"/></svg>賽車排行榜</button>
+   <button data-kind="cards"><svg><use href="#mail"/></svg>聖誕樹卡片</button>
+  </nav>
+  <div class="tools">
+   <input type="search" id="search" aria-label="搜尋" maxlength="64">
+   <div id="filters"><button data-filter="all">全部</button><button data-filter="visible">公開</button><button data-filter="hidden">已隱藏</button></div>
+  </div>
+  <div class="bar summary"><strong id="count"></strong><span>最新在前</span></div>
+  <p id="feedback" role="status"></p><div id="rows"></div>
+  <div class="bar" id="pages" hidden><button id="prev">上一頁</button><span id="page"></span><button id="next">下一頁</button></div>
+ </section>
+</main>
+<dialog id="modal" aria-labelledby="title">
+ <form id="change" method="post">
+  <h2 id="title"></h2><p id="explain"></p>
+  <div id="fields">
+   <label><span id="label"></span><input id="name"></label>
+   <label id="messageField">卡片內容<textarea rows="3" maxlength="36" id="message" required></textarea></label>
+  </div>
+  <div id="credentials">
+   <label>新密碼（至少 12 個字元）<input id="newPass" autocomplete="new-password" type="password" minlength="12" maxlength="64" required></label>
+   <label>再次輸入新密碼<input id="again" autocomplete="new-password" type="password" required></label>
+  </div>
+  <p role="alert" id="problem"></p><div class="actions"><button type="button" id="cancel">取消</button><button id="save" class="primary">儲存</button></div>
+ </form>
+</dialog>
+</body></html>
