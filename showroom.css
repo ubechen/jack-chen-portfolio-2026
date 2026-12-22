@@ -286,3 +286,80 @@ body[data-picking] > :is(main,header),body:not([data-picking]) #picker{display:n
 #picker #departures.scenic #enterTrack{display:none}
 
 @media(max-width:365px){#courses .courseRow:not(.directionRow) button{font-size:12px}}
+
+/* The portfolio owns this button when embedded. Standalone play has its own system bar. */
+#systemBar:not([hidden]){display:flex;align-items:center;justify-content:flex-end;grid-column:1/-1;margin-bottom:6px}
+#picker:has(#systemBar:not([hidden])){grid-template-rows:auto 1fr auto}
+#picker #systemBar[hidden],#skyBoard [hidden],#courses #garageBoard[hidden],#overlay #finishRank[hidden],#overlay #publishRun[hidden]{display:none}
+#courses:not(.scenic)>.pairLabel{grid-template-columns:minmax(0,1fr) auto auto;gap:6px}
+#courses #garageBoard,#courses:not(.scenic) #tourLink{
+ display:inline-flex;align-items:center;gap:5px;justify-content:center;min-height:44px;
+ padding:0 10px;border:0;border-radius:12px;white-space:nowrap;font-weight:750;font-size:14px
+}
+#courses #garageBoard{background:#ffd260;color:#132e49}
+#courses #garageBoard:hover,#skyBoard #rankSend:hover{background:#ffe496}
+#courseInfo{display:block}
+@media(max-width:365px),(min-width:901px) and (max-width:1350px){
+ #courses #garageBoard,#courses:not(.scenic) #tourLink{font-size:13px;padding-inline:7px}
+ #courses:not(.scenic) #tourLink svg{display:none}
+ #courses:not(.scenic) #courseInfo{font-size:11px;letter-spacing:0}
+}
+#skyBoard{
+ color:#f6fbff;background:#102b47;width:min(560px,95vw);max-height:94dvh;padding:20px;
+ border-radius:22px;border:1px solid #759ec0;margin:auto;box-shadow:0 18px 65px #00132a55;
+ overflow:auto;overscroll-behavior:contain;line-height:1.45;text-align:left;font-size:14px
+}
+#skyBoard::backdrop{background:#071d35ae;backdrop-filter:blur(5px)}
+#skyBoard :is(button,input,select){font:inherit;font-weight:650;border-radius:10px;padding:8px 10px;min-height:40px;margin:0}
+#skyBoard :focus-visible{outline:3px solid #ffcd48;outline-offset:1px}
+#skyBoard button{background:#27496a;border:0;color:white;cursor:pointer}
+#skyBoard button:disabled{opacity:.6;cursor:wait}
+#skyBoard .rankHeader,#skyBoard .rankSub,#rankMine,#rankForm>div{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#skyBoard .rankHeader small{font:750 11px system-ui;letter-spacing:.13em;color:#ffcf58}
+#skyBoard h2{font-size:26px;font-weight:800;line-height:1.4;margin:2px 0 0}
+#skyBoard #closeBoard{width:40px;border-radius:50%;font:26px/1 system-ui;padding:0}
+#skyBoard .rankFilters{display:grid;grid-template-columns:1.32fr 1fr 1fr 1.2fr;gap:6px;margin:16px 0 6px}
+#skyBoard :is(select,input){min-width:0;width:100%;color:#122f4c;background:#f6faff;border:0}
+#skyBoard #reloadBoard{color:#a7deff;background:transparent;font-size:13px}
+#rankForm{border-radius:14px;padding:13px;margin-top:12px;background:#1c4062}
+#rankForm strong{display:block;color:#a7ffe9;margin-bottom:8px}
+#rankForm label{display:block;font-size:13px;margin-bottom:4px}
+#skyBoard #rankSend,#overlay #publishRun{background:#ffcf51;color:#142d49;white-space:nowrap}
+#rankForm p{margin:7px 0 0;font-size:12px;color:#daeafa}
+#skyBoard #rankStatus{color:#ffdf89;margin:10px 0;line-height:1.6}
+#rankStatus:empty{display:none}
+#rankRows{margin:0;padding:0;list-style:none;display:grid;gap:4px}
+#rankRows li{display:grid;grid-template-columns:30px minmax(0,1fr) 110px 30px 80px;align-items:center;gap:8px;
+ border-radius:9px;background:#ffffff0c;min-height:42px;padding:5px 10px}
+#rankRows li.mine{background:#204f75;box-shadow:inset 0 0 0 1px #84d3ff}
+#rankRows li b{text-align:center;color:#bfdbf0;font-weight:800;border-radius:8px}
+#rankRows li:nth-child(-n+3) b{color:#102b47;background:#ffd05b}
+#rankRows li:nth-child(2) b{background:#dae3f2}
+#rankRows li:nth-child(3) b{background:#ffb685}
+#rankRows span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#rankRows i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;border:1px solid #ffffffab}
+#rankRows strong{font:750 15px ui-monospace,monospace;text-align:right}
+#rankRows small{color:#93e6d7;font-weight:750;margin-left:3px}
+#rankMine{font-size:13px;color:#d1e9ff;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid #ffffff32}
+#overlay #finishRank{margin:8px auto 12px}
+#overlay #finishRank button{min-height:40px;padding:7px 13px;font-size:14px;border:0;border-radius:10px;margin:0 3px}
+#overlay #finishBoard{background:#c9e7ff;color:#102b47}
+#personalBest{color:#a9e5ff;font-weight:700;font-size:13px;margin-bottom:8px}
+@media(max-width:520px){
+ #skyBoard{padding:14px;font-size:13px}
+ #skyBoard .rankFilters{grid-template-columns:1fr 1fr}
+ #rankRows li{grid-template-columns:21px minmax(0,1fr) 78px 21px 65px;gap:4px;padding:5px;font-size:12px}
+ #rankRows strong{font-size:13px}
+ #rankRows i{width:10px;height:10px;margin-right:3px}
+ #rankMine{font-size:12px}
+}
+@media(max-height:480px){
+ #overlay[data-outcome] .card #cup,#overlay[data-outcome] .card>small{display:none}
+ #overlay #finishRank{margin:3px 0 6px}
+ #personalBest{margin-bottom:4px}
+}
+@media(min-width:901px){
+ #picker:has(#systemBar:not([hidden])) #systemBar{grid-row:1}
+ #picker:has(#systemBar:not([hidden])) .specPanel{grid-row:2/4}
+}
+#skyBoard:has(#rankForm:not([hidden])) .rankFilters{display:none}

@@ -7,7 +7,27 @@
 @media(orientation:landscape) and (max-height:500px){
  .cityTour #map{min-height:clamp(205px,calc(100dvh - 144px),370px)}
 }
-</style><link rel="stylesheet" href="race.css?v=cafeglow9"><link rel="stylesheet" href="showroom.css?v=cafeglow9"><body data-page="race" data-picking>
+</style><link rel="stylesheet" href="race.css?v=skyboard1"><link rel="stylesheet" href="showroom.css?v=skyboard1"><body data-page="race" data-picking>
+<dialog id="skyBoard" aria-labelledby="rankTitle">
+ <div class="rankHeader"><div><small>SKY RUSH　/　TIME ATTACK</small><h2 id="rankTitle">最速排行榜</h2></div>
+ <button id="closeBoard" type="button" aria-label="關閉排行榜">×</button></div>
+ <form id="rankForm" hidden>
+  <strong id="runInfo"></strong>
+  <label for="rankName">公開暱稱</label>
+  <div><input id="rankName" maxlength="12" required placeholder="輸入暱稱" autocomplete="off"><button id="rankSend" type="submit">公開登錄</button></div>
+  <p>公開暱稱、車款、車色與成績。只保留此瀏覽器在同組的最快紀錄。</p>
+ </form>
+ <div class="rankFilters">
+  <select id="rankTrack" aria-label="賽道"><option value="exhibit">展場賽道</option><option value="outer">四彎外圈</option></select>
+  <select id="rankDir" aria-label="方向"><option value="forward">正向</option><option value="reverse">反向</option></select>
+  <select id="rankLevel" aria-label="難度"><option value="easy">簡單</option><option value="hard">困難</option></select>
+  <select id="rankGrade" aria-label="車級"><option value="all">全部車級</option><option>SS</option><option>S</option><option>A</option><option>B</option><option>C</option></select>
+ </div>
+ <div class="rankSub"><b>兩圈總成績 · 前 10 名</b><button id="reloadBoard" type="button">重新整理</button></div>
+ <p role="status" id="rankStatus"></p>
+ <ol id="rankRows"></ol>
+ <div id="rankMine"></div>
+</dialog>
 <div id="trackLoad" hidden>
  <div class="loadMark" aria-hidden="true"></div>
  <strong id="loadTitle"></strong>
@@ -15,6 +35,7 @@
  <a id="loadBack" href="route.html">返回車輛賽道選單</a>
 </div>
 <section id="picker" aria-label="選車與出發">
+ <div id="systemBar"><button type="button" id="garageMusic" aria-label="背景音樂" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true" width="17" height="17" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><g class="playing"><path d="M9 18V5l12-3v13M9 9l12-3"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="18" cy="15" rx="3" ry="2.5"/></g><path class="muted" d="M11 5 6 9H2v6h4l5 4zM16 9l6 6m0-6-6 6"/></svg><span>音樂開</span></button></div>
  <div class="selection">
   <div id="studio">
    <div id="viewport" tabindex="0" aria-label="車輛 3D 預覽，拖曳旋轉，滾輪縮放"></div>
@@ -36,7 +57,7 @@
    <button class="step" id="previous" aria-label="上一台車" title="上一台車（←）"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
    <button class="step" id="next" aria-label="下一台車" title="下一台車（→）"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
    <div id="waitView" role="status"><span id="modelStatus">載入車輛中…</span><button id="retryCar" hidden>重新載入</button></div>
-   <div class="shopHelp"><span id="carNumber"></span><button id="spin" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 4 3-4 3M13 8H9a9 5 0 1 0 8 1"/></svg><span>自動旋轉</span></button><button type="button" id="garageMusic" aria-label="背景音樂" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true" width="17" height="17" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><g class="playing"><path d="M9 18V5l12-3v13M9 9l12-3"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="18" cy="15" rx="3" ry="2.5"/></g><path class="muted" d="M11 5 6 9H2v6h4l5 4zM16 9l6 6m0-6-6 6"/></svg><span>音樂開</span></button></div>
+   <div class="shopHelp"><span id="carNumber"></span><button id="spin" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 4 3-4 3M13 8H9a9 5 0 1 0 8 1"/></svg><span>自動旋轉</span></button></div>
   </div>
   <section class="specPanel" aria-label="車輛規格與設定">
    <section class="vehicleBlock" aria-label="車輛設定">
@@ -54,7 +75,7 @@
    <input id="playerName" placeholder="留白不掛牌" autocomplete="off" spellcheck="false" autocapitalize="off">
    </section>
    <section id="courses" aria-label="賽道與方向">
-    <div class="pairLabel"><div>選擇賽道 <span id="courseInfo"></span></div><a id="tourLink" href="route.html?mode=tour"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m3 5 6-3 6 3 6-3v17l-6 3-6-3-6 3zM9 2v17M15 5v17"/></svg>賽道導覽</a></div>
+    <div class="pairLabel"><div>選擇賽道 <span id="courseInfo"></span></div><button id="garageBoard" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 3h10v7a5 5 0 0 1-10 0zM7 5H3a6 6 0 0 0 4 6m10-6h4a6 6 0 0 1-4 6m-5 4v5m-4 1h8"/></svg>排行榜</button><a id="tourLink" href="route.html?mode=tour"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m3 5 6-3 6 3 6-3v17l-6 3-6-3-6 3zM9 2v17M15 5v17"/></svg>賽道導覽</a></div>
     <div class="courseRow">
      <button id="exhibitCourse" aria-pressed="true"><svg viewBox="-14 -8 28 20" aria-hidden="true"><path id="exhibitLine"/></svg>展場賽道</button>
      <button id="outerCourse" aria-pressed="false"><svg viewBox="-14 -8 28 20" aria-hidden="true"><rect x="-12" y="-7" width="24" height="16.4" rx="3.8"/></svg>四彎外圈</button>
@@ -159,7 +180,10 @@
   <path fill="#fff3bd" d="m13 47 2 6 6 2-6 2-2 6-2-6-6-2 6-2zM120 1l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/>
  </svg>
  <small>極速天際 SKY RUSH</small><h2 id="result" role="status"></h2><p id="summary"></p>
- <div id="scores"><div>總成績<b id="total"></b></div><div><span id="timeLabel"></span><b id="timeGap"></b></div><div><span id="metersLabel"></span><b id="metersGap"></b></div></div><button id="again" disabled>重新起跑</button><a id="resultMenu" href="route.html" hidden><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><path d="M20 12H4m7-7-7 7 7 7"/></svg>返回選單</a><button id="resume"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path fill="currentColor" class="play" d="M6 4v16l13-8Z"/></svg><span id="resumeLabel">繼續比賽</span></button></div></div>
+ <div id="scores"><div>總成績<b id="total"></b></div><div><span id="timeLabel"></span><b id="timeGap"></b></div><div><span id="metersLabel"></span><b id="metersGap"></b></div></div><div id="finishRank" hidden>
+ <div id="personalBest"></div><button type="button" id="finishBoard">查看排行榜</button>
+ <button type="button" id="publishRun">登錄成績</button>
+ </div><button id="again" disabled>重新起跑</button><a id="resultMenu" href="route.html" hidden><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><path d="M20 12H4m7-7-7 7 7 7"/></svg>返回選單</a><button id="resume"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path fill="currentColor" class="play" d="M6 4v16l13-8Z"/></svg><span id="resumeLabel">繼續比賽</span></button></div></div>
 </div>
 <div id="spot" class="tourOnly"><span class="num" id="number">01</span><div><b id="landmark">載入展場</b><div id="tip"></div></div></div></div>
 <section class="console raceOnly">
@@ -297,4 +321,4 @@
  <p id="leaveNote">開啟連結將離開遊戲，返回時需重新載入。</p>
  <div id="guideLinks"></div>
  <button id="driveOn">繼續探索</button>
-</dialog><script src="route.js?v=cafeglow9"></script></html>
+</dialog><script src="route.js?v=skyboard1"></script></html>
