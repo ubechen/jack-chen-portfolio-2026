@@ -4,17 +4,13 @@ body[data-picking] > :is(main,header),body:not([data-picking]) #picker{display:n
 #picker button{transition:border-color .14s,box-shadow .14s;touch-action:manipulation;line-height:1.4}
 #picker button:disabled{cursor:default}
 #picker :focus-visible{outline:3px solid #e18230;outline-offset:2px}
-.pickerBar,.wordmark,.shopLinks,.segments,.shopTools,.shopHelp,.pairLabel,.idRow,.viewInfo{display:flex;align-items:center}
-.pickerBar,.shopTools,.shopHelp,.pairLabel,.idRow{justify-content:space-between}
-.pickerBar{display:grid;grid-template-columns:1fr auto;margin:0 3px 18px}
-.wordmark{font:850 16px/1.2 Arial,sans-serif;letter-spacing:.035em;gap:11px}
-.shopLinks{gap:22px;justify-self:end;font-size:13px;font-weight:600}
-.shopLinks a{color:#244841;text-decoration:none}
-.shopLinks a:hover{text-decoration:underline}
+.segments,.shopTools,.shopHelp,.pairLabel,.idRow,.viewInfo{display:flex;align-items:center}
+.shopTools,.shopHelp,.pairLabel,.idRow{justify-content:space-between}
+
 #tourLink{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 15px;border-radius:12px;background:#b8e9d9;color:#113b35;font-size:14px;font-weight:700;white-space:nowrap}
 #tourLink:hover{background:#98dec9;text-decoration:none}
 @media(max-width:575px){#tourLink{min-height:36px;padding:0 10px;gap:5px;font-size:13px}}
-@media(max-width:370px){#tourLink svg{display:none}.pickerBar .wordmark{font-size:11px;gap:4px}.pickerBar .shopLinks{gap:8px}}
+@media(max-width:370px){#tourLink svg{display:none}}
 .segments{padding:4px;background:#e0e7e1;border-radius:13px;gap:2px}
 #picker .segments button{background:none;border:none;border-radius:10px;padding:9px 22px;font-size:14px;font-weight:650;color:#45665d}
 #picker .segments [aria-pressed=true]{background:var(--dark);color:white;box-shadow:0 2px 5px #12312a19}
@@ -84,11 +80,11 @@ body[data-picking] > :is(main,header),body:not([data-picking]) #picker{display:n
 #fleet b{position:absolute;left:9px;top:7px;color:#44675f;font:italic 800 12px Arial,sans-serif}
 #fleet button[aria-pressed=true] b{color:#0d4636}
 @media(max-height:810px) and (min-width:901px){
-#picker{padding:10px 0}.pickerBar{margin-bottom:10px}.specPanel{padding:20px 24px;gap:7px}#numbers{padding:13px 0}#carTitle{font-size:46px}#fleet{margin-top:11px}#fleet img{max-height:70px}
+#picker{padding:10px 0}.specPanel{padding:20px 24px;gap:7px}#numbers{padding:13px 0}#carTitle{font-size:46px}#fleet{margin-top:11px}#fleet img{max-height:70px}
 }
-@media(max-width:1050px){#fleet{gap:6px}#fleet button{padding-top:17px}.selection{grid-template-columns:minmax(0,1fr) 320px}.specPanel{padding:20px}.shopLinks{gap:12px}}
+@media(max-width:1050px){#fleet{gap:6px}#fleet button{padding-top:17px}.selection{grid-template-columns:minmax(0,1fr) 320px}.specPanel{padding:20px}}
 @media(max-width:900px){
-#picker{padding-top:13px}.pickerBar{grid-template-columns:1fr auto;gap:13px;margin:0 2px 12px}
+#picker{padding-top:13px}
 .selection{display:contents}#picker{display:flex;flex-direction:column}#studio{min-height:0;height:clamp(295px,58vw,465px);border-radius:18px;order:1}
 #fleet{order:2;display:flex;overflow-x:auto;scrollbar-width:thin;gap:7px;scroll-snap-type:x proximity;margin:9px 0 10px;padding-bottom:3px}#fleet button{flex:0 0 102px;scroll-snap-align:center;font-size:12px;padding:12px 5px 6px}#fleet img{height:47px}#fleet b{font-size:10px;left:7px;top:5px}
 .specPanel{order:3;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:18px;row-gap:10px;border-radius:18px}
@@ -99,7 +95,7 @@ body[data-picking] > :is(main,header),body:not([data-picking]) #picker{display:n
 #picker .step{width:34px;height:34px}.step svg{width:17px}
 .shopHelp,.viewInfo,.shopTools{left:12px;right:12px}.shopTools{top:12px}.viewInfo{top:57px;font-size:11px}.shopHelp{bottom:10px;font-size:11px}#carNumber{font-size:12px}
 #picker .shopTools .segments button{font-size:12px;padding:5px 11px}#picker #homeView{width:36px;height:36px}
-.wordmark{font-size:13px;gap:7px}.wordmark svg{width:23px}.shopLinks{font-size:12px}
+
 }
 #shopPaints{grid-row:auto;min-height:33px}
 #fleet{position:relative}
@@ -128,3 +124,63 @@ body[data-picking] > :is(main,header),body:not([data-picking]) #picker{display:n
 #courses .directionRow button[aria-pressed=true]{background:#e1f2e9;color:#123b33}
 #picker .specPanel{gap:8px}
 #picker #courses~#difficulty{margin-top:0}
+#picker #garageMusic{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 12px;white-space:nowrap;background:#f8fbf8;border:1px solid #b5cbc3;color:#546660;border-radius:12px;font-size:13px;font-weight:650}
+#picker #garageMusic[aria-pressed=true]{background:#124941;color:white}
+#picker #garageMusic:hover{box-shadow:0 0 0 2px #21726042}
+#garageMusic[aria-pressed=true] .muted,#garageMusic[aria-pressed=false] .playing{display:none}
+@media(max-width:620px){#picker #garageMusic{gap:4px;min-height:36px;padding:0 9px;font-size:12px}}
+@media(max-width:450px){#tourLink{padding:0 7px;font-size:12px}}
+
+/* Keep the paired selector below the studio and let the settings span both rows. */
+#picker{width:min(97%,1600px);padding:12px 0}
+#picker .specPanel{background:none;overflow:visible;gap:10px;padding:0;display:flex;justify-content:center}
+.vehicleBlock,#courses{display:grid;gap:8px;padding:18px 20px;background:linear-gradient(145deg,#184942,#0d332f);border-radius:20px}
+#courses{background:#143b39}
+#courses .pairLabel div{display:grid}
+#tourLink{min-height:34px;padding-inline:12px;text-decoration:none;font-size:13px}
+#tourLink svg{width:17px}
+#picker #difficulty{margin:0}
+#numbers{margin:1px 0;padding:10px 0}
+#playerName{padding:8px 10px;width:100%}
+#carTitle{font-size:clamp(35px,3vw,50px)}
+#shopPaints{margin:0;flex-wrap:wrap}
+#picker #departures{margin:0}
+#picker #departures button{min-height:68px;background:#13665e;color:#fff;box-shadow:0 3px 6px #123d3420}
+#picker #departures[data-primary=duel] #enterTrack,#picker #departures[data-primary=explore] #enterExplore{background:#ffca39;color:#122f43}
+#departures span{font-size:17px}
+#picker #spin,#picker #garageMusic{pointer-events:auto;border-radius:24px;display:inline-flex;align-items:center;gap:6px;color:#123c34;background:#ffffffeb;min-height:38px;font-size:13px;font-weight:650;padding:6px 12px;border:1px solid #aec7bf}
+#picker #spin[aria-pressed=true],#picker #garageMusic[aria-pressed=true]{color:white;background:#124941}
+.shopHelp{gap:8px}
+#carNumber{margin-right:auto}
+#fleet{margin:0;display:flex;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#72958a transparent;scroll-snap-type:x proximity;gap:9px;padding:0 0 4px}
+.carPair{display:flex;align-items:center;gap:4px;padding:5px;flex:1 0 230px;background:#e1e8e3;border-radius:16px;scroll-snap-align:center;border:1px solid #cdd8d2}
+.carPair strong{text-align:center;min-width:26px;font:italic 800 15px Arial}
+.carPair.chosenPair{background:#133e39;color:#bcf4db;border-color:#133e39}
+#fleet button{padding:15px 5px 4px;font-size:13px;flex:1;min-width:0;border-radius:11px;scroll-snap-align:none}
+#fleet button b{top:2px;left:6px;font:700 11px/1.2 system-ui}
+#fleet img{width:100%;height:44px}
+#fleet .chosenPair button[aria-pressed=true]{background:#ffedb3;box-shadow:none;border-color:#ffca39}
+@media(min-width:901px){
+ #picker{display:grid;grid-template-columns:minmax(0,1fr) clamp(340px,28vw,415px);grid-template-rows:1fr auto;gap:12px;min-height:min(100dvh,960px)}
+ .selection{display:contents}
+ #studio{min-height:370px}
+ .specPanel{grid-row:1/3;grid-column:2}
+}
+@media(max-height:735px) and (min-width:901px){
+ .vehicleBlock,#courses{padding:11px 16px;gap:5px}
+ #picker .specPanel{gap:7px}
+ #numbers{padding:7px 0}
+ #numbers span{margin-bottom:2px}
+ #picker #departures button{min-height:60px;padding-block:6px}
+ #carTitle{font-size:34px}
+}
+@media(max-width:900px){
+ #picker{width:95%;gap:9px}
+ #fleet{min-height:102px}
+ .vehicleBlock,#courses{padding:14px}
+ #picker #spin,#picker #garageMusic{padding-inline:9px;min-height:34px;font-size:12px}
+}
+@media(max-width:365px){#departures span{font-size:14px}.shopHelp{gap:4px}#carNumber{font-size:10px}}
+#shopPaints{grid-column:auto}
+.vehicleBlock{grid-template-columns:minmax(0,1fr)}
+@media(min-width:901px){.vehicleBlock,#courses{align-content:center;flex:1 0 auto}.vehicleBlock{gap:clamp(5px,1vh,13px)}}

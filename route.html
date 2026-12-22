@@ -2,12 +2,8 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f3f4ef;color:#172d2c;font:14px/1.55 system-ui,sans-serif}header,nav,.row,.tabs{display:flex;align-items:center;gap:9px}header{padding:18px 3%;justify-content:space-between}header b,small,.num,#progress{font:600 12px ui-monospace,monospace;letter-spacing:.06em}a{color:#18685a;text-underline-offset:4px}main{display:grid;grid-template-columns:minmax(0,1fr) 345px;margin:0 2.6% 1rem;gap:16px}article,aside{border:1px solid #d9ded7;background:white;border-radius:20px;overflow:hidden}article{display:flex;flex-direction:column}#map{min-height:490px;flex:1;position:relative;background:#badcf1}canvas{position:absolute;width:100%;height:100%;inset:0}button,select{border-radius:9px;padding:9px 12px;font:inherit;color:inherit;background:#f1f4ef;border:1px solid #dbe1dc;cursor:pointer}button:hover,select:hover{border-color:#157e69}button[aria-pressed=true],#play{background:#123c37;color:white;border-color:#123c37}.tabs{position:absolute;top:14px;left:14px;gap:4px}.tabs button{font-size:13px}#spot{position:absolute;bottom:15px;left:14px;right:14px;display:flex;align-items:center;gap:12px;padding:13px 17px;color:white;background:#102724ee;border-radius:12px;width:fit-content;max-width:calc(100% - 28px)}#spot b{display:block;font-size:17px;color:#fff}#tip{color:#d8e7df;font-size:13px}.num{background:#f9bc53;color:#172925;border-radius:50%;padding:9px}footer,aside{padding:18px 20px}small{color:#287565}h1{font-size:26px;margin:4px 0}p{margin:5px 0 12px;color:#566b68;font-size:13px}.row{justify-content:space-between}#progress{margin-left:auto}select{min-width:0;flex:1;font-size:13px;padding:9px 4px}#stops{display:grid;margin:12px 0;gap:3px}#stops button{display:flex;align-items:center;text-align:left;border:0;background:white;padding:8px 10px;gap:10px}#stops button:hover{background:#eff4ed}#stops small{margin-left:auto;font-size:11px;font-weight:400;color:#576661}#stops button[aria-pressed=true]{background:#dff0e7;color:#124e43}#stops button span:first-child{font:600 12px monospace;color:#16816a}#people{border-bottom:1px solid #dce6de;padding:10px 0;font-size:13px}#people b{color:#157e69}#people b+br+b{color:#ae591d}.profile{position:relative;height:52px;margin:8px 0 3px}.profile svg{width:100%;height:100%;display:block}#cursor{position:absolute;height:100%;width:2px;top:0;background:#cf6027}input{width:100%;accent-color:#156752;margin:0;display:block;cursor:pointer}#play{min-width:110px}#stamp{font-size:13px;background:#ffecbc;border-color:#ffdc8b}#stamp:disabled{color:#646d5c;background:#f4f4f0;border-color:#dce3dc;cursor:default}.legend{margin-top:6px;font-size:12px;color:#536864}details{font-size:13px}summary{cursor:pointer;color:#18685a}.dot{display:inline-block;width:10px;height:10px;background:#1acaba;border-radius:50%;margin-right:6px}.dot.orange{background:#fb8b2d}
 @media(max-width:930px){main{grid-template-columns:1fr}#map{min-height:clamp(370px,60vh,680px)}header b{font-size:10px}header{font-size:12px}footer{padding:12px}.row,nav{gap:6px}.tabs button,#play,button{padding:8px;font-size:12px}#play{min-width:78px}#spot{padding:8px;gap:6px;bottom:8px}#spot b{font-size:14px}#tip{font-size:11px}.num{padding:6px}#progress{font-size:11px}aside{padding:15px}}
-</style><link rel="stylesheet" href="race.css?v=frame1"><link rel="stylesheet" href="showroom.css?v=depart1"><body data-page="race" data-picking>
+</style><link rel="stylesheet" href="race.css?v=refit1"><link rel="stylesheet" href="showroom.css?v=refit1"><body data-page="race" data-picking>
 <section id="picker" aria-label="選車與出發">
- <div class="pickerBar">
-  <div class="wordmark"><svg width="32" height="22" viewBox="0 0 32 22" fill="currentColor" aria-hidden="true"><path d="M6 1h7L7 21H0zM16 1h7l-6 20h-7zM26 1h6l-6 20h-6z"/></svg> 極速天際 SKY RUSH</div>
-  <div class="shopLinks"><a id="tourLink" href="route.html?mode=tour"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m3 5 6-3 6 3 6-3v17l-6 3-6-3-6 3zM9 2v17M15 5v17"/></svg>賽道導覽</a><a href="case.html">模型櫃</a></div>
- </div>
  <div class="selection">
   <div id="studio">
    <div id="viewport" tabindex="0" aria-label="車輛 3D 預覽，拖曳旋轉，滾輪縮放"></div>
@@ -24,10 +20,11 @@
    <button class="step" id="previous" aria-label="上一台車" title="上一台車（←）"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
    <button class="step" id="next" aria-label="下一台車" title="下一台車（→）"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
    <div id="waitView" role="status"><span id="modelStatus">載入車輛中…</span><button id="retryCar" hidden>重新載入</button></div>
-   <div class="shopHelp"><span id="carNumber"></span><span>拖曳環視　·　滾輪或雙指縮放</span></div>
+   <div class="shopHelp"><span id="carNumber"></span><button id="spin" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 4 3-4 3M13 8H9a9 5 0 1 0 8 1"/></svg><span>自動旋轉</span></button><button type="button" id="garageMusic" aria-label="背景音樂" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true" width="17" height="17" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><g class="playing"><path d="M9 18V5l12-3v13M9 9l12-3"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="18" cy="15" rx="3" ry="2.5"/></g><path class="muted" d="M11 5 6 9H2v6h4l5 4zM16 9l6 6m0-6-6 6"/></svg><span>音樂開</span></button></div>
   </div>
   <section class="specPanel" aria-label="車輛規格與設定">
-   <div class="pairLabel">選擇座車 <span id="gearLabel">自排　AT</span></div>
+   <section class="vehicleBlock" aria-label="車輛設定">
+   <div class="pairLabel">車輛設定 <span id="gearLabel">自排　AT</span></div>
    <div class="idRow" aria-live="polite"><h1 id="carTitle"></h1><b id="grade"></b></div>
    <div id="layoutInfo"></div>
    <div id="numbers">
@@ -39,8 +36,9 @@
    <div id="shopPaints" class="paints" role="group" aria-label="車身配色"></div>
    <label for="playerName" class="pairLabel">車牌名字 <span>選填 · 最多 8 字</span></label>
    <input id="playerName" placeholder="留白不掛牌" autocomplete="off" spellcheck="false" autocapitalize="off">
+   </section>
    <section id="courses" aria-label="賽道與方向">
-    <div class="pairLabel">選擇賽道 <span id="courseInfo"></span></div>
+    <div class="pairLabel"><div>選擇賽道 <span id="courseInfo"></span></div><a id="tourLink" href="route.html?mode=tour"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m3 5 6-3 6 3 6-3v17l-6 3-6-3-6 3zM9 2v17M15 5v17"/></svg>賽道導覽</a></div>
     <div class="courseRow">
      <button id="exhibitCourse" aria-pressed="true"><svg viewBox="-14 -8 28 20" aria-hidden="true"><path id="exhibitLine"/></svg>展場賽道</button>
      <button id="outerCourse" aria-pressed="false"><svg viewBox="-14 -8 28 20" aria-hidden="true"><rect x="-12" y="-7" width="24" height="16.4" rx="3.8"/></svg>四彎外圈</button>
@@ -64,6 +62,7 @@
 
 <header><b>極速天際 SKY RUSH</b><nav><a id="freeMode" href="route.html?mode=explore">自由探索</a><button id="switchMode">賽道導覽</button><a id="chooseAgain" href="route.html">換車或賽道</a><a class="garageNav" href="case.html?v=clear-glass">模型櫃</a><button id="endExplore" class="solo">結束探索</button></nav></header>
 <nav class="tourOnly" id="tourCourses" aria-label="選擇導覽賽道及方向">
+ <a id="backToGarage" href="route.html">‹ 回車庫</a>
  <div class="tourTracks">
   <a id="tourExhibit"><svg viewBox="-14 -8 28 20" aria-hidden="true"><path id="tourOutline"/></svg>展場賽道<small></small></a>
   <a id="tourOuter"><svg viewBox="-14 -8 28 20" aria-hidden="true"><rect x="-12" y="-7" width="24" height="16.4" rx="3.8"/></svg>四彎外圈<small></small></a>
@@ -71,7 +70,7 @@
  <div class="tourDirection"><a id="tourForward">↻ 正向</a><a id="tourReverse">↺ 反向</a></div>
 </nav>
 <main><article>
-<div id="map"><div class="tabs tourOnly"><button id="overview" aria-pressed="true">全景</button><button id="chase" aria-pressed="false">跟車</button><button id="visit" aria-pressed="false">看展</button><button id="photo" hidden>紀念照</button></div>
+<div id="map"><div id="courseLoading" role="status" hidden>切換賽道中…<progress max="3" value="0"></progress></div><div class="tabs tourOnly"><button id="overview" aria-pressed="true">全景</button><button id="chase" aria-pressed="false">跟車</button><button id="photo" hidden>紀念照</button></div>
 <div id="hud" class="raceOnly">
  <div class="solo" id="wanderLabel">自由探索</div><div id="positionBox"><strong id="place">1</strong><em>/ 2</em><div><small id="lap">第 1 / 2 圈</small><span id="clock">0:00.00</span></div></div>
  <div id="gridStart" role="status" aria-live="assertive" aria-atomic="true" hidden>
@@ -140,7 +139,7 @@
 <div class="profile"><svg viewBox="0 0 640 50" preserveAspectRatio="none" aria-label="路線高度剖面"><path id="fill" fill="#daf0e6"/><path id="curve" fill="none" stroke="#17806c" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><div id="cursor"></div></div>
 <input type="range" id="seek" min="0" max="10000" value="0" aria-label="拖曳到賽道位置">
 <div class="row legend"><span id="elevation"></span><span>拖曳查看路段</span></div></footer></article>
-<aside><small>極速天際 SKY RUSH　/　01</small><h1>展場賽道</h1><p class="tourOnly">賽道串起園區的 10 個展區。北側留出長直線讓你超車，中庭的彎道繞開樹冠，讓你放慢速度看展。點站名跳到該路段，切換「看展」就能看見作品。</p>
+<aside><small>極速天際 SKY RUSH　/　01</small><h1>展場賽道</h1><p class="tourOnly">賽道串起園區的 10 個展區。北側留出長直線讓你超車，中庭的彎道繞開樹冠，讓你放慢速度看展。點選站名可跳到該路段。</p>
 <div class="row tourOnly"><select id="pace" aria-label="導覽速度"><option value="90">初訪 · 90 秒</option><option value="65">熟悉 · 65 秒</option><option value="46">挑戰 · 46 秒</option></select><select id="tier" aria-label="車輛配對"></select><button id="swap">交換</button></div>
 <fieldset id="difficulty" class="raceOnly" aria-label="駕駛難度">
  <label><input type="radio" name="level" id="easy" value="easy" checked><span>簡單</span></label>
@@ -236,4 +235,4 @@
  <p id="leaveNote">開啟連結將離開遊戲，返回時需重新載入。</p>
  <div id="guideLinks"></div>
  <button id="driveOn">繼續探索</button>
-</dialog><script src="route.js?v=lowbeam1"></script><script type="module" src="entry.js?v=depart1"></script></html>
+</dialog><script src="route.js?v=refit1"></script><script type="module" src="entry.js?v=depart1"></script></html>

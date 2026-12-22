@@ -648,3 +648,18 @@ body:has(#photoRoom[open]){overflow:hidden}
  #photoRoom #photoTools .photoSwitch button{padding-inline:2px}
  #photoRoom #photoTools .photoGroup button{min-width:34px}
 }
+
+body[data-page=tour]>header{display:none}
+#tourCourses{margin-top:10px}
+#tourCourses #backToGarage{flex:none;font-weight:700;padding-inline:10px}
+#tourCourses .tourTracks{margin-right:auto}
+#tourCourses[aria-busy=true]{pointer-events:none}
+#courseLoading{position:absolute;z-index:10;left:50%;top:50%;transform:translate(-50%,-50%);background:#103631ee;color:white;display:grid;gap:8px;padding:14px 22px;border-radius:16px;font-weight:650;text-align:center}
+#courseLoading progress{accent-color:#ffca39;width:145px;height:9px}
+.racer b i{display:inline-block;vertical-align:middle;width:26px;height:14px;border-radius:5px;border:1px solid #18342f47;margin-left:9px}
+@media(max-width:650px){
+ #tourCourses{flex-wrap:wrap}
+ #tourCourses .tourTracks{order:-1;flex-basis:100%}
+ #tourCourses .tourDirection{flex:1}
+ #tourCourses a{flex:1}
+}
