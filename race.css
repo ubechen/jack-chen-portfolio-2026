@@ -525,7 +525,9 @@ body:has(#photoRoom[open]){overflow:hidden}
  #shotSettings .shotLine{display:grid;grid-template-columns:1fr 1fr;gap:4px;width:100%}
  #shotSettings .shotLine+.shotLine{padding:0;border:none}
  #photoRoom #shotSettings :is(button,select,input){font-size:13px;min-width:0;padding-inline:5px;height:32px}
- #shotHours,#shotVisitor,#shotPerson,#shotLights{grid-column:1/-1}
+ /* Leave room for the parking angle slider above the shutter bar. */
+ #shotHours,#shotLights{grid-column:1/-1}
+ #photoRoom #shotSettings #shotPerson{gap:3px}
  #shotHours button{flex:1}
  #shotHours svg{display:none}
  #photoRoom #shotSettings input{width:100%;font-size:16px}
