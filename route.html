@@ -1,8 +1,8 @@
 <!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="data:,"><title>極速天際 SKY RUSH · Jack’s Garage</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f3f4ef;color:#172d2c;font:14px/1.55 system-ui,sans-serif}header,nav,.row,.tabs{display:flex;align-items:center;gap:9px}header{padding:18px 3%;justify-content:space-between}header b,small,.num,#progress{font:600 12px ui-monospace,monospace;letter-spacing:.06em}a{color:#18685a;text-underline-offset:4px}main{display:grid;grid-template-columns:minmax(0,1fr) 345px;margin:0 2.6% 1rem;gap:16px}article,aside{border:1px solid #d9ded7;background:white;border-radius:20px;overflow:hidden}article{display:flex;flex-direction:column}#map{min-height:490px;flex:1;position:relative;background:#badcf1}canvas{position:absolute;width:100%;height:100%;inset:0}button,select{border-radius:9px;padding:9px 12px;font:inherit;color:inherit;background:#f1f4ef;border:1px solid #dbe1dc;cursor:pointer}button:hover,select:hover{border-color:#157e69}button[aria-pressed=true],#play{background:#123c37;color:white;border-color:#123c37}.tabs{position:absolute;top:14px;left:14px;gap:4px}.tabs button{font-size:13px}#spot{position:absolute;bottom:15px;left:14px;right:14px;display:flex;align-items:center;gap:12px;padding:13px 17px;color:white;background:#102724ee;border-radius:12px;width:fit-content;max-width:calc(100% - 28px)}#spot b{display:block;font-size:17px;color:#fff}#tip{color:#d8e7df;font-size:13px}.num{background:#f9bc53;color:#172925;border-radius:50%;padding:9px}footer,aside{padding:18px 20px}small{color:#287565}h1{font-size:26px;margin:4px 0}p{margin:5px 0 12px;color:#566b68;font-size:13px}.row{justify-content:space-between}#progress{margin-left:auto}select{min-width:0;flex:1;font-size:13px;padding:9px 4px}#stops{display:grid;margin:12px 0;gap:3px}#stops button{display:flex;align-items:center;text-align:left;border:0;background:white;padding:8px 10px;gap:10px}#stops button:hover{background:#eff4ed}#stops small{margin-left:auto;font-size:11px;font-weight:400;color:#576661}#stops button[aria-pressed=true]{background:#dff0e7;color:#124e43}#stops button span:first-child{font:600 12px monospace;color:#16816a}#people{border-bottom:1px solid #dce6de;padding:10px 0;font-size:13px}#people b{color:#157e69}#people b+br+b{color:#ae591d}.profile{position:relative;height:52px;margin:8px 0 3px}.profile svg{width:100%;height:100%;display:block}#cursor{position:absolute;height:100%;width:2px;top:0;background:#cf6027}input{width:100%;accent-color:#156752;margin:0;display:block;cursor:pointer}#play{min-width:110px}#stamp{font-size:13px;background:#ffecbc;border-color:#ffdc8b}#stamp:disabled{color:#646d5c;background:#f4f4f0;border-color:#dce3dc;cursor:default}.legend{margin-top:6px;font-size:12px;color:#536864}details{font-size:13px}summary{cursor:pointer;color:#18685a}.dot{display:inline-block;width:10px;height:10px;background:#1acaba;border-radius:50%;margin-right:6px}.dot.orange{background:#fb8b2d}
+*{box-sizing:border-box}body{margin:0;background:#edf2f6;color:#112133;font:14px/1.55 system-ui,sans-serif}header,nav,.row,.tabs{display:flex;align-items:center;gap:9px}header{padding:18px 3%;justify-content:space-between}header b,small,.num,#progress{font:600 12px ui-monospace,monospace;letter-spacing:.06em}a{color:#073e79;text-underline-offset:4px}main{display:grid;grid-template-columns:minmax(0,1fr) 345px;margin:0 2.6% 1rem;gap:16px}article,aside{border:1px solid #d3dbe2;background:white;border-radius:20px;overflow:hidden}article{display:flex;flex-direction:column}#map{min-height:490px;flex:1;position:relative;background:#badcf1}canvas{position:absolute;width:100%;height:100%;inset:0}button,select{border-radius:9px;padding:9px 12px;font:inherit;color:inherit;background:#edf2f6;border:1px solid #d8dfe4;cursor:pointer}button:hover,select:hover{border-color:#014792}button[aria-pressed=true],#play{background:#092645;color:white;border-color:#092645}.tabs{position:absolute;top:14px;left:14px;gap:4px}.tabs button{font-size:13px}#spot{position:absolute;bottom:15px;left:14px;right:14px;display:flex;align-items:center;gap:12px;padding:13px 17px;color:white;background:#0a1b2dee;border-radius:12px;width:fit-content;max-width:calc(100% - 28px)}#spot b{display:block;font-size:17px;color:#fff}#tip{color:#d3e1ec;font-size:13px}.num{background:#f9bc53;color:#12202e;border-radius:50%;padding:9px}footer,aside{padding:18px 20px}small{color:#164d87}h1{font-size:26px;margin:4px 0}p{margin:5px 0 12px;color:#4c6075;font-size:13px}.row{justify-content:space-between}#progress{margin-left:auto}select{min-width:0;flex:1;font-size:13px;padding:9px 4px}#stops{display:grid;margin:12px 0;gap:3px}#stops button{display:flex;align-items:center;text-align:left;border:0;background:white;padding:8px 10px;gap:10px}#stops button:hover{background:#ebf1f6}#stops small{margin-left:auto;font-size:11px;font-weight:400;color:#4e5e6f}#stops button[aria-pressed=true]{background:#dbe9f4;color:#052f5b}#stops button span:first-child{font:600 12px monospace;color:#024995}#people{border-bottom:1px solid #d8e2ea;padding:10px 0;font-size:13px}#people b{color:#014792}#people b+br+b{color:#ae591d}.profile{position:relative;height:52px;margin:8px 0 3px}.profile svg{width:100%;height:100%;display:block}#cursor{position:absolute;height:100%;width:2px;top:0;background:#cf6027}input{width:100%;accent-color:#043c78;margin:0;display:block;cursor:pointer}#play{min-width:110px}#stamp{font-size:13px;background:#ffecbc;border-color:#ffdc8b}#stamp:disabled{color:#526477;background:#f4f4f0;border-color:#d9e0e6;cursor:default}.legend{margin-top:6px;font-size:12px;color:#495d72}details{font-size:13px}summary{cursor:pointer;color:#073e79}.dot{display:inline-block;width:10px;height:10px;background:#026ee2;border-radius:50%;margin-right:6px}.dot.orange{background:#fb8b2d}
 @media(max-width:930px){main{grid-template-columns:1fr}#map{min-height:clamp(370px,60vh,680px)}header b{font-size:10px}header{font-size:12px}footer{padding:12px}.row,nav{gap:6px}.tabs button,#play,button{padding:8px;font-size:12px}#play{min-width:78px}#spot{padding:8px;gap:6px;bottom:8px}#spot b{font-size:14px}#tip{font-size:11px}.num{padding:6px}#progress{font-size:11px}aside{padding:15px}}
-</style><link rel="stylesheet" href="race.css?v=glide1"><link rel="stylesheet" href="showroom.css?v=glide1"><body data-page="race" data-picking>
+</style><link rel="stylesheet" href="race.css?v=wide1"><link rel="stylesheet" href="showroom.css?v=wide1"><body data-page="race" data-picking>
 <section id="picker" aria-label="選車與出發">
  <div class="selection">
   <div id="studio">
@@ -12,6 +12,7 @@
      <button id="outside" aria-pressed="true">外觀 360°</button>
      <button id="inside" aria-pressed="false" disabled>內裝 360°</button>
     </div>
+    <button id="hood" hidden aria-pressed="false" aria-label="開啟引擎蓋"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 17v-5l4-5h6l3 5h4l1 5h-2M3 17h2m4 0h6M4 12h12l5-8"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg><span>開引擎蓋</span></button>
     <button id="doors" hidden aria-pressed="false" aria-label="開啟左右車門"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 12 10 4h11v16H3zM3 12h18m-7 3h4"/></svg><span>開車門</span></button>
     <button id="lamps" aria-pressed="false" aria-label="車燈"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 6Q23 5 22 13q0 6-12 5a14 14 0 0 1 0-12ZM6 7 1 9m5 2-5 2m5 2-5 2"/></svg><span>車燈</span></button>
     <button id="homeView" title="重設視角" aria-label="重設視角"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M4 5v5h5M4 10a8.5 8.5 0 1 1 .5 6"/></svg></button>
@@ -44,7 +45,21 @@
      <button id="outerCourse" aria-pressed="false"><svg viewBox="-14 -8 28 20" aria-hidden="true"><rect x="-12" y="-7" width="24" height="16.4" rx="3.8"/></svg>四彎外圈</button>
     </div>
     <div class="courseRow directionRow"><button id="forwardCourse" aria-pressed="true">↻　正向</button><button id="reverseCourse" aria-pressed="false">↺　反向</button></div>
-   </section>
+   <div id="levelRow">
+ <button type="button" id="levelInfo" aria-label="簡單和困難有什麼不同？" title="難度說明" aria-haspopup="dialog" aria-controls="levelGuide">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="7.5" r="1.2" fill="currentColor" stroke="none"/><path d="M10.5 11H12v5.5M10 16.5h4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+ </button>
+</div>
+<dialog id="levelGuide" aria-labelledby="levelTitle">
+ <h2 id="levelTitle">難度有什麼不同？</h2>
+ <h3>簡單</h3>
+ <p>預設開啟轉向和煞車輔助。入彎前放開油門，輕點方向鍵調整路線，出彎再加速。速度太快仍會打滑。</p>
+ <h3>困難</h3>
+ <p>沒有轉向和煞車輔助。你要自己抓煞車時機和轉向角度。高速撞上護欄可能會失控打轉，按「回正」就能回到賽道中央。</p>
+ <p class="levelNote">雙車競賽和自由探索都沿用這項設定。簡單模式可在暫停選單分別關閉兩項輔助。</p>
+ <form method="dialog"><button autofocus>我知道了</button></form>
+</dialog>
+</section>
    <div id="departures" role="group" aria-label="選擇玩法並出發">
     <button id="enterTrack" disabled>
      <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V4c5-4 11 4 16 0v11c-5 4-11-4-16 0"/></svg>雙車競賽</span>
@@ -64,7 +79,7 @@
  </div>
 </section>
 
-<header><b>極速天際 SKY RUSH</b><nav><a id="freeMode" href="route.html?mode=explore">自由探索</a><button id="switchMode">賽道導覽</button><a id="chooseAgain" href="route.html">換車或賽道</a><a class="garageNav" href="case.html?v=glide1">模型櫃</a><button id="endExplore" class="solo">結束探索</button></nav></header>
+
 <nav class="tourOnly" id="tourCourses" aria-label="選擇導覽賽道及方向">
  <a id="backToGarage" href="route.html">‹ 回車庫</a>
  <div class="tourTracks">
@@ -76,6 +91,8 @@
 <main><article>
 <div id="map"><div id="courseLoading" role="status" hidden>切換賽道中…<progress max="3" value="0"></progress></div><div class="tabs tourOnly"><button id="overview" aria-pressed="true">全景</button><button id="chase" aria-pressed="false">跟車</button><button id="photo" hidden>紀念照</button></div>
 <div id="hud" class="raceOnly">
+<a id="chooseAgain" href="route.html"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><path d="M20 12H4m7-7-7 7 7 7"/></svg>返回車輛賽道選單</a>
+<div id="raceInfo"><div id="courseLabel"><span id="courseTitle"></span><strong id="levelName"></strong></div></div>
  <div class="solo" id="wanderLabel">自由探索</div><div id="positionBox"><strong id="place">1</strong><em>/ 2</em><div><small id="lap">第 1 / 2 圈</small><span id="clock">0:00.00</span></div></div>
  <div id="gridStart" role="status" aria-live="assertive" aria-atomic="true" hidden>
   <div class="startLights" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -84,9 +101,10 @@
  <div id="mapTools" role="group" aria-label="行駛控制">
   <button id="view" aria-label="切換視角，目前跟車" title="V 切換視角"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></svg><span id="viewLabel">跟車</span></button>
   <button id="recover" title="T 回到賽道中央，保留計時" aria-label="回正" disabled><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 4v6h6M3.5 10a9 9 0 1 1 1 7"/></svg><span>回正</span></button>
-  <button id="music" aria-label="背景音樂" aria-pressed="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8 17V6l12-3v12M8 10l12-3"/><g fill="currentColor"><ellipse cx="5.5" cy="18" rx="2.7" ry="2"/><ellipse cx="17.5" cy="15.5" rx="2.7" ry="2"/></g><path class="silent" d="M2 2l20 20" stroke="#14312f" stroke-width="5"/><path class="silent" d="M2 2l20 20"/></svg><span>音樂</span></button>
+  <button id="music" aria-label="背景音樂" aria-pressed="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8 17V6l12-3v12M8 10l12-3"/><g fill="currentColor"><ellipse cx="5.5" cy="18" rx="2.7" ry="2"/><ellipse cx="17.5" cy="15.5" rx="2.7" ry="2"/></g><path class="silent" d="M2 2l20 20" stroke="#0d2238" stroke-width="5"/><path class="silent" d="M2 2l20 20"/></svg><span>音樂</span></button>
   <button id="mute" aria-label="音效" aria-pressed="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path class="waves" d="M15.5 8a6 6 0 0 1 0 8M18.5 5a10 10 0 0 1 0 14"/><path class="silent" d="m16 9 6 6m0-6-6 6"/></svg><span>音效</span></button>
-  <button id="hold" title="P 暫停" aria-label="暫停" disabled><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path fill="currentColor" class="play" d="M6 4v16l13-8Z"/><path class="pause" stroke-width="4" d="M8 5v14M16 5v14"/></svg><span id="holdLabel">暫停</span></button>
+  <button id="howTo" aria-label="操作方式與過彎技巧" title="操作方式與過彎技巧" aria-haspopup="dialog"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 5 2.24c-1.25.95-2 1.12-2 2.76M12 17h.01"/></svg><span>教學</span></button>
+<button id="hold" title="P 暫停" aria-label="暫停" disabled><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path fill="currentColor" class="play" d="M6 4v16l13-8Z"/><path class="pause" stroke-width="4" d="M8 5v14M16 5v14"/></svg><span id="holdLabel">暫停</span></button>
   <button id="driveScreen" type="button" title="全螢幕" aria-label="全螢幕" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="expand" d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/><path class="shrink" d="M4 9h5V4m6 0v5h5M9 20v-5H4m16 0h-5v5"/></svg><span>全螢幕</span></button>
  </div>
  <div id="telemetry" aria-label="行駛儀表">
@@ -96,7 +114,7 @@
     <linearGradient id="range"><stop stop-color="#ffb443"/><stop offset=".68" stop-color="#ff6422"/><stop offset="1" stop-color="#ff3024"/></linearGradient>
     <path id="scaleArc" d="M20.12 153.84A100 100 0 1 1 199.88 153.84" pathLength="100"/>
    </defs>
-   <circle cx="110" cy="110" r="107" fill="url(#dialFace)" stroke="#efffff63"/>
+   <circle cx="110" cy="110" r="107" fill="url(#dialFace)" stroke="#eff8ff63"/>
    <use href="#scaleArc" stroke="#76513f" fill="none" stroke-width="5" opacity=".6"/>
    <use href="#scaleArc" fill="none" stroke="#e23b2b" stroke-width="5" stroke-dasharray="0 83 17 100"/>
    <use href="#scaleArc" id="sweep" fill="none" stroke="url(#range)" stroke-width="5" stroke-dasharray="0 100"/>
@@ -120,16 +138,26 @@
   <path fill="#fff3bd" d="m13 47 2 6 6 2-6 2-2 6-2-6-6-2 6-2zM120 1l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/>
  </svg>
  <small>極速天際 SKY RUSH</small><h2 id="result" role="status"></h2><p id="summary"></p>
- <div id="scores"><div>總成績<b id="total"></b></div><div><span id="timeLabel"></span><b id="timeGap"></b></div><div><span id="metersLabel"></span><b id="metersGap"></b></div></div><button id="resume"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path fill="currentColor" class="play" d="M6 4v16l13-8Z"/></svg><span id="resumeLabel">繼續比賽</span></button></div></div>
+ <div id="scores"><div>總成績<b id="total"></b></div><div><span id="timeLabel"></span><b id="timeGap"></b></div><div><span id="metersLabel"></span><b id="metersGap"></b></div></div><button id="again" disabled>重新起跑</button><button id="resume"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path fill="currentColor" class="play" d="M6 4v16l13-8Z"/></svg><span id="resumeLabel">繼續比賽</span></button></div></div>
 </div>
 <div id="spot" class="tourOnly"><span class="num" id="number">01</span><div><b id="landmark">載入展場</b><div id="tip"></div></div></div></div>
 <section class="console raceOnly">
 <div class="row"><span id="zone">起點</span><span id="split">並排起跑</span><span id="raceProgress">0%</span></div>
 <div id="lapLine"><i id="cpu"></i><i id="me"></i></div>
 <div class="solo" id="exploreBar">
- <b id="areaName"></b><button id="turnBack" title="停穩後按 U 迴轉" disabled>↶ 迴轉</button>
- <button id="openPhoto" title="拍照（C）" aria-label="拍照" aria-haspopup="dialog" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg>拍照</button>
- <button id="readStop" disabled>低速看導覽</button>
+ <b id="areaName"></b>
+ <button id="turnBack" title="停穩後按 U 迴轉" aria-keyshortcuts="U" disabled>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21V10a6.5 6.5 0 0 0-13 0v7m-4-4 4 4 4-4"/></svg>
+  <span>迴轉</span><kbd>U</kbd>
+ </button>
+ <button id="openPhoto" title="拍照（C）" aria-keyshortcuts="C" aria-haspopup="dialog" disabled>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></svg>
+  <span>拍照</span><kbd>C</kbd>
+ </button>
+ <button id="readStop" title="閱讀導覽（E）" aria-keyshortcuts="E" aria-haspopup="dialog" disabled>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg>
+  <span id="guideAction">低速看導覽</span><kbd>E</kbd>
+ </button>
 </div>
 <div id="controls" aria-label="按住操控，支援多指觸控">
 <button data-key="left" aria-label="左轉"><kbd>←</kbd><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg><span>左轉</span></button>
@@ -140,7 +168,7 @@
 <button data-key="gas"><kbd>↑</kbd><svg viewBox="0 0 24 32" aria-hidden="true"><rect x="4" y="2" width="16" height="28" rx="4"/><path d="M10 8v16m4-16v16"/></svg><span>油門</span></button></div>
 </section>
 <footer class="tourOnly"><nav><button id="play">▶ 導覽試跑</button><button id="reset">回起點</button><span id="progress"></span></nav>
-<div class="profile"><svg viewBox="0 0 640 50" preserveAspectRatio="none" aria-label="路線高度剖面"><path id="fill" fill="#daf0e6"/><path id="curve" fill="none" stroke="#17806c" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><div id="cursor"></div></div>
+<div class="profile"><svg viewBox="0 0 640 50" preserveAspectRatio="none" aria-label="路線高度剖面"><path id="fill" fill="#d5e7f5"/><path id="curve" fill="none" stroke="#024995" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><div id="cursor"></div></div>
 <input type="range" id="seek" min="0" max="10000" value="0" aria-label="拖曳到賽道位置">
 <div class="row legend"><span id="elevation"></span><span>拖曳查看路段</span></div></footer></article>
 <aside><small>極速天際 SKY RUSH　/　01</small><h1>展場賽道</h1><p class="tourOnly">賽道串起園區的 10 個展區。北側留出長直線讓你超車，中庭的彎道繞開樹冠，讓你放慢速度看展。點選站名可跳到該路段。</p>
@@ -154,22 +182,24 @@
  <button id="brakeAssist" aria-pressed="true" title="B 切換煞車輔助"><span>煞車輔助</span><b>開</b></button>
 </div>
 <div id="people"></div>
-<div id="plateEditor"><label for="plateName">車牌</label><input id="plateName" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="你的名字（選填）" aria-label="玩家車牌，最多八個字"><button id="inspectPlate" class="raceOnly" aria-pressed="false">近看</button></div><div id="driverPanel" class="raceOnly">
+<input id="plateName" type="hidden"><div id="driverPanel" class="raceOnly">
 <div id="miniPanel"><div class="row"><small><span class="duel">雙圈</span><span class="solo">單人</span>　/　自排</small><small id="roadLength"></small></div>
 <svg id="miniMap" viewBox="-14 -7.8 28 20" aria-label="展場賽道即時位置">
-<path id="roadLine" stroke="#b1c2b9" fill="none" stroke-width="1.25"/><path id="past" stroke="#207761" stroke-width="1.25" fill="none" pathLength="100"/>
-<circle id="dotCPU" r=".88" fill="#ef8327"/><circle id="dotMe" r=".72" fill="#0c765f"/></svg></div>
+<path id="roadLine" stroke="#a9bcca" fill="none" stroke-width="1.25"/><path id="past" stroke="#0d498a" stroke-width="1.25" fill="none" pathLength="100"/>
+<circle id="dotCPU" r=".88" fill="#ef8327"/><circle id="dotMe" r=".72" fill="#013f81"/></svg></div>
 <div class="solo" id="upcoming"><span>下一站</span><strong id="nextStop"></strong></div>
 <p id="tipBox">看到「收油」就放開 ↑，讓車滑過彎心。「補油」時再按 ↑，← → 可微調路線。</p>
-<div class="row"><button id="start" disabled>載入中…</button><button id="again" disabled>重新起跑</button></div>
-<details><summary>操作方式與過彎技巧</summary>
 
-<p class="duel">倒數時可先按住 ↑，GO！才會起跑計時。簡單模式看到「收油」就放開油門，出彎看到「補油」再加速，不必踩煞車。按 H 切換轉向輔助，按 B 切換煞車輔助。也可以暫停後分別切換。前者會微調行車路線，後者會在彎前減少推力並加強收油減速。右下儀表提示收油和補油時機。太快入彎會往外滑，必要時輕按 ↓。困難模式全手動轉向、煞車，彎前請自行減速。Jack 在困難模式會維持自己的配速。</p><p class="solo">簡單模式輔助轉向和彎前減速，可按 H、B 或暫停後分別關閉。困難模式自行操控。低速迴轉與倒車時由你掌舵。不限時間與圈數。按 C 或點「拍照」暫停取景，可旋轉、平移、縮放並下載合照。展區 24 公尺內降到 20 km/h 以下，按 E 自動停車並閱讀導覽，Esc 關閉。停穩再按 ↓，搭配左右鍵倒車。按 ↑ 煞停後反打方向前進，或停妥按 U 快速迴轉。R 回入口。離開頁面會結束探索。</p><p>全車自動換檔。↑ 加速，↓ 煞車，← 和 → 轉向，可與加速或煞車同時按。停穩後放開再按 ↓ 倒車，按住 ↑ 煞停並前進。競賽限倒退 12 公尺，自由探索可往兩個方向行駛。輔助開啟時，輕點左右調整車道，關閉後自行掌舵。按住空白鍵拉手煞車，配合方向短按起漂，鬆開後反打回穩。</p>
-<p>按住 Shift 和 ↑ 持續使用氮氣，不限次數或秒數。在北側大直線對正車頭，可短暫逼近極速。藍色亮格越多，推力越強。彎前放開 ↑，出彎再加速，Shift 可以一直按住。V 切換跟車、座艙、車頭與高空視角，T 回到車道中央，P 或 Esc 暫停，R 重來。手機點「全螢幕」可放大賽道，橫拿時左手轉向，右手按住油門。氮氣可和油門一起按。</p>
-<p>車牌最多八字，留白不加掛。車名下方是實車參考規格，0–100 表示從靜止加速至 100 km/h 所需的秒數。要更改車款或車色，請回到「重新選車」。<span class="duel">連續兩圈，先過終點獲勝。</span>碰撞會失速和回彈。路線與車輛採縮尺，速度和距離為遊戲模擬值。</p></details></div>
+</div>
 <div class="tourOnly"><div id="stops"></div><div class="row"><button id="stamp" disabled>蓋紀念章</button><strong id="score">0 / 3</strong></div>
 <p id="reward">在拍貼機、無人機與咖啡庭院收集紀念章。</p>
 <a href="credits.txt" target="_blank" rel="noopener">模型來源</a></div></aside></main>
+<dialog id="drivingHelp" aria-labelledby="helpHeading">
+<h2 id="helpHeading">操作方式與過彎技巧</h2><div class="helpText">
+
+<p class="duel">倒數時可先按住 ↑，GO！才會起跑計時。簡單模式看到「收油」就放開油門，出彎看到「補油」再加速，不必踩煞車。按 H 切換轉向輔助，按 B 切換煞車輔助。也可以暫停後分別切換。前者會微調行車路線，後者會在彎前減少推力並加強收油減速。右下儀表提示收油和補油時機。太快入彎會往外滑，必要時輕按 ↓。困難模式全手動轉向、煞車，彎前請自行減速。Jack 在困難模式會維持自己的配速。</p><p class="solo">簡單模式輔助轉向和彎前減速，可按 H、B 或暫停後分別關閉。困難模式自行操控。低速迴轉與倒車時由你掌舵。不限時間與圈數。按 C 或點「拍照」暫停取景，可旋轉、平移、縮放並下載合照。展區 24 公尺內降到 20 km/h 以下，按 E 自動停車並閱讀導覽，Esc 關閉。停穩再按 ↓，搭配左右鍵倒車。按 ↑ 煞停後反打方向前進，或停妥按 U 快速迴轉。R 回入口。離開頁面會結束探索。</p><p>全車自動換檔。↑ 加速，↓ 煞車，← 和 → 轉向，可與加速或煞車同時按。停穩後放開再按 ↓ 倒車，按住 ↑ 煞停並前進。競賽限倒退 12 公尺，自由探索可往兩個方向行駛。輔助開啟時，輕點左右調整車道，關閉後自行掌舵。按住空白鍵拉手煞車，配合方向短按起漂，鬆開後反打回穩。</p>
+<p>按住 Shift 和 ↑ 持續使用氮氣，不限次數或秒數。在北側大直線對正車頭，可短暫逼近極速。藍色亮格越多，推力越強。彎前放開 ↑，出彎再加速，Shift 可以一直按住。V 切換跟車、近車尾、座艙、車頭與高空視角，T 回到車道中央，P 或 Esc 暫停，R 重來。手機點「全螢幕」可放大賽道，橫拿時左手轉向，右手按住油門。氮氣可和油門一起按。</p>
+<p>車款、車色及車牌可以回車庫設定。<span class="duel">連續兩圈，先過終點獲勝。</span>碰撞會失速和回彈。路線與車輛採縮尺，速度和距離為遊戲模擬值。</p></div><form method="dialog"><button autofocus>返回駕駛</button></form></dialog>
 <dialog id="photoRoom" aria-labelledby="photoTitle" aria-describedby="photoHint">
  <div class="photoHead">
   <strong id="photoTitle">賽道攝影</strong>
@@ -239,4 +269,4 @@
  <p id="leaveNote">開啟連結將離開遊戲，返回時需重新載入。</p>
  <div id="guideLinks"></div>
  <button id="driveOn">繼續探索</button>
-</dialog><script src="route.js?v=inner2"></script><script type="module" src="entry.js?v=depart1"></script></html>
+</dialog><script src="route.js?v=wide1"></script><script type="module" src="entry.js?v=depart1"></script></html>
