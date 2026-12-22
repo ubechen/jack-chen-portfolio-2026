@@ -558,3 +558,20 @@ body:has(.pl-player) .cp-shade {
   color: #175997;
   background: #e6f1fe;
 }
+
+.pl-player header button.pl-system-music {
+  justify-self: end;
+  background: #152f4b;
+  color: white;
+  padding: 0 14px;
+  border-radius: 24px;
+  min-height: 38px;
+  gap: 6px;
+  font-size: 14px;
+}
+.pl-player header button.pl-system-music[aria-pressed="false"] { background: #e3eef7; color: #152f4b; }
+.pl-player header button.pl-system-music:hover { background: #235884; color: white; }
+@media(max-width: 460px) {
+  .pl-player header button.pl-system-music { padding: 0 10px; min-width: 40px; justify-content: center; }
+  .pl-system-music b { display:none; }
+}

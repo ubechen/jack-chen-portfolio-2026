@@ -180,6 +180,7 @@ export default function PlayLab({ initial, audio, night }: Props) {
     const origin = gameURL(page).origin;
     function onScreenChange(event: MessageEvent) {
       if (event.origin !== origin || !player.current || event.source !== player.current.contentWindow) return;
+      if (event.data?.type === 'play-lab:music' && typeof event.data.on === 'boolean') setMusicOn(event.data.on);
       if (event.data?.type === 'play-lab:tour') {
         setTour(event.data.active === true);
         setDriving(event.data.driving === true);
@@ -208,7 +209,7 @@ export default function PlayLab({ initial, audio, night }: Props) {
     </Dialog.Close>
   );
   function launch() {
-    const query = new URLSearchParams({ car: car.code, lighting: night ? 'night' : 'day', v: 'cafeglow9' });
+    const query = new URLSearchParams({ car: car.code, lighting: night ? 'night' : 'day', v: 'skyboard1' });
     query.set('course', course.id);
     setLoading(true);
     setInCollection(false);
@@ -243,6 +244,16 @@ export default function PlayLab({ initial, audio, night }: Props) {
             {isCase && <small>拖曳旋轉 · 滾輪或雙指縮放</small>}
           </span>
           {isCase && close}
+          {!isCase && !tour && (
+            <button
+              className="pl-system-music" aria-label="背景音樂" aria-pressed={musicOn}
+              title={musicOn ? '關閉背景音樂' : '開啟背景音樂'}
+              onClick={() => player.current?.contentWindow?.postMessage({ type: 'play-lab:toggle-music' }, gameURL(page).origin)}
+            >
+              {musicOn ? <Music2 aria-hidden /> : <VolumeX aria-hidden />}
+              <b>音樂{musicOn ? '開' : '關'}</b>
+            </button>
+          )}
         </header>
         {loading && !isCase && <p role="status">載入中…</p>}
         <iframe

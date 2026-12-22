@@ -1,3 +1,4 @@
+import { community, connected } from '../lib/community';
 import { useEffect, useRef, useState } from 'react';
 
 type Card = { id: string; message: string; name: string };
@@ -18,7 +19,15 @@ function readKeys(): Keys {
   }
 }
 
-async function request(method = 'GET', data?: object): Promise<Card[]> {
+async function request(method = 'GET', data?: { id?: string; message?: string; name?: string; key?: string }): Promise<Card[]> {
+  if (connected) {
+    const cards = await community('sky_cards', {
+      p_action: method === 'POST' ? 'post' : method === 'DELETE' ? 'remove' : 'list',
+      p_id: data?.id, p_key: data?.key, p_message: data?.message, p_name: data?.name,
+    });
+    if (!Array.isArray(cards)) throw new Error('invalid');
+    return cards;
+  }
   const response = await fetch(url, {
     method,
     credentials: 'omit',
@@ -63,7 +72,7 @@ export function useSharedWishes(enabled: boolean, open: boolean) {
     }
   }
   useEffect(() => {
-    if (!url || !enabled || pending) return;
+    if ((!connected && !url) || !enabled || pending) return;
     const read = () => {
       if (!document.hidden) void refresh();
     };
@@ -80,7 +89,7 @@ export function useSharedWishes(enabled: boolean, open: boolean) {
     if (!open) setFeedback('');
   }, [open]);
   async function submit(input: { id: string } | { message: string; name: string }) {
-    if (!url || pending) return false;
+    if ((!connected && !url) || pending) return false;
     setPending(true);
     setFeedback('');
     invalidateReads();
@@ -116,5 +125,5 @@ export function useSharedWishes(enabled: boolean, open: boolean) {
       setPending(false);
     }
   }
-  return { cards, keys, configured: !!url, online, pending, feedback, submit, refresh };
+  return { cards, keys, configured: connected || !!url, online, pending, feedback, submit, refresh };
 }
