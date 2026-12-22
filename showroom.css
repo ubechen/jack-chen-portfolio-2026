@@ -1,18 +1,18 @@
-body[data-picking] {background:#eff2ed}
+body[data-picking] {background:#f3f6f8}
 body[data-picking] > :is(main,header),body:not([data-picking]) #picker{display:none}
-#picker{margin:auto;width:min(94.5%,1600px);padding:19px 0 26px;color:#113b35;--line:#cdd8d2;--dark:#113b35}
+#picker{margin:auto;width:min(94.5%,1600px);padding:19px 0 26px;color:#152f4b;--line:#cbd8e2;--dark:#152f4b}
 #picker button{transition:border-color .14s,box-shadow .14s;touch-action:manipulation;line-height:1.4}
 #picker button:disabled{cursor:default}
 #picker :focus-visible{outline:3px solid #e18230;outline-offset:2px}
 .segments,.shopTools,.shopHelp,.pairLabel,.idRow,.viewInfo{display:flex;align-items:center}
 .shopTools,.shopHelp,.pairLabel,.idRow{justify-content:space-between}
 
-#tourLink{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 15px;border-radius:12px;background:#b8e9d9;color:#113b35;font-size:14px;font-weight:700;white-space:nowrap}
-#tourLink:hover{background:#98dec9;text-decoration:none}
+#tourLink{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 15px;border-radius:12px;background:#92e5d4;color:#152f4b;font-size:14px;font-weight:700;white-space:nowrap}
+#tourLink:hover{background:#b5f8eb;text-decoration:none}
 @media(max-width:575px){#tourLink{min-height:36px;padding:0 10px;gap:5px;font-size:13px}}
 @media(max-width:370px){#tourLink svg{display:none}}
-.segments{padding:4px;background:#e0e7e1;border-radius:13px;gap:2px}
-#picker .segments button{background:none;border:none;border-radius:10px;padding:9px 22px;font-size:14px;font-weight:650;color:#45665d}
+.segments{padding:4px;background:#e0e9f0;border-radius:13px;gap:2px}
+#picker .segments button{background:none;border:none;border-radius:10px;padding:9px 22px;font-size:14px;font-weight:650;color:#48647d}
 #picker .segments [aria-pressed=true]{background:var(--dark);color:white;box-shadow:0 2px 5px #12312a19}
 #picker .segments button:hover:not(:disabled):not([aria-pressed=true]){background:#ffffff9c}
 #picker .segments button:disabled{opacity:.44}
@@ -30,8 +30,8 @@ body[data-picking] > :is(main,header),body:not([data-picking]) #picker{display:n
 #picker .step{position:absolute;top:50%;transform:translateY(-50%);width:50px;height:50px}
 .step svg{width:22px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
 #previous{left:2.45%}#next{right:2.45%}
-#picker .step:hover,#picker #homeView:hover,#picker #seat:hover{color:white;background:#124941}
-.shopHelp{bottom:19px;color:#49615e;font-size:12px;font-weight:500}
+#picker .step:hover,#picker #homeView:hover,#picker #seat:hover{color:white;background:#173957}
+.shopHelp{bottom:19px;color:#425d73;font-size:12px;font-weight:500}
 #carNumber{font:600 14px ui-monospace,monospace;letter-spacing:.055em}
 .viewInfo{top:73px;gap:10px;font-size:12px;color:#46635a}
 #cabInfo{padding:2px 5px;border-radius:5px}
@@ -44,27 +44,27 @@ body[data-picking] > :is(main,header),body:not([data-picking]) #picker{display:n
 #waitView:before{content:"";width:24px;height:24px;border:3px solid #bfd1c9;border-top-color:#146251;border-radius:50%;animation:loadingCar 1s linear infinite}
 #waitView:has(button:not([hidden])):before{display:none}
 @keyframes loadingCar{to{transform:rotate(360deg)}}
-.specPanel{background:linear-gradient(145deg,#184942,#0d332f 80%);color:#fbfffa;display:flex;flex-direction:column;padding:clamp(22px,2.1vw,34px);gap:11px}
+.specPanel{background:linear-gradient(145deg,#204767,#112d48 80%);color:#fbfffa;display:flex;flex-direction:column;padding:clamp(22px,2.1vw,34px);gap:11px}
 .pairLabel{font-size:14px;font-weight:650}
-.pairLabel span,#layoutInfo,#numbers span{font-size:12px;font-weight:450;color:#c1d6d1;font-variant-numeric:tabular-nums}
+.pairLabel span,#layoutInfo,#numbers span{font-size:12px;font-weight:450;color:#c6d9e9;font-variant-numeric:tabular-nums}
 #gearLabel{letter-spacing:.07em}
 .idRow{gap:8px}
 #carTitle{font:750 clamp(44px,4.1vw,66px)/1.02 Arial,sans-serif;letter-spacing:-.05em;margin:0}
-#grade{font:italic 800 25px Arial,sans-serif;color:#153b32;background:#d0f38a;padding:3px 15px;border-radius:9px;transform:skewX(-7deg)}
+#grade{font:italic 800 25px Arial,sans-serif;color:#112f4a;background:#92e5d4;padding:3px 15px;border-radius:9px;transform:skewX(-7deg)}
 #layoutInfo{font-size:13px}
-#numbers{display:grid;grid-template-columns:repeat(3,1fr);padding:18px 0;border-block:1px solid #c9efdc38;margin:8px 0 10px;line-height:1.2}
+#numbers{display:grid;grid-template-columns:repeat(3,1fr);padding:18px 0;border-block:1px solid #d3ecff40;margin:8px 0 10px;line-height:1.2}
 #numbers strong{font:650 27px/1.15 Arial,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.04em}
 #numbers span{display:block;margin-bottom:6px;white-space:nowrap}
 #numbers i{font-size:12px;margin-left:4px;font-style:normal}
-#numbers>div+div{padding-left:13px;border-left:1px solid #c9efdc26}
+#numbers>div+div{padding-left:13px;border-left:1px solid #d3ecff30}
 #shopPaints{gap:12px;margin:1px 0 11px;display:flex}
-#picker #shopPaints button{width:31px;height:31px;border:2px solid #173d37;box-shadow:0 0 0 1px #b7d9d550}
+#picker #shopPaints button{width:31px;height:31px;border:2px solid #193953;box-shadow:0 0 0 1px #b7d9d550}
 #picker #shopPaints [aria-pressed=true]{box-shadow:0 0 0 2px white}
-#playerName{background:#09272280;cursor:text;border:1px solid #aacac24d;color:white;font:inherit;border-radius:10px;padding:10px 13px}
-#playerName::placeholder{color:#9fbbb3}
+#playerName{background:#081d3480;cursor:text;border:1px solid #aacac24d;color:white;font:inherit;border-radius:10px;padding:10px 13px}
+#playerName::placeholder{color:#abbed2}
 #departures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:5px}
 #picker #departures button{display:grid;justify-items:center;align-content:center;gap:3px;padding:10px 2px;border:0;border-radius:13px;background:#a1e6dc;color:#103b36;transition:filter .15s,transform .15s}
-#picker #departures[data-primary=duel] #enterTrack,#picker #departures[data-primary=explore] #enterExplore{background:#d0f38a;color:#143c28}
+#picker #departures[data-primary=duel] #enterTrack,#picker #departures[data-primary=explore] #enterExplore{background:#92e5d4;color:#143c28}
 #departures span{display:flex;align-items:center;gap:6px;font-size:16px;font-weight:750}
 #departures svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #picker #departures small{color:inherit;opacity:.87;font:550 12px/1.4 system-ui,sans-serif;letter-spacing:0}
@@ -73,12 +73,12 @@ body[data-picking] > :is(main,header),body:not([data-picking]) #picker{display:n
 #picker #departures button:enabled:active{transform:translateY(1px)}
 @media(max-width:365px){#departures span{font-size:14px}#picker #departures small{font-size:11px}}
 #fleet{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:10px;margin-top:15px}
-#fleet button{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:11px 7px 9px;background:#fafbf8;color:#21493f;border-radius:15px;border:1px solid var(--line);font:700 14px Arial,sans-serif}
+#fleet button{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:11px 7px 9px;background:#fafbf8;color:#153651;border-radius:15px;border:1px solid var(--line);font:700 14px Arial,sans-serif}
 #fleet img{width:100%;max-height:100px;object-fit:contain;filter:drop-shadow(0 4px 3px #142c251e)}
 #fleet button:hover{border-color:#629083}
 #fleet button[aria-pressed=true]{box-shadow:inset 0 0 0 1.5px #1a5d4d;background:#e1eee6;border-color:#1a5d4d}
-#fleet b{position:absolute;left:9px;top:7px;color:#44675f;font:italic 800 12px Arial,sans-serif}
-#fleet button[aria-pressed=true] b{color:#0d4636}
+#fleet b{position:absolute;left:9px;top:7px;color:#47617c;font:italic 800 12px Arial,sans-serif}
+#fleet button[aria-pressed=true] b{color:#13334e}
 @media(max-height:810px) and (min-width:901px){
 #picker{padding:10px 0}.specPanel{padding:20px 24px;gap:7px}#numbers{padding:13px 0}#carTitle{font-size:46px}#fleet{margin-top:11px}#fleet img{max-height:70px}
 }
@@ -99,16 +99,16 @@ body[data-picking] > :is(main,header),body:not([data-picking]) #picker{display:n
 }
 #shopPaints{grid-row:auto;min-height:33px}
 #fleet{position:relative}
-#studio[data-inside=false]{background:radial-gradient(ellipse at 48% 39%,#f8fbf7 0%,transparent 72%),linear-gradient(to bottom,#c0d2cd 0%,#e8eeea 48%,#dae3df 70%,#becfca)}
+#studio[data-inside=false]{background:radial-gradient(ellipse at 48% 39%,#fcfcf8 0%,transparent 72%),linear-gradient(to bottom,#bccfdd 0%,#ebf0f4 48%,#dce6ed 70%,#bccdd9)}
 @media(max-width:575px){body[data-solo=true] header b{display:none}body[data-solo=true] header nav{width:100%;justify-content:space-between}}
 #picker #lamps{pointer-events:auto;margin-left:auto;margin-right:8px;display:flex;align-items:center;justify-content:center;gap:7px;border:1px solid #14322913;background:#ffffffdf;box-shadow:0 2px 9px #24483c10;height:42px;padding:0 15px;border-radius:24px;font-size:13px;font-weight:640}
-#picker #lamps[aria-pressed=true]{background:#103c34;color:white}
+#picker #lamps[aria-pressed=true]{background:#152f4b;color:white}
 #picker #lamps[aria-pressed=true] svg{color:#d7ff74}
 #picker #lamps:hover{box-shadow:0 0 0 2px #1b655645}
 @media(max-width:930px){#picker #lamps{height:36px;padding:0 11px;font-size:12px}}
 @media(max-width:410px){#picker #lamps span{display:none}#picker #lamps{width:36px;padding:0;margin-right:5px}}
-#picker #doors{pointer-events:auto;display:flex;align-items:center;gap:5px;margin-left:auto;background:#ffffffed;color:#133f37;border:1px solid #1536271f;border-radius:22px;font-size:13px;font-weight:640;height:42px;padding:0 13px}
-#picker #doors[aria-pressed=true]{color:white;background:#103c34}
+#picker #doors{pointer-events:auto;display:flex;align-items:center;gap:5px;margin-left:auto;background:#ffffffed;color:#133451;border:1px solid #1536271f;border-radius:22px;font-size:13px;font-weight:640;height:42px;padding:0 13px}
+#picker #doors[aria-pressed=true]{color:white;background:#152f4b}
 #picker #doors:not([hidden])+#lamps{margin-left:7px}
 @media(max-width:930px){#picker #doors{height:36px;padding:0 9px}}
 @media(max-width:490px){#picker #doors span,#picker #doors:not([hidden])+#lamps span{display:none}#picker #doors{padding:0 8px}}
@@ -116,16 +116,16 @@ body[data-picking] > :is(main,header),body:not([data-picking]) #picker{display:n
 
 #courses{display:grid;gap:7px}
 #courses .courseRow{display:flex;gap:6px}
-#courses button{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;padding:7px 3px;background:#0a2e2b73;border:1px solid #ffffff33;color:#d6ebe5;border-radius:10px;font-weight:650;font-size:13px}
-#courses button[aria-pressed=true]{border-color:#88e5d2;color:#b5f9ed;background:#1f5752}
+#courses button{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;padding:7px 3px;background:#071c3273;border:1px solid #ffffff33;color:#d7e7f3;border-radius:10px;font-weight:650;font-size:13px}
+#courses button[aria-pressed=true]{border-color:#88e5d2;color:#b5f9ed;background:#214b63}
 #courses button:hover{border-color:#91ffe5}
 #courses svg{width:36px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linejoin:round}
 #courses .directionRow button{padding-block:4px}
-#courses .directionRow button[aria-pressed=true]{background:#e1f2e9;color:#123b33}
+#courses .directionRow button[aria-pressed=true]{background:#dbf4f3;color:#152f4b}
 #picker .specPanel{gap:8px}
 #picker #courses~#difficulty{margin-top:0}
 #picker #garageMusic{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 12px;white-space:nowrap;background:#f8fbf8;border:1px solid #b5cbc3;color:#546660;border-radius:12px;font-size:13px;font-weight:650}
-#picker #garageMusic[aria-pressed=true]{background:#124941;color:white}
+#picker #garageMusic[aria-pressed=true]{background:#173957;color:white}
 #picker #garageMusic:hover{box-shadow:0 0 0 2px #21726042}
 #garageMusic[aria-pressed=true] .muted,#garageMusic[aria-pressed=false] .playing{display:none}
 @media(max-width:620px){#picker #garageMusic{gap:4px;min-height:36px;padding:0 9px;font-size:12px}}
@@ -134,8 +134,8 @@ body[data-picking] > :is(main,header),body:not([data-picking]) #picker{display:n
 /* Keep the paired selector below the studio and let the settings span both rows. */
 #picker{width:min(97%,1600px);padding:12px 0}
 #picker .specPanel{background:none;overflow:visible;gap:10px;padding:0;display:flex;justify-content:center}
-.vehicleBlock,#courses{display:grid;gap:8px;padding:18px 20px;background:linear-gradient(145deg,#184942,#0d332f);border-radius:20px}
-#courses{background:#143b39}
+.vehicleBlock,#courses{display:grid;gap:8px;padding:18px 20px;background:linear-gradient(145deg,#204767,#112d48);border-radius:20px}
+#courses{background:#152f4b}
 #courses .pairLabel div{display:grid}
 #tourLink{min-height:34px;padding-inline:12px;text-decoration:none;font-size:13px}
 #tourLink svg{width:17px}
@@ -145,17 +145,17 @@ body[data-picking] > :is(main,header),body:not([data-picking]) #picker{display:n
 #carTitle{font-size:clamp(35px,3vw,50px)}
 #shopPaints{margin:0;flex-wrap:wrap}
 #picker #departures{margin:0}
-#picker #departures button{min-height:68px;background:#13665e;color:#fff;box-shadow:0 3px 6px #123d3420}
+#picker #departures button{min-height:68px;background:#92e5d4;color:#132e48;box-shadow:0 3px 6px #123d3420}
 #picker #departures[data-primary=duel] #enterTrack,#picker #departures[data-primary=explore] #enterExplore{background:#ffca39;color:#122f43}
 #departures span{font-size:17px}
-#picker #spin,#picker #garageMusic{pointer-events:auto;border-radius:24px;display:inline-flex;align-items:center;gap:6px;color:#123c34;background:#ffffffeb;min-height:38px;font-size:13px;font-weight:650;padding:6px 12px;border:1px solid #aec7bf}
-#picker #spin[aria-pressed=true],#picker #garageMusic[aria-pressed=true]{color:white;background:#124941}
+#picker #spin,#picker #garageMusic{pointer-events:auto;border-radius:24px;display:inline-flex;align-items:center;gap:6px;color:#152f4b;background:#ffffffeb;min-height:38px;font-size:13px;font-weight:650;padding:6px 12px;border:1px solid #c1d0dc}
+#picker #spin[aria-pressed=true],#picker #garageMusic[aria-pressed=true]{color:white;background:#173957}
 .shopHelp{gap:8px}
 #carNumber{margin-right:auto}
 #fleet{margin:0;display:flex;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#72958a transparent;scroll-snap-type:x proximity;gap:9px;padding:0 0 4px}
-.carPair{display:flex;align-items:center;gap:4px;padding:5px;flex:1 0 230px;background:#e1e8e3;border-radius:16px;scroll-snap-align:center;border:1px solid #cdd8d2}
+.carPair{display:flex;align-items:center;gap:4px;padding:5px;flex:1 0 230px;background:#dfe8ef;border-radius:16px;scroll-snap-align:center;border:1px solid #cbd8e2}
 .carPair strong{text-align:center;min-width:26px;font:italic 800 15px Arial}
-.carPair.chosenPair{background:#133e39;color:#bcf4db;border-color:#133e39}
+.carPair.chosenPair{background:#152f4b;color:#a5f3e5;border-color:#152f4b}
 #fleet button{padding:15px 5px 4px;font-size:13px;flex:1;min-width:0;border-radius:11px;scroll-snap-align:none}
 #fleet button b{top:2px;left:6px;font:700 11px/1.2 system-ui}
 #fleet img{width:100%;height:44px}
@@ -184,3 +184,66 @@ body[data-picking] > :is(main,header),body:not([data-picking]) #picker{display:n
 #shopPaints{grid-column:auto}
 .vehicleBlock{grid-template-columns:minmax(0,1fr)}
 @media(min-width:901px){.vehicleBlock,#courses{align-content:center;flex:1 0 auto}.vehicleBlock{gap:clamp(5px,1vh,13px)}}
+
+#fleetRail{display:flex;align-items:center;min-width:0;gap:7px;order:2}
+#fleet{order:0;min-width:0;flex:1;overscroll-behavior-x:contain;scrollbar-width:none}
+#picker .fleetArrow{display:grid;place-items:center;flex:0 0 40px;padding:0;height:48px;color:white;background:#1b4260;border-radius:16px;border:0}
+.fleetArrow svg{width:22px;stroke:currentColor;fill:none;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+#picker .fleetArrow:disabled{color:#7890a2;background:#dce5ec}
+#picker .fleetArrow:enabled:hover{background:#245775}
+@media(max-width:900px){
+ #fleetRail{min-height:102px;gap:5px}
+ #picker .fleetArrow{flex-basis:40px;height:52px}
+ #picker #spin,#picker #garageMusic,#picker #doors,#picker #lamps,#picker #homeView{min-height:40px}
+ #picker .step{width:40px;height:40px}
+ #picker #tourLink,#courses button,#picker #difficulty label{min-height:40px}
+ #picker #difficulty span{display:grid;place-items:center;height:100%}
+ #picker #departures{position:sticky;bottom:0;z-index:2;background:#f3f6f8;padding:7px 0 max(7px,env(safe-area-inset-bottom))}
+ #picker #departures button{min-height:60px}
+ #picker input{scroll-margin-bottom:100px}
+}
+@media(max-width:365px){
+ #picker .fleetArrow{flex-basis:34px}
+ #fleetRail{gap:3px}
+ .carPair{flex-basis:218px}
+}
+@media(max-height:480px) and (orientation:landscape){
+ #picker #departures{position:static}
+ #studio{height:clamp(242px,73dvh,320px)}
+}
+
+/* Shared baseline for the car and circuit panels. Align the guide with the second column. */
+.vehicleBlock>.pairLabel:first-child,#courses>.pairLabel{font-size:19px;font-weight:750;line-height:1.4}
+.vehicleBlock>.pairLabel:first-child{padding-bottom:3px}
+#courses>.pairLabel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#courses #tourLink{min-height:46px;justify-content:center;gap:9px;font-size:16px;padding-inline:6px;border-radius:12px}
+#courses #tourLink svg{width:20px;height:20px;display:block}
+#courseInfo{margin-top:3px}
+#picker .specPanel{gap:12px}
+#picker .vehicleBlock{gap:8px}
+#picker #numbers{margin:5px 0 6px;padding:13px 0}
+#picker label[for=playerName]{margin-top:8px}
+#picker #courses{gap:11px}
+#picker .directionRow button{padding-block:7px}
+#picker #shopPaints{column-gap:10px;row-gap:8px}
+#picker .pairLabel span{line-height:1.4}
+@media(max-height:780px) and (min-width:901px){
+ #picker .specPanel{gap:9px}
+ #picker #numbers{margin:3px 0;padding:9px 0}
+ #picker #courses{gap:8px}
+ #picker .vehicleBlock{gap:6px}
+ #picker label[for=playerName]{margin-top:5px}
+ #picker .directionRow button{padding-block:5px}
+ .vehicleBlock,#courses{padding-block:13px}
+}
+@media(max-height:690px) and (min-width:901px){
+ #picker .vehicleBlock{gap:4px}
+ .vehicleBlock,#courses{padding-block:10px}
+ #picker #numbers{padding:7px 0}
+ #picker .directionRow button{padding-block:4px}
+ #picker #courses{gap:7px}
+}
+@media(max-width:365px){
+ #courses #tourLink{font-size:15px}
+ #courseInfo{font-size:11px}
+}

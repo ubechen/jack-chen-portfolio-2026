@@ -240,9 +240,9 @@ body[data-solo=true] #map{height:clamp(390px,calc(100dvh - 239px),830px)}
  #mapTools button{height:29px}
  #message{padding:5px 9px}
 }
-#picker #difficulty{margin-top:auto;background:#092a276b;border:1px solid #c4ebdf24}
-#picker #difficulty span{color:#c0d7d1;padding:5px 6px;font-size:13px}
-#picker #difficulty input:checked+span{background:#e1f2e9;color:#123b33}
+#picker #difficulty{margin-top:auto;background:#081e356b;border:1px solid #c4ebdf24}
+#picker #difficulty span{color:#cadaec;padding:5px 6px;font-size:13px}
+#picker #difficulty input:checked+span{background:#dbf4f3;color:#152f4b}
 #picker #match{margin-top:0;padding-top:2px}
 #pedal[data-kind=lift]{color:#ffad62;font-weight:800}
 #pedal[data-kind=gas]{color:#b8f6bc;font-weight:800}
@@ -454,12 +454,12 @@ html.drive-mode,.drive-mode body{overflow:hidden;overscroll-behavior:none;backgr
 
 /* Keep both routes discoverable above the map, even on a narrow phone. */
 #tourCourses{margin:0 2.6% 12px;justify-content:space-between;gap:10px}
-#tourCourses div{display:flex;align-items:stretch;padding:4px;background:#e3eae5;border-radius:14px;gap:3px}
-#tourCourses a{display:flex;gap:10px;align-items:center;justify-content:center;padding:7px 16px;min-height:40px;color:#2d544f;text-decoration:none;font-weight:680;border-radius:10px}
+#tourCourses div{display:flex;align-items:stretch;padding:4px;background:#e0e9f0;border-radius:14px;gap:3px}
+#tourCourses a{display:flex;gap:10px;align-items:center;justify-content:center;padding:7px 16px;min-height:40px;color:#234661;text-decoration:none;font-weight:680;border-radius:10px}
 #tourCourses svg{width:36px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7}
 #tourCourses small{font:600 12px system-ui;color:inherit;opacity:.85}
 #tourCourses a:hover{background:#f9fcf8}
-#tourCourses a[aria-current=true]{background:#133d38;color:white}
+#tourCourses a[aria-current=true]{background:#152f4b;color:white}
 #tourCourses a[aria-current=true] svg{color:#93ebd2}
 #tourCourses a:focus-visible{outline:3px solid #dc8216}
 @media(max-width:680px){
@@ -652,7 +652,7 @@ body:has(#photoRoom[open]){overflow:hidden}
 body[data-page=tour]>header{display:none}
 #tourCourses{margin-top:10px}
 #tourCourses #backToGarage{flex:none;font-weight:700;padding-inline:10px}
-#tourCourses .tourTracks{margin-right:auto}
+#tourCourses{justify-content:flex-start}
 #tourCourses[aria-busy=true]{pointer-events:none}
 #courseLoading{position:absolute;z-index:10;left:50%;top:50%;transform:translate(-50%,-50%);background:#103631ee;color:white;display:grid;gap:8px;padding:14px 22px;border-radius:16px;font-weight:650;text-align:center}
 #courseLoading progress{accent-color:#ffca39;width:145px;height:9px}
@@ -662,4 +662,9 @@ body[data-page=tour]>header{display:none}
  #tourCourses .tourTracks{order:-1;flex-basis:100%}
  #tourCourses .tourDirection{flex:1}
  #tourCourses a{flex:1}
+}
+
+@media(pointer:coarse){
+ #tourCourses a{min-height:42px}
+ #controls button{touch-action:none;-webkit-touch-callout:none}
 }
