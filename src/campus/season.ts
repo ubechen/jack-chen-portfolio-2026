@@ -1,4 +1,4 @@
-export type Holiday = { enabled: boolean; music: boolean; wish: string };
+export type Holiday = { hat?: boolean; enabled: boolean; music: boolean; wish: string };
 export const seasonKey = 'campus-christmas-v1';
 export const limit = 36;
 export function readHoliday(): Holiday {
@@ -10,6 +10,8 @@ export function readHoliday(): Holiday {
     const enabled = settings && typeof saved.enabled === 'boolean' ? saved.enabled : defaults.enabled;
     return {
       enabled,
+      // Keep Jack's accessory preference when the monthly display settings reset.
+      hat: saved?.hat !== false,
       music: enabled && settings && saved.music === true,
       wish: typeof saved?.wish === 'string' ? saved.wish.slice(0, limit) : '',
     };

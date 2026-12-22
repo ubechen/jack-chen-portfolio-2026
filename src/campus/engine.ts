@@ -17,6 +17,7 @@ import { serveCup } from './cups';
 import type { Mood } from './expressions';
 import { actor, makeActor, dress, actorFiles, type Outfit, type Pose, type Rig } from './actor';
 import { contact, world } from './world';
+import { dressJack } from './jack-holiday';
 import { christmas } from './christmas';
 import { readHoliday, type Holiday } from './season';
 import { tree } from './navigation';
@@ -196,17 +197,18 @@ export async function createCampus(canvas: HTMLCanvasElement, hooks: Hooks) {
   const campus = world();
   let festive: ReturnType<typeof christmas>;
   function holiday(value: Holiday) {
+    dressJack(jack.rig, value.enabled && value.hat !== false);
     if (!festive && !value.enabled) return;
     festive ??= christmas(campus);
     if (value.enabled === campus.ordinary.visible) renderer.shadowMap.needsUpdate = true;
     festive.apply(value);
   }
-  holiday(readHoliday());
   scene.onBeforeRender = (_renderer, _scene, camera) => campus.landscape.view(camera);
   const meal = tableBreak(campus);
   await hooks.loading(3);
   const visitor = person(await actor(true), spec.spawn.visitor, Math.PI + 0.27);
   const jack = person(await actor(), spec.spawn.jack, 0.21);
+  holiday(readHoliday());
   await hooks.loading(4);
   const service = tableService(campus, jack);
   const care = cradle(campus, jack.rig);

@@ -36,6 +36,19 @@ export function Christmas({ board, value, change, hang, muted, persistent }: Pro
           </button>
         )}
       </div>
+      {enabled && (
+        <div className="cp-season-options">
+          <button
+            role="switch"
+            aria-checked={value.hat !== false}
+            onClick={() => change({ ...value, hat: value.hat === false })}
+          >
+            <Star />
+            Jack 的聖誕帽
+            <i />
+          </button>
+        </div>
+      )}
       <div className="cp-track" role="group" aria-label="背景音樂">
         <span>
           <Music2 />
