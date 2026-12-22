@@ -17,11 +17,7 @@ begin
     raise exception 'unexpected access';
   exception when insufficient_privilege then null;
   end;
-  begin
-    perform public.sky_cards('post',repeat('a',64),'加 LINE','Someone');
-    raise exception 'unfiltered card';
-  exception when raise_exception then
-    if sqlerrm <> 'blocked' then raise; end if;
-  end;
+  if (public.sky_cards('post',repeat('a',64),'加 LINE','Someone')->>'pending') is distinct from 'true'
+    then raise exception 'unfiltered card'; end if;
 end $$;
 rollback;

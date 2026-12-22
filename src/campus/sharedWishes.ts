@@ -19,12 +19,16 @@ function readKeys(): Keys {
   }
 }
 
-async function request(method = 'GET', data?: { id?: string; message?: string; name?: string; key?: string }): Promise<Card[]> {
+async function request(method = 'GET', data?: { id?: string; message?: string; name?: string; key?: string }, queued?: (id: string) => void): Promise<Card[]> {
   if (connected) {
     const cards = await community('sky_cards', {
       p_action: method === 'POST' ? 'post' : method === 'DELETE' ? 'remove' : 'list',
       p_id: data?.id, p_key: data?.key, p_message: data?.message, p_name: data?.name,
     });
+    if (cards?.pending === true && typeof cards.id === 'string' && queued) {
+      queued(cards.id);
+      return [];
+    }
     if (!Array.isArray(cards)) throw new Error('invalid');
     return cards;
   }
@@ -100,20 +104,21 @@ export function useSharedWishes(enabled: boolean, open: boolean) {
         : Array.from(crypto.getRandomValues(new Uint8Array(32)), (n) => n.toString(16).padStart(2, '0')).join(
             '',
           );
-      const result = await request(remove ? 'DELETE' : 'POST', { ...input, key });
+      let reviewId = '';
+      const result = await request(remove ? 'DELETE' : 'POST', { ...input, key }, id => { reviewId = id; });
       const owned = { ...keys };
-      if (!remove) owned[result[0].id] = key;
+      if (!remove) owned[reviewId || result[0].id] = key;
       // A hidden card can be restored later. Keep its removal key on the original device.
       if (remove) delete owned[input.id];
       const next = Object.fromEntries(Object.entries(owned).slice(-240));
       setKeys(next);
-      setCards(result);
+      if (!reviewId) setCards(result);
       setOnline(true);
-      setFeedback(remove ? '已取下卡片。' : '已公開掛上，其他訪客也能讀到這張卡片。');
+      setFeedback(reviewId ? '卡片已送交審核，通過後才會公開。' : remove ? '已取下卡片。' : '已公開掛上，其他訪客也能讀到這張卡片。');
       try {
         localStorage.setItem(storage, JSON.stringify(next));
       } catch {
-        if (!remove) setFeedback('已公開掛上。目前瀏覽器無法儲存，請在離開前決定是否取下。');
+        if (!remove) setFeedback(reviewId ? '已送交審核。瀏覽器無法儲存取下卡片的權限。' : '已公開掛上。目前瀏覽器無法儲存，請在離開前決定是否取下。');
       }
       return true;
     } catch (error) {

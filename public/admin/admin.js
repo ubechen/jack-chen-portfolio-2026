@@ -1,7 +1,10 @@
 const $ = id => document.getElementById(id)
 const dialog = $('modal')
-const labels = {hide:'隱藏',restore:'恢復',delete:'刪除',edit:'修改',password:'更改密碼'}
+const labels = {add:'新增',hide:'隱藏',restore:'恢復',delete:'刪除',edit:'修改',password:'更改密碼'}
 const messages = {
+  'duplicate keyword':'這個關鍵字已存在，請直接修改原有規則。',
+  'invalid keyword':'請輸入 1 至 36 字，至少包含一個文字或數字。',
+  'hidden best':'原成績已手動隱藏。請先到排行榜確認是否恢復原紀錄。',
   blocked:'請移除不當文字、廣告或網址後再儲存。',
   stale:'資料已有變動，請重新整理後再操作。',
   'invalid text':'請確認文字內容及長度。',
@@ -55,6 +58,7 @@ function logout(note = '') {
   $('login').reset()
   $('search').value = ''
   $('rows').replaceChildren()
+  $('badge').hidden=true
   $('explain').textContent = ''
   $('loginNote').textContent = note
   $('account').hidden = $('workspace').hidden = true
@@ -97,7 +101,18 @@ function resetFilters() {
   filter='all'
   page=0
   $('search').value=''
-  $('search').placeholder=kind==='scores'?'搜尋暱稱或車款':'搜尋署名或卡片內容'
+  const rules=kind==='keywords', pending=kind==='review'
+  $('rules').hidden=!rules
+  $('reviewHint').hidden=!pending
+  $('filters').hidden=rules
+  const filters=pending ? [['all','全部'],['scores','排行榜'],['cards','聖誕卡片']] :
+    [['all','全部'],['visible','公開'],['hidden','已隱藏']]
+  buttons('#filters button').forEach((button,i)=>{
+    button.dataset.filter=filters[i][0]
+    button.textContent=filters[i][1]
+  })
+  $('search').placeholder={scores:'搜尋暱稱或車款',cards:'搜尋署名或卡片內容',
+    keywords:'搜尋關鍵字',review:'搜尋內容、車款或攔截原因'}[kind]
 }
 function element(tag, text, cls) {
   const node = document.createElement(tag)
@@ -109,16 +124,22 @@ function item(row) {
   const card=element('article',''), body=element('div',''), opts=element('div','','actions')
   const detail=element('div','','detail')
   const time=new Date(row.stamp).toLocaleString('zh-TW',{dateStyle:'short',timeStyle:'short',hour12:false})
-  detail.append(element('span',row.hidden?'已隱藏':'公開',row.hidden?'off':''),element('time',time))
+  const pending=kind==='review', rule=kind==='keywords'
+  const modes={contains:'包含關鍵字',exact:'整段相同',word:'完整單字'}
+  const status=rule ? modes[row.mode] : pending ? (row.kind==='cards'?'聖誕卡片':'排行榜') : row.hidden?'已隱藏':'公開'
+  detail.append(element('span',status,rule?'mode':pending?'await':row.hidden?'off':''),element('time',time))
   body.append(detail,element('strong',row.name || '匿名訪客'))
-  if (kind==='cards') body.append(element('p',row.message,'wish'))
+  if (rule) card.className='keyword'
+  else if ((row.kind||kind)==='cards') body.append(element('p',row.message,'wish'))
   else {
     const t=row.centis
     const duration=Math.floor(t/6000)+':'+String(Math.floor(t/100)%60).padStart(2,'0')+'.'+String(t%100).padStart(2,'0')
     body.append(element('p',[row.car,row.grade+' 組',duration].join(' · ')),
       element('p',[row.circuit==='outer'?'四彎外圈':'展場賽道',row.backwards?'反向':'正向',row.difficulty==='hard'?'困難':'簡單'].join(' · ')))
   }
-  for (const op of [row.hidden?'restore':'hide','edit','delete']) {
+  if(pending) body.append(element('p',(row.revision>1?'原攔截原因 · ':'')+row.reason,'reason'))
+  const operations=rule?['edit','delete']:[pending||row.hidden?'restore':'hide','edit','delete']
+  for (const op of operations) {
     const button=element('button',labels[op],op==='delete'?'danger':op==='edit'?'':'toggle')
     const icon=document.createElementNS('http://www.w3.org/2000/svg','svg')
     const use=document.createElementNS(icon.namespaceURI,'use')
@@ -150,7 +171,9 @@ async function load(first=false, note='') {
   try {
     const data=await admin({p_filter:filter,p_page:page,p_search:$('search').value.trim()})
     if (seq!==version) return
-    const total=filter==='all'?data.total:filter==='hidden'?data.hidden:data.total-data.hidden
+    $('badge').hidden=!data.pending
+    $('badge').textContent=data.pending>99?'99+':String(data.pending||0)
+    const total=kind==='review'||filter==='all'?data.total:filter==='hidden'?data.hidden:data.total-data.hidden
     if (!data.rows.length && page>0) { page--;return load(first,note) }
     $('count').textContent=total+' 筆紀錄'
     if (!data.rows.length) feedback([note,'目前沒有符合的紀錄。'].filter(Boolean).join(' '))
@@ -176,6 +199,7 @@ $('search').oninput=()=>{
   searchTimer=setTimeout(()=>{page=0;load()},300)
 }
 $('refresh').onclick=()=>load()
+$('add').onclick=()=>openDialog('add')
 $('password').onclick=()=>openDialog('password')
 $('cancel').onclick=()=>dialog.close()
 dialog.oncancel=e=>{if ($('save').disabled) e.preventDefault()}
@@ -183,22 +207,30 @@ dialog.onclose=()=>{$('change').reset();current=null;$('explain').textContent=''
 function openDialog(op,row) {
   action=op
   current=row
-  const card=kind==='cards'
-  $('title').textContent=op==='password'?labels[op]:labels[op]+(card?'卡片':op==='edit'?'暱稱':'成績')
+  const rule=kind==='keywords', pending=kind==='review', card=(row?.kind||kind)==='cards'
+  const edit=op==='edit'||op==='add'
+  const subject=rule?'關鍵字':card?'卡片':edit?'暱稱':'成績'
+  $('title').textContent=op==='password'?labels[op]:labels[op]+subject
   const text=op==='password'?'請使用後台專用密碼，儲存後請重新登入。':
-    op==='delete'?'永久刪除後無法恢復。':op==='restore'?'恢復後，訪客可再次查看這筆資料。':
+    op==='delete'?(rule?'刪除後，新送出的內容不再套用這個關鍵字。待審資料仍需逐筆處理。':'永久刪除後無法恢復。'):
+    rule?'可輸入 1 至 36 字。比對時忽略英文大小寫、全半形、空格與常見標點。':
+    pending&&edit?'儲存後仍留在待審核，確認無誤再按恢復。':
+    pending?'僅核准這一筆，過濾規則保持不變。'+(card?'卡片會立即公開。':'同組有更快或相同成績時，會保留原紀錄。'):
+    op==='restore'?'恢復後，訪客可再次查看這筆資料。':
     op==='hide'?'公開頁面將不再顯示這筆資料，之後可以恢復。':row.hidden?'修改後仍會保持隱藏。':'修改後會直接公開。'
-  $('explain').textContent=(row && op!=='edit'?(row.name||'匿名訪客')+' · '+(row.message||row.car)+'\n':'')+text
-  $('fields').hidden=op!=='edit'
+  $('explain').textContent=(row && !edit ? (row.name||'匿名訪客')+(rule?'':' · '+(row.message||row.car))+'\n':'')+text
+  $('fields').hidden=!edit
+  $('modeField').hidden=!(rule&&edit)
+  $('messageField').hidden=!card
   $('credentials').hidden=op!=='password'
-  for (const field of buttons('dialog input,dialog textarea')) field.disabled=!!field.closest('[hidden]')
-  if(op==='edit'){
-    $('label').textContent=card?'署名（可留空）':'玩家暱稱'
+  for (const field of buttons('dialog input,dialog textarea,dialog select')) field.disabled=!!field.closest('[hidden]')
+  if(edit){
+    $('label').textContent=rule?'關鍵字':card?'署名（可留空）':'玩家暱稱'
     $('name').required=!card
-    $('name').maxLength=card?10:12
-    $('name').value=row.name
-    $('messageField').hidden=$('message').disabled=!card
-    $('message').value=row.message||''
+    $('name').maxLength=rule?36:card?10:12
+    $('name').value=row?.name||''
+    $('message').value=row?.message||''
+    $('mode').value=row?.mode||'contains'
   }
   $('problem').textContent=''
   $('save').className=op==='delete'?'danger':'primary'
@@ -220,11 +252,16 @@ $('change').onsubmit=async e=>{
       logout('密碼已更新，請用新密碼登入。')
       return
     }
-    await admin({p_action:action,p_id:current.id,p_revision:current.revision,
-      ...(action==='edit'?{p_name:$('name').value.trim(),p_message:$('message').value.trim()}:{})})
+    const result=await admin({p_action:action,p_id:current?.id,p_revision:current?.revision,
+      ...(['edit','add'].includes(action)?{p_name:$('name').value.trim(),
+        p_message:kind==='keywords'?$('mode').value:$('message').value.trim()}:{})})
     if (token!==session) return
     dialog.close()
-    await load(false,'已'+labels[action]+'這筆資料。')
+    if(kind==='keywords'&&action!=='delete') {resetFilters();window.scrollTo(0,0)}
+    const note=result.keptBest?'已核准，保留原本更快或相同的成績。':
+      kind==='keywords'?'已'+labels[action]+'關鍵字。':kind==='review'&&action==='edit'?'已修改，仍待審核。':
+      '已'+labels[action]+'這筆資料。'
+    await load(false,note)
   } catch(error) { $('problem').textContent=describe(error) }
   finally { $('save').disabled=$('cancel').disabled=false }
 }

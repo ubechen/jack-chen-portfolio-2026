@@ -7,8 +7,8 @@
 <meta name="robots" content="noindex,nofollow">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self' https://*.supabase.co; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
 <title>訪客內容管理 · Jack Chen</title>
-<link rel="stylesheet" href="./admin.css">
-<script type="module" src="./admin.js"></script>
+<link rel="stylesheet" href="./admin.css?v=review1">
+<script type="module" src="./admin.js?v=review1"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
@@ -19,6 +19,8 @@
  <symbol id="reload" viewBox="0 0 24 24"><path d="M21 10a9 9 0 1 0-1 7M21 4v6h-6"/></symbol>
  <symbol id="cup" viewBox="0 0 24 24"><path d="M7 3h10v6a5 5 0 0 1-10 0ZM7 5H3q0 6 4 6m10-6h4q0 6-4 6m-5 3v6m-5 1h10"/></symbol>
  <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></symbol>
+ <symbol id="review" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+ <symbol id="words" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 9h8M8 13h5"/></symbol>
 </svg>
 <header><div class="wrap"><b><i>J</i> Jack Chen</b><div id="account" hidden><button id="password">改密碼</button><button id="logout">登出</button></div></div></header>
 <main class="wrap">
@@ -37,7 +39,14 @@
   <nav aria-label="管理項目">
    <button data-kind="scores"><svg><use href="#cup"/></svg>賽車排行榜</button>
    <button data-kind="cards"><svg><use href="#mail"/></svg>聖誕樹卡片</button>
+   <button data-kind="review"><svg><use href="#review"/></svg>待審核<span id="badge" hidden></span></button>
+   <button data-kind="keywords"><svg><use href="#words"/></svg>過濾關鍵字</button>
   </nav>
+  <section id="rules" hidden>
+   <div class="bar"><strong>過濾關鍵字</strong><button class="primary" id="add">＋ 新增關鍵字</button></div>
+   <p>套用於新送出的暱稱、署名及卡片內容。變更規則不會自動公開待審資料。網址與隱形字元另由系統檢查。</p>
+  </section>
+  <p id="reviewHint" hidden>這些內容尚未公開。確認是誤判後，可直接恢復，也可先修改再恢復。</p>
   <div class="tools">
    <input type="search" id="search" aria-label="搜尋" maxlength="64">
    <div id="filters"><button data-filter="all">全部</button><button data-filter="visible">公開</button><button data-filter="hidden">已隱藏</button></div>
@@ -54,6 +63,9 @@
    <label><span id="label"></span><input id="name"></label>
    <label id="messageField">卡片內容<textarea rows="3" maxlength="36" id="message" required></textarea></label>
   </div>
+  <label id="modeField" hidden>比對方式
+   <select id="mode"><option value="contains">包含關鍵字</option><option value="exact">整段相同</option><option value="word">完整單字</option></select>
+  </label>
   <div id="credentials">
    <label>新密碼（至少 12 個字元）<input id="newPass" autocomplete="new-password" type="password" minlength="12" maxlength="64" required></label>
    <label>再次輸入新密碼<input id="again" autocomplete="new-password" type="password" required></label>

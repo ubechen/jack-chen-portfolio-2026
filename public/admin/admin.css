@@ -61,3 +61,26 @@ dialog .actions .danger{background:var(--red);color:white}#explain{white-space:p
  header .wrap{min-height:58px}#refresh{padding:8px;font-size:14px}
 }
 @media(max-width:355px){.actions svg,nav svg,#refresh svg{display:none}header b{font-size:16px}}
+
+nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+#badge{padding:2px 6px;border-radius:12px;background:var(--gold);color:var(--ink);font-size:12px}
+#rules,#reviewHint{margin:0 0 16px;background:white;border:1px solid var(--line);border-radius:14px;padding:14px}
+#reviewHint{border-left:4px solid var(--gold)}
+#mode{display:block;width:100%;border:1px solid var(--line);border-radius:11px;padding:10px;color:inherit;background:white;font-size:16px;margin-top:6px}
+.detail .await{background:#fff1c6;color:#714600}
+.detail .mode{color:#214d75;background:#e4f1ff}
+.reason{color:#895600;font-size:14px;overflow-wrap:anywhere}
+#rows article strong,#rows .wish,#explain{unicode-bidi:plaintext}
+#rows .keyword{padding-block:14px}
+#rows .keyword .detail{margin-bottom:4px}
+#filters{max-width:100%}
+#filters button{padding-inline:10px}
+@media(max-width:720px){
+ nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+ nav button{min-height:46px}
+ #filters button{padding-inline:5px}
+ #rows .keyword{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px}
+ .keyword .actions{gap:5px}
+ .keyword .actions button{padding:8px}
+ .keyword .actions svg,.keyword time{display:none}
+}

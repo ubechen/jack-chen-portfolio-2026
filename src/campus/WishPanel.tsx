@@ -211,7 +211,7 @@ function PublicCards({
               </span>
             </div>
           </div>
-          <p>所有訪客都看得到，請勿留下個人資料。保留最新 120 張，可用原瀏覽器取下自己的卡片。</p>
+          <p>請勿留下個人資料。觸發過濾的卡片會先送審。公開後保留最新 120 張，可用原瀏覽器取下。</p>
           <div className="cp-row">
             <button type="submit" className="cp-hang" disabled={!message.trim() || !online || pending}>
               <TreePine />
