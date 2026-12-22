@@ -107,11 +107,11 @@ body[data-picking] > :is(main,header),body:not([data-picking]) #picker{display:n
 #picker #lamps:hover{box-shadow:0 0 0 2px #1b655645}
 @media(max-width:930px){#picker #lamps{height:36px;padding:0 11px;font-size:12px}}
 @media(max-width:410px){#picker #lamps span{display:none}#picker #lamps{width:36px;padding:0;margin-right:5px}}
-#picker :is(#doors,#hood,#hatch){pointer-events:auto;display:flex;align-items:center;gap:5px;margin-left:auto;background:#ffffffed;color:#133451;border:1px solid #1536271f;border-radius:22px;font-size:13px;font-weight:640;height:42px;padding:0 13px}
-#picker :is(#doors,#hood,#hatch)[aria-pressed=true]{color:white;background:#152f4b}
+#picker :is(#doors,#hood,#hatch,#wing){pointer-events:auto;display:flex;align-items:center;gap:5px;margin-left:auto;background:#ffffffed;color:#133451;border:1px solid #1536271f;border-radius:22px;font-size:13px;font-weight:640;height:42px;padding:0 13px}
+#picker :is(#doors,#hood,#hatch,#wing)[aria-pressed=true]{color:white;background:#152f4b}
 
-@media(max-width:930px){#picker :is(#doors,#hood,#hatch){height:36px;padding:0 9px}}
-@media(max-width:490px){#picker #hood span,#picker #doors span,#picker #doors:not([hidden])+#lamps span{display:none}#picker :is(#doors,#hood,#hatch){padding:0 8px}}
+@media(max-width:930px){#picker :is(#doors,#hood,#hatch,#wing){height:36px;padding:0 9px}}
+@media(max-width:490px){#picker #hood span,#picker #doors span,#picker #doors:not([hidden])+#lamps span{display:none}#picker :is(#doors,#hood,#hatch,#wing){padding:0 8px}}
 @media(max-width:365px){#picker .shopTools .segments button{padding-inline:6px}#picker .shopTools{gap:2px;left:6px;right:6px}}
 
 #courses{display:grid;gap:7px}
@@ -265,15 +265,17 @@ body[data-picking] > :is(main,header),body:not([data-picking]) #picker{display:n
 .panelTools{display:flex;gap:6px;margin-left:auto}
 #studio[data-inside=true] .panelTools,.panelTools:not(:has(button:not([hidden]))){display:none}
 #picker #studio:not([data-inside=true]) .panelTools:has(button:not([hidden]))+#lamps{margin-left:7px}
-#picker .panelTools :is(#doors,#hood,#hatch){margin:0;white-space:nowrap}
+#picker .panelTools :is(#doors,#hood,#hatch,#wing){margin:0;white-space:nowrap}
 @media(max-width:710px),(min-width:901px) and (max-width:1150px){
- #picker .panelTools:has(#hatch:not([hidden])){position:absolute;right:0;top:calc(100% + 8px);gap:5px}
- #picker #studio:not([data-inside=true]) .panelTools:has(#hatch:not([hidden]))+#lamps{margin-left:auto}
- #picker .panelTools:has(#hatch:not([hidden])) :is(#hood,#doors,#hatch){min-height:34px;height:34px;padding:0 9px;font-size:12px;gap:3px}
- #picker .panelTools:has(#hatch:not([hidden])) span{display:inline}
+ #picker .panelTools:has(:is(#hatch,#wing):not([hidden])){position:absolute;right:0;top:calc(100% + 8px);gap:5px}
+ #picker #studio:not([data-inside=true]) .panelTools:has(:is(#hatch,#wing):not([hidden]))+#lamps{margin-left:auto}
+ #picker .panelTools:has(:is(#hatch,#wing):not([hidden])) :is(#hood,#doors,#hatch,#wing){min-height:34px;height:34px;padding:0 9px;font-size:12px;gap:3px}
+ #picker .panelTools:has(:is(#hatch,#wing):not([hidden])) span{display:inline}
 
 }
 @media(max-width:480px){
- #picker .panelTools:not(:has(#hatch:not([hidden]))) span{display:none}
- #picker .panelTools:has(#hatch:not([hidden])) svg{width:16px}
+ #picker .panelTools:not(:has(:is(#hatch,#wing):not([hidden]))) span{display:none}
+ #picker .panelTools:has(:is(#hatch,#wing):not([hidden])) svg{width:16px}
 }
+
+#wing[aria-pressed=true] .lift{transform:translateY(9px) scaleY(-1)}
