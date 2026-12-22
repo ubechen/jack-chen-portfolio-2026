@@ -663,37 +663,25 @@ body[data-page=tour]>header{display:none}
  #courseLabel{font-size:11px;gap:6px}
 }
 @media(max-width:580px) and (orientation:portrait){
- .driving article{--pad:118px}
- .driving #controls{gap:8px}
  .driving #controls button{height:100%}
- .driving #mapTools{top:calc(var(--top) + 100px);left:var(--left);right:var(--right);justify-content:space-between}
- .driving #mapTools button{height:39px;width:13%}
- .driving #raceInfo{top:var(--top);width:calc(100vw - 178px);max-width:178px}
- .driving #exploreBar{top:calc(var(--top) + 153px);gap:4px}
+ .driving #exploreBar{gap:4px}
  .driving #exploreBar button{min-height:38px;padding:0 9px}
- .driving #message{bottom:calc(var(--bottom) + 130px);max-width:35vw;padding:5px}
+ .driving #message{max-width:35vw;padding:5px}
  .driving #hint{display:none}
  .driving #courseTitle{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
  .driving #courseLabel{gap:3px}
  .driving #miniPanel{width:27vw}
  .driving #telemetry{width:31vw}
- .driving #map:is([data-state=paused],[data-state=finished]) #mapTools{display:none}
 }
 @media(max-height:530px) and (orientation:landscape){
  .driving article{--pad:48px}
- .driving #mapTools button{width:36px;height:34px}
- .driving #chooseAgain{height:39px;font-size:12px}
- .driving :is(#positionBox,#wanderLabel){top:calc(var(--top) + 45px);padding:4px 9px}
- .driving #miniPanel{width:104px;padding:4px 8px}
  .driving #miniPanel :is(#split,#upcoming),.driving #hint,.driving #wanderLabel{display:none}
- .driving #telemetry{width:96px}
- .driving #raceInfo{top:calc(var(--top) + 45px);padding:5px 9px;min-width:155px}
  .driving #raceInfo .racer b{font-size:11px}
  .driving #raceInfo .racer+.racer{margin-top:1px}
  .driving #courseTitle{display:none}
  .driving #courseLabel{position:absolute;right:9px;top:6px}
  .driving #raceInfo #people{padding:0 33px 0 0;margin:0;border:none}
- .driving #exploreBar{top:calc(var(--top) + 48px);gap:4px}
+ .driving #exploreBar{gap:4px}
  .driving #exploreBar button{font-size:12px;padding:0 8px;min-height:35px}
  .driving #message{padding:4px 7px}
  .driving #overlay .card{margin-top:38px;padding:8px 16px;max-height:calc(100dvh - 65px)}
@@ -712,4 +700,87 @@ body[data-page=tour]>header{display:none}
 }
 @media(max-width:365px){
  .driving #exploreBar :is(#turnBack,#openPhoto,#readStop){gap:3px;padding-inline:5px}
+}
+
+/* A separate surface protects the last garage frame until the grid has rendered. */
+#trackLoad{position:fixed;inset:0;z-index:100;display:grid;place-content:center;justify-items:center;gap:10px;text-align:center;background:radial-gradient(ellipse at 50% 45%,#235481,#102943 76%);color:#fff;touch-action:none}
+#trackLoad strong{font-size:clamp(18px,3vw,26px);letter-spacing:.04em}
+#trackLoad .loadMark{width:40px;height:40px;border-radius:50%;border:4px solid #82baf33b;border-top-color:#88d3ff;animation:loadingCar .9s linear infinite;margin-bottom:7px}
+#trackLoad[data-failed] .loadMark{display:none}
+#loadStep{color:#c4e3ff}
+#loadBack{color:#deefff;font-weight:600;padding:10px 18px;background:#ffffff12;border-radius:20px;text-decoration:none;margin-top:12px}
+body #trackLoad:not([hidden])~main{visibility:hidden}
+#overlay #resultMenu,#overlay[data-outcome] #resume{display:inline-flex;gap:5px;align-items:center;justify-content:center;width:min(44%,154px);min-height:44px;padding:8px 0;vertical-align:middle;border-radius:11px;font:700 14px/1.3 system-ui}
+#overlay #resultMenu{margin-right:8px;background:#22486e;color:white;border:1px solid #88b6df96;text-decoration:none}
+#overlay #resultMenu:hover{background:#316394}
+#overlay i{pointer-events:none}
+#map[data-state=finished] #mapTools{display:none}
+#mapTools #moreTools{display:none}
+#extraTools{display:contents}
+#screenNote{position:absolute;top:28%;left:50%;transform:translateX(-50%);z-index:4;width:max-content;max-width:82%;background:#102b49f5;color:white;text-align:center;border-radius:14px;padding:9px 13px;font-size:12px;pointer-events:none}
+.driving.drive-mode #chooseAgain span{display:none}
+.driving.drive-mode #chooseAgain{width:42px;padding:0;justify-content:center}
+.driving.drive-mode #raceInfo,.driving.drive-mode #wanderLabel{display:none}
+.driving.drive-mode #miniPanel{background:#0a203aa8;border-color:transparent}
+.driving.drive-mode #mapTools{background:#0a203ac9}
+.driving.drive-mode #mapTools button span{display:none!important}
+@media(min-width:581px) and (min-height:531px){.driving.drive-mode #mapTools button{width:42px;padding:0}}
+.driving.drive-mode #mapTools #driveScreen{background:#3576b7}
+@media(max-width:580px),(max-height:530px){
+ .driving #chooseAgain{width:42px;height:42px;justify-content:center;padding:0;gap:0}
+ .driving #chooseAgain span{display:none}
+ .driving #chooseAgain svg{width:21px;height:21px}
+ .driving :is(#positionBox,#wanderLabel){left:calc(var(--left) + 48px);top:var(--top);height:42px;padding:4px 10px}
+ .driving #positionBox{gap:6px}
+ .driving #positionBox strong{font-size:20px}
+ .driving #positionBox span{font-size:12px}
+ .driving #positionBox div{padding-left:7px}
+ .driving #mapTools{gap:0;padding:2px}
+ html.driving #mapTools button{width:40px;height:40px;padding:0}
+ .driving #mapTools #moreTools{display:inline-flex;order:5}
+ .driving #mapTools #moreTools[aria-expanded=true]{background:#3576b7;color:white}
+ .driving #extraTools,.driving #raceInfo{display:none}
+ .driving #hud[data-options] #extraTools{display:flex;position:absolute;top:calc(100% + 7px);right:-1px;justify-content:space-evenly;width:174px;background:var(--panel);border:1px solid #ffffff40;border-radius:12px}
+ .driving #hud[data-options] #raceInfo{display:block;top:calc(var(--top) + 99px);padding:7px 10px;min-width:0;width:174px;z-index:1}
+ .driving #map:is([data-state=paused],[data-state=finished]) :is(#mapTools,#positionBox,#wanderLabel){display:none}
+ .driving #exploreBar{top:calc(var(--top) + 49px);width:fit-content}
+ .driving #overlay[data-outcome] .card{margin-top:0;max-height:calc(100dvh - 26px)}
+}
+@media(max-width:580px) and (orientation:portrait){
+ .driving #mapTools{flex-direction:column}
+ html.driving #mapTools button{width:42px;height:clamp(38px,6.5dvh,46px)}
+ .driving #hud[data-options] #extraTools{top:47px;right:calc(100% + 8px)}
+ .driving #hud[data-options] #raceInfo{top:calc(var(--top) + 104px);right:calc(var(--right) + 55px)}
+ .driving #exploreBar{max-width:calc(100% - var(--left) - var(--right) - 53px)}
+ .driving #exploreBar :is(#turnBack,#openPhoto,#readStop){padding-inline:6px;gap:3px}
+ .driving #exploreBar kbd{min-width:15px;height:16px;font-size:10px}
+ .driving #hud[data-options] #extraTools,.driving #hud[data-options] #raceInfo{background:#102b49}
+ .driving #map:has(#hud[data-options])+.console #exploreBar{visibility:hidden}
+ .driving article{--pad:108px}
+ .driving #controls{grid-template-rows:44px 58px}
+ .driving #message{bottom:calc(var(--bottom) + var(--pad) + 12px)}
+}
+@media(max-height:530px) and (orientation:landscape){
+ html.driving #mapTools button{height:36px}
+ .driving #miniPanel{width:92px;padding:4px 8px}
+ .driving #telemetry{width:clamp(80px,27dvh,100px)}
+ .driving #map[data-state=paused] .card{margin:0}
+ .driving #hud[data-options] #raceInfo{top:calc(var(--top) + 90px)}
+ .driving #hud[data-options] #extraTools{background:#102b49}
+}
+@media(max-width:410px) and (orientation:landscape){
+ html.driving #mapTools button{width:34px}
+ .driving #positionBox em{display:none}
+}
+@media(max-width:580px),(max-height:530px){
+ .driving.drive-mode #map:not([data-state=paused],[data-state=finished]) #chooseAgain,
+ .driving.drive-mode #mapTools :is(#moreTools,#extraTools),
+ .driving.drive-mode #miniPanel :is(#split,#upcoming){display:none}
+ .driving.drive-mode #positionBox{left:var(--left)}
+ .driving.drive-mode #miniPanel{width:clamp(72px,21vw,90px);padding:2px;background:#10284380}
+ .driving.drive-mode #mapTools{background:#0d2846b8}
+}
+
+@media(max-width:365px) and (orientation:portrait){
+ .driving #exploreBar :is(#turnBack,#openPhoto,#readStop){padding-inline:4px}
 }
