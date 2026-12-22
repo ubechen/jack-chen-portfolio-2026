@@ -204,7 +204,7 @@ export default function PlayLab({ initial, audio, night }: Props) {
     </Dialog.Close>
   );
   function launch() {
-    const query = new URLSearchParams({ car: car.code, lighting: night ? 'night' : 'day', v: 'glide1' });
+    const query = new URLSearchParams({ car: car.code, lighting: night ? 'night' : 'day', v: 'inner2' });
     query.set('course', course.id);
     setLoading(true);
     setInCollection(false);
