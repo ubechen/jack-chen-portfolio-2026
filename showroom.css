@@ -282,7 +282,7 @@ body[data-picking] > :is(main,header),body:not([data-picking]) #picker{display:n
 
 #courses .courseRow:not(.directionRow) button{flex:1 1 0;min-width:0;flex-direction:column;gap:3px;padding:7px 1px;white-space:nowrap}
 #courses .courseRow:not(.directionRow) svg{height:24px;width:38px}
-#courses.scenic>.pairLabel,#picker #departures.scenic{grid-template-columns:1fr}
-#courses.scenic #tourLink,#picker #departures.scenic #enterTrack{display:none}
-#courses.scenic .pairLabel>div{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#picker #departures.scenic{grid-template-columns:1fr}
+#picker #departures.scenic #enterTrack{display:none}
+
 @media(max-width:365px){#courses .courseRow:not(.directionRow) button{font-size:12px}}

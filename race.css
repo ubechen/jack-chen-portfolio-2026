@@ -358,7 +358,7 @@ html.driving,.driving body{overflow:hidden;overscroll-behavior:none;background:#
 
 #mapTools #recover.rescue{color:#2b1a0a;background:#ffc569;box-shadow:0 0 0 2px #48261366}
 
-/* Keep both routes discoverable above the map, even on a narrow phone. */
+/* Keep the routes discoverable above the map, even on a narrow phone. */
 #tourCourses{margin:0 2.6% 12px;justify-content:space-between;gap:10px}
 #tourCourses div{display:flex;align-items:stretch;padding:4px;background:#e0e9f0;border-radius:14px;gap:3px}
 #tourCourses a{display:flex;gap:10px;align-items:center;justify-content:center;padding:7px 16px;min-height:40px;color:#234661;text-decoration:none;font-weight:680;border-radius:10px}
@@ -368,7 +368,7 @@ html.driving,.driving body{overflow:hidden;overscroll-behavior:none;background:#
 #tourCourses a[aria-current=true]{background:#152f4b;color:white}
 #tourCourses a[aria-current=true] svg{color:#80c7fe}
 #tourCourses a:focus-visible{outline:3px solid #dc8216}
-@media(max-width:680px){
+@media(max-width:980px){
  #tourCourses a{gap:5px;font-size:13px;padding:5px 8px}
  #tourCourses svg{width:26px;height:21px}
  #tourCourses small{display:none}
@@ -378,7 +378,8 @@ html.driving,.driving body{overflow:hidden;overscroll-behavior:none;background:#
  #tourCourses{flex-wrap:wrap}
  #tourCourses div{flex:1 0 100%}
  #tourCourses a{flex:1;padding:5px 2px;min-height:34px}
- #tourCourses small{display:inline;font-size:11px}
+ #tourCourses .tourTracks a{font-size:12px;gap:3px;white-space:nowrap}
+ #tourCourses svg{width:21px}
 }
 body[data-solo=true] #overlay .card{width:min(365px,86vw);padding:14px 18px}
 body[data-solo=true] #overlay #difficulty{max-width:285px;margin:0 auto}
@@ -564,9 +565,10 @@ body[data-page=tour]>header{display:none}
 #courseLoading{position:absolute;z-index:10;left:50%;top:50%;transform:translate(-50%,-50%);background:#07223fee;color:white;display:grid;gap:8px;padding:14px 22px;border-radius:16px;font-weight:650;text-align:center}
 #courseLoading progress{accent-color:#ffca39;width:145px;height:9px}
 .racer b i{display:inline-block;vertical-align:middle;width:26px;height:14px;border-radius:5px;border:1px solid #11253b47;margin-left:9px}
-@media(max-width:650px){
+@media(max-width:690px){
  #tourCourses{flex-wrap:wrap}
  #tourCourses .tourTracks{order:-1;flex-basis:100%}
+ #tourCourses .tourTracks a{padding-inline:2px}
  #tourCourses .tourDirection{flex:1}
  #tourCourses a{flex:1}
 }
