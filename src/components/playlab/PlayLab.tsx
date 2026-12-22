@@ -40,7 +40,7 @@ function Turntable({ car }: { car: Vehicle }) {
   const [loaded, setLoaded] = useState('');
   const [failed, setFailed] = useState(false);
   const [attempt, retry] = useState(0);
-  const url = gameURL('turntable.html?v=wide1');
+  const url = gameURL('turntable.html?v=gc805');
   const ready = loaded === car.code;
 
   function sync() {
@@ -209,7 +209,7 @@ export default function PlayLab({ initial, audio, night }: Props) {
     </Dialog.Close>
   );
   function launch() {
-    const query = new URLSearchParams({ car: car.code, lighting: night ? 'night' : 'day', v: 'coach1' });
+    const query = new URLSearchParams({ car: car.code, lighting: night ? 'night' : 'day', v: 'gc805' });
     query.set('course', course.id);
     setLoading(true);
     setInCollection(false);
@@ -356,7 +356,7 @@ export default function PlayLab({ initial, audio, night }: Props) {
                 onClick={() => choose(v.code)}
                 aria-pressed={v.code === car.code}
               >
-                <img src={gameURL('lineup/' + v.code + '.webp').href} alt="" />
+                <img src={gameURL('lineup/' + v.code + '.webp' + (v.code === 'GC8' ? '?v=gc805' : '')).href} alt="" />
                 {v.code}
               </button>
             ))}
