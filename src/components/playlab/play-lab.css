@@ -357,8 +357,20 @@
   text-align: center;
   pointer-events: none;
 }
+/* The player covers the viewport. Keep the paused campus mounted for the
+   return trip, but exclude its WebGL layer and the lobby blur from painting. */
+body:has(.pl-player) .campus {
+  visibility: hidden;
+}
+body:has(.pl-player) .cp-shade {
+  background: #152f4b;
+  backdrop-filter: none;
+}
 .pl-modal:has(.pl-player) {
   border-radius: 0;
+  background: #152f4b;
+  box-shadow: none;
+  isolation: isolate;
 }
 @media (max-width: 860px) {
   .pl-lobby {
