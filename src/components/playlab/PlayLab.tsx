@@ -2,17 +2,16 @@ import { useEffect, useRef, useState } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
 import {
   ArrowLeft,
-  CarFront,
   ChevronLeft,
   ChevronRight,
   Flag,
   Gamepad2,
-  Map as MapIcon,
-  Palette,
+  Music2,
+  VolumeX,
   Play,
-  Wrench,
   X,
 } from 'lucide-react';
+import { menuMusic, musicEnabled } from './menuMusic';
 import './play-lab.css';
 
 type Vehicle = { code: string; tier: string };
@@ -39,7 +38,7 @@ function gameURL(file: string) {
 function Turntable({ car }: { car: Vehicle }) {
   const viewer = useRef<HTMLIFrameElement>(null);
   const [loaded, setLoaded] = useState('');
-  const url = gameURL('turntable.html?v=spin1');
+  const url = gameURL('turntable.html?v=refit1');
   const ready = loaded === car.code;
 
   function sync() {
@@ -153,6 +152,17 @@ export default function PlayLab({ initial, audio, night }: Props) {
   }, [attempt]);
 
   const playing = !!page && !!catalog;
+  const menu = useRef<ReturnType<typeof menuMusic>>();
+  const [musicOn, setMusicOn] = useState(musicEnabled);
+  useEffect(() => {
+    if (page || !catalog) return;
+    const instance = menuMusic(setMusicOn);
+    menu.current = instance;
+    return () => {
+      menu.current = undefined;
+      instance.dispose();
+    };
+  }, [page, catalog]);
   useEffect(() => {
     if (!playing) return;
     const origin = gameURL(page).origin;
@@ -165,10 +175,10 @@ export default function PlayLab({ initial, audio, night }: Props) {
     return () => window.removeEventListener('message', onScreenChange);
   }, [playing, page]);
   useEffect(() => {
-    if (!playing) return;
+    // Keep campus audio out of the menu, including when its music is muted.
     audio?.game(true);
     return () => audio?.game(false);
-  }, [audio, playing]);
+  }, [audio]);
   const car = catalog?.cars.find((v) => v.code === code) ?? catalog?.cars[0];
   const course = catalog?.courses[courseIndex];
   function switchCourse(step: number) {
@@ -181,10 +191,9 @@ export default function PlayLab({ initial, audio, night }: Props) {
       <X />
     </Dialog.Close>
   );
-  function launch(mode: 'duel' | 'explore' | 'garage' | 'tour') {
-    const query = new URLSearchParams({ car: car.code, lighting: night ? 'night' : 'day', v: 'lowbeam1' });
+  function launch() {
+    const query = new URLSearchParams({ car: car.code, lighting: night ? 'night' : 'day', v: 'refit1' });
     query.set('course', course.id);
-    if (mode === 'explore' || mode === 'tour') query.set('mode', mode);
     setLoading(true);
     setInCollection(false);
     // Re-open the showroom even if the game navigated to the case inside the iframe.
@@ -198,7 +207,7 @@ export default function PlayLab({ initial, audio, night }: Props) {
       <section className="pl-player">
         <header hidden={expanded}>
           {isCase ? (
-            <button onClick={() => launch('garage')}>
+            <button onClick={launch}>
               <Gamepad2 aria-hidden />
               開啟賽車遊戲
             </button>
@@ -237,6 +246,16 @@ export default function PlayLab({ initial, audio, night }: Props) {
       <header>
         <Gamepad2 aria-hidden />
         <h2>Play Lab</h2>
+        {catalog && (
+          <button
+            className="pl-music" aria-pressed={musicOn} aria-label="背景音樂"
+            title={musicOn ? '關閉背景音樂' : '開啟背景音樂'}
+            onClick={() => menu.current?.toggle()}
+          >
+            {musicOn ? <Music2 aria-hidden /> : <VolumeX aria-hidden />}
+            音樂{musicOn ? '開' : '關'}
+          </button>
+        )}
         {close}
       </header>
       {error ? (
@@ -272,12 +291,7 @@ export default function PlayLab({ initial, audio, night }: Props) {
               <button className="pl-prev" aria-label="上一條賽道" onClick={() => switchCourse(-1)}>
                 <ChevronLeft aria-hidden />
               </button>
-              <button
-                className="pl-tour"
-                onClick={() => launch('tour')}
-                aria-label={'賽道導覽 · ' + course.name}
-                title={'查看' + course.name + '的路段、展品與高度變化'}
-              >
+              <div className="pl-tour">
                 <Circuit key={course.id} {...course} />
                 <span className="pl-course-info" aria-live="polite" aria-atomic="true">
                   <strong>{course.name}</strong>
@@ -286,33 +300,17 @@ export default function PlayLab({ initial, audio, night }: Props) {
                     <span className="pl-rating" data-course={course.id}>{course.difficulty}</span>
                   </span>
                 </span>
-                <span className="pl-guide-label">
-                  <MapIcon aria-hidden />
-                  賽道導覽
-                  <ChevronRight aria-hidden />
-                </span>
-              </button>
+              </div>
               <button className="pl-next" aria-label="下一條賽道" onClick={() => switchCourse(1)}>
                 <ChevronRight aria-hidden />
               </button>
             </div>
             <div className="pl-actions">
-              <button className="pl-start" onClick={() => launch('duel')}>
+              <button className="pl-start" onClick={launch}>
                 <Play fill="currentColor" />
-                雙車競賽
+                進入遊戲
               </button>
-              <button onClick={() => launch('explore')}>自由探索</button>
             </div>
-          </div>
-          <div className="pl-fleet-title">
-            <h3>
-              選擇車款 <span>{catalog.cars.length}</span>
-            </h3>
-            <button onClick={() => launch('garage')}>
-              <Palette aria-hidden />
-              選車色、填車牌
-              <ChevronRight aria-hidden />
-            </button>
           </div>
           <div className="pl-fleet" role="group" aria-label="選擇車款">
             {catalog.cars.map((v) => (
@@ -329,28 +327,6 @@ export default function PlayLab({ initial, audio, night }: Props) {
           </div>
         </>
       )}
-      <footer>
-        {catalog && (
-          <button
-            onClick={() => {
-              setLoading(true);
-              show('case.html');
-            }}
-          >
-            <CarFront />
-            <span>
-              模型車櫃<small>近看 Jack 的收藏</small>
-            </span>
-            <ChevronRight />
-          </button>
-        )}
-        <div>
-          <Wrench />
-          <span>
-            日常小工具<small>規劃中</small>
-          </span>
-        </div>
-      </footer>
     </section>
   );
 }

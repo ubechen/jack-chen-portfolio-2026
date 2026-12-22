@@ -109,6 +109,7 @@ async function gameFiles(root: string) {
     'race.css',
     'showroom.css',
     'explore-ended.html',
+    'audio/music/slipstream.mp3',
     'audio/engine/rpm2.wav',
     'audio/sfx/tire-screech-1.wav',
     'audio/sfx/crash-stop.mp3',
@@ -163,7 +164,8 @@ async function gameFiles(root: string) {
       'Objaverse · Allen Institute for AI · https://huggingface.co/datasets/allenai/objaverse · https://opendatacommons.org/licenses/by/1-0/',
       'Chassis Lab · https://github.com/GeorgeAndreouGA/chassis-lab',
       ...credits,
-      'Audio · CC0 · https://creativecommons.org/publicdomain/zero/1.0/',
+      'Original music · SKY RUSH · Slipstream (race) and D-major menu theme',
+      'Sound effects · CC0 · https://creativecommons.org/publicdomain/zero/1.0/',
       'Engine · domasx2 · https://opengameart.org/content/racing-car-engine-sound-loops',
       'Tires · Maximilian Feix / PlinkFX · https://github.com/Robj1925/free-sfx-library',
       'Impact · HoBoTrails · https://freesound.org/people/HoBoTrails/sounds/426021/',
@@ -178,7 +180,6 @@ async function gameFiles(root: string) {
   files.set('case.html', { path: join(root, 'server/play-lab-case.html') });
   // Keep the engineering garage and its review links out of the visitor experience.
   const body = read('route.html')
-    .replace('<a href="index.html">模型庫 ↗</a>', '<a href="case.html">模型櫃</a>')
     .replace(
       '<a href="recommendations.md">設計與測試紀錄</a>',
       '<a href="credits.txt" target="_blank" rel="noopener">模型來源</a>',
@@ -203,10 +204,10 @@ export function localPlayLab(server: ViteDevServer | PreviewServer) {
       if (!snapshot || name === 'catalog.json' || name.endsWith('.html')) {
         const key =
           readdirSync(directory)
-            .filter((file) => /\.(js|html|json)$/.test(file))
+            .filter((file) => /\.(js|html|json|css)$/.test(file))
             .map((file) => statSync(join(directory, file)).mtimeMs)
             .join('/') +
-          ['src/campus/world.ts', 'src/campus/diecast.ts', 'server/play-lab-case.js', 'server/play-lab-turntable.js']
+          ['src/components/playlab/circuit-music.js', 'src/components/playlab/menuMusic.ts', 'src/campus/world.ts', 'src/campus/diecast.ts', 'server/play-lab-case.js', 'server/play-lab-turntable.js', 'server/play-lab-turntable.html']
             .map((file) => statSync(join(root, file)).mtimeMs)
             .join('/');
         if (key !== revision || !snapshot) snapshot = gameFiles(root);

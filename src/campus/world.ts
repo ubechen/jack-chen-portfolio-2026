@@ -1502,7 +1502,7 @@ export function world({ detailedCabinet = false } = {}) {
       box('#1c5756', 0, 0.528, 0, w - 0.19, 0.842, 0.881, 0, true);
       box(navy, 0, 1.495, -0.175, w, 1.65, 0.51, 0, true);
       box(gold, 0, 2.207, -0.132, w + 0.039, 0.314, 0.65, 0, true);
-      sign('極速天際', 0, 2.21, 0.199, 1.52, 0.232, gold, navy);
+      sign('PLAY LAB', 0, 2.21, 0.199, 1.52, 0.232, gold, navy);
       box('#f1ede0', 0, 0.927, 0.31, w, 0.131, 0.623, 0, true);
       // One canvas and a single draw, using the same two SS previews as the garage.
       const previews: HTMLImageElement[] = [];
