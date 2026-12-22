@@ -784,3 +784,18 @@ body #trackLoad:not([hidden])~main{visibility:hidden}
 @media(max-width:365px) and (orientation:portrait){
  .driving #exploreBar :is(#turnBack,#openPhoto,#readStop){padding-inline:4px}
 }
+
+/* The turntable is available only in designated photo bays. */
+#carPose:not([hidden]){display:flex;align-items:center;gap:7px;font:600 13px system-ui,sans-serif;white-space:nowrap;color:#dfedff}
+#photoRoom #shotSettings #carYaw{padding:0;border:0;accent-color:#90d2ff;cursor:pointer;background:none;flex:1;width:145px;min-width:55px;touch-action:pan-y}
+#carDegrees{min-width:4ch;text-align:right;font-variant-numeric:tabular-nums;color:#a8d9ff}
+#photoRoom #shotSettings #turnCar{background:#21446a;color:#fff;padding-inline:9px}
+@media(min-width:791px) and (max-width:1220px) and (min-height:501px) and (orientation:landscape){
+ #shotSettings:has(#carPose:not([hidden])){flex-wrap:wrap;row-gap:2px}
+ #carPose{flex-basis:100%;max-width:400px}
+}
+@media(max-width:790px),(orientation:portrait){#carPose{width:min(100%,440px)}}
+@media(max-height:500px) and (orientation:landscape){
+ #carPose:not([hidden]){width:100%;display:grid;grid-template-columns:1fr auto auto;gap:0 5px}
+ #photoRoom #shotSettings #carYaw{grid-column:1/-1;grid-row:2;width:100%;margin:0}
+}
