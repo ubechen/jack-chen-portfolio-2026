@@ -156,6 +156,7 @@ function CampusProgress({ step }: { step: number }) {
   );
 }
 
+declare const __CAMPUS_STILLS__: Record<string, string>;
 const albumKey = 'campus-stamps-v1';
 let album: string[] = [];
 export default function Campus() {
@@ -166,7 +167,8 @@ export default function Campus() {
   const [render, ready] = useState('loading'),
     [panel, setPanel] = useState<Panel>(null);
   const [status, set] = useState<Status>({ mode: 'entry' });
-  const [lighting, selectLighting] = useState<Lighting>('auto'),
+  // The static HTML doesn't know the visitor's time or holiday preference yet.
+  const [lighting, selectLighting] = useState<Lighting>(),
     [night, darken] = useState(false),
     [sound, setSound] = useState<SoundState>('waiting'),
     [guest, choose] = useState(false);
@@ -460,16 +462,10 @@ export default function Campus() {
       />
       {mode === 'entry' && render !== 'static' && (
         <div className="cp-overview" aria-hidden="true">
-          {render === 'loading' && (
+          {render === 'loading' && lighting && (
             <img
               alt=""
-              src={
-                import.meta.env.BASE_URL +
-                'campus/arrival-' +
-                (night ? 'night' : 'day') +
-                (holiday.enabled ? '-christmas' : '') +
-                '.webp'
-              }
+              src={import.meta.env.BASE_URL + __CAMPUS_STILLS__[(night ? 'night' : 'day') + (holiday.enabled ? '-christmas' : '')]}
             />
           )}
         </div>

@@ -4,6 +4,7 @@ import { createBoard } from "./server/wishes";
 import react from "@vitejs/plugin-react-swc";
 import path from "path";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { componentTagger } from "lovable-tagger";
 
 function localWishes(server: ViteDevServer | PreviewServer) {
@@ -22,6 +23,17 @@ function workshopAssets() {
       readFileSync(path.join(dir, name)).subarray(0, 5).toString() === "%PDF-");
 }
 
+// Keep the four posters out of SSG's automatic image preloads. Only the
+// selected scene is fetched and replacing its WebP invalidates its cache.
+function campusStills() {
+  return Object.fromEntries(["day", "night", "day-christmas", "night-christmas"].map(scene => {
+    const file = `campus/arrival-${scene}.webp`;
+    const bytes = readFileSync(path.resolve(__dirname, "public", file));
+    const version = createHash("sha256").update(bytes).digest("hex").slice(0, 12);
+    return [scene, `${file}?v=${version}`];
+  }));
+}
+
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => ({
   // Custom domain (taiyun.design) uses base = "/"
@@ -33,7 +45,10 @@ export default defineConfig(({ mode }) => ({
       : process.env.GITHUB_PAGES === "true"
         ? "/jack-chen-portfolio-2026/"
         : "/",
-  define: { __WORKSHOP_ASSETS__: JSON.stringify(workshopAssets()) },
+  define: {
+    __WORKSHOP_ASSETS__: JSON.stringify(workshopAssets()),
+    __CAMPUS_STILLS__: JSON.stringify(campusStills()),
+  },
   server: {
     host: "::",
     port: 8080,
