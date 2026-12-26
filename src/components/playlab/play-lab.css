@@ -30,7 +30,7 @@
   outline-offset: 1px;
 }
 .pl-modal :is(button, a):hover {
-  color: #117669;
+  color: hsl(var(--primary));
 }
 .pl-modal svg:not(.pl-track) {
   width: 20px;
@@ -91,7 +91,7 @@
   inset: 0;
   z-index: -1;
   background-image:
-    linear-gradient(#a3ddd817 1px, transparent 1px), linear-gradient(90deg, #a3ddd817 1px, transparent 1px);
+    linear-gradient(#a3caff17 1px, transparent 1px), linear-gradient(90deg, #a3caff17 1px, transparent 1px);
   background-size: 24px 24px;
   mask-image: linear-gradient(90deg, transparent 30%, black 92%);
 }
@@ -186,7 +186,7 @@
   line-height: 20px;
   min-width: 24px;
   padding: 0 5px;
-  background: #76d7c5;
+  background: #9fd3ff;
   border-radius: 5px;
   color: #0b2b39;
 }
@@ -227,8 +227,8 @@
 }
 .pl-course :is(.pl-prev, .pl-next):is(:hover, :focus-visible) {
   color: #102f42;
-  border-color: #92e5d4;
-  background: #92e5d4;
+  border-color: #a4d6ff;
+  background: #a4d6ff;
 }
 .pl-course-info {
   display: grid;
@@ -257,8 +257,8 @@
   background: #ffcb391c;
 }
 .pl-rating[data-course='outer'] {
-  color: #9befda;
-  background: #77dbbf24;
+  color: #a4d6ff;
+  background: #7ebdff24;
 }
 @media (prefers-reduced-motion: reduce) {
   .pl-dot {
@@ -519,17 +519,17 @@ body:has(.pl-player) .cp-shade {
 .pl-lobby header .pl-music {
   min-height: 38px;
   padding: 0 13px;
-  border: 1px solid #b6cfc9;
+  border: 1px solid #b6cce1;
   border-radius: 22px;
   background: #f5f6f4;
   color: #53687a;
   white-space: nowrap;
 }
 .pl-lobby header .pl-music[aria-pressed='true'] {
-  background: #def2ea;
-  color: #105c52;
+  background: #e6f1fe;
+  color: #154c81;
 }
-.pl-lobby header .pl-music:hover { border-color: #247e70; }
+.pl-lobby header .pl-music:hover { border-color: #215b98; }
 @media (max-width: 380px) {
   .pl-lobby header .pl-music { padding: 0 9px; font-size: 12px; gap: 4px; }
   .pl-lobby header > svg:first-child { display: none; }
@@ -541,12 +541,12 @@ body:has(.pl-player) .cp-shade {
   margin: auto;
   width: max-content;
   height: fit-content;
-  color: #c7ebe5;
+  color: #cfe7ff;
   font-size: 12px;
   letter-spacing: .04em;
 }
 .pl-loading-car { animation: pl-wait .3s .25s both; }
-.pl-display .pl-retry { padding: 0 14px; border-radius: 20px; color: #123943; background: #9ce6d5; }
+.pl-display .pl-retry { padding: 0 14px; border-radius: 20px; color: #123943; background: #ffca39; }
 @keyframes pl-wait { from { opacity: 0; } to { opacity: 1; } }
 
 @media (max-width: 420px) {

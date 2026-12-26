@@ -25,7 +25,7 @@ const manifest = JSON.parse(readFileSync(source + 'manifest.json'));
 const destination = 'public/campus/garage/';
 mkdirSync(destination, { recursive: true });
 const display = [
-  { id: 'ferrari-f40', paint: '#d12423', glass: [10, 25, 26], length: 4.22 },
+  { id: 'ferrari-f40', paint: '#d12423', glass: [10, 11, 25], length: 4.22 },
   { id: 'toyota-supra-mk4', paint: '#f4f2eb', glass: [14], length: 4.17 },
 ];
 const credits = [
@@ -72,7 +72,7 @@ for (const config of display) {
       slot === car.paintIndex
         ? new T.Color(config.paint)
         : glass
-          ? new T.Color('#234061')
+          ? new T.Color('#325271')
           : o.material.color.clone();
     if (/Plastic|Rubber|Carbon/.test(name)) color.set('#20212a');
     if (/Rrims|Chrome|Aluminium/.test(name)) color.set('#b9c5d0');
@@ -81,31 +81,74 @@ for (const config of display) {
     const idx = Uint32Array.from(g.index.array);
     if (o.matrixWorld.determinant() < 0)
       for (let i = 0; i < idx.length; i += 3) [idx[i + 1], idx[i + 2]] = [idx[i + 2], idx[i + 1]];
-    parts.push({ g, idx, color });
+    const shell = slot === car.paintIndex;
+    const tyres = (slot === 27 && car.id === 'ferrari-f40') || name === 'Rubber';
+    const glazing = (glass && name !== 'F40_Glass.001') || name === 'F40_Headlights';
+    // The front intake inserts close the openings in the painted bumper.
+    const grille = name === 'F40_Grid' || name === 'Grille';
+    const rim = /Rrims|Aluminium/.test(name);
+    // The Supra uses the same glass material for windows and head/tail lamps.
+    if (car.id === 'toyota-supra-mk4' && glass) {
+      g.computeBoundingBox();
+      const z = g.boundingBox.getCenter(new T.Vector3()).z;
+      if (Math.abs(z) > 1.6) color.set(z > 0 ? '#b6ccdd' : '#ad1b20');
+    }
+    if (name === 'F40_Headlights' || name === 'F40_Window.001') color.set('#c2d4e2');
+    if (tyres) color.set('#171a22');
+    // Pinstriped mesh on the back of the F40, smaller than a pixel here.
+    const fine = /GridD|Chrome|Brake|Badge/.test(name) || name === 'null';
+    parts.push({ g, idx, color, shell, tyres, glazing, grille, rim, fine });
   });
   cars.push({ id: car.id, parts });
 }
-for (const [lod, ratio, error] of [
-  ['vista', 0.014, 0.066],
-  ['detail', 0.112, 0.006],
-]) {
+// A shared simplification ratio collapses the bonnet, windows and arches
+// independently. Keep the painted panels intact up close. In the distant
+// model, pin their borders and consider normals when simplifying curves.
+function triangles(part, close) {
+  const { g, idx, shell, glazing, tyres, rim, fine } = part;
+  if (glazing || part.grille || (close && shell)) return idx;
+  if (shell || tyres || rim) {
+    const ratio = shell ? 0.24 : tyres ? (idx.length < 3000 ? 0.45 : 0.034) : close ? 0.19 : 0.045;
+    const weight = shell ? 0.04 : 0.012;
+    return simplify.simplifyWithAttributes(
+      idx,
+      g.attributes.position.array,
+      3,
+      g.attributes.normal.array,
+      3,
+      [weight, weight, weight],
+      null,
+      Math.floor((idx.length * ratio) / 3) * 3,
+      shell ? 0.003 : close ? 0.013 : 0.033,
+      shell ? ['LockBorder'] : [],
+    )[0];
+  }
+  return simplify.simplify(
+    idx,
+    g.attributes.position.array,
+    3,
+    Math.floor((idx.length * (close ? 0.07 : 0.012)) / 3) * 3,
+    fine ? 0.049 : close ? 0.01 : 0.06,
+    ['Prune'],
+  )[0];
+}
+
+for (const lod of ['vista', 'detail']) {
   const group = new T.Group();
-  const material = new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.38, metalness: 0.13 });
+  const material = new T.MeshStandardMaterial({
+    vertexColors: true,
+    roughness: 0.32,
+    metalness: 0.12,
+    side: T.DoubleSide,
+  });
   for (const { id, parts } of cars) {
     const pos = [],
       normal = [],
       color = [],
       index = [];
     for (const part of parts) {
-      const { g, idx } = part;
-      const [faces] = simplify.simplify(
-        idx,
-        g.attributes.position.array,
-        3,
-        Math.floor((idx.length * ratio) / 3) * 3,
-        error,
-        ['Prune'],
-      );
+      const { g } = part;
+      const faces = triangles(part, lod === 'detail');
       const ids = new Map();
       const v = new T.Vector3();
       for (const i of faces) {
@@ -113,7 +156,9 @@ for (const [lod, ratio, error] of [
           ids.set(i, pos.length / 3);
           v.fromBufferAttribute(g.attributes.position, i);
           pos.push(v.x, v.y, v.z);
-          const shade = 0.6 + 0.4 * T.MathUtils.smoothstep(v.y, 0.05, 0.72);
+          const shade = part.glazing
+            ? 0.46 + 0.54 * T.MathUtils.smoothstep(v.y, 0.56, 1.1)
+            : 0.6 + 0.4 * T.MathUtils.smoothstep(v.y, 0.05, 0.72);
           color.push(...part.color.toArray().map((c) => Math.round(c * shade * 255)));
           v.fromBufferAttribute(g.attributes.normal, i).normalize();
           normal.push(...v.toArray().map((c) => Math.round(c * 127)));

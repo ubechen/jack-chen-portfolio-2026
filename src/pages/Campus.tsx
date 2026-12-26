@@ -384,6 +384,12 @@ export default function Campus() {
   const [viewpoint, setViewpoint] = useState<GuideView>();
   const preview = ok && panel === 'directory' ? viewpoint : undefined;
   const readingMap = panel === 'directory' && !preview;
+  function visitPreview() {
+    if (!preview) return;
+    mapWait.current = false;
+    engine.current.visitView(preview);
+    open(null);
+  }
   useEffect(() => {
     if (ok) engine.current.preview(preview);
   }, [ok, preview]);
@@ -901,6 +907,13 @@ export default function Campus() {
                       : panel === 'studio' ? ' cp-workroom' : '')
             }
             key={preview ? 'viewpoints' : panel}
+            onKeyDown={(e) => {
+              if (!preview || e.repeat || e.ctrlKey || e.metaKey || e.altKey || e.nativeEvent.isComposing) return;
+              if (e.key.toLowerCase() === 'j') {
+                e.preventDefault();
+                visitPreview();
+              }
+            }}
             aria-describedby={undefined}
             onCloseAutoFocus={(e) => {
               e.preventDefault();
@@ -940,13 +953,20 @@ export default function Campus() {
                     回到人物
                   </Dialog.Close>
                 </div>
-                <div role="group" aria-label="園區視角" className="cp-aerial-options">
-                  {viewpoints.map(([key, label, Icon]) => (
-                    <button key={key} aria-pressed={preview === key} onClick={() => setViewpoint(key)}>
-                      <Icon />
-                      {label}
-                    </button>
-                  ))}
+                <div className="cp-aerial-actions">
+                  <div role="group" aria-label="園區視角" className="cp-aerial-options">
+                    {viewpoints.map(([key, label, Icon]) => (
+                      <button key={key} aria-pressed={preview === key} onClick={() => setViewpoint(key)}>
+                        <Icon />
+                        {label}
+                      </button>
+                    ))}
+                  </div>
+                  <button className="cp-aerial-visit" onClick={visitPreview} aria-keyshortcuts="J">
+                    <LocateFixed />
+                    直接前往{preview === 'plan' ? '接待廣場' : viewpoints.find(([key]) => key === preview)?.[1]}
+                    <kbd aria-hidden="true">J</kbd>
+                  </button>
                 </div>
               </>
             ) : (

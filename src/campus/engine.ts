@@ -964,6 +964,37 @@ export async function createCampus(canvas: HTMLCanvasElement, hooks: Hooks) {
       hooks.open('bike');
     }
   }
+  // The aerial cameras are above roofs and counters. Land on the same
+  // walkable approaches as a normal visit, without starting a route.
+  function visitView(view: GuideView) {
+    const destinations = { lab: 'moldmage', products: 'ai-pc', studio: 'studio', cafe: 'cafe' } as const;
+    farewell = doorway = undefined;
+    petSide = welcomeUntil = 0;
+    quietSpot = undefined;
+    cancel();
+    care.reset();
+    mode = 'free';
+    rearView = false;
+    if (view === 'plan' || view === 'entrance') {
+      const landing = view === 'plan' ? spec.zones.find((z) => z.id === 'plaza').approach : spec.spawn.visitor;
+      visitor.pos = [landing[0], landing[1]];
+      jack.pos = [visitor.pos[0] - 1.85, visitor.pos[1] - 1.05];
+      visitor.look = Math.PI;
+      yaw = 0;
+      tilt = 0.43;
+      zoom = 1;
+    } else {
+      going = destinations[view];
+      visitor.pos = [...byId(going).at];
+      jack.pos = guideSpot(going, visitor.pos, visitor.pos) ?? ([...spec.spawn.jack] as Point);
+      guide = isProject(going);
+    }
+    jack.look = angle(jack.pos, visitor.pos);
+    arrive();
+    visitor.dir = visitor.look;
+    jack.dir = jack.look;
+    snap = true;
+  }
   function skip() {
     if (!visitor.path.length && !jack.path.length && !going) return;
     if (going !== 'babyflow') care.reset();
@@ -2792,6 +2823,7 @@ export async function createCampus(canvas: HTMLCanvasElement, hooks: Hooks) {
     },
     roam,
     skip,
+    visitView,
     reset,
     resetView,
     inspect,
@@ -2855,7 +2887,9 @@ export async function createCampus(canvas: HTMLCanvasElement, hooks: Hooks) {
       guideView = view;
       if (resize) size();
       if (view) drawGuide(view);
-      else {
+      else if (!snap) {
+        // On a jump, the next walking frame positions both actors and the
+        // camera together. Do not flash the pre-preview position in between.
         camera.updateProjectionMatrix();
         renderer.render(scene, camera);
       }

@@ -29,8 +29,8 @@
   margin: 0 auto 12px;
 }
 .cp-portrait-actions button:first-child {
-  color: #0d6956;
-  background: #e2f3ec;
+  color: #154c81;
+  background: #e6f1fe;
 }
 .cp-portrait video,
 .cp-portrait canvas {
@@ -60,7 +60,7 @@
   margin: auto;
   height: 34px;
   width: min(80%, 235px);
-  accent-color: #126d59;
+  accent-color: hsl(var(--primary));
 }
 .cp-panel:has(.cp-portrait) img.cp-selfie {
   max-height: min(51svh, max(180px, 100svh - 370px));

@@ -412,7 +412,7 @@
   justify-content: space-between;
 }
 .cp-progress strong {
-  color: #116550;
+  color: #175997;
   font-variant-numeric: tabular-nums;
 }
 .cp-progress small {
@@ -432,7 +432,7 @@
   background: #dce5e6;
 }
 .cp-steps .complete {
-  background: #18755e;
+  background: #215b98;
 }
 .cp-steps .active {
   background: #ffbf21;
@@ -617,7 +617,7 @@
 }
 .cp-panel .cp-saved {
   padding: 0;
-  color: #217160;
+  color: #175997;
   font-size: 14px;
   margin: 14px 0 0;
 }
@@ -664,7 +664,7 @@
   object-fit: cover;
 }
 .cp-list span svg {
-  color: #117764;
+  color: #175997;
   display: inline;
   margin-left: 6px;
 }
@@ -675,9 +675,9 @@
   margin: 12px 0;
 }
 .cp-stamps span {
-  border: 2px dashed #20735b;
+  border: 2px dashed #175997;
   padding: 3px 9px;
-  color: #20735b;
+  color: #175997;
   font-size: 14px;
   font-weight: bold;
   border-radius: 6px;
@@ -1026,6 +1026,32 @@
   background: var(--paper);
   box-shadow: var(--shadow);
 }
+.cp-aerial-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.cp-aerial .cp-aerial-visit {
+  min-height: 48px;
+  background: #152f4b;
+  color: var(--paper);
+  border: 1px solid #ffffff73;
+  box-shadow: 0 4px 18px #06182f38;
+  padding-inline: 22px;
+}
+.cp-aerial-visit kbd {
+  font: inherit;
+  min-width: 23px;
+  border-radius: 6px;
+  border: 1px solid currentColor;
+  font-size: 12px;
+}
+@media (pointer: coarse), (hover: none) {
+  .cp-aerial-visit kbd {
+    display: none;
+  }
+}
 .cp-aerial-options {
   align-self: center;
   display: grid;
@@ -1080,6 +1106,9 @@
   }
 }
 @media (max-height: 500px) and (min-width: 560px) {
+  .cp-aerial-actions {
+    gap: 6px;
+  }
   .cp-aerial-options {
     width: 100%;
     grid-template-columns: repeat(6, 1fr);
@@ -1146,7 +1175,7 @@
   box-shadow: 0 3px #0e283729;
 }
 .cp-pin[data-kind='place'] i {
-  background: #247462;
+  background: #265f98;
 }
 .cp-pin[data-kind='seat'] i {
   background: #b95330;
@@ -1184,7 +1213,7 @@
 }
 .cp-map button.cp-map-overlook {
   left: 87%;
-  background: #247462;
+  background: #265f98;
   color: #fffdf6;
 }
 .cp-map :is(.cp-map-home, .cp-map-overlook) svg {
@@ -1362,7 +1391,7 @@
 }
 .cp-talk::before {
   content: attr(data-speaker);
-  color: #136654;
+  color: #175997;
   margin-right: 0.6em;
 }
 .cp-caption::after {
@@ -1824,8 +1853,8 @@
   gap: 8px;
   width: 100%;
   margin-top: 17px;
-  background: #e8f2e8;
-  color: #1c5449;
+  background: #e6f1fe;
+  color: #154c81;
   border: 0;
   min-height: 46px;
   border-radius: 13px;
@@ -1852,9 +1881,9 @@
   grid-column: 1/-1;
 }
 .cp-panel .cp-bite-list button[aria-pressed='true'] {
-  border-color: #247765;
-  background: #e9f5eb;
-  color: #134f42;
+  border-color: #215b98;
+  background: #e6f1fe;
+  color: #153553;
 }
 .cp-bite-list button svg:first-child {
   width: 44px;
@@ -1870,7 +1899,7 @@
   display: block;
   font-size: 11px;
   letter-spacing: 0;
-  color: #276754;
+  color: #175997;
 }
 .cp-stools {
   display: grid;
@@ -1880,7 +1909,7 @@
   padding-top: 10px;
 }
 .cp-panel .cp-stools button {
-  background: #185e53;
+  background: #173553;
   color: white;
   min-height: 46px;
   border-radius: 23px;
@@ -2020,8 +2049,8 @@
   justify-content: center;
   flex: 1 0 auto;
   font-size: 12px;
-  background: #e7efe9;
-  color: #13483e;
+  background: #e6f1fe;
+  color: #153553;
   border-radius: 11px;
   min-height: 44px;
   cursor: pointer;

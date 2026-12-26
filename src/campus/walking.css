@@ -72,7 +72,7 @@
   font-size: 15px;
 }
 .cp-walk strong small {
-  color: #0c6954;
+  color: #175997;
   margin-left: 6px;
 }
 .cp-walk :is(button, a),
@@ -148,7 +148,7 @@
   display: inline;
   padding: 0;
   font: inherit;
-  color: #106855;
+  color: hsl(var(--primary));
   text-decoration: underline;
   text-underline-offset: 3px;
   text-decoration-thickness: 1px;

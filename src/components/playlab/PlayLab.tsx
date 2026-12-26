@@ -95,8 +95,8 @@ function Circuit({ points, name }: Course) {
   return (
     <svg className="pl-track" viewBox={box.join(' ')} role="img" aria-label={name + '路線圖'}>
       <path d={path} stroke="#071b2f" strokeWidth="15" fill="none" />
-      <path d={path} stroke="#8de4d3" strokeWidth="8" fill="none" />
-      <path d={path} stroke="#36757b" strokeDasharray="4 5" strokeWidth="1.7" fill="none" />
+      <path d={path} stroke="#9fd3ff" strokeWidth="8" fill="none" />
+      <path d={path} stroke="#346894" strokeDasharray="4 5" strokeWidth="1.7" fill="none" />
       <path d={`M${x},${y + 10}v-32h18v12h-18`} stroke="white" strokeWidth="2" fill="#162f49" />
       {[0, 1, 2, 3, 4, 5].map((i) => (
         <rect
@@ -221,7 +221,7 @@ export default function PlayLab({ initial, audio, night }: Props) {
   }
 
   if (playing) {
-    const src = gameURL(page === 'case.html' ? 'case.html?v=trim2' : page).href;
+    const src = gameURL(page === 'case.html' ? 'case.html?v=navy3' : page).href;
     return (
       <section className="pl-player">
         <header hidden={expanded || driving}>

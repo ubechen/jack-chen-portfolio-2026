@@ -1,7 +1,7 @@
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 (async () => {
-  const b = await chromium.launch({ channel: 'chrome' });
+  const b = await chromium.launch({ channel: 'chrome', args: ['--enable-unsafe-swiftshader'] });
   try {
     for (const mobile of [false, true]) {
       const p = await b.newPage({
@@ -14,7 +14,7 @@ const assert = require('node:assert/strict');
         console.log(e.message);
         errors.push(e.message);
       });
-      p.setDefaultTimeout(18000);
+      p.setDefaultTimeout(60000);
       await p.addInitScript(() => {
         localStorage.setItem('campus-lighting', 'day');
         localStorage.setItem('campus-sound', 'off');
@@ -93,6 +93,31 @@ const assert = require('node:assert/strict');
       await shot('gate-night');
       await p.keyboard.press('Escape');
       await p.locator('.cp-aerial').waitFor({ state: 'detached' });
+      for (const [area, x, z, station] of [
+        ['接待廣場', 0, 7],
+        ['AI 實驗室', -6.2, -4.65, 'moldmage'],
+        ['產品展區', 7.5, -5.65, 'ai-pc'],
+        ['工作室', -7.8, 3.75, 'studio'],
+        ['咖啡庭院', 10, 4.1, 'cafe'],
+        ['拱門入口', 1, 11],
+      ]) {
+        await title('園區導覽');
+        await btn('切換視角');
+        if (area !== '接待廣場') await btn(area);
+        const visit = p.getByRole('button', { name: '直接前往' + area, exact: true });
+        await visit.waitFor();
+        if (mobile) await tap(visit);
+        else await p.keyboard.press('j');
+        await p.locator('.cp-aerial').waitFor({ state: 'detached' });
+        await p.waitForFunction(([x, z]) => {
+          const { v } = JSON.parse(document.querySelector('.campus canvas').dataset.stats);
+          return Math.hypot(v[0] - x, v[1] - z) < 0.01;
+        }, [x, z]);
+        const current = await stats();
+        assert.ok(Math.hypot(current.j[0] - x, current.j[1] - z) > 0.9, area);
+        assert.equal(await p.locator('.campus').getAttribute('data-going'), null);
+        assert.equal(await p.locator('.campus').getAttribute('data-near'), station ?? null);
+      }
       assert.deepEqual(errors, []);
       console.log('viewpoints', mobile, before.v, after.v);
       await p.close();
