@@ -48,7 +48,7 @@ export function familyTrip(campus: ReturnType<typeof world>) {
     campus.sleep(nap);
     if (desired !== schedule.home) delay = 0.28;
     desired = schedule.home;
-    if (home === undefined || reduced) settle(desired);
+    if (home === undefined || (reduced && (journey || home !== desired))) settle(desired);
   }
   function advance(dt: number, reduced: boolean) {
     if (reduced && (journey || home !== desired)) settle(desired);

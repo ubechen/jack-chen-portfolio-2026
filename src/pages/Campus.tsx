@@ -14,6 +14,7 @@ import {
   type Lighting,
 } from '../campus/lighting';
 import {
+  Baby,
   TreePine,
   ScanEye,
   LayoutGrid,
@@ -513,7 +514,7 @@ export default function Campus() {
       {ok && !check && status.tour && (
         <aside className="cp-tour" role="status" aria-atomic="true">
           <strong>
-            <Bike />
+            {status.pushing ? <Baby /> : <Bike />}
             {status.tour.note.title}
             <small>
               {status.tour.step} / {status.tour.total}
@@ -829,7 +830,7 @@ export default function Campus() {
                       <button onClick={() => open('bar')}>吧台菜單</button>
                     )}
                     <button onClick={() => engine.current.act()}>
-                      {status.activity === 'sit' ? '站起來' : '結束騎乘'}
+                      {status.activity === 'sit' ? '站起來' : status.pushing ? '結束散步' : '結束騎乘'}
                     </button>
                   </>
                 )
@@ -868,7 +869,7 @@ export default function Campus() {
                 </>
               ) : near ? (
                 <button key={near} className="hot cp-arrival" onClick={() => open(near)}>
-                  {near === 'bench' || near === 'terrace' ? '坐下休息' : near === 'collection' ? '靠近看模型櫃' : '開啟 ' + title(near)} {!touchDevice && <kbd>E</kbd>}
+                  {near === 'bench' || near === 'terrace' ? '坐下休息' : near === 'collection' ? '靠近看模型櫃' : near === 'bike' ? '單車與嬰兒車導覽' : '開啟 ' + title(near)} {!touchDevice && <kbd>E</kbd>}
                   <ChevronRight />
                 </button>
               ) : (
@@ -964,7 +965,7 @@ export default function Campus() {
                     切換視角
                   </button>
                 )}
-                <Dialog.Title>{title(panel)}</Dialog.Title>
+                <Dialog.Title>{panel === 'bike' ? '單車與嬰兒車導覽' : title(panel)}</Dialog.Title>
               </>
             )}
             {panel === 'christmas' && (
@@ -1247,6 +1248,18 @@ export default function Campus() {
                   >
                     <Coffee />
                     騎去喝杯咖啡
+                  </button>
+                </div>
+                <p>{status.strollerReason
+                  ? status.strollerReason + '現在可以改騎單車。'
+                  : '陪她散步約 ' + spec.bikeTourSeconds / 60 + ' 分鐘，沿途會有導覽。隨時結束，推車會回到原位。'}</p>
+                <div className="cp-row">
+                  <button disabled={!!status.strollerReason} style={status.strollerReason ? { opacity: 0.54, cursor: 'not-allowed' } : undefined} onClick={() => {
+                    open(null);
+                    engine.current.ride('stroll');
+                  }}>
+                    <Baby />
+                    推嬰兒車導覽
                   </button>
                 </div>
               </>

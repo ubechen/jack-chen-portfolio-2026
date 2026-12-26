@@ -150,7 +150,9 @@ export function stroller() {
     o.scale.set(w, h, d);
     return o;
   }
-  // Keep only the two expressions separate from the baked pushchair.
+  // Keep the actual passenger movable; straps belong to the seat.
+  const childStart = g.children.length;
+  const straps = new T.Group();
   const awake = new T.Group(),
     asleep = new T.Group();
   const skin = '#ffc69a',
@@ -178,14 +180,21 @@ export function stroller() {
       [0.135 * side, 0.746, 0.082],
       [0.136 * side, 0.757, 0.143],
     ]);
-    tube(steel, 0.014, [
+    straps.add(tube(steel, 0.014, [
       [0.095 * side, 0.856, -0.024],
       [0.081 * side, 0.79, 0.091],
       [0.02 * side, 0.687, 0.136],
-    ]);
+    ]));
   }
-  oval('#76c9bc', 0, 0.868, 0.09, 0.04, 0.03, 0.018);
-  oval('#fff7e2', 0, 0.866, 0.105, 0.018, 0.015, 0.009);
+  const infant = new T.Group(), pacifier = new T.Group();
+  infant.add(...g.children.slice(childStart));
+  pacifier.add(oval('#76c9bc', 0, 0.868, 0.09, 0.04, 0.03, 0.018));
+  pacifier.add(oval('#fff7e2', 0, 0.866, 0.105, 0.018, 0.015, 0.009));
+  batchSolids(infant);
+  batchSolids(pacifier);
+  batchSolids(straps);
+  // The cradle rotates around the middle of the romper.
+  infant.add(awake, asleep, pacifier);
   cushion(tyre, 0.69, 0.148, 0.063, 0.052, 0.022, 0.009);
   batchSolids(g);
   batchSolids(awake);
@@ -193,7 +202,7 @@ export function stroller() {
   for (const m of materials.values()) m.dispose();
   const baked = g.children[0] as T.Mesh<T.BufferGeometry, T.MeshLambertMaterial>;
   baked.material.side = T.DoubleSide;
-  g.add(awake, asleep, ...wheels);
+  g.add(infant, straps, ...wheels);
   asleep.visible = false;
   function sleep(night: boolean) {
     awake.visible = !night;
@@ -216,5 +225,5 @@ export function stroller() {
     lastZ = z;
     lastYaw = yaw;
   }
-  return { pram: g, sleep, asleep, wheels, roll };
+  return { pram: g, sleep, asleep, wheels, roll, infant, straps, pacifier };
 }

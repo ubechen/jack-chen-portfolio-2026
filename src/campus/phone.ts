@@ -72,6 +72,24 @@ export function readingPhone() {
   }
   return {
     read,
+    use(rig: Rig, photo: boolean, lift: number) {
+      if (!rig.joints) return;
+      if (phone.parent !== rig.group) rig.group.add(phone);
+      const { head, arms } = rig.joints;
+      phone.visible = lift > 0.02;
+      phone.scale.setScalar(Math.min(lift * 4, 1));
+      phone.rotation.set(0.1, photo ? 0 : 1.52, photo ? 1.57 * lift : -0.12);
+      phone.position.set(photo ? 0.24 * (1 - lift) : 0.373, 0.82 + lift * (photo ? 0.58 : 0.72), photo ? 0.23 + lift * 0.25 : 0.12);
+      head.rotation.x += lift * (photo ? 0.08 : 0.04);
+      if (!photo) head.rotation.z -= 0.105 * lift;
+      for (const side of photo ? [-1, 1] : [1]) {
+        grip.copy(phone.position);
+        grip.x += photo ? side * 0.142 : 0.026;
+        grip.y -= photo ? 0.057 : 0.103;
+        grip.z -= photo ? 0.034 : 0;
+        reach(arms[side > 0 ? 1 : 0], grip, side, lift, 0.8);
+      }
+    },
     extend(rig: Rig, progress: number, seated = false) {
       if (!rig.joints) return;
       const { head, arms } = rig.joints;

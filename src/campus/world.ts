@@ -1831,7 +1831,7 @@ export function world({ detailedCabinet = false } = {}) {
   baby.traverse((o) => (o.castShadow = false));
   rail.traverse((o) => (o.castShadow = false));
   // Park independently so that Jack can roll the stroller out of its bay.
-  const { pram, sleep, asleep, wheels, roll } = stroller();
+  const { pram, sleep, asleep, wheels, roll, infant, straps, pacifier } = stroller();
   pram.position.set(strollerSpot[0], 0, strollerSpot[1]);
   pram.rotation.y = 0.95;
   pram.scale.setScalar(1.14);
@@ -2022,6 +2022,7 @@ export function world({ detailedCabinet = false } = {}) {
     strip,
     wash,
     pram,
+    infant,
     ...wheels,
     bike.group,
     bike.frontWheel,
@@ -2054,6 +2055,9 @@ export function world({ detailedCabinet = false } = {}) {
     cabinet,
     parasol,
     pram,
+    infant,
+    straps,
+    pacifier,
     parking,
     wheels,
     roll,

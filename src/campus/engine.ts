@@ -2,8 +2,10 @@ import { gateBird } from './bulbul';
 import { startLead } from './lead';
 import { visits, type Walk } from './visits';
 import { guideCamera, type GuideView } from './guideCamera';
+import { feedingSchedule } from './feeding';
 import { familyTrip, babyHours } from './family';
 import { campusArrival } from './arrival';
+import { strollerTour, promenade, strollNotes } from './stroll';
 import { leisureTime } from './leisure';
 import { mapHelpMs } from './plan';
 import { readingPhone } from './phone';
@@ -138,6 +140,8 @@ export type Status = {
   overlook?: boolean;
   accepting?: boolean;
   activity?: Activity;
+  pushing?: boolean;
+  strollerReason?: string;
   tour?: { note: RideNote; step: number; total: number };
   mode: Mode;
   near?: Stop | 'christmas';
@@ -247,8 +251,20 @@ export async function createCampus(canvas: HTMLCanvasElement, hooks: Hooks) {
     },
     camera,
   );
-  const leisure = leisureTime(jack, campus, pets);
+  const feedings = feedingSchedule();
+  const leisure = leisureTime(jack, campus, pets, feedings.served);
   const family = familyTrip(campus);
+  const stroll = strollerTour(campus.pram);
+  let pushing = false, openPram = false, strollerReason: string | undefined;
+  const tourNotes = () => pushing ? strollNotes : rideNotes;
+  function availability() {
+    const schedule = babyHours(hour);
+    if (schedule.home) return '寶寶回家休息了，早上 8 點再來吧。';
+    if (schedule.asleep) return '寶寶正在午睡，下午 3 點起可以散步。';
+    if (!family.available) return '媽媽正在推車，請等她停好車。';
+    if (leisure.current === 'feed') return 'Jack 正在照顧寶寶，請先關閉選單，稍後再來。';
+    if (leisure.current === 'stroller') return 'Jack 正在推車散步，請先關閉選單，稍後再來。';
+  }
   campus.pram.traverse((o) => (o.castShadow = false));
   const bird = gateBird(contact());
   campus.root.add(pets.group, pets.sleepers, bird.group);
@@ -452,6 +468,11 @@ export async function createCampus(canvas: HTMLCanvasElement, hooks: Hooks) {
     leisure.stop();
     rearView = false;
     stopIndex = -1;
+    openPram = false;
+    if (pushing) {
+      stroll.park();
+      pushing = false;
+    }
     if (activity === 'ride') {
       bike.group.position.copy(parked);
       jack.path = [];
@@ -515,9 +536,11 @@ export async function createCampus(canvas: HTMLCanvasElement, hooks: Hooks) {
       jack.path = [];
     }
   }
-  function ride(destination: Trip) {
-    trip = destination;
+  function ride(destination: Trip | 'stroll') {
+    if (destination === 'stroll' && (availability() || activity || near !== 'bike')) return;
+    trip = destination === 'stroll' ? 'loop' : destination;
     act('ride');
+    pushing = destination === 'stroll';
     if (trip === 'loop') {
       stopIndex = 0;
       state();
@@ -529,7 +552,7 @@ export async function createCampus(canvas: HTMLCanvasElement, hooks: Hooks) {
     // left beside an exhibit or was checking in next to the bike.
     if (trip === 'cafe') jack.path = route(jack.pos, [11.26, 4.1], visitor.pos);
     else if (
-      courses.loop.path
+      (pushing ? promenade : courses.loop.path)
         .getSpacedPoints(130)
         .some((p) => Math.hypot(p.x - jack.pos[0], p.z - jack.pos[1]) < 1.24)
     ) {
@@ -622,13 +645,16 @@ export async function createCampus(canvas: HTMLCanvasElement, hooks: Hooks) {
   }
   function state() {
     treePrompt = canOpenTree();
-    const note = rideNotes[stopIndex];
+    const note = tourNotes()[stopIndex];
+    strollerReason = availability();
     campus.illuminate(note ? note.exhibit : mode === 'free' && !going ? near : undefined, night);
     hooks.state({
       invitation,
+      pushing,
+      strollerReason,
       walk,
       mode,
-      tour: note ? { note, step: stopIndex + 1, total: rideNotes.length } : undefined,
+      tour: note ? { note, step: stopIndex + 1, total: tourNotes().length } : undefined,
       doorway,
       overlook,
       near: treePrompt ? 'christmas' : near,
@@ -700,8 +726,15 @@ export async function createCampus(canvas: HTMLCanvasElement, hooks: Hooks) {
     campus.illuminate(mode === 'free' && !going ? near : undefined, darkScene);
     campus.nightLights.visible = darkScene;
     campus.bikeLights.visible = darkScene;
-    if (babyHours(hour).asleep && leisure.current === 'stroller') leisure.stop();
+    if (babyHours(hour).asleep) {
+      if (pushing) act();
+      if (leisure.current === 'stroller' || leisure.current === 'feed') leisure.stop();
+    }
+    const previousSlot = feedings.slot;
+    feedings.clock(hour);
+    if (leisure.current === 'feed' && previousSlot !== feedings.slot) leisure.stop();
     family.clock(hour, mq.matches);
+    if (availability() !== strollerReason) state();
     campus.cafeLighting(darkScene);
     campus.cottageLighting(darkScene, solar);
     if (mode !== 'inspect') {
@@ -924,6 +957,10 @@ export async function createCampus(canvas: HTMLCanvasElement, hooks: Hooks) {
     } else if ((guide || id === 'cafe') && !jack.path.length && distance(jack.pos, visitor.pos) <= 2.25)
       introduce(id);
     state();
+    if (id === 'bike' && openPram) {
+      openPram = false;
+      hooks.open('bike');
+    }
   }
   function skip() {
     if (!visitor.path.length && !jack.path.length && !going) return;
@@ -1186,6 +1223,7 @@ export async function createCampus(canvas: HTMLCanvasElement, hooks: Hooks) {
       hooks.step();
     }
   }
+  let nextFeedAttempt = 0;
   function move(dt: number) {
     visitor.moved = jack.moved = 0;
     if (mode === 'inspect') return;
@@ -1205,6 +1243,17 @@ export async function createCampus(canvas: HTMLCanvasElement, hooks: Hooks) {
       orderAt = Infinity;
       hooks.open('cafe');
       return;
+    }
+    const unoccupied = mode === 'free' && !mq.matches && !petSide && !activity && !going &&
+      !guide && !farewell && !doorway && !care.progress && !walk && !bed && !checkingIn &&
+      !keys.size && !pointers.size && !visitor.path.length && !jack.path.length && !leisure.current &&
+      !pets.seekingJack && !pets.awaitingAttention && !invitation && elapsed > until && near !== 'cafe';
+    if (unoccupied && feedings.due && family.available && elapsed >= nextFeedAttempt) {
+      leisure.start(visitor.pos, true, true);
+      nextFeedAttempt = elapsed + 3;
+    } else if (unoccupied && quietSpot && performance.now() >= idle) {
+      leisure.start(visitor.pos, family.available);
+      idle = performance.now() + idleSeconds * 1000;
     }
     if (leisure.current) {
       if (keys.size || mq.matches || petSide || activity || going || guide || farewell) leisure.stop();
@@ -1283,7 +1332,7 @@ export async function createCampus(canvas: HTMLCanvasElement, hooks: Hooks) {
           near = undefined;
           state();
         }
-        leisure.start(visitor.pos, family.available);
+        leisure.start(visitor.pos, family.available, feedings.due && family.available);
         idle = performance.now() + idleSeconds * 1000;
       } else if (seated && elapsed >= until) {
         checkingIn = false;
@@ -1337,7 +1386,7 @@ export async function createCampus(canvas: HTMLCanvasElement, hooks: Hooks) {
       if (activity === 'ride') {
         if (jack.path.length) advance(jack, visitor, dt, 6.7);
         if (elapsed - started >= courses[trip].seconds) finishRide();
-        else if (trip === 'loop' && rideNotes[stopIndex + 1]?.at <= elapsed - started) {
+        else if (trip === 'loop' && tourNotes()[stopIndex + 1]?.at <= elapsed - started) {
           stopIndex++;
           state();
         }
@@ -1418,6 +1467,8 @@ export async function createCampus(canvas: HTMLCanvasElement, hooks: Hooks) {
       }
       jack.look = angle(jack.pos, visitor.pos);
       if (!jack.path.length && distance(jack.pos, visitor.pos) <= 2.25) introduce(near);
+    } else if (!jack.path.length && !farewell && !care.progress && !pets.seekingJack) {
+      jack.look = angle(jack.pos, visitor.pos);
     }
   }
   function sitOnStool(p: Person, x: number, glide: number) {
@@ -1477,6 +1528,9 @@ export async function createCampus(canvas: HTMLCanvasElement, hooks: Hooks) {
           p.base.position.z = T.MathUtils.lerp(p.pos[1], bench ? 6.8 : 7, glide);
           p.base.rotation.y = approach(p.dir, bench ? 0 : left ? Math.PI / 2 : -Math.PI / 2, glide);
         }
+      } else if (pushing) {
+        p.moved = stroll.sample(elapsed - started, p.base);
+        action = 'walk';
       } else if (activity === 'ride') {
         action = 'ride';
         cycle.sample(trip, elapsed - started);
@@ -1512,6 +1566,7 @@ export async function createCampus(canvas: HTMLCanvasElement, hooks: Hooks) {
         p === visitor &&
         (carry || (activity === 'coffee' && !jack.path.length && elapsed - started > 1.05)),
     );
+    if (!checking && pushing && p === visitor) stroll.hold(p.rig);
     if (!checking && action === 'ride') p.rig.group.position.y += parked.y;
   }
   function passCup() {
@@ -1610,7 +1665,7 @@ export async function createCampus(canvas: HTMLCanvasElement, hooks: Hooks) {
         if (guide || near === 'cafe') aim.x += T.MathUtils.clamp(jack.pos[0] - x, -1.5, 1.5) * 0.22;
       } else if (near === 'jack' && !activity)
         aim.set((x + jack.pos[0]) * 0.5, 1.03, (z + jack.pos[1]) * 0.5);
-      else if (activity === 'ride') aim.set(x, 0.96, z).addScaledVector(cycle.tangent, 0.36);
+      else if (activity === 'ride') aim.set(x, 0.96, z).addScaledVector(pushing ? stroll.tangent : cycle.tangent, pushing ? 0.68 : 0.36);
       else if (activity === 'sit') {
         if (barSeat !== undefined) aim.set(barSeat, 1.165, -0.43);
         else if (near === 'bench') aim.set(-9.84, 0.96, 7.21);
@@ -1630,7 +1685,7 @@ export async function createCampus(canvas: HTMLCanvasElement, hooks: Hooks) {
         }
         aim.set(x - Math.sin(yaw) * 0.52, 1, z - Math.cos(yaw) * 0.52);
       } else if (stopIndex >= 0) {
-        const stop = rideNotes[stopIndex].exhibit;
+        const stop = tourNotes()[stopIndex].exhibit;
         if (stop) {
           const [sx, sz] = byId(stop).target;
           const proximity = 1 - T.MathUtils.smoothstep(Math.hypot(sx - x, sz - z), 2.8, 5.9);
@@ -1768,8 +1823,8 @@ export async function createCampus(canvas: HTMLCanvasElement, hooks: Hooks) {
         continue;
       }
       if (
-        (obj === campus.pram && (family.moving || leisure.current === 'stroller')) ||
-        (id === 'bike' && (leisure.current === 'bike' || activity === 'ride'))
+        (obj === campus.pram && (pushing || family.moving || leisure.current === 'stroller')) ||
+        (id === 'bike' && (leisure.current === 'bike' || (activity === 'ride' && !pushing)))
       ) {
         shade(item, 1);
         continue;
@@ -1784,7 +1839,7 @@ export async function createCampus(canvas: HTMLCanvasElement, hooks: Hooks) {
         (id === near ||
           id === going ||
           (isProject(id) &&
-            (activity === 'ride' ? rideNotes[stopIndex]?.exhibit === id : !station || !guide)))
+            (activity === 'ride' ? tourNotes()[stopIndex]?.exhibit === id : !station || !guide)))
       ) {
         shade(item, 1);
         continue;
@@ -1997,7 +2052,13 @@ export async function createCampus(canvas: HTMLCanvasElement, hooks: Hooks) {
       return;
     }
     if (found === 'pram') {
-      say('這是我女兒的座車，陪她一起逛園區！');
+      if (activity) return;
+      if (near === 'bike' && !going) hooks.open('bike');
+      else {
+        go('bike');
+        openPram = going === 'bike';
+        if (!openPram && near === 'bike') hooks.open('bike');
+      }
       return;
     }
     if (found) {
@@ -2470,6 +2531,7 @@ export async function createCampus(canvas: HTMLCanvasElement, hooks: Hooks) {
     }
     leisure.after();
     family.advance(dt, mq.matches);
+    if (availability() !== strollerReason) state();
     campus.roll();
     if (mode !== 'inspect')
       care.update(
@@ -2559,6 +2621,9 @@ export async function createCampus(canvas: HTMLCanvasElement, hooks: Hooks) {
         j: jack.pos,
         leisure: leisure.current,
         leisureAge: leisure.age,
+        pushing,
+        feeding: feedings.stats(),
+        strollerReason,
         dir: visitor.dir,
         hostYaw: jack.base.rotation.y,
         hostBend: jack.rig.group.rotation.x,
