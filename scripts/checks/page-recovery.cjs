@@ -57,7 +57,7 @@ async function check(browser, asset, fault, options = {}) {
         (url) => url.pathname.replace(/\/$/, '').endsWith('/about') && !url.searchParams.has('_pageRetry'),
       );
       await page.locator('#about-title').waitFor();
-      await page.locator('#loader-wrapper').waitFor({ state: 'hidden' });
+      assert.equal(await page.locator('#loader-wrapper').count(), 0);
       assert(blocked > 0);
       assert(!(await notice.isVisible()));
       // A static server may redirect /about to /about/.

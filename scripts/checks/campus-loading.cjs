@@ -1,7 +1,9 @@
-const { chromium } = require('playwright');
+const { chromium, webkit } = require('playwright');
 const assert = require('node:assert/strict');
 (async () => {
-  const b = await chromium.launch({ channel: 'chrome' });
+  const b = process.env.BROWSER === 'webkit'
+    ? await webkit.launch()
+    : await chromium.launch({ channel: 'chrome', args: ['--enable-unsafe-swiftshader'] });
   try {
     for (const mobile of [false, true]) {
       const p = await b.newPage({
@@ -15,9 +17,16 @@ const assert = require('node:assert/strict');
         await hold;
         await route.continue();
       });
-      await p.goto(process.env.SITE || 'http://127.0.0.1:8096/campus-preview', {
+      // Check the original document too. A late script can hide a loader after first paint.
+      const legacyRequests = [];
+      p.on('request', (request) => {
+        if (new URL(request.url()).pathname.endsWith('/Jack_Loading.webp')) legacyRequests.push(request.url());
+      });
+      const response = await p.goto(process.env.SITE || 'http://127.0.0.1:8096/campus-preview', {
         waitUntil: 'domcontentloaded',
       });
+      assert.doesNotMatch(await response.text(), /loader-wrapper|Jack_Loading\.webp/i);
+      await p.locator('[data-render-mode="loading"] .cp-progress [role="status"]').waitFor();
       await p.locator('.cp-fallback .cp-row').waitFor();
       await p.evaluate(() => document.fonts.ready);
       const result = await p.evaluate(() => {
@@ -49,6 +58,7 @@ const assert = require('node:assert/strict');
       });
       finish();
       await p.waitForSelector('[data-render-mode=ready]');
+      assert.deepEqual(legacyRequests, []);
       await p.close();
     }
   } finally {
