@@ -488,3 +488,14 @@
     height: 16px;
   }
 }
+
+.cp-studio .cp-try-face {
+  margin-top: 16px;
+  width: 100%;
+  background: #f2eee6;
+}
+@media (max-width: 600px), (max-width: 950px) and (min-height: 591px) {
+  .cp-studio .cp-try-face { display: none; }
+  .cp-studio .cp-switch:has(button:nth-child(3)) { gap: 2px; }
+  .cp-studio .cp-switch:has(button:nth-child(3)) button { padding: 0; gap: 5px; }
+}

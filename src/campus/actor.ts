@@ -1,5 +1,5 @@
 import * as T from 'three';
-import { palettes, type Outfit } from './visitor';
+import { palettes, type FaceStyle, type Outfit } from './visitor';
 export type { Outfit } from './visitor';
 import { expressions, type Mood } from './expressions';
 import { riderFit } from './rider';
@@ -59,7 +59,7 @@ function fabric(denim: boolean) {
   map.colorSpace = T.SRGBColorSpace;
   return new T.MeshStandardMaterial({ map, roughness: 0.94 });
 }
-export function sculpt(visitor: boolean, female = false, mother = false) {
+export function sculpt(visitor: boolean, female = false, mother = false, style?: FaceStyle) {
   const group = new T.Group();
   group.userData.female = female;
   group.name = visitor ? 'Visitor' : 'Jack';
@@ -442,6 +442,9 @@ export function sculpt(visitor: boolean, female = false, mother = false) {
   // Keep all facial features in the same local space as the animated head.
   if (female) head.scale.set(1.61, 1.45, 1.56);
   else head.scale.set(1.66, 1.54, 1.58);
+  const shape = style?.shape;
+  if (shape === 'round') head.scale.x *= 1.08;
+  if (shape === 'long') head.scale.x *= 0.94;
   const face = surface(
     [
       [0, 0.008, 0.009, 0.077],
@@ -460,6 +463,8 @@ export function sculpt(visitor: boolean, female = false, mother = false) {
     ],
     64,
     (v, a) => {
+      if (shape === 'round' || shape === 'long')
+        v.x *= 1 + (shape === 'round' ? 0.09 : -0.08) * (1 - T.MathUtils.smoothstep(v.y, 0.012, 0.115));
       if (female) {
         const jaw = 1 - T.MathUtils.smoothstep(v.y, 0.014, 0.114);
         v.x *= 1 - 0.14 * jaw + 0.038 * Math.exp(-((v.y - 0.118) ** 2 / 0.001));
@@ -502,7 +507,8 @@ export function sculpt(visitor: boolean, female = false, mother = false) {
   for (const s of [-1, 1]) {
     oval(skull, skin, s * 0.14, 0.132, 0, 0.025, 0.039, 0.024);
     oval(skull, ear, s * 0.149, 0.134, 0.013, 0.011, 0.022, 0.011);
-    const x = s * (female ? 0.064 : 0.061);
+    const spacing = style?.eyes === 'wide' ? 0.006 : style?.eyes === 'narrow' ? -0.006 : 0;
+    const x = s * ((female ? 0.064 : 0.061) + spacing);
     oval(eyes, white, x, 0, 0.132, 0.026, 0.019, 0.008);
     oval(eyes, iris, x - s * 0.001, 0, 0.138, 0.017, 0.018, 0.007);
     oval(eyes, frame, x - s * 0.001, 0.002, 0.142, 0.012, 0.015, 0.005);
@@ -554,12 +560,12 @@ export function sculpt(visitor: boolean, female = false, mother = false) {
         ],
         0.0058,
       );
-    if (visitor) continue;
+    if (visitor && !style?.glasses) continue;
     const rim = Array.from({ length: 40 }, (_, i) => {
       const a = (i * Math.PI) / 20,
         round = (n: number) => Math.sign(n) * Math.abs(n) ** 0.56;
       const dx = (0.055 + 0.003 * Math.cos(a)) * round(Math.sin(a));
-      return [x + dx, 0.165 + 0.035 * round(Math.cos(a)), 0.157 - s * dx * 0.17];
+      return [s * 0.061 + dx, 0.165 + 0.035 * round(Math.cos(a)), 0.157 - s * dx * 0.17];
     });
     line(skull, frame, rim, 0.0049, true);
     line(
@@ -577,7 +583,7 @@ export function sculpt(visitor: boolean, female = false, mother = false) {
   eyes.position.y = female ? 0.16 : 0.165;
   if (female) eyes.scale.x = 1.05;
   batchModel(eyes);
-  if (!visitor)
+  if (!visitor || style?.glasses)
     line(
       skull,
       frame,
@@ -1083,8 +1089,10 @@ export type Rig = {
 export function makeMother(): Rig {
   return motion(sculpt(true, true, true));
 }
-export function makeActor(visitor = false, female = false): Rig {
-  return motion(sculpt(visitor, female));
+export function makeActor(visitor = false, female = false, style?: FaceStyle): Rig {
+  const model = sculpt(visitor, female, false, style);
+  model.group.userData.face = style;
+  return motion(model);
 }
 function motion({
   group,

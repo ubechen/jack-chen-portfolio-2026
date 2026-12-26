@@ -41,7 +41,14 @@ export const palettes = {
   },
 };
 export type Palette = keyof typeof palettes;
-export type Outfit = { style: 'male' | 'female'; palette: Palette; name: string };
+// Face presets are session-only, never part of the saved wardrobe.
+export type FaceStyle = {
+  shape: 'round' | 'natural' | 'long';
+  eyes: 'narrow' | 'natural' | 'wide';
+  glasses: boolean;
+};
+export const naturalFace: FaceStyle = { shape: 'natural', eyes: 'natural', glasses: false };
+export type Outfit = { style: 'male' | 'female'; palette: Palette; name: string; face?: FaceStyle };
 export const defaults: Outfit = { style: 'male', palette: 'cream', name: '' };
 export const key = 'campus-visitor-v3';
 export function readOutfit(): Outfit {

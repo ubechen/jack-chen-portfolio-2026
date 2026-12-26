@@ -163,6 +163,20 @@ function tintCabinGlass(mesh, id) {
   mesh.add(new T.Mesh(panes, windowGlass));
 }
 
+// The TT uses untextured linear base colours. Under the cabinet's fill
+// light the original 0.06–0.08 trim reads as grey. Keep rubber, plastic,
+// upholstery and brushed metal distinct without changing the shared glass.
+const roadsterTrim = {
+  wheel_rubber: ['#16181d', 0.89, 0, 0.22],
+  black_plastic: ['#20232b', 0.69, 0, 0.31],
+  interior: ['#252831', 0.77, 0, 0.28],
+  panel: ['#14171d', 0.69, 0, 0.28],
+  sits_leather: ['#25242b', 0.55, 0, 0.39],
+  brakes: ['#3a3e46', 0.53, 0.34, 0.51],
+  metal_dark: ['#494e58', 0.38, 0.52, 0.62],
+  metal: ['#b5bcc4', 0.36, 0.63, 0.69],
+  chrome: ['#d5dce3', 0.24, 0.76, 0.74],
+};
 function place(car, c, index) {
   car.traverse((o) => {
     if (!o.isMesh) return;
@@ -181,11 +195,22 @@ function place(car, c, index) {
       m.depthWrite = false;
       m.forceSinglePass = true;
     }
+    const roadster = c.id === 'audi-tt-roadster';
+    if (roadster && Object.hasOwn(roadsterTrim, m.name)) {
+      const [color, roughness, metalness, envMapIntensity] = roadsterTrim[m.name];
+      m.color.set(color);
+      Object.assign(m, { roughness, metalness, envMapIntensity });
+    }
     if (![c.paintIndex].flat().includes(o.userData.garageSlot)) return;
     m.map = null;
     m.color.set(palette[c.id]);
     m.metalness = 0.29;
     m.roughness = 0.245;
+    if (roadster) {
+      m.envMapIntensity = 0.54;
+      m.metalness = 0.41;
+      m.roughness = 0.32;
+    }
     if (c.id === 'jaguar-xj220') {
       m.aoMapIntensity = 0.48;
       m.roughnessMap = null;

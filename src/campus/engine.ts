@@ -1,3 +1,4 @@
+import { skyRushGarage } from './garage';
 import { gateBird } from './bulbul';
 import { startLead } from './lead';
 import { visits, type Walk } from './visits';
@@ -205,7 +206,7 @@ export async function createCampus(canvas: HTMLCanvasElement, hooks: Hooks) {
   await hooks.loading(2);
   const scene = new T.Scene(),
     camera = new T.PerspectiveCamera(44, 1, 0.075, 125);
-  const campus = world();
+  const campus = world({ garage: true });
   let festive: ReturnType<typeof christmas>;
   function holiday(value: Holiday) {
     dressJack(jack.rig, value.enabled && value.hat !== false);
@@ -215,6 +216,7 @@ export async function createCampus(canvas: HTMLCanvasElement, hooks: Hooks) {
     festive.apply(value);
   }
   scene.onBeforeRender = (_renderer, _scene, camera) => campus.landscape.view(camera);
+  const garage = skyRushGarage(campus.root, free);
   const meal = tableBreak(campus);
   await hooks.loading(3);
   const visitor = person(await actor(true), spec.spawn.visitor, Math.PI + 0.27);
@@ -2498,6 +2500,7 @@ export async function createCampus(canvas: HTMLCanvasElement, hooks: Hooks) {
     festive?.update(elapsed, mq.matches);
     campus.clock.refresh();
     campus.landscape.advance(elapsed, mq.matches, hour);
+    garage.update(visitor.pos, elapsed);
     if (!resting && mode !== 'inspect') slow = dt > 0.022 ? slow + 1 : Math.max(0, slow - 0.55);
     if (slow > 19 && quality > 0.8) {
       quality = Math.max(0.79, quality * 0.88);
@@ -2615,6 +2618,7 @@ export async function createCampus(canvas: HTMLCanvasElement, hooks: Hooks) {
     if (measure)
       canvas.dataset.stats = JSON.stringify({
         intro: opening.progress,
+        garage: garage.level,
         eye: camera.position.toArray(),
         fov: camera.fov,
         v: visitor.pos,
@@ -2773,9 +2777,10 @@ export async function createCampus(canvas: HTMLCanvasElement, hooks: Hooks) {
     acceptCoffee,
     outfit(value: Outfit) {
       guestName = value.name.trim();
-      if (!actorFiles.visitor && visitor.rig.group.userData.female !== (value.style === 'female')) {
+      const current = visitor.rig.group.userData;
+      if (!actorFiles.visitor && (current.female !== (value.style === 'female') || current.face !== value.face)) {
         const old = visitor.rig;
-        visitor.rig = makeActor(true, value.style === 'female');
+        visitor.rig = makeActor(true, value.style === 'female', value.face);
         visitor.rig.group.traverse((o) => (o.castShadow = false));
         visitor.base.add(visitor.rig.group);
         old.group.removeFromParent();
@@ -2916,6 +2921,7 @@ export async function createCampus(canvas: HTMLCanvasElement, hooks: Hooks) {
       cancelAnimationFrame(raf);
       window.clearTimeout(shadowTimer);
       signal.abort();
+      garage.dispose();
       family.dispose();
       visitor.rig.dispose();
       jack.rig.dispose();

@@ -222,7 +222,7 @@ function fitBikeLights(frame: T.Group) {
   return lights;
 }
 
-export function world({ detailedCabinet = false } = {}) {
+export function world({ detailedCabinet = false, garage = false } = {}) {
   const root = new T.Group(),
     loader = new T.TextureLoader();
   const targets = new Map<Stop, T.Group>();
@@ -505,10 +505,19 @@ export function world({ detailedCabinet = false } = {}) {
   for (let i = -7; i <= 7; i++) {
     if (i === -7 || i === -2 || i === 3) parent = own();
     grove(i === -1 ? -6.1 : i === 0 ? 3.9 : i * 3.1, -14 - rand() * 4, 1.7 + rand() * 1.85);
-    if (i % 2) for (const s of [-1, 1]) grove(s * (16 + rand() * 3), 2.3 * i, 1.5 + rand());
+    if (i % 2) for (const s of [-1, 1]) {
+      // Keep the same random sequence for every other tree and flower bed.
+      const x = s * (16 + rand() * 3);
+      const behindBays = garage && s === -1 && (i === 1 || i === 3);
+      grove(behindBays ? x - 8 : x, 2.3 * i, 1.5 + rand());
+    }
     bush('#93c77e', i * 5, 0, -29, 7, 4 + rand() * 6);
   }
   parent = root;
+  if (garage) {
+    for (let i = -2; i <= 10; i++)
+      bush(i % 2 ? leaf : pine, -23.6, 0.48, i, 1.26, .92 + .32 * Math.sin(i * 1.54));
+  }
   for (const s of [-1, 1]) {
     garden(3.3 * s, 11.95, 2.4, 1.7);
     garden(frontGarden.x * s, frontGarden.z, frontGarden.width, frontGarden.depth);
@@ -981,7 +990,10 @@ export function world({ detailedCabinet = false } = {}) {
       for (const end of [-1, 1]) box(bone, x, 0.41, z + end * (length / 2 - 0.16), 0.36, 0.8, 0.36);
     }
   }
-  for (const [x, z, size] of planters) planter(x, z, size);
+  for (const [x, z, size] of planters) {
+    // Leave an unobstructed sightline over the low flowers beside the west bench.
+    planter(x, z, garage && x < -14 ? size * 0.58 : size);
+  }
   parent = own();
   structures.add(parent);
   const awning = parent;

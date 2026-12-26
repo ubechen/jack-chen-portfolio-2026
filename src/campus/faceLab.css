@@ -1,0 +1,74 @@
+.cp-face-lab {
+  display: grid;
+  gap: 12px;
+}
+.cp-face-lab p {
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0;
+  color: #495e71;
+}
+.cp-face-lab video:not([hidden]) {
+  width: 100%;
+  max-height: 185px;
+  border-radius: 14px;
+  object-fit: contain;
+  transform: scaleX(-1);
+  background: #11273e;
+}
+.cp-face-lab div,
+.cp-face-lab fieldset {
+  display: flex;
+  gap: 6px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  margin: 0;
+}
+.cp-face-lab :is(button, label) {
+  min-width: 0;
+  flex: 1;
+  font-size: 14px;
+}
+.cp-face-lab button {
+  border: var(--line);
+  padding: 0 4px;
+}
+.cp-face-lab button.hot {
+  background: #ffca39;
+  color: #152e48;
+  border: none;
+}
+.cp-face-lab button:disabled {
+  opacity: 0.55;
+}
+.cp-face-lab select {
+  display: block;
+  margin-top: 4px;
+  width: 100%;
+  border: var(--line);
+  border-radius: 12px;
+  padding: 5px 1px;
+  font: inherit;
+  min-height: 44px;
+  color: inherit;
+  background: white;
+}
+@media (max-width: 600px), (max-width: 950px) and (min-height: 591px) {
+  .cp-studio[data-trial] {
+    --panel: min(328px, 48dvh);
+  }
+  .cp-studio[data-trial] .cp-look {
+    height: calc(100% - 58px);
+    overflow: auto;
+  }
+  .cp-face-lab {
+    gap: 8px;
+  }
+  .cp-face-lab video:not([hidden]) {
+    max-height: 120px;
+  }
+  .cp-face-lab select {
+    font-size: 16px;
+  }
+}

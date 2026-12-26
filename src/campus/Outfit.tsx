@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useLayoutEffect, useRef, useState } from 'react';
 import {
   ArrowLeft,
   Angry,
@@ -21,6 +21,8 @@ import type { Pose } from './actor';
 import type { Mood } from './expressions';
 import { key, palettes, type Palette, type Outfit } from './visitor';
 import './studio.css';
+
+const FaceLab = lazy(() => import('./FaceLab').then((m) => ({ default: m.FaceLab })));
 
 const angles = { front: '正面', side: '側面', back: '背面', close: '近景', spin: '360°' };
 const emotions = [
@@ -58,7 +60,7 @@ function Wardrobe({ value, onChange }: { value: Outfit; onChange: (o: Outfit) =>
     const o = { ...value, ...patch };
     onChange(o);
     try {
-      localStorage.setItem(key, JSON.stringify(o));
+      localStorage.setItem(key, JSON.stringify({ style: o.style, name: o.name, palette: o.palette }));
     } catch {
       /* session only */
     }
@@ -124,6 +126,15 @@ export function CharacterStudio({ controller, guest, inspect, value, onChange }:
   const [pose, act] = useState<Pose>('idle');
   const [mood, feel] = useState<Mood>('neutral');
   const [moving, setMoving] = useState(false);
+  const [editing, edit] = useState(false);
+  const trial = guest && editing;
+  function toggleFace(enabled: boolean) {
+    edit(enabled);
+    setMoving(false);
+    const angle = enabled ? 'close' : 'front';
+    face(angle);
+    controller.face(angle);
+  }
   const stage = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     const area = stage.current;
@@ -141,7 +152,12 @@ export function CharacterStudio({ controller, guest, inspect, value, onChange }:
   const settings = guest ? '穿搭' : '表情';
   const SettingsIcon = guest ? Shirt : Smile;
   return (
-    <section className="cp-studio" aria-label="角色工作室" data-moving={moving}>
+    <section
+      className="cp-studio"
+      aria-label="角色工作室"
+      data-moving={moving}
+      data-trial={trial || undefined}
+    >
       <div ref={stage} className="cp-stage" />
       <button className="cp-leave" onClick={() => controller.inspect(false)}>
         <ArrowLeft />
@@ -152,18 +168,41 @@ export function CharacterStudio({ controller, guest, inspect, value, onChange }:
           <UserRound />
           訪客
         </button>
-        <button aria-pressed={!guest} onClick={() => guest && inspect(false)}>
+        <button
+          aria-pressed={!guest}
+          onClick={() => {
+            if (guest) {
+              if (trial) toggleFace(false);
+              inspect(false);
+            }
+          }}
+        >
           <Glasses />
           Jack
         </button>
       </div>
       <div className="cp-controls">
         <div className="cp-switch" role="group" aria-label="設定分類">
-          <button aria-pressed={!moving} onClick={() => setMoving(false)}>
+          <button
+            aria-pressed={!moving && !trial}
+            onClick={() => (trial ? toggleFace(false) : setMoving(false))}
+          >
             <SettingsIcon />
             {settings}
           </button>
-          <button aria-pressed={moving} onClick={() => setMoving(true)}>
+          {guest && (
+            <button aria-pressed={trial} onClick={() => toggleFace(true)}>
+              <ScanFace />
+              照片試配
+            </button>
+          )}
+          <button
+            aria-pressed={moving}
+            onClick={() => {
+              if (trial) toggleFace(false);
+              setMoving(true);
+            }}
+          >
             <PersonStanding />
             動作
           </button>
@@ -171,9 +210,24 @@ export function CharacterStudio({ controller, guest, inspect, value, onChange }:
         <section className="cp-look">
           <h2>
             <SettingsIcon />
-            {guest ? '訪客穿搭' : 'Jack 的表情'}
+            {trial ? '試配臉型' : guest ? '訪客穿搭' : 'Jack 的表情'}
           </h2>
-          {guest ? (
+          {trial ? (
+            <Suspense fallback={<p>正在準備試配工具…</p>}>
+              <FaceLab
+                initial={value.face}
+                preview={(style) => controller.outfit({ ...value, face: style })}
+                finish={(style) => {
+                  if (style) {
+                    const next = { ...value, face: style };
+                    controller.outfit(next);
+                    onChange(next);
+                  }
+                  toggleFace(false);
+                }}
+              />
+            </Suspense>
+          ) : guest ? (
             <Wardrobe
               value={value}
               onChange={(next) => {
@@ -197,6 +251,12 @@ export function CharacterStudio({ controller, guest, inspect, value, onChange }:
                 </button>
               ))}
             </div>
+          )}
+          {guest && !editing && (
+            <button className="cp-try-face" onClick={() => toggleFace(true)}>
+              <ScanFace />
+              用照片試配臉型
+            </button>
           )}
         </section>
         <section className="cp-motions" aria-label="角色動作">

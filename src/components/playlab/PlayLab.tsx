@@ -221,7 +221,7 @@ export default function PlayLab({ initial, audio, night }: Props) {
   }
 
   if (playing) {
-    const src = gameURL(page === 'case.html' ? 'case.html?v=glide1' : page).href;
+    const src = gameURL(page === 'case.html' ? 'case.html?v=trim2' : page).href;
     return (
       <section className="pl-player">
         <header hidden={expanded || driving}>
