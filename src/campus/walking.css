@@ -1,0 +1,165 @@
+.campus .cp-guide-actions {
+  pointer-events: auto;
+  width: min(100%, 480px);
+  border-radius: 22px;
+  padding: 12px;
+  background: #fffdf6;
+  box-shadow: 0 6px 32px #112a4930;
+  font-size: 14px;
+}
+.campus .cp-guide-actions :is(button, a) {
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 24px;
+  line-height: 1.4;
+}
+.cp-guide-actions header,
+.cp-walk > div,
+.cp-walk strong,
+.campus .cp-invite {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.cp-guide-actions header img {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #ffdc80;
+}
+.cp-guide-actions header button:last-child {
+  margin-left: auto;
+}
+.cp-guide-actions header button[aria-pressed='true'] {
+  background: #152f4b;
+  color: white;
+}
+.cp-guide-actions .cp-guide-list {
+  margin-top: 9px;
+  max-height: min(248px, 34dvh);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.campus .cp-guide-list button {
+  width: 100%;
+  border-radius: 10px;
+  gap: 12px;
+  text-align: left;
+  justify-content: space-between;
+  padding: 11px 12px;
+  border-top: 1px solid #152f4b19;
+  font-size: 15px;
+}
+.cp-guide-list button span {
+  flex: 1;
+}
+.cp-guide-list button small {
+  display: block;
+  font-size: 12px;
+  color: #52657a;
+  font-weight: 500;
+  margin-top: 3px;
+}
+.cp-guide-list button img {
+  width: 54px;
+  height: 36px;
+  object-fit: cover;
+  border-radius: 7px;
+}
+.cp-walk strong {
+  margin: 2px 0 10px;
+  font-size: 15px;
+}
+.cp-walk strong small {
+  color: #0c6954;
+  margin-left: 6px;
+}
+.cp-walk :is(button, a),
+.cp-invite button {
+  border: 1px solid #152f4b25;
+}
+.cp-guide-actions .primary {
+  background: #ffca39;
+  border-color: transparent;
+}
+.campus .cp-invite {
+  width: fit-content;
+  max-width: 100%;
+  padding: 6px;
+  border-radius: 28px;
+  flex-wrap: wrap;
+}
+.cp-invite button:last-child,
+.cp-walk button:last-child {
+  border-color: transparent;
+  color: #52657a;
+}
+@media (hover: hover) {
+  .campus .cp-guide-actions :is(button, a):hover {
+    background: #ffdf86;
+    color: #152f4b;
+  }
+}
+@media (max-width: 520px) {
+  .campus .cp-guide-actions :is(button, a) {
+    padding: 7px 10px;
+    font-size: 13px;
+    gap: 4px;
+  }
+  .campus .cp-guide-actions {
+    padding: 8px;
+  }
+  .cp-guide-actions header,
+  .cp-walk > div,
+  .campus .cp-invite {
+    gap: 3px;
+  }
+  .cp-walk > div {
+    flex-wrap: wrap;
+  }
+  .cp-guide-actions header img {
+    width: 32px;
+    height: 32px;
+  }
+}
+@media (max-height: 540px) {
+  .campus .cp-guide-actions {
+    padding: 6px;
+  }
+  .cp-guide-actions .cp-guide-list {
+    max-height: 30dvh;
+    margin-top: 4px;
+  }
+  .campus .cp-play:has(.cp-guide-menu) .cp-row {
+    display: none;
+  }
+}
+.campus .cp-welcome:has(.cp-guide-menu) {
+  width: min(480px, 96vw);
+  background: transparent;
+  padding: 0;
+  box-shadow: none;
+}
+.campus .cp-welcome:has(.cp-guide-menu) .cp-guide-menu {
+  width: 100%;
+}
+.campus .cp-welcome .cp-feature {
+  display: inline;
+  padding: 0;
+  font: inherit;
+  color: #106855;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+.campus .cp-welcome .cp-guide-list small {
+  display: block;
+  letter-spacing: normal;
+}
+@media (max-width: 380px) {
+  .campus .cp-welcome .cp-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+}

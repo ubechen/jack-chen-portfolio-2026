@@ -1,6 +1,7 @@
 import skyRushCover from './sky-rush-cover.jpg';
 import * as T from 'three';
 import { petHome } from './petHome';
+import { deskClock } from './deskClock';
 import { landscape } from './landscape';
 import { carCollection } from './diecast';
 import { mapPoint } from './plan';
@@ -466,7 +467,7 @@ export function world({ detailedCabinet = false } = {}) {
         Z = z + (rand() - 0.5) * (d - 0.5),
         h = 0.18 + rand() * 0.34;
       // Reserve the first bay of both entrance gardens for the pets.
-      if (z === frontGarden.z && Math.abs(X) < homes.cat.at[0] + 0.89 + h) {
+      if (z === frontGarden.z && Math.abs(X) < homes.cat.at[0] + 1.35 + h) {
         // Consume the flower offsets so other planted beds keep their layout.
         if (j % 3 === 1) {
           bunch += 3;
@@ -1304,7 +1305,8 @@ export function world({ detailedCabinet = false } = {}) {
     t.anisotropy = 4;
     return t;
   };
-  const tentSign = { x: 1.105, z: 0.114, scale: 0.78 };
+  const clock = deskClock();
+  const tentSign = { x: 1.07, z: 0.166, scale: 0.84 };
   function workbench() {
     const steel = '#9faebb',
       ink = '#1d2939',
@@ -1399,56 +1401,24 @@ export function world({ detailedCabinet = false } = {}) {
     for (let i = 0; i < 5; i++)
       box('#93a6b0', -1.001 - i * 0.008, h + 0.079, 0.241 + i * 0.054, 0.316, 0.004, 0.011, -0.15);
     part(post, gold, -1.016, h + 0.1, 0.569, 0.019, 0.467, 0.019, 0, 0, 1.82);
-    // A two-sided LED tent sign. Both faces share the same backlit artwork.
-    const poster = paint(384, 512, (c) => {
-      c.fillStyle = '#fffdee';
-      c.fillRect(0, 0, 384, 512);
-      c.shadowColor = '#ffaf53';
-      c.shadowBlur = 16;
-      c.fillStyle = '#fff4dc';
-      c.fillRect(16, 16, 352, 480);
-      c.shadowBlur = 0;
-      for (const x of [16, 280]) {
-        c.fillStyle = '#ff6427';
-        c.fillRect(x, 16, 88, 480);
-      }
-      c.fillStyle = '#211b16';
-      c.strokeStyle = c.fillStyle;
-      c.lineWidth = 7;
-      c.textAlign = 'center';
-      c.textBaseline = 'middle';
-      c.font = '900 206px "PingFang TC", "Noto Sans TC", sans-serif';
-      for (const [i, letter] of ['洋', '流'].entries()) {
-        c.strokeText(letter, 192, 141 + i * 222);
-        c.fillText(letter, 192, 141 + i * 222);
-      }
-      c.font = 'bold 20px Arial';
-      for (const side of [-1, 1]) {
-        c.save();
-        c.translate(192 + side * 165, 256);
-        c.rotate((side * Math.PI) / 2);
-        for (const x of [-150, 0, 150]) {
-          c.fillStyle = '#201d19';
-          c.fillRect(x - 55, -11, 110, 22);
-          c.fillStyle = '#fff4dc';
-          c.fillText('20261128', x, 1);
-        }
-        c.restore();
-      }
-    });
+    // White A-frame, open through the centre with a transparent LCD on the front.
     const { x: cx, z: cz, scale: s } = tentSign;
-    const tilt = 0.26, frameColor = '#242323';
-    for (const side of [1, -1]) {
-      const angle = side === 1 ? 0 : Math.PI;
-      const z = cz + side * 0.069 * s;
-      part(soft, frameColor, cx, h + 0.318 * s, z, 0.428 * s, 0.538 * s, 0.036 * s, angle, -tilt);
-      const face = plane(poster, cx, h + 0.323 * s, z + side * 0.02 * s, 0.367 * s, 0.47 * s, angle);
-      face.rotation.set(-tilt, angle, 0, 'YXZ');
-      for (const x of [cx - 0.172 * s, cx + 0.172 * s])
-        part(soft, frameColor, x, h + 0.037 * s, cz + side * 0.143 * s, 0.082 * s, 0.075 * s, 0.042 * s, angle, -tilt);
+    const tilt = 0.26, frame = '#fffcf3';
+    for (const side of [1,-1]) {
+      const z = cz + side * 0.063 * s;
+      for (const dx of [-0.296,0.296]) {
+        part(soft, frame, cx+dx*s,h+0.225*s,z,0.037*s,0.455*s,0.045*s,0,-tilt*side);
+      }
+      box(frame,cx,h+0.031*s,cz+side*0.115*s,0.61*s,0.061*s,0.055*s,0,true);
     }
-    part(post, frameColor, cx, h + 0.575 * s, cz, 0.018 * s, 0.416 * s, 0.018 * s, 0, 0, Math.PI / 2);
-    box(frameColor, cx, h + 0.072 * s, cz, 0.394 * s, 0.02 * s, 0.253 * s);
+    box(frame,cx,h+0.432*s,cz,0.625*s,0.048*s,0.062*s,0,true);
+    for (const side of [-1,1]) box(frame,cx+side*0.296*s,h+0.02*s,cz,0.037*s,0.037*s,0.24*s);
+    for (const side of [-1,1]) {
+      const lcd = plane(clock.texture,cx,h+0.23*s,cz+(0.062+side*0.002)*s,0.566*s,0.358*s);
+      lcd.rotation.set(-tilt, side===1 ? 0 : Math.PI, 0);
+      lcd.material.transparent = true;
+      lcd.material.depthWrite = false;
+    }
     // Desktop planter and a ceramic cup with drawing pens.
     column(bone, 1.097, h + 0.138, -0.394, 0.183, 0.278);
     column('#68412b', 1.097, h + 0.276, -0.394, 0.162, 0.013);
@@ -1879,7 +1849,7 @@ export function world({ detailedCabinet = false } = {}) {
       if (obj === parasol) bounds.min.y = 2.48;
       const materials = new Set<T.Material>();
       obj.traverse((o) => {
-        if (!(o instanceof T.Mesh) || o.material === lamps || o.material.map === pane) return;
+        if (!(o instanceof T.Mesh) || o.material === lamps || o.material.map === pane || o.material.map === clock.texture) return;
         o.material = o.material.clone();
         materials.add(o.material);
       });
@@ -2064,6 +2034,7 @@ export function world({ detailedCabinet = false } = {}) {
     planter: treeBed,
     ordinary,
     landscape: scenery,
+    clock,
     petBeds,
     locate,
     baby,

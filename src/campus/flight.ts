@@ -103,8 +103,22 @@ export function airliner() {
   plane.scale.setScalar(0.62);
   plane.layers.enable(1);
   plane.matrixAutoUpdate = false;
-  function advance(elapsed: number, reduced: boolean) {
-    const t = reduced ? 17.4 : (elapsed + 6) % 42;
+  // Local scene curfew. Finish only a departure already clear of the runway.
+  let previous = -1,
+    phase = 0,
+    quiet = false;
+  function advance(elapsed: number, reduced: boolean, hour = 12) {
+    const closed = hour < 6 || hour >= 24;
+    const reset = previous < 0 || elapsed < previous;
+    if (closed) {
+      phase = reset || reduced || phase <= 6 || phase >= 39 ? 42 : phase + elapsed - previous;
+    } else if (reduced) phase = 17.4;
+    else if (reset) phase = (elapsed + 6) % 42;
+    else if (quiet && phase >= 39) phase = 0;
+    else phase = (phase + elapsed - previous) % 42;
+    previous = elapsed;
+    quiet = closed;
+    const t = phase;
     plane.visible = t < 39;
     if (!plane.visible) return;
     // Constant acceleration on the centreline. Round out the transition
@@ -122,6 +136,6 @@ export function airliner() {
     plane.rotation.set(0, Math.PI, pitch, 'YXZ');
     plane.updateMatrix();
   }
-  advance(0, false);
+  plane.visible = false;
   return { plane, advance };
 }

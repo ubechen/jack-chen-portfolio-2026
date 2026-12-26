@@ -61,7 +61,7 @@ import {
 } from 'lucide-react';
 import portrait from '../assets/portrait-jack.webp';
 import { angleasyFacebook } from '../content/productReferences';
-import { PhotoDownload } from '../campus/PhotoDownload';
+import { SelfieEditor } from '../campus/SelfieEditor';
 import { AskJack } from '../components/exhibit/AskJack';
 import { SiteMenu } from '../components/exhibit/SiteMenu';
 import { useSharedWishes } from '../campus/sharedWishes';
@@ -76,6 +76,8 @@ import { CharacterStudio } from '../campus/Outfit';
 import type { GuideView } from '../campus/guideCamera';
 import { CampusMap } from '../campus/Map';
 import { mapHelpMs } from '../campus/plan';
+import { GuideMenu, WalkControls } from '../campus/WalkingGuide';
+import { face, readInterest, rememberInterest, type Interest, type Walk } from '../campus/visits';
 import { Postcard } from '../campus/Postcard';
 import { soundtrack, type SoundState } from '../campus/audio';
 import { byId, places, stools, homes, type Point, type Stop } from '../campus/navigation';
@@ -167,6 +169,20 @@ export default function Campus() {
   const [render, ready] = useState('loading'),
     [panel, setPanel] = useState<Panel>(null);
   const [status, set] = useState<Status>({ mode: 'entry' });
+  const [interest, setInterest] = useState<Interest>();
+  const [guideMenu, setGuideMenu] = useState<'routes' | 'projects'>();
+  function chooseInterest(id?: Interest) {
+    setInterest(id);
+    rememberInterest(id);
+  }
+  function startWalk(walk: Walk) {
+    if (!ok || check || status.activity) return;
+    if (walk.interest) chooseInterest(walk.interest);
+    mapWait.current = false;
+    returnFromChat.current = false;
+    open(null);
+    engine.current.lead(walk);
+  }
   // The static HTML doesn't know the visitor's time or holiday preference yet.
   const [lighting, selectLighting] = useState<Lighting>(),
     [night, darken] = useState(false),
@@ -206,9 +222,10 @@ export default function Campus() {
     }
   }
   const [portraitPhoto, setPortraitPhoto] = useState('');
+  const [portraitInset, setPortraitInset] = useState('');
   const [backdrop, setBackdrop] = useState<SelfieView>('here');
   const [photoView, setPhotoView] = useState<SelfieView>('here');
-  function takeSelfie(view: SelfieView) {
+  function takeSelfie(view: SelfieView, inset = '') {
     if (panel === 'selfie') {
       open(null);
       engine.current.pause(false);
@@ -218,6 +235,7 @@ export default function Campus() {
       setPhotoView(view);
       audio.current.shutter();
       setPortraitPhoto(png);
+      setPortraitInset(inset);
       openRef.current('selfie');
     }, view);
   }
@@ -240,6 +258,7 @@ export default function Campus() {
   const [studioSource, setStudioSource] = useState<Entry>('3d_studio');
   const returnFromChat = useRef(false);
   function open(id: Panel, destination: StudioView = 'studio', source: Entry = '3d_studio') {
+    setGuideMenu(undefined);
     if (id === 'studio') {
       setStudioView(destination);
       setStudioSource(source);
@@ -269,7 +288,10 @@ export default function Campus() {
         /* session memory */
       }
     }
-    if (id !== 'selfie') setPortraitPhoto('');
+    if (id !== 'selfie') {
+      setPortraitPhoto('');
+      setPortraitInset('');
+    }
     setViewpoint(undefined);
     setPanel(id);
   }
@@ -287,6 +309,7 @@ export default function Campus() {
   }, [panel, check, ok]);
   useEffect(() => {
     const preferences = readHoliday();
+    setInterest(readInterest());
     const sound = soundtrack(setSound, preferences.music);
     audio.current = sound;
     setHoliday(preferences);
@@ -431,6 +454,21 @@ export default function Campus() {
     return { open: panel === id, onOpenChange: (v: boolean) => open(v ? id : null) };
   }
   const lab = panel === 'media' || panel === 'collection';
+  const menu = guideMenu && <GuideMenu initial={guideMenu} interest={interest} start={startWalk}
+    close={() => setGuideMenu(undefined)} />;
+  const invite = status.invitation && !status.activity && !going && !status.doorway;
+  const nearbyExhibit = invite && exhibits.find((e) => e.id === near);
+  const walking = status.walk && !status.activity;
+  const guideVisible = !!menu || !!walking || invite;
+  useEffect(() => {
+    if (!guideMenu) return;
+    function dismiss(e: KeyboardEvent) {
+      if (e.key === 'Escape' || /^(w|a|s|d|arrowup|arrowdown|arrowleft|arrowright)$/i.test(e.key))
+        setGuideMenu(undefined);
+    }
+    window.addEventListener('keydown', dismiss);
+    return () => window.removeEventListener('keydown', dismiss);
+  }, [guideMenu]);
   const standard = panel && !['chat', 'menu', 'card'].includes(panel);
   return (
     <main
@@ -457,6 +495,7 @@ export default function Campus() {
       </Head>
       <canvas
         ref={canvas}
+        onPointerDown={() => setGuideMenu(undefined)}
         aria-label="產品園區，點地面移動、拖曳環看、中鍵平移、空白鍵跳躍、Shift 加速、滾輪或雙指縮放"
         tabIndex={0}
       />
@@ -497,7 +536,8 @@ export default function Campus() {
             履歷
             <ArrowUpRight />
           </Link>
-          <AskJack open={panel === 'chat'} onOpenChange={active => {
+          <AskJack open={panel === 'chat'} outfit={outfit} interest={interest} onInterest={chooseInterest}
+            onWalk={ok && !check && !status.activity ? startWalk : undefined} onOpenChange={active => {
             if (!active && returnFromChat.current) open('studio', studioView, studioSource);
             else open(active ? 'chat' : null);
           }} onStudio={view => open('studio', view, 'ask_jack')} />
@@ -686,19 +726,22 @@ export default function Campus() {
         />
       ) : mode === 'entry' ? (
         <section className="cp-welcome">
+          {menu || <>
           <div>
             <small>JACK’S PRODUCT CAMPUS</small>
-            <h1>嗨，我是 Jack。想看看我怎麼和模具廠一起改報價流程嗎？</h1>
+            <h1>嗨，我是 Jack！想先 <button className="cp-feature" onClick={() => go('moldmage')}>看 MoldMage</button>，還是一起逛逛？</h1>
             <ViewingTip />
           </div>
           <div className="cp-row">
-            <button className="hot" onClick={() => go('moldmage')}>
-              看 MoldMage
+            <button className="hot" onClick={() => setGuideMenu('routes')}>
+              帶我導覽
               <ArrowRight />
             </button>
+            <button onClick={() => setGuideMenu('projects')}>選專案</button>
             <button onClick={() => engine.current.roam()}>自己逛</button>
             <button onClick={() => open('jack')}>認識 Jack</button>
           </div>
+          </>}
         </section>
       ) : (
         <div className="cp-play">
@@ -709,7 +752,7 @@ export default function Campus() {
             </div>
           )}
           <div className="cp-row">
-            <button title="回入口" onClick={() => engine.current.reset()}>
+            <button title="回入口" onClick={() => {setGuideMenu(undefined); engine.current.reset()}}>
               <Home />
             </button>
             <button onClick={() => go('jack')}>
@@ -736,12 +779,27 @@ export default function Campus() {
               {stamps.length} / {exhibits.length}
             </button>
           </div>
-          {sleeping && status.atBed && (
+          {menu || (walking ? (
+            <WalkControls walk={status.walk} moving={!!going} start={startWalk} show={open}
+              end={() => engine.current.decline()} skip={() => engine.current.skip()} />
+          ) : invite && (
+            <div className="cp-guide-actions cp-invite">
+              {near === 'cafe' ? <button className="primary" onClick={() => open('cafe')}>去點餐</button>
+                : nearbyExhibit
+                  ? <button className="primary" onClick={() => engine.current.introduceHere(nearbyExhibit.id, nearbyExhibit.summary)}>介紹這件作品</button>
+                  : <button className="primary" onClick={() => setGuideMenu('routes')}>帶我導覽</button>}
+              <button onClick={() => setGuideMenu('projects')}>選專案</button>
+              <button onClick={() => engine.current.decline()}>自己逛</button>
+            </div>
+          ))}
+          {!guideVisible && sleeping && status.atBed && (
             <div className="cp-prompt" role="status">
-              <span className="cp-hint">{homes[status.atBed].name} 睡著了，早上 6 點起床陪你玩。</span>
+              <span className="cp-hint">
+                {homes[status.atBed].name}{status.restingPet ? ' 睡著了，早上 6 點起床陪你玩。' : ' 正在回窩休息。'}
+              </span>
             </div>
           )}
-          {status.friend && !status.activity && !going && (
+          {!guideVisible && status.friend && !status.activity && !going && (
             <div className="cp-prompt cp-pet" aria-live="polite">
               <button className="hot" onClick={() => engine.current.pet()}>
                 <PawPrint />
@@ -749,7 +807,7 @@ export default function Campus() {
               </button>
             </div>
           )}
-          {!(sleeping && status.atBed) && (!status.friend || near || going || status.activity) && (
+          {!guideVisible && !(sleeping && status.atBed) && (!status.friend || near || going || status.activity) && (
             <div className="cp-prompt" aria-live="polite">
               {status.birdNearby && !near && !going && !status.activity ? (
                 <button className="hot" onClick={() => engine.current.greetBird()}>
@@ -923,8 +981,9 @@ export default function Campus() {
               />
             )}
             {panel === 'selfie' && (
-              <>
-                <img className="cp-selfie" src={portraitPhoto} alt={'訪客自拍 · ' + selfieViews[photoView]} />
+              <SelfieEditor photo={portraitPhoto} alt={'訪客自拍 · ' + selfieViews[photoView]}
+                initial={portraitInset} close={() => open(null)} shutter={() => audio.current.shutter()}>
+                {(inset) => (
                 <div className="cp-photo-tools">
                   <label htmlFor="cp-background">背景</label>
                   <select
@@ -940,16 +999,13 @@ export default function Campus() {
                         </option>
                       ))}
                   </select>
-                  <button type="button" onClick={() => takeSelfie(backdrop)}>
+                  <button type="button" onClick={() => takeSelfie(backdrop, inset)}>
                     <RotateCcw />
                     重拍
                   </button>
                 </div>
-                <div className="cp-row">
-                  <button onClick={() => open(null)}>回園區</button>
-                  <PhotoDownload type="Selfie" photo={portraitPhoto} />
-                </div>
-              </>
+                )}
+              </SelfieEditor>
             )}
             {panel === 'controls' && (
               <>
@@ -1068,7 +1124,7 @@ export default function Campus() {
                     <p className="cp-map-note" aria-live="polite">
                       {mapHelp ? (
                         <>
-                          <img src={portrait} alt="" />
+                          <img src={face()} alt="" />
                           <span>
                             <strong>Jack</strong> 需要我帶路嗎？點選想去的地方吧。
                           </span>
@@ -1081,7 +1137,9 @@ export default function Campus() {
                       go={(id) => {
                         mapWait.current = false;
                         if (id === 'bar') open('bar');
-                        else {
+                        else if (mapHelp && !status.activity && places.some(p => p.id === id && (exhibits.some(e => e.id === id) || ['studio','media','collection','booth','cafe'].includes(id)))) {
+                          startWalk({ stops:[id as Stop], index:0 });
+                        } else {
                           open(null);
                           engine.current.go(id);
                         }

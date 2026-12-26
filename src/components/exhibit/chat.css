@@ -1,0 +1,238 @@
+.jack-chat.jack-messages {
+  background: #edf2f4;
+  color: #152f4b;
+  isolation: isolate;
+}
+.jack-messages header {
+  align-items: center;
+  gap: 12px;
+  padding: 16px 18px;
+  background: #fffdf6;
+  border: 0;
+}
+.jack-messages header div {
+  flex: 1;
+}
+.jack-messages header h2 {
+  font-size: 19px;
+  margin: 0;
+}
+.jack-messages header p {
+  font-size: 12px;
+  color: #55697b;
+}
+.jack-messages .jc-face {
+  width: 37px;
+  height: 37px;
+  background: #ffdd8a;
+  border-radius: 50%;
+  object-fit: cover;
+  flex: none;
+}
+.jack-messages header img.jc-face {
+  width: 46px;
+  height: 46px;
+}
+.jack-messages .jack-chat-close {
+  width: 40px;
+  height: 40px;
+}
+.jc-topics {
+  display: flex;
+  gap: 6px;
+  padding: 0 16px 14px;
+  background: #fffdf6;
+  border-bottom: 1px solid #152f4b15;
+}
+.jc-topics button {
+  background: white;
+  flex: auto;
+  min-height: 40px;
+  color: #294964;
+  border: 1px solid #cfd6dc;
+  font-size: 13px;
+  border-radius: 22px;
+  font-weight: 600;
+}
+.jc-topics button[aria-pressed='true'] {
+  background: #152f4b;
+  color: #fff;
+}
+.jack-messages .jack-chat-scroll {
+  padding: 18px 16px;
+}
+.jc-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-bottom: 12px;
+}
+.jc-line.jc-guest {
+  justify-content: flex-end;
+}
+.jc-guest img.jc-face {
+  background: #d0e3da;
+}
+.jack-messages .jack-chat-question,
+.jack-messages .jack-chat-answer {
+  margin: 0;
+  padding: 11px 15px;
+  border: none;
+  font-size: 15px;
+  line-height: 1.7;
+  max-width: calc(100% - 60px);
+  overflow-wrap: anywhere;
+  box-shadow: 0 1px 3px #09203b0d;
+}
+.jack-messages .jack-chat-question {
+  background: #ffe293;
+  border-radius: 17px 4px 17px 17px;
+}
+.jack-messages .jack-chat-answer {
+  background: white;
+  border-radius: 4px 17px 17px 17px;
+}
+.jack-messages .jack-chat-answer p {
+  margin: 0;
+  line-height: 1.75;
+}
+.jack-messages .jack-chat-answer a {
+  display: block;
+  color: #126755;
+  margin-top: 10px;
+  text-underline-offset: 3px;
+}
+.jack-messages .jc-picks {
+  margin: 12px 0 16px 46px;
+}
+.jc-picks strong {
+  color: #48617a;
+  font-size: 13px;
+}
+.jc-picks .jc-route {
+  font-size: 13px;
+  color: #48617a;
+  margin: 14px 0 4px;
+}
+.jack-messages .jack-chat-suggestions {
+  display: grid;
+  gap: 6px;
+  margin: 8px 0;
+}
+.jack-messages .jack-chat-suggestions button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  border-radius: 13px;
+  min-height: 42px;
+  border: 1px solid #152f4b1a;
+  font-size: 14px;
+  color: #183953;
+  line-height: 1.55;
+}
+.jack-messages .jack-chat-suggestions svg {
+  flex: none;
+  color: #5b7386;
+}
+.jack-messages .jack-chat-related button {
+  background: #f2f6f8;
+  font-size: 13px;
+}
+.jack-messages .jack-chat-help {
+  font-size: 13px;
+  margin: 0 0 0 46px;
+  color: #405971;
+}
+.jack-messages summary {
+  cursor: pointer;
+  padding: 9px 0;
+}
+.jack-messages .jc-go {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px 14px;
+  margin-top: 10px;
+  font-size: 14px;
+  border-radius: 22px;
+  background: #ffca39;
+  color: #152f4b;
+  font-weight: 650;
+  min-height: 42px;
+}
+.jack-messages .jack-chat-suggestions button:hover,
+.jc-topics button:hover,
+.jack-messages .jc-go:hover {
+  background: #ffe59d;
+  color: #152f4b;
+}
+.jack-messages form {
+  padding: 12px 14px 6px;
+  gap: 6px;
+}
+.jack-messages form input {
+  border-radius: 24px;
+  padding: 10px 15px;
+}
+.jack-messages form button {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+}
+.jack-messages form button[type='submit'] {
+  background: #142f4a;
+  color: white;
+}
+.jack-messages .jack-voice-note {
+  background: #fffdf8;
+}
+.jack-messages footer {
+  align-items: center;
+}
+@media (max-width: 420px) {
+  .jc-topics {
+    padding: 0 10px 10px;
+    gap: 4px;
+  }
+  .jc-topics button {
+    font-size: 12px;
+  }
+  .jack-messages .jack-chat-scroll {
+    padding: 14px 10px;
+  }
+  .jack-messages .jc-face {
+    width: 32px;
+    height: 32px;
+  }
+  .jack-messages .jc-picks,
+  .jack-messages .jack-chat-help {
+    margin-left: 41px;
+  }
+  .jack-messages header {
+    padding: 12px;
+  }
+}
+@media (max-height: 490px) {
+  .jack-messages header {
+    padding: 4px 12px;
+  }
+  .jack-messages header p,
+  .jack-messages header img,
+  .jack-messages footer span {
+    display: none;
+  }
+  .jack-messages .jc-topics {
+    padding-bottom: 4px;
+  }
+  .jack-messages form {
+    padding: 5px;
+  }
+  .jack-messages footer {
+    padding: 0 12px;
+  }
+}

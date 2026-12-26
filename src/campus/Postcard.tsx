@@ -1,3 +1,4 @@
+import { frontCamera, stopCamera } from './frontCamera';
 import { useEffect, useRef, useState } from 'react';
 import { Camera } from 'lucide-react';
 import { PhotoDownload } from './PhotoDownload';
@@ -23,16 +24,13 @@ export function Postcard({
   useEffect(() => {
     const player = video.current;
     return () => {
-      (player?.srcObject as MediaStream)?.getTracks().forEach((t) => t.stop());
+      stopCamera(player);
     };
   }, []);
   async function start() {
     setBusy(true);
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({
-        video: { facingMode: 'user' },
-        audio: false,
-      });
+      const stream = await frontCamera();
       if (!video.current) {
         stream.getTracks().forEach((t) => t.stop());
         return;
@@ -51,8 +49,7 @@ export function Postcard({
   function stop() {
     const v = video.current;
     if (!v) return;
-    (v.srcObject as MediaStream)?.getTracks().forEach((t) => t.stop());
-    v.srcObject = null;
+    stopCamera(v);
     setActive(false);
   }
   async function compose(selfie: boolean) {

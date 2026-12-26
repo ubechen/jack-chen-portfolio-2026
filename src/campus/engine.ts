@@ -1,4 +1,6 @@
 import { gateBird } from './bulbul';
+import { startLead } from './lead';
+import { visits, type Walk } from './visits';
 import { guideCamera, type GuideView } from './guideCamera';
 import { familyTrip, babyHours } from './family';
 import { campusArrival } from './arrival';
@@ -79,6 +81,8 @@ function portraitCamera() {
   return camera;
 }
 const stories: Partial<Record<Stop, string[]>> = {
+  studio: ['歡迎來到我的工作室，這裡有我的工作方式和教學資源。'],
+  booth: ['挑一個喜歡的背景，一起拍張明信片吧！'],
   media: ['選一台車，跟我在園區上空比兩圈吧！', '想慢慢逛？開啟自由探索，從賽道上看展品。'],
   collection: ['這一櫃都是我收藏的模型車。靠近看，你喜歡哪一台？'],
   cafe: ['想要喝一杯咖啡嗎？', '要不要休息一下？這裡也有鮮奶茶喔！', '想喝拿鐵，還是卡布奇諾？'],
@@ -121,10 +125,12 @@ const stories: Partial<Record<Stop, string[]>> = {
 const greetings = [
   '逛得還順利嗎？需要我帶路嗎？',
   '想先看哪件作品？我可以陪你一起逛。',
-  '需要幫忙嗎？點「問問 Jack」就能找我聊聊。',
+  '想挑一件作品，還是讓我帶你逛三站？',
 ];
 const idleSeconds = 9;
 export type Status = {
+  invitation?: boolean;
+  walk?: Walk;
   atLimit?: boolean;
   friend?: Pet;
   birdNearby?: boolean;
@@ -137,6 +143,7 @@ export type Status = {
   near?: Stop | 'christmas';
   going?: Stop | 'overlook' | Pet;
   atBed?: Pet;
+  restingPet?: boolean;
 };
 export type View = 'custom' | 'front' | 'side' | 'back' | 'close' | 'spin';
 type Hooks = {
@@ -229,6 +236,7 @@ export async function createCampus(canvas: HTMLCanvasElement, hooks: Hooks) {
   // Moving actors have local soft contacts, so the courtyard depth pass is static.
   for (const p of [jack, visitor]) p.base.traverse((o) => (o.castShadow = false));
   let friend: Pet | undefined;
+  let restingPet = false;
   let birdNearby = false,
     waveUntil = 0;
   let riding = false;
@@ -297,6 +305,10 @@ export async function createCampus(canvas: HTMLCanvasElement, hooks: Hooks) {
     checkingIn = false,
     greetingIndex = 0;
   const nextStory = new Map<Stop, number>();
+  let walk: Walk | undefined;
+  let lead: ReturnType<typeof startLead> | undefined;
+  let invitation = false;
+  let quietSpot: Point | undefined;
   let screenW = 1,
     screenH = 1;
   let mobile = false,
@@ -360,6 +372,10 @@ export async function createCampus(canvas: HTMLCanvasElement, hooks: Hooks) {
     if (visible !== show) state();
   }
   function active() {
+    if (invitation) {
+      invitation = false;
+      state();
+    }
     orderAt = Infinity;
     idle = performance.now() + (near === 'directory' ? mapHelpMs : idleSeconds * 1000);
     if (activity === 'sit') meal.defer(elapsed);
@@ -424,13 +440,15 @@ export async function createCampus(canvas: HTMLCanvasElement, hooks: Hooks) {
     nextStory.set(id, (k + 1) % choices.length);
     greeted = id;
     arrival = elapsed;
-    say(choices[k]);
+    say(walk?.interest ? visits[walk.interest].notes[walk.index] : choices[k]);
   }
   function rackZoom() {
     // Leave room on each side for the pram and visitor in portrait.
     return mobile ? T.MathUtils.clamp((0.56 * screenH) / screenW, 1.04, 1.5) : 0.77;
   }
   function stopAction() {
+    walk = undefined;
+    lead = undefined;
     leisure.stop();
     rearView = false;
     stopIndex = -1;
@@ -607,6 +625,8 @@ export async function createCampus(canvas: HTMLCanvasElement, hooks: Hooks) {
     const note = rideNotes[stopIndex];
     campus.illuminate(note ? note.exhibit : mode === 'free' && !going ? near : undefined, night);
     hooks.state({
+      invitation,
+      walk,
       mode,
       tour: note ? { note, step: stopIndex + 1, total: rideNotes.length } : undefined,
       doorway,
@@ -614,6 +634,7 @@ export async function createCampus(canvas: HTMLCanvasElement, hooks: Hooks) {
       near: treePrompt ? 'christmas' : near,
       going: headingToDeck ? 'overlook' : bed && visitor.path.length ? bed : going,
       atBed: !visitor.path.length ? bed : undefined,
+      restingPet,
       activity,
       friend,
       birdNearby,
@@ -642,6 +663,7 @@ export async function createCampus(canvas: HTMLCanvasElement, hooks: Hooks) {
     if (resize && guideView) drawGuide(guideView);
   }
   let hour = clockMinute(getLighting()) / 60;
+  let firstLight = true;
   let shadowTimer: number;
   function light(dark: boolean, time = hour) {
     hour = time;
@@ -660,12 +682,13 @@ export async function createCampus(canvas: HTMLCanvasElement, hooks: Hooks) {
     if (pets.asleep !== sleeping) {
       if (leisure.petVisit()) leisure.stop();
       hooks.hushPets();
-      pets.setBedtime(sleeping);
+      pets.setBedtime(sleeping, firstLight || mq.matches || riding);
       if (friend) {
         friend = undefined;
         state();
       }
     }
+    firstLight = false;
     const darkScene = night && mode !== 'inspect';
     scene.background = new T.Color(mode === 'inspect' ? 0xede9df : darkScene ? 0x23375d : 0xabe0f5);
     scene.fog = mode === 'inspect' ? null : new T.Fog(scene.background as T.Color, 16, 47);
@@ -732,6 +755,7 @@ export async function createCampus(canvas: HTMLCanvasElement, hooks: Hooks) {
     halo.visible = false;
   }
   function reset() {
+    quietSpot = undefined;
     cancel();
     if (opening.progress < 1) {
       opening.finish();
@@ -840,6 +864,7 @@ export async function createCampus(canvas: HTMLCanvasElement, hooks: Hooks) {
       bed = undefined;
     }
     if (id && (id === 'jack' ? distance(visitor.pos, jack.pos) > 1.9 : !inReach(byId(id), visitor.pos))) {
+      walk = undefined;
       guide = false;
       halo.visible = false;
       updateNear();
@@ -893,7 +918,10 @@ export async function createCampus(canvas: HTMLCanvasElement, hooks: Hooks) {
       act('sit');
       return;
     }
-    if ((guide || id === 'cafe') && !jack.path.length && distance(jack.pos, visitor.pos) <= 2.25)
+    if (walk && id) {
+      jack.look = angle(jack.pos, visitor.pos);
+      introduce(id);
+    } else if ((guide || id === 'cafe') && !jack.path.length && distance(jack.pos, visitor.pos) <= 2.25)
       introduce(id);
     state();
   }
@@ -905,16 +933,17 @@ export async function createCampus(canvas: HTMLCanvasElement, hooks: Hooks) {
     visitor.path = [];
     jack.path = [];
     delay = 0;
+    lead = undefined;
     arrive();
     snap = true;
     visitor.dir = visitor.look;
     jack.dir = jack.look;
   }
-  function go(destination?: Stop | 'overlook' | Pet, to?: Point, withCup = false, order?: Snack) {
+  function go(destination?: Stop | 'overlook' | Pet, to?: Point, withCup = false, order?: Snack, tour?: Walk) {
     const id =
       destination === 'overlook' || destination === 'cat' || destination === 'dog' ? undefined : destination;
     if (mode === 'inspect') return;
-    if (going && id === going && id !== 'bar') return;
+    if (going && id === going && id !== 'bar' && !tour) return;
     if (activity === 'coffee' && id === 'terrace' && !withCup) {
       acceptCoffee();
       return;
@@ -939,6 +968,19 @@ export async function createCampus(canvas: HTMLCanvasElement, hooks: Hooks) {
     guide = isProject(id);
     headingToLimit = !!to && outsideCampus(to);
     const goal = to ?? (id === 'jack' ? jack.pos : approachPoint(byId(id), visitor.pos));
+    if (tour && id) {
+      walk = tour;
+      lead = startLead(id, jack, visitor, goal);
+      zoom = 1;
+      tilt = 0.51;
+      if (mq.matches) skip();
+      else {
+        say('跟我來，下一站是 ' + byId(id).name + '。');
+        until = elapsed + 2.2;
+        state();
+      }
+      return;
+    }
     if (guide || id === 'cafe') {
       escort(id, goal);
     } else if ((bed || id) && id !== 'jack' && distance(goal, jack.pos) < 1.1) {
@@ -1137,11 +1179,28 @@ export async function createCampus(canvas: HTMLCanvasElement, hooks: Hooks) {
       jack.path = [];
     }
   }
+  function footsteps() {
+    step += visitor.moved;
+    if (step > 0.58) {
+      step -= 0.58;
+      hooks.step();
+    }
+  }
   function move(dt: number) {
     visitor.moved = jack.moved = 0;
     if (mode === 'inspect') return;
     if (limitUntil && elapsed >= limitUntil) showLimit(false);
     if (going || visitor.path.length || keys.size || pointers.size || jumping > elapsed) active();
+    if (quietSpot && distance(quietSpot, visitor.pos) > 3) quietSpot = undefined;
+    if (lead) {
+      if (care.progress > 0) return;
+      if (lead(dt)) {
+        lead = undefined;
+        arrive();
+      }
+      footsteps();
+      return;
+    }
     if (elapsed >= orderAt && near === 'cafe' && !activity && !jack.path.length) {
       orderAt = Infinity;
       hooks.open('cafe');
@@ -1167,6 +1226,7 @@ export async function createCampus(canvas: HTMLCanvasElement, hooks: Hooks) {
     if (
       !farewell &&
       !pets.seekingJack &&
+      !walk && (!quietSpot || seated) &&
       !bed &&
       available &&
       performance.now() >= idle &&
@@ -1197,7 +1257,12 @@ export async function createCampus(canvas: HTMLCanvasElement, hooks: Hooks) {
           until = elapsed + 3.85;
         } else if (near === 'directory') say('在找哪一站嗎？需要我帶路嗎？');
         else if (near === 'cafe') say('想喝點什麼？我可以幫你準備。');
+        else if (guide) say('想聽我介紹這件作品嗎？');
         else say(greetings[greetingIndex++ % greetings.length]);
+        if (!seated && mode === 'free') {
+          invitation = true;
+          state();
+        }
         idle = 0;
       } else if (
         !seated &&
@@ -1212,6 +1277,8 @@ export async function createCampus(canvas: HTMLCanvasElement, hooks: Hooks) {
         !care.progress
       ) {
         checkingIn = false;
+        invitation = false;
+        state();
         if (near === 'jack') {
           near = undefined;
           state();
@@ -1339,11 +1406,7 @@ export async function createCampus(canvas: HTMLCanvasElement, hooks: Hooks) {
         }
       }
     }
-    step += visitor.moved;
-    if (step > 0.58) {
-      step -= 0.58;
-      hooks.step();
-    }
+    footsteps();
     // The host can finish his route long before the visitor reaches the
     // station. Track their live position without starting the narration.
     if (going && (guide || going === 'cafe') && !jack.path.length) {
@@ -2103,7 +2166,7 @@ export async function createCampus(canvas: HTMLCanvasElement, hooks: Hooks) {
       if (!['a', 's', 'd', 'w', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(k)) return;
       e.preventDefault();
       if (overlook) toggleOverlook();
-      if (mode === 'entry' || visitor.path.length || activity || going || bed) roam();
+      if (mode === 'entry' || visitor.path.length || activity || going || bed || walk) roam();
       returnView = false;
       pan.set(0, 0, 0);
       if (e.shiftKey) keys.add('shift');
@@ -2112,10 +2175,17 @@ export async function createCampus(canvas: HTMLCanvasElement, hooks: Hooks) {
     events,
   );
   for (const name of ['pointerdown', 'wheel', 'keydown'])
-    window.addEventListener(name, active, { ...events, capture: true, passive: true });
+    window.addEventListener(name, (e) => {
+      if (e.target instanceof Element && e.target.closest('.cp-guide-actions') &&
+          (!(e instanceof KeyboardEvent) || ['Tab', 'Enter', ' '].includes(e.key))) return;
+      active();
+    }, { ...events, capture: true, passive: true });
   window.addEventListener('keyup', (e) => keys.delete(e.key.toLowerCase()), events);
   window.addEventListener('blur', resetKeys, events);
   document.addEventListener('visibilitychange', resetKeys, events);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) campus.clock.refresh(true);
+  }, events);
   window.addEventListener('resize', size, events);
   mq.addEventListener(
     'change',
@@ -2365,7 +2435,8 @@ export async function createCampus(canvas: HTMLCanvasElement, hooks: Hooks) {
     }
     elapsed += dt;
     festive?.update(elapsed, mq.matches);
-    campus.landscape.advance(elapsed, mq.matches);
+    campus.clock.refresh();
+    campus.landscape.advance(elapsed, mq.matches, hour);
     if (!resting && mode !== 'inspect') slow = dt > 0.022 ? slow + 1 : Math.max(0, slow - 0.55);
     if (slow > 19 && quality > 0.8) {
       quality = Math.max(0.79, quality * 0.88);
@@ -2467,7 +2538,9 @@ export async function createCampus(canvas: HTMLCanvasElement, hooks: Hooks) {
       (pets.asleep && jumping > elapsed)
         ? undefined
         : pets.offer(visitor.pos);
-    if (offer !== friend) {
+    const settled = !!bed && pets.routine(bed) === 'sleep';
+    if (offer !== friend || settled !== restingPet) {
+      restingPet = settled;
       friend = offer;
       state();
     }
@@ -2496,6 +2569,7 @@ export async function createCampus(canvas: HTMLCanvasElement, hooks: Hooks) {
         temperature,
         pet: pets.stats(),
         sleeping: pets.asleep,
+        routines: pets.routines(),
         dream: pets.dream,
         atBed: bed && !visitor.path.length ? bed : undefined,
         goodbye: pets.goodbye(),
@@ -2513,6 +2587,8 @@ export async function createCampus(canvas: HTMLCanvasElement, hooks: Hooks) {
           ndc: new vec(tree[0], 2.66, tree[1]).project(camera).toArray(),
         },
         flight: campus.landscape.flight.plane.position.toArray(),
+        flightVisible: campus.landscape.flight.plane.visible,
+        deskTime: campus.clock.texture.name,
         flightScale: campus.landscape.flight.plane.scale.x,
         rooftopLights: campus.landscape.rooftopLevels(),
         tower: campus.landscape.tower(),
@@ -2585,6 +2661,29 @@ export async function createCampus(canvas: HTMLCanvasElement, hooks: Hooks) {
       return mode === 'inspect' ? [...visitor.pos] : [x, z];
     },
     go,
+    lead(tour: Walk) {
+      go(tour.stops[tour.index], undefined, false, undefined, tour);
+    },
+    introduceHere(id: Stop, summary: string) {
+      if (near !== id || going || activity) return;
+      active();
+      walk = { stops: [id], index: 0 };
+      jack.look = angle(jack.pos, visitor.pos);
+      greeted = id;
+      say(summary);
+      until = elapsed + 9;
+      state();
+    },
+    decline() {
+      quietSpot = [...visitor.pos];
+      active();
+      if (walk && going) roam();
+      else {
+        walk = undefined;
+        until = 0;
+        state();
+      }
+    },
     holiday(value: Holiday) {
       holiday(value);
       state();

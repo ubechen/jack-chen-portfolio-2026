@@ -1,5 +1,6 @@
 import * as T from 'three';
 import { gateVisit } from './farewell';
+import { petRoutine } from './petRoutine';
 import type { Rig } from './actor';
 import { happyHeart, pettingPose, strokeDuration } from './petting';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -216,7 +217,16 @@ function model(kind: Pet, material: T.MeshLambertMaterial) {
       legs[i].position.y = 0.28 + 0.032 * walk * Math.max(0, k * cos(phase));
     }
   }
-  return { body, animate, sleeping };
+  function restPose(curl: number, stretch: number) {
+    body.scale.set(1 + curl * 0.16, 1 - curl * 0.44, 1 + stretch * 0.12);
+    body.rotation.x = stretch * 0.29;
+    head.rotation.x += curl * 0.28 + stretch * 0.22;
+    tail.rotation.x += curl * 1.56 - stretch * 0.31;
+    for (let i = 0; i < 4; i++) {
+      legs[i].rotation.x += i < 2 ? -0.95 * (stretch + curl) : 0.52 * curl + 0.27 * stretch;
+    }
+  }
+  return { body, animate, sleeping, restPose };
 }
 
 export function companions(
@@ -263,6 +273,11 @@ export function companions(
   const root = new T.Group();
   root.add(group, gate.group);
   const sleepers = new T.Group();
+  const routines = {
+    dog: petRoutine('dog', models.dog, group, root, shadow),
+    cat: petRoutine('cat', models.cat, group, root, shadow),
+  };
+  const inTransit = () => routines.dog.active || routines.cat.active;
   const dreams = [heart.clone(), heart.clone(), heart.clone()];
   for (const pet of [models.cat, models.dog]) {
     pet.sleeping.material = new T.MeshLambertMaterial({ vertexColors: true, emissive: '#411e10' });
@@ -387,6 +402,11 @@ export function companions(
     reduced = false,
     jackFree = true,
   ) {
+    if (inTransit()) {
+      routines.cat.update(dt, time);
+      routines.dog.update(dt, time);
+      if (!asleep) return;
+    }
     if (asleep) {
       rest(dt, time, guest, reduced);
       return;
@@ -565,7 +585,7 @@ export function companions(
       if (dreaming) return;
       const id = guest[0] < 0 ? 'dog' : 'cat';
       const gap = distance(guest, homes[id].head);
-      return gap <= 1.05 && gap >= 0.48 ? id : undefined;
+      return routines[id].phase === 'sleep' && gap <= 1.05 && gap >= 0.48 ? id : undefined;
     }
     return group.visible &&
       !seekingJack &&
@@ -584,15 +604,22 @@ export function companions(
     get dream() {
       return dreams.some((h) => h.visible) ? dreaming : undefined;
     },
-    setBedtime(sleep: boolean) {
+    routine: (id: Pet) => routines[id].phase,
+    routines: () => ({ cat: routines.cat.stats(), dog: routines.dog.stats() }),
+    setBedtime(sleep: boolean, instant = false) {
       if (sleep === asleep) return;
       asleep = sleep;
       requested = undefined;
+      const departing = gate.stats() ?? [];
+      const live = group.visible ? { id: kind, pos, heading, visible:true } : undefined;
       if (group.visible) hide();
       if (gate.active) gate.dismiss();
       stopDream();
       strokeTime = Infinity;
-      models.cat.sleeping.visible = models.dog.sleeping.visible = sleep;
+      for (const id of ['cat', 'dog'] as const) {
+        const origin = live?.id === id ? live : departing.find(a => a.id === id && a.visible);
+        routines[id].set(sleep, instant, origin);
+      }
       wait = Math.max(wait, 3);
     },
     goodbye: gate.stats,
@@ -604,6 +631,10 @@ export function companions(
     // Boarding ends the current visit. Keep friendship and the next scheduled
     // introductions so neither pet has to reappear next to a moving bicycle.
     dismiss() {
+      if (inTransit()) {
+        routines.cat.set(asleep, true);
+        routines.dog.set(asleep, true);
+      }
       stopDream();
       requested = undefined;
       if (group.visible) hide();
@@ -622,10 +653,10 @@ export function companions(
       return group.visible && !visitingJack && !touched && stage !== 'leave';
     },
     get availableForJack() {
-      return !group.visible && !gate.active && !requested && Math.min(next.cat, next.dog) > clock + 5;
+      return !inTransit() && !group.visible && !gate.active && !requested && Math.min(next.cat, next.dog) > clock + 5;
     },
     invite(id: Pet) {
-      if (!asleep && !group.visible && !gate.active) requested = id;
+      if (!asleep && !inTransit() && !group.visible && !gate.active) requested = id;
     },
     release() {
       requested = undefined;

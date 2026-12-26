@@ -894,8 +894,8 @@ export function landscape(root: T.Group) {
     city.mesh.material.color.setRGB(1, 1, 1).lerp(new T.Color(dark ? '#ffb09a' : '#ffa175'), warm * 0.81);
     flight.plane.material.color.setRGB(1, 1, 1).lerp(new T.Color('#d7dafb'), 1 - day);
   }
-  function advance(elapsed: number, reduced: boolean) {
-    flight.advance(elapsed, reduced);
+  function advance(elapsed: number, reduced: boolean, hour: number) {
+    flight.advance(elapsed, reduced, hour);
     city.advance(elapsed, reduced);
   }
   return { light, view, flight, advance, tower: city.tower, rooftopLevels: city.rooftopLevels };

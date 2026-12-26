@@ -1,0 +1,76 @@
+.cp-panel .cp-portrait {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 16px auto 0;
+}
+.cp-panel .cp-portrait button {
+  padding: 8px 14px;
+  gap: 6px;
+  min-height: 44px;
+  border-radius: 28px;
+  font-size: 14px;
+  border: 1px solid #142e4a27;
+}
+.cp-panel .cp-portrait svg {
+  width: 17px;
+  height: 17px;
+}
+.cp-panel .cp-portrait p,
+.cp-portrait label {
+  flex-basis: 100%;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.cp-panel .cp-portrait-actions {
+  margin: 0 auto 12px;
+}
+.cp-portrait-actions button:first-child {
+  color: #0d6956;
+  background: #e2f3ec;
+}
+.cp-portrait video,
+.cp-portrait canvas {
+  display: block;
+  margin: 8px 20%;
+  max-width: 90%;
+  width: min(265px, 55vw, 42svh);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow:
+    0 0 0 5px white,
+    0 5px 22px #12284630;
+}
+.cp-portrait video {
+  transform: scaleX(-1);
+}
+.cp-portrait [hidden] {
+  display: none;
+}
+.cp-portrait canvas {
+  touch-action: none;
+  cursor: grab;
+}
+.cp-portrait input[type='range'] {
+  display: block;
+  margin: auto;
+  height: 34px;
+  width: min(80%, 235px);
+  accent-color: #126d59;
+}
+.cp-panel:has(.cp-portrait) img.cp-selfie {
+  max-height: min(51svh, max(180px, 100svh - 370px));
+}
+.cp-panel:has(.cp-portrait) .cp-photo-tools {
+  margin-bottom: 8px;
+}
+@media (max-width: 380px) {
+  .cp-panel .cp-portrait button {
+    padding: 7px 10px;
+    font-size: 13px;
+  }
+}

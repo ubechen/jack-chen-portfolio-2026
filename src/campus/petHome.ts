@@ -121,6 +121,51 @@ export function petHome(kind: Pet) {
       ).rotation.z = -s * 0.29;
     }
   }
+  // The open middle of the doorstep is the path to the cushion.
+  for (const food of [true, false]) {
+    const bx = dog ? (food ? 0.65 : 1.11) : food ? -0.79 : 0.47;
+    const bz = dog ? 0.865 : food ? 0.64 : 0.87;
+    const base = !dog && food ? 0.102 : 0.012,
+      r = dog ? 0.197 : 0.19,
+      height = dog ? 0.164 : 0.079;
+    if (dog) part(new T.CylinderGeometry(0.206, 0.222, 0.036, 20), navy, bx, base + 0.018, bz);
+    const profile = [
+      [0, 0],
+      [r * 0.86, 0],
+      [r, height * 0.87],
+      [r * 0.94, height],
+      [r * 0.82, height],
+      [r * 0.66, height * 0.42],
+      [0, height * 0.42],
+    ];
+    part(
+      new T.LatheGeometry(
+        profile.map(([x, y]) => new T.Vector2(x, y)),
+        24,
+      ),
+      dog ? '#399f97' : vanilla,
+      bx,
+      base + (dog ? 0.029 : 0),
+      bz,
+    );
+    const top = base + (dog ? 0.029 : 0) + height * 0.78;
+    pillow(food ? '#8d4e27' : '#63c7e7', bx, top, bz, r * 0.76, 0.012, r * 0.76);
+    if (food) {
+      for (let i = 0; i < 13; i++) {
+        const a = i * 2.4,
+          d = 0.032 * Math.sqrt(i);
+        pillow(
+          i % 2 ? '#d79550' : '#b77434',
+          bx + Math.sin(a) * d,
+          top + 0.045 - d * 0.22,
+          bz + Math.cos(a) * d,
+          0.031,
+          0.025,
+          0.03,
+        );
+      }
+    } else pillow('#c3f7ff', bx - 0.055, top + 0.013, bz + 0.038, 0.042, 0.004, 0.014);
+  }
   // A small enamel nameplate with a paw emblem. Only its lettering needs a texture.
   const h = dog ? 0.212 : 0.181,
     w = dog ? 0.58 : 0.745;
