@@ -4,6 +4,75 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
+    <!-- Keep recovery independent of the module graph, including the entry script. -->
+    <script>
+      (function () {
+        const url = new URL(location.href);
+        const retryKey = '_pageRetry';
+        const retriedPath = url.searchParams.has(retryKey) ? url.pathname : null;
+        if (retriedPath) {
+          // WebKit can reuse a failed dynamic import even after a new document loads.
+          // Map only built chunks, before any modulepreload or module script runs.
+          const chunks = [/* retry-chunks */];
+          if (chunks.length && HTMLScriptElement.supports?.('importmap')) {
+            const imports = {};
+            const suffix = '?retry=' + Date.now();
+            for (const chunk of chunks) {
+              const path = '%BASE_URL%' + chunk;
+              imports[path] = path + suffix;
+            }
+            const map = document.createElement('script');
+            map.type = 'importmap';
+            map.textContent = JSON.stringify({ imports });
+            document.head.appendChild(map);
+          }
+          url.searchParams.delete(retryKey);
+          history.replaceState(history.state, '', url);
+        }
+
+        function reloadPage() {
+          const next = new URL(location.href);
+          next.searchParams.set(retryKey, String(Date.now()));
+          location.replace(next.href);
+        }
+
+        let handling = false;
+        window.showPageRecovery = function (retryable) {
+          if (handling) return;
+          handling = true;
+          const retry = retryable && retriedPath !== location.pathname && navigator.onLine !== false;
+          function showNotice() {
+            const notice = document.getElementById('recovery-template').content.firstElementChild.cloneNode(true);
+            document.getElementById('loader-wrapper').classList.add('hidden');
+            document.getElementById('root').style.display = 'none';
+            notice.querySelector('button').onclick = reloadPage;
+            if (retry) {
+              notice.querySelector('h1').textContent = '正在重新載入頁面…';
+              notice.querySelector('p').textContent = '正在取得最新版本，請稍候。';
+            } else if (navigator.onLine === false) {
+              notice.querySelector('h1').textContent = '目前沒有網路連線';
+            }
+            document.body.appendChild(notice);
+            notice.focus();
+          }
+          if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', showNotice, { once: true });
+          } else {
+            showNotice();
+          }
+          if (retry) reloadPage();
+        };
+
+        window.addEventListener('error', function (event) {
+          const script = event.target;
+          if (script instanceof HTMLScriptElement && script.type === 'module' &&
+              script.src.startsWith(location.origin + '%BASE_URL%assets/app-')) {
+            window.showPageRecovery(true);
+          }
+        }, true);
+      })();
+    </script>
+
     <!-- Favicon: Multi-format support -->
     <link rel="icon" type="image/x-icon" href="/images/favicon.ico" />
     <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png" />
@@ -67,6 +136,34 @@
       #loader-wrapper.hidden {
         display: none;
       }
+      #page-recovery {
+        outline: none;
+        display: grid;
+        place-content: center;
+        min-height: 100vh;
+        min-height: 100dvh;
+        box-sizing: border-box;
+        padding: 24px;
+        text-align: center;
+        background: #fffdf6;
+        color: #152f4b;
+        font: 16px/1.6 system-ui, sans-serif;
+      }
+      #page-recovery h1 { font-size: 1.4rem; font-weight: 700; margin: 14px 0 6px; }
+      #page-recovery p { margin: 0 0 24px; }
+      #page-recovery button, #page-recovery a {
+        display: inline-block;
+        border-radius: 32px;
+        border: 1px solid #152f4b;
+        margin: 4px;
+        padding: 11px 20px;
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        color: inherit;
+      }
+      #page-recovery button { background: #ffca39; border-color: #ffca39; }
     </style>
 
     <!-- Google tag (gtag.js) -->
@@ -88,6 +185,17 @@
       </div>
     </div>
 
+    <template id="recovery-template">
+      <section id="page-recovery" tabindex="-1" role="alert">
+        <strong>Jack Chen 陳泰運</strong>
+        <h1>頁面暫時無法載入</h1>
+        <p>請確認網路連線後再試一次。</p>
+        <div>
+          <button type="button">重新載入</button>
+          <a href="%BASE_URL%Resume_Tai-Yun_Chen_Jack_tw.pdf">查看履歷 PDF</a>
+        </div>
+      </section>
+    </template>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
 

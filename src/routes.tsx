@@ -1,4 +1,6 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useEffect } from "react";
+import { useRouteError } from "react-router-dom";
+import { isModuleLoadError } from "./lib/pageRecovery";
 import type { RouteRecord } from "vite-react-ssg";
 import App from "./App";
 import ScrollToTop from "./components/ScrollToTop";
@@ -22,6 +24,15 @@ const PageLoader = () => (
   </div>
 );
 
+function PageError() {
+  const error = useRouteError();
+  useEffect(() => {
+    console.error("Page unavailable", error);
+    window.showPageRecovery(isModuleLoadError(error));
+  }, [error]);
+  return <PageLoader />;
+}
+
 // Wrap component with Suspense for lazy loading
 const withSuspense = (Component: React.ComponentType) => (
   <Suspense fallback={<PageLoader />}>
@@ -37,6 +48,7 @@ export const routes: RouteRecord[] = [
   {
     path: "/",
     element: <App />,
+    errorElement: <PageError />,
     children: [
       {
         index: true,

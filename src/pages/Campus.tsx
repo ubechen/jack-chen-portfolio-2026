@@ -82,6 +82,7 @@ import { face, readInterest, rememberInterest, type Interest, type Walk } from '
 import { Postcard } from '../campus/Postcard';
 import { soundtrack, type SoundState } from '../campus/audio';
 import { byId, places, stools, homes, type Point, type Stop } from '../campus/navigation';
+import { isModuleLoadError } from '../lib/pageRecovery';
 import type { Campus as Controller, Status, SelfieView } from '../campus/engine';
 import spec from '../campus/campus.json';
 import '../components/exhibit/exhibit.css';
@@ -337,9 +338,14 @@ export default function Campus() {
       if (alive) ready('static');
     };
     import('../campus/engine')
-      .then(async ({ createCampus }) => {
-        if (!alive) return;
-        controller = await createCampus(canvas.current, {
+      .catch((error) => {
+        if (!isModuleLoadError(error)) throw error;
+        if (alive) window.showPageRecovery(true);
+        return null;
+      })
+      .then(async (module) => {
+        if (!alive || !module) return;
+        controller = await module.createCampus(canvas.current, {
           loading: async (step) => {
             if (!alive) return;
             flushSync(() => setLoadingStep(step));

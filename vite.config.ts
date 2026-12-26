@@ -1,4 +1,4 @@
-import { defineConfig, type PreviewServer, type ViteDevServer } from "vite";
+import { defineConfig, type Plugin, type PreviewServer, type ViteDevServer } from "vite";
 import { localPlayLab } from "./server/playLab";
 import { createBoard } from "./server/wishes";
 import react from "@vitejs/plugin-react-swc";
@@ -55,6 +55,18 @@ export default defineConfig(({ mode }) => ({
   },
   plugins: [
     react(),
+    {
+      name: "retry-module-urls",
+      apply: "build",
+      transformIndexHtml(html, { bundle }) {
+        // The entry is loaded via script.src. Its imports must keep the same URL
+        // to avoid loading a second instance of React during recovery.
+        const chunks = Object.values(bundle ?? {})
+          .filter(item => item.type === "chunk" && !item.isEntry)
+          .map(item => item.fileName);
+        return html.replace("[/* retry-chunks */]", () => JSON.stringify(chunks));
+      },
+    } satisfies Plugin,
     mode === "development" && componentTagger(),
     { name: "local-play-lab", configureServer: localPlayLab, configurePreviewServer: localPlayLab },
     { name: "local-wishes", configureServer: localWishes, configurePreviewServer: localWishes },
