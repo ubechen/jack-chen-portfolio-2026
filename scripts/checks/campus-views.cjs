@@ -47,6 +47,7 @@ const assert = require('node:assert/strict');
         '產品展區',
         '工作室',
         '咖啡庭院',
+        '城市觀景台',
       ].entries()) {
         if (i) await btn(name);
         const id = await p.locator('.campus').getAttribute('data-viewpoint');
@@ -91,6 +92,8 @@ const assert = require('node:assert/strict');
       await shot('midnight');
       await btn('拱門入口');
       await shot('gate-night');
+      await btn('城市觀景台');
+      await shot('city-night');
       await p.keyboard.press('Escape');
       await p.locator('.cp-aerial').waitFor({ state: 'detached' });
       for (const [area, x, z, station] of [
@@ -117,6 +120,29 @@ const assert = require('node:assert/strict');
         assert.ok(Math.hypot(current.j[0] - x, current.j[1] - z) > 0.9, area);
         assert.equal(await p.locator('.campus').getAttribute('data-going'), null);
         assert.equal(await p.locator('.campus').getAttribute('data-near'), station ?? null);
+      }
+      for (const walk of [true, false]) {
+        await title('園區導覽');
+        await btn('切換視角');
+        await btn('城市觀景台');
+        if (walk) {
+          await btn('帶我走過去');
+          await p.locator('[data-going="overlook"]').waitFor();
+          assert((await stats()).v[1] < 15.9);
+        } else if (mobile) await btn('直接前往城市觀景台');
+        else await p.keyboard.press('j');
+        await p.waitForFunction(() => JSON.parse(document.querySelector('.campus canvas').dataset.stats).overlook);
+        const deck = await stats();
+        assert(Math.abs(deck.v[0]) < 0.1 && Math.abs(deck.v[1] - 15.98) < 0.1);
+        assert(deck.j[1] < deck.v[1] && Math.abs(deck.j[0]) > 1);
+        await shot(walk ? 'city-walk' : 'city-jump');
+        if (walk) {
+          await title('園區導覽');
+          await btn('切換視角');
+          await btn('工作室');
+          await btn('直接前往工作室');
+          await p.locator('[data-near="studio"]').waitFor();
+        }
       }
       assert.deepEqual(errors, []);
       console.log('viewpoints', mobile, before.v, after.v);

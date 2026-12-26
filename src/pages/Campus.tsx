@@ -101,6 +101,7 @@ const viewpoints = [
   ['products', '產品展區', Laptop],
   ['studio', '工作室', Armchair],
   ['cafe', '咖啡庭院', Coffee],
+  ['overlook', '城市觀景台', Mountain],
 ] as const;
 const selfieViews: Record<SelfieView, string> = {
   here: '原地取景',
@@ -968,11 +969,23 @@ export default function Campus() {
                       </button>
                     ))}
                   </div>
-                  <button className="cp-aerial-visit" onClick={visitPreview} aria-keyshortcuts="J">
-                    <LocateFixed />
-                    直接前往{preview === 'plan' ? '接待廣場' : viewpoints.find(([key]) => key === preview)?.[1]}
-                    <kbd aria-hidden="true">J</kbd>
-                  </button>
+                  <div className="cp-aerial-travel">
+                    {preview === 'overlook' && (
+                      <button className="cp-aerial-walk" onClick={() => {
+                        mapWait.current = false;
+                        open(null);
+                        engine.current.go('overlook');
+                      }}>
+                        <Footprints />
+                        帶我走過去
+                      </button>
+                    )}
+                    <button className="cp-aerial-visit" onClick={visitPreview} aria-keyshortcuts="J">
+                      <LocateFixed />
+                      直接前往{preview === 'plan' ? '接待廣場' : viewpoints.find(([key]) => key === preview)?.[1]}
+                      <kbd aria-hidden="true">J</kbd>
+                    </button>
+                  </div>
                 </div>
               </>
             ) : (

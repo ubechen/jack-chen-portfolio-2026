@@ -1,12 +1,15 @@
-import { advancePath, distance, guideRoute, guideSpot, type Point, type Stop } from './navigation';
+import { advancePath, distance, gateZ, guideRoute, guideSpot, type Point, type Stop } from './navigation';
 
 type Walker = Parameters<typeof advancePath>[0];
 
 // Join the first clear stretch ahead of the guest. Follow the same corners
 // through the garden, then step off to one side so the guest can see the exhibit.
-export function startLead(id: Stop, host: Walker, guest: Walker, goal: Point) {
+export function startLead(id: Stop | 'overlook', host: Walker, guest: Walker, goal: Point) {
   guest.path = guideRoute(guest.pos, goal);
-  const dock = guideSpot(id, goal, guest.pos);
+  // At the arch Jack steps aside to wave. Only the guest continues to the railing.
+  const dock: Point | undefined = id === 'overlook'
+    ? [guest.pos[0] >= 0 ? -1.45 : 1.45, gateZ + 0.24]
+    : guideSpot(id, goal, guest.pos);
   const remaining = guest.path.slice();
   let join = guest.pos;
   let lead = 1.55;

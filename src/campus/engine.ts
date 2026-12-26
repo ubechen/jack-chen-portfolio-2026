@@ -340,6 +340,7 @@ export async function createCampus(canvas: HTMLCanvasElement, hooks: Hooks) {
     labelPos = new vec();
   const bubble = canvas.parentElement.querySelector<HTMLElement>('.cp-talk');
   let returnView = false;
+  const deckLanding: Point = [0, walkEnd - 0.52];
   let headingToDeck = false;
   let bed: Pet | undefined;
   let overlook = false,
@@ -975,7 +976,13 @@ export async function createCampus(canvas: HTMLCanvasElement, hooks: Hooks) {
     care.reset();
     mode = 'free';
     rearView = false;
-    if (view === 'plan' || view === 'entrance') {
+    if (view === 'overlook') {
+      visitor.pos = [...deckLanding];
+      jack.pos = [-1.45, gateZ + 0.24];
+      visitor.look = 0;
+      // Enter the normal city camera once the map has unpaused the scene.
+      headingToDeck = true;
+    } else if (view === 'plan' || view === 'entrance') {
       const landing = view === 'plan' ? spec.zones.find((z) => z.id === 'plaza').approach : spec.spawn.visitor;
       visitor.pos = [landing[0], landing[1]];
       jack.pos = [visitor.pos[0] - 1.85, visitor.pos[1] - 1.05];
@@ -1026,7 +1033,7 @@ export async function createCampus(canvas: HTMLCanvasElement, hooks: Hooks) {
     }
     headingToDeck = destination === 'overlook';
     if (headingToDeck) {
-      to = [0, walkEnd - 0.52];
+      to = deckLanding;
       yaw = Math.PI;
       tilt = 0.37;
       zoom = 1;
@@ -1038,6 +1045,13 @@ export async function createCampus(canvas: HTMLCanvasElement, hooks: Hooks) {
     guide = isProject(id);
     headingToLimit = !!to && outsideCampus(to);
     const goal = to ?? (id === 'jack' ? jack.pos : approachPoint(byId(id), visitor.pos));
+    if (headingToDeck && visitor.pos[1] < gateZ - 0.68 && !mq.matches) {
+      lead = startLead('overlook', jack, visitor, goal);
+      say('跟我來，穿過拱門就到城市觀景台了。');
+      until = elapsed + 2.2;
+      state();
+      return;
+    }
     if (tour && id) {
       walk = tour;
       lead = startLead(id, jack, visitor, goal);
@@ -1971,7 +1985,8 @@ export async function createCampus(canvas: HTMLCanvasElement, hooks: Hooks) {
     const showHalo = halo.visible;
     try {
       halo.visible = false;
-      scene.fog = new T.Fog(scene.background as T.Color, lens.position.y + 16, lens.position.y + 49);
+      if (view !== 'overlook')
+        scene.fog = new T.Fog(scene.background as T.Color, lens.position.y + 16, lens.position.y + 49);
       for (const o of campus.occluders) {
         shade(o, o.obj === campus.pram && family.away ? 0 : 1);
       }
@@ -2531,7 +2546,6 @@ export async function createCampus(canvas: HTMLCanvasElement, hooks: Hooks) {
     festive?.update(elapsed, mq.matches);
     campus.clock.refresh();
     campus.landscape.advance(elapsed, mq.matches, hour);
-    garage.update(visitor.pos, elapsed);
     if (!resting && mode !== 'inspect') slow = dt > 0.022 ? slow + 1 : Math.max(0, slow - 0.55);
     if (slow > 19 && quality > 0.8) {
       quality = Math.max(0.79, quality * 0.88);
@@ -2640,6 +2654,7 @@ export async function createCampus(canvas: HTMLCanvasElement, hooks: Hooks) {
       friend = offer;
       state();
     }
+    garage.update(visitor.pos, elapsed, camera.position);
     renderer.render(scene, camera);
     if (mode === 'entry' && elapsed > 0.12 && pending.length && dt < 0.04) {
       const texture = pending.pop();

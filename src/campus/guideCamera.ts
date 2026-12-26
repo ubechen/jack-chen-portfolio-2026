@@ -9,9 +9,16 @@ const areas = {
   studio: [-7.61, 1.35, 2.01, 3.62, 7.42, 8.36, 6.38],
   cafe: [9.04, 1.28, 3.23, -5.36, 8.47, 8.29, 6.44],
 } as const;
-export type GuideView = 'plan' | keyof typeof areas;
+export type GuideView = 'plan' | 'overlook' | keyof typeof areas;
 
 export function guideCamera(view: GuideView, aspect: number) {
+  if (view === 'overlook') {
+    // Match the view over the railing. Keep the skyline above the controls.
+    const cam = new PerspectiveCamera(aspect < 1 ? 68 : 55, aspect, 0.075, 125);
+    cam.position.set(0, 2.56, 16.79);
+    cam.lookAt(aspect < 1 ? 2 : 0, 2.56 - 10 * Math.tan(aspect < 1 ? 0.24 : 0.19), 26.79);
+    return cam;
+  }
   if (view === 'plan') {
     // North at the top, matching the plan, without perspective distortion.
     const half = Math.max(17.6, 15.9 / aspect);

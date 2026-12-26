@@ -12,7 +12,7 @@ const site = process.env.SITE || 'http://127.0.0.1:4201/';
       errors = [];
     p.on('pageerror', (e) => errors.push(e.message));
     p.on('request', (r) => {
-      if (r.url().includes('/garage/')) requests.push(r.url().split('/').pop());
+      if (r.url().includes('/garage/')) requests.push(new URL(r.url()).pathname.split('/').pop());
     });
     await p.goto(new URL('/src/campus/campus.json', site).href);
     const roster = await p.evaluate(async () =>
@@ -44,12 +44,14 @@ const site = process.env.SITE || 'http://127.0.0.1:4201/';
       );
       window.regression = {
         scene,
+        cam,
         garage,
         renderer,
         walkable,
-        shot(from, at, w, h, night = false) {
+        shot(from, at, w, h, night = false, fov = 44) {
           const obj = scene.getObjectByName('Sky Rush Garage');
           renderer.setSize(w, h, false);
+          cam.fov = fov;
           cam.aspect = w / h;
           cam.updateProjectionMatrix();
           cam.position.set(...from);
@@ -93,9 +95,17 @@ const site = process.env.SITE || 'http://127.0.0.1:4201/';
     await level(0, 0, 'vista');
     await shot('west', [-1, 5.7, 8.6], [-18.8, 0.9, 4.5], 960, 540);
     assert.deepEqual(requests, ['vista.glb']);
+    // Bringing only the camera close should load detail too.
+    await p.waitForFunction(() => {
+      const { garage, cam } = window.regression;
+      garage.update([0, 4.5], 1, cam.position.set(-15, 2, 11));
+      return garage.level === 'detail';
+    });
     await level(-11, 1, 'detail');
     await shot('garage', [-10.8, 2.42, 4.7], [-18.8, 1, 4.5], 980, 560);
     await shot('evening', [-11.5, 2.07, 7.8], [-19, 1, 4.8], 940, 550, true);
+    await shot('f40', [-14.4, 1.82, 10.97], [-18.85, 0.66, 5.38], 1320, 600, true, 21);
+    await shot('f40-day', [-14.4, 1.82, 10.97], [-18.85, 0.66, 5.38], 1320, 600, false, 21);
     await shot('portrait', [-10, 2.6, 5.9], [-18.8, 1, 6.4], 390, 720);
     await level(-7, 2, 'detail');
     await level(0, 5, 'vista');
@@ -114,8 +124,9 @@ const site = process.env.SITE || 'http://127.0.0.1:4201/';
       );
     }
     // Return to the display with a failed detail request. Keep the complete low LOD.
-    await p.route('**/garage/detail.glb', (route) => route.abort());
-    const blocked = p.waitForEvent('requestfailed', (r) => r.url().endsWith('/garage/detail.glb'));
+    const detail = (url) => url.pathname.endsWith('/garage/detail.glb');
+    await p.route(detail, (route) => route.abort());
+    const blocked = p.waitForEvent('requestfailed', (r) => detail(new URL(r.url())));
     await level(-12, 30, 'vista');
     await blocked;
     await level(-12, 31, 'vista');

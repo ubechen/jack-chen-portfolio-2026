@@ -98,7 +98,7 @@ export function skyRushGarage(parent: T.Object3D, free: (o: T.Object3D) => void)
     try {
       const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js');
       if (disposed) return;
-      const res = await fetch(import.meta.env.BASE_URL + 'campus/garage/' + level + '.glb', {
+      const res = await fetch(import.meta.env.BASE_URL + 'campus/garage/' + level + '.glb?v=2', {
         signal: controller.signal,
       });
       if (!res.ok) throw Error('Garage model unavailable');
@@ -126,8 +126,12 @@ export function skyRushGarage(parent: T.Object3D, free: (o: T.Object3D) => void)
   }
   void load('vista');
   return {
-    update([x, z]: Point, time: number) {
-      const d2 = (x - root.position.x) ** 2 + (z - root.position.z) ** 2;
+    update([x, z]: Point, time: number, eye?: T.Vector3) {
+      // Orbit and pan can bring the lens close while the visitor is still far away.
+      const d2 = Math.min(
+        (x - root.position.x) ** 2 + (z - root.position.z) ** 2,
+        eye ? eye.distanceToSquared(root.position) : Infinity,
+      );
       close = d2 < (close ? 13 : 11) ** 2;
       if (close) {
         lastNear = time;
