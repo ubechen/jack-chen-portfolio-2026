@@ -26,7 +26,7 @@ body[data-page="race"] #people b{display:inline-block;min-width:58px}
 #overlay h2{font-size:30px;margin:6px}
 #overlay p{color:#d7e4ed;margin:10px 0}
 #overlay button{color:#091d33;background:#aedbfe;border:0;font-weight:700}
-#hud[data-flash=impact]{box-shadow:inset 0 0 55px #ff632b99}
+
 #hud[data-flash=boost]{box-shadow:inset 0 0 55px #1598fd77}
 .console{padding:12px 18px 15px}
 #lapLine{position:relative;background:#d9e1e7;height:5px;margin:8px 4px 12px;border-radius:4px}
@@ -340,6 +340,14 @@ body[data-solo=true] #map{height:clamp(390px,calc(100dvh - 239px),830px)}
 
 /* Full-viewport fallback also works inside the campus player without native fullscreen. */
 html.driving,.driving body{overflow:hidden;overscroll-behavior:none;background:#102643}
+/* The gas label, brake text and inline SVG must behave as one hold target.
+   Keep browser gestures available in the garage, dialogs and race results. */
+article[data-driving-touch],article[data-driving-touch] *{
+ -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
+ -webkit-user-drag:none;touch-action:none
+}
+article[data-driving-touch] #mapTools button{touch-action:none}
+article[data-driving-touch] :is(#controls button,#lookBack) *{pointer-events:none}
 .driving body>header,.driving main>aside{display:none}
 .driving body[data-page=race] main{display:block;margin:0}
 .driving article{
