@@ -134,8 +134,8 @@ function item(row) {
   else {
     const t=row.centis
     const duration=Math.floor(t/6000)+':'+String(Math.floor(t/100)%60).padStart(2,'0')+'.'+String(t%100).padStart(2,'0')
-    body.append(element('p',[row.car,row.grade+' 組',duration].join(' · ')),
-      element('p',[row.circuit==='outer'?'四彎外圈':'展場賽道',row.backwards?'反向':'正向',row.difficulty==='hard'?'困難':row.difficulty==='sport'?'運動':'簡單'].join(' · ')))
+    body.append(element('p',[displayCar(row.car),row.grade+' 組',duration].join(' · ')),
+      element('p',[row.circuit.split('-')[0]==='outer'?'四彎外圈':'展場賽道',(row.circuit.split('-')[1]||2)+' 圈',row.backwards?'反向':'正向',row.difficulty==='hard'?'困難':row.difficulty==='sport'?'運動':'簡單'].join(' · ')))
   }
   if(pending) body.append(element('p',(row.revision>1?'原攔截原因 · ':'')+row.reason,'reason'))
   const operations=rule?['edit','delete']:[pending||row.hidden?'restore':'hide','edit','delete']
@@ -218,7 +218,7 @@ function openDialog(op,row) {
     pending?'僅核准這一筆，過濾規則保持不變。'+(card?'卡片會立即公開。':'同組有更快或相同成績時，會保留原紀錄。'):
     op==='restore'?'恢復後，訪客可再次查看這筆資料。':
     op==='hide'?'公開頁面將不再顯示這筆資料，之後可以恢復。':row.hidden?'修改後仍會保持隱藏。':'修改後會直接公開。'
-  $('explain').textContent=(row && !edit ? (row.name||'匿名訪客')+(rule?'':' · '+(row.message||row.car))+'\n':'')+text
+  $('explain').textContent=(row && !edit ? (row.name||'匿名訪客')+(rule?'':' · '+(row.message||displayCar(row.car)))+'\n':'')+text
   $('fields').hidden=!edit
   $('modeField').hidden=!(rule&&edit)
   $('messageField').hidden=!card
@@ -265,3 +265,5 @@ $('change').onsubmit=async e=>{
   } catch(error) { $('problem').textContent=describe(error) }
   finally { $('save').disabled=$('cancel').disabled=false }
 }
+
+function displayCar(code){return ({Patrol:'警車',Hwy:'國道警車',Taxi:'計程車',Van:'郵局廂車',Post:'郵局貨車',Bin:'垃圾車'})[code]||code}

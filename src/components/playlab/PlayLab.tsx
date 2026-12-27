@@ -14,6 +14,11 @@ import {
 import { menuMusic, musicEnabled } from './menuMusic';
 import './play-lab.css';
 
+const fleetLabels: Record<string,string> = {
+  Patrol: '警車', Hwy: '國道警車', Taxi: '計程車', Van: '郵局廂車', Post: '郵局貨車', Bin: '垃圾車',
+};
+const displayCar = (code: string) => fleetLabels[code] ?? code;
+
 type Vehicle = { code: string; tier: string };
 type Course = {
   id: 'exhibit' | 'outer' | 'city';
@@ -40,7 +45,7 @@ function Turntable({ car }: { car: Vehicle }) {
   const [loaded, setLoaded] = useState('');
   const [failed, setFailed] = useState(false);
   const [attempt, retry] = useState(0);
-  const url = gameURL('turntable.html?v=gc805');
+  const url = gameURL('turntable.html?v=field13');
   const ready = loaded === car.code;
 
   function sync() {
@@ -74,11 +79,11 @@ function Turntable({ car }: { car: Vehicle }) {
             重新載入車輛
           </button>
         ) : !ready && <span role="status" className="pl-loading-car">載入車輛中…</span>}
-        <iframe key={attempt} ref={viewer} src={url.href} onLoad={sync} title={car.code + ' 360° 展示，拖曳旋轉'} />
+        <iframe key={attempt} ref={viewer} src={url.href} onLoad={sync} title={displayCar(car.code) + ' 360° 展示，拖曳旋轉'} />
       </div>
       <figcaption aria-live="polite">
         <b>{car.tier}</b>
-        {car.code}
+        {displayCar(car.code)}
       </figcaption>
     </figure>
   );
@@ -209,7 +214,7 @@ export default function PlayLab({ initial, audio, night }: Props) {
     </Dialog.Close>
   );
   function launch() {
-    const query = new URLSearchParams({ car: car.code, lighting: night ? 'night' : 'day', v: 'gc805' });
+    const query = new URLSearchParams({ car: car.code, lighting: night ? 'night' : 'day', v: 'field13' });
     query.set('course', course.id);
     setLoading(true);
     setInCollection(false);
@@ -221,7 +226,7 @@ export default function PlayLab({ initial, audio, night }: Props) {
   }
 
   if (playing) {
-    const src = gameURL(page === 'case.html' ? 'case.html?v=navy3' : page).href;
+    const src = gameURL(page === 'case.html' ? 'case.html?v=field13' : page).href;
     return (
       <section className="pl-player">
         <header hidden={expanded || driving}>
@@ -311,7 +316,7 @@ export default function PlayLab({ initial, audio, night }: Props) {
                 <Flag /> SKY RUSH
               </small>
               <h3>極速天際</h3>
-              <p>{course.id === 'city' ? '穿過樹冠隧道，停車拍下城市風景' : '和 Jack 比兩圈，或自己開車看展'}</p>
+              <p>{course.id === 'city' ? '穿過樹冠隧道，停車拍下城市風景' : '自選圈數和對手，或自己開車看展'}</p>
             </div>
             <Turntable car={car} />
             <div
@@ -352,12 +357,12 @@ export default function PlayLab({ initial, audio, night }: Props) {
             {catalog.cars.map((v) => (
               <button
                 key={v.code}
-                title={v.code}
+                title={displayCar(v.code)}
                 onClick={() => choose(v.code)}
                 aria-pressed={v.code === car.code}
               >
                 <img src={gameURL('lineup/' + v.code + '.webp' + (v.code === 'GC8' ? '?v=gc805' : '')).href} alt="" />
-                {v.code}
+                {displayCar(v.code)}
               </button>
             ))}
           </div>

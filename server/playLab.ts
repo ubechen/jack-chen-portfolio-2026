@@ -97,7 +97,7 @@ async function gameFiles(root: string) {
       performance: { class: performance.class, ps, psPerTonne, kg, layout },
     });
     credits.push(
-      [name, car.author, car.embeddedAuthor, car.source, license, car.licenseUrl].filter(Boolean).join('\n'),
+      [name, car.author, car.embeddedAuthor, car.source, license, car.licenseUrl, car.changes].filter(Boolean).join('\n'),
     );
   }
   for (const folder of ['case-assets', 'case-assets/campus', 'case-assets/exhibit']) {
@@ -111,7 +111,7 @@ async function gameFiles(root: string) {
     'explore-ended.html',
     'audio/music/slipstream.mp3',
     'audio/music/sky-lobby.mp3',
-    'audio/engine/rpm2.wav',
+    'audio/engine/road-engines.wav',
     'audio/sfx/tire-screech-1.wav',
     'audio/sfx/crash-stop.mp3',
     'THREE-LICENSE.txt',
@@ -165,9 +165,15 @@ async function gameFiles(root: string) {
       'Objaverse · Allen Institute for AI · https://huggingface.co/datasets/allenai/objaverse · https://opendatacommons.org/licenses/by/1-0/',
       'Chassis Lab · https://github.com/GeorgeAndreouGA/chassis-lab',
       ...credits,
+      '警徽 · https://commons.wikimedia.org/wiki/File:Republic_of_China_Police_Logo.svg · PD-ROC-exempt',
       'Original music · SKY RUSH · Slipstream (race) and D-major menu theme',
       'Sound effects · CC0 · https://creativecommons.org/publicdomain/zero/1.0/',
-      'Engine · domasx2 · https://opengameart.org/content/racing-car-engine-sound-loops',
+      'Vehicle recordings · t33kno · https://freesound.org/people/t33kno/sounds/369797/',
+      'Vehicle recordings · lovretta · https://freesound.org/people/lovretta/sounds/141240/',
+      'Vehicle recordings · ulose2piranha · https://freesound.org/people/ulose2piranha/sounds/273334/',
+      'Vehicle recordings · editboy23 · https://freesound.org/people/editboy23/sounds/496171/',
+      'Vehicle recordings · andrewfordham · https://freesound.org/people/andrewfordham/sounds/848361/',
+      'Vehicle recordings · ra_gun · https://freesound.org/people/ra_gun/sounds/82267/',
       'Tires · Maximilian Feix / PlinkFX · https://github.com/Robj1925/free-sfx-library',
       'Impact · HoBoTrails · https://freesound.org/people/HoBoTrails/sounds/426021/',
       'MeshoptDecoder',
@@ -187,7 +193,7 @@ async function gameFiles(root: string) {
     );
   files.set('entry.js', { path: join(root, 'server/play-lab-entry.js') });
   files.set('route.html', {
-    body: body.replace('</html>', '<script type="module" src="entry.js?v=skyline1"></script></html>'),
+    body: body.replace('</html>', '<script type="module" src="entry.js?v=field6"></script></html>'),
   });
   files.set('index.html', { body });
   return files;
