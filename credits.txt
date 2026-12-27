@@ -11,12 +11,14 @@ ALIEEEN
 https://sketchfab.com/3d-models/free-lamborghini-revuelto-cf52245eb68f48daa909c7ad2a8deaa3
 CC BY 4.0
 https://creativecommons.org/licenses/by/4.0/
+Original GLB, no file modifications.
 
 Bugatti Chiron
 ALIEEEN
 https://sketchfab.com/3d-models/free-bugatti-chiron-374890e62c5a44e9a739ca638b6e0a18
 CC BY 4.0
 https://creativecommons.org/licenses/by/4.0/
+Aligned forward to +Z
 
 Ferrari F40
 Black Snow
@@ -31,6 +33,7 @@ Comrade1280 (https://sketchfab.com/comrade1280)
 https://sketchfab.com/3d-models/jaguar-xj220-1991-d99bb7b0fc0e4e3c9553246679dd067f
 CC BY 4.0
 https://creativecommons.org/licenses/by/4.0/
+Detached display ground from the scene Aligned both front tyres, rims, brake discs and calipers to zero steering.
 
 Porsche 959
 Yakpower
@@ -38,12 +41,14 @@ Alexios Apokaukos (https://sketchfab.com/Alexios_Apokaukos)
 https://sketchfab.com/3d-models/porsche-959-0530aa8fa4b74427a71c961a5bdd7087
 CC BY-SA 4.0
 https://creativecommons.org/licenses/by-sa/4.0/
+Lossless Meshopt compression of all geometry. Switched windows and headlamp covers to alpha blending for realtime rendering.
 
 Pagani Zonda C12
 jpo1703
 https://sketchfab.com/3d-models/pagani-zonda-c12-de954b33bc8e4552903f98941ae41be2
 CC BY 4.0
 https://creativecommons.org/licenses/by/4.0/
+Decoded Meshopt buffers to standard buffer views for local display, aligned front to +Z, adjusted paint, non-emissive trim, glass, cabin and metal PBR values
 
 Toyota Supra A80
 David_Holiday
@@ -51,6 +56,7 @@ David_Holiday (https://sketchfab.com/David_Holiday)
 https://sketchfab.com/3d-models/toyota-supra-1997-9d5567162cc44e70a3b6cb7279e09d1e
 CC BY 4.0
 https://creativecommons.org/licenses/by/4.0/
+Adjusted orange paint, glass and trim
 
 Subaru Impreza WRX STi
 Mona x Supercars
@@ -58,18 +64,68 @@ Mona x Supercars (https://sketchfab.com/Car2022)
 https://sketchfab.com/3d-models/subaru-impreza-wrx-sti-version-vi-gc8-457f01e7e8d14b088e3f092c1be9e75c
 CC BY 4.0
 https://creativecommons.org/licenses/by/4.0/
+EDGY: compacted vertex indices; textures reduced where smaller; dense meshes spatially clustered where applicable. Aligned front to +Z.
 
 MINI Cooper S
 navix11
 https://sketchfab.com/3d-models/mini-london-197e9c3d1d424f4dada87725cfb3b730
 CC BY 4.0
 https://creativecommons.org/licenses/by/4.0/
+Removed display tilt, aligned +Z, batched existing geometry by material, split wheels at tyre centres, adjusted glazing and paint finish. Replaced the flag artwork with white paint on the roof, mirror caps and bonnet stripes. Fitted blank plate panels.
 
 Fiat 500
 Katerina Novakova
 https://sketchfab.com/3d-models/fiat-500-2016-c2fd07f3ec3e4294aed96fdce666fe3e
 CC BY-NC-SA 4.0
 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+市區巡邏車
+David_Holiday
+David_Holiday (https://sketchfab.com/David_Holiday)
+https://sketchfab.com/3d-models/bmw-m3-sedan-2013-3be9ac82a47e4639b7d0698e1697feb9
+CC BY 4.0
+https://creativecommons.org/licenses/by/4.0/
+調整比例與座標、重製材質、合併網格、配置輪軸及車燈，採 Meshopt 壓縮。減面、移除廠徽，重製車門及後視鏡，搭配警示燈與藍白巡邏塗裝。
+
+國道警車
+David_Holiday
+David_Holiday (https://sketchfab.com/David_Holiday)
+https://sketchfab.com/3d-models/bmw-m3-sedan-2013-3be9ac82a47e4639b7d0698e1697feb9
+CC BY 4.0
+https://creativecommons.org/licenses/by/4.0/
+調整比例與座標、重製材質、合併網格、配置輪軸及車燈，採 Meshopt 壓縮。減面、移除廠徽，重製車門及後視鏡，搭配警示燈與紅白國道塗裝。
+
+台北小黃
+Isidor Goo
+Airplane Chef (https://sketchfab.com/AirplaneChef)
+https://sketchfab.com/3d-models/toyota-prius-aa599d492d3d4618a1bf5f3786e1bbd9
+CC BY 4.0
+https://creativecommons.org/licenses/by/4.0/
+調整比例與座標、重製材質、合併網格、配置輪軸及車燈，採 Meshopt 壓縮。修正面向、移除廠徽與車型銘牌，加裝後視鏡、車頂燈與可變編號的計程車塗裝。
+
+郵務廂型車
+beastblox124
+beastblox124 (https://sketchfab.com/beastblox124)
+https://sketchfab.com/3d-models/hyundai-starex-2018-0cd483437f464f00b0d892d4cf31e479
+CC BY 4.0
+https://creativecommons.org/licenses/by/4.0/
+調整比例與座標、重製材質、合併網格、配置輪軸及車燈，採 Meshopt 壓縮。減面、移除廠徽與車型銘牌，補建輪組與郵務塗裝。
+
+郵政貨車
+mekanismo
+mekanismo (https://sketchfab.com/mekanismo)
+https://sketchfab.com/3d-models/isuzu-ffr-29931659dfe84909a226a625cf5a8f75
+CC BY 4.0
+https://creativecommons.org/licenses/by/4.0/
+調整比例與座標、重製材質、合併網格、配置輪軸及車燈，採 Meshopt 壓縮。移除車頭廠徽及銘牌，新增郵政貨箱、門扣與側防護桿。
+
+垃圾清運車
+mekanismo
+mekanismo (https://sketchfab.com/mekanismo)
+https://sketchfab.com/3d-models/isuzu-ffr-29931659dfe84909a226a625cf5a8f75
+CC BY 4.0
+https://creativecommons.org/licenses/by/4.0/
+調整比例與座標、重製材質、合併網格、配置輪軸及車燈，採 Meshopt 壓縮。移除車頭廠徽及銘牌，新增清運車斗、壓縮機構外觀與警示條。
 
 Mazda RX-7
 Lexyc16
@@ -96,11 +152,25 @@ https://sketchfab.com/3d-models/mazda-miata-mx-5-na-d51fcd44b74f4daf8012c41e0400
 CC BY 4.0
 https://creativecommons.org/licenses/by/4.0/
 
+警徽 · https://commons.wikimedia.org/wiki/File:Republic_of_China_Police_Logo.svg · PD-ROC-exempt
+
 Original music · SKY RUSH · Slipstream (race) and D-major menu theme
 
 Sound effects · CC0 · https://creativecommons.org/publicdomain/zero/1.0/
 
 Engine · domasx2 · https://opengameart.org/content/racing-car-engine-sound-loops
+
+Vehicle recordings · t33kno · https://freesound.org/people/t33kno/sounds/369797/
+
+Vehicle recordings · lovretta · https://freesound.org/people/lovretta/sounds/141240/
+
+Vehicle recordings · ulose2piranha · https://freesound.org/people/ulose2piranha/sounds/273334/
+
+Vehicle recordings · editboy23 · https://freesound.org/people/editboy23/sounds/496171/
+
+Vehicle recordings · andrewfordham · https://freesound.org/people/andrewfordham/sounds/848361/
+
+Vehicle recordings · ra_gun · https://freesound.org/people/ra_gun/sounds/82267/
 
 Tires · Maximilian Feix / PlinkFX · https://github.com/Robj1925/free-sfx-library
 

@@ -786,7 +786,7 @@ body #trackLoad:not([hidden])~main{visibility:hidden}
  .driving #mapTools #moreTools{display:inline-flex;order:5}
  .driving #mapTools #moreTools[aria-expanded=true]{background:#3576b7;color:white}
  .driving #extraTools,.driving #raceInfo{display:none}
- .driving #hud[data-options] #extraTools{display:flex;position:absolute;top:calc(100% + 7px);right:-1px;justify-content:space-evenly;width:174px;background:var(--panel);border:1px solid #ffffff40;border-radius:12px}
+ .driving #hud[data-options] #extraTools{display:flex;position:absolute;top:calc(100% + 7px);right:-1px;justify-content:space-evenly;width:min(218px,80vw);background:var(--panel);border:1px solid #ffffff40;border-radius:12px}
  .driving #hud[data-options] #raceInfo{display:block;top:calc(var(--top) + 99px);padding:7px 10px;min-width:0;width:174px;z-index:1}
  .driving #map:is([data-state=paused],[data-state=finished]) :is(#mapTools,#positionBox,#wanderLabel){display:none}
  .driving #exploreBar{top:calc(var(--top) + 49px);width:fit-content}
@@ -877,3 +877,42 @@ body #trackLoad:not([hidden])~main{visibility:hidden}
   display:flex;align-items:center;gap:10px;max-width:48vw
  }
 }
+
+/* Compact controls and post-race setup */
+#lookBack{touch-action:none;user-select:none;-webkit-touch-callout:none}
+#mapTools #vehicleCall[aria-pressed=true]{background:#ffc746;color:#102b49}
+#mapTools :is(#lookBack,#driveLights)[aria-pressed=true]{background:#245f86;color:#fff}
+#mapTools #lookBack[aria-pressed=true] svg,#mapTools #driveLights[aria-pressed=true] svg{color:#fff3a1}
+#map[data-state=finished] #overlay .card{width:min(94vw,530px);max-width:94vw;padding:16px 20px;overscroll-behavior:contain;touch-action:pan-y;max-height:94dvh}
+#map[data-state=finished] #cup{width:52px;display:inline-block;vertical-align:middle;margin:0 10px 0 0}
+#map[data-state=finished] h2{display:inline-block;font-size:24px;margin:0;vertical-align:middle}
+#map[data-state=finished] #scores{margin:9px 0;padding:8px 0}
+#nextRace{margin:12px 0;text-align:left;font-size:13px;color:#d4e7f7}
+#nextRace summary{cursor:pointer;font-weight:700;padding:5px 0}
+#carBests{margin:3px 0 9px;padding:0;max-height:92px;overflow:auto;background:#031931aa;border-radius:8px;touch-action:pan-y}
+#carBests li{display:grid;grid-template-columns:28px 1fr auto;padding:6px 10px;font-variant-numeric:tabular-nums}
+#carBests .currentCar{color:#ffda79;background:#ffda7918}
+#nextRace fieldset{border:0;margin:0;padding:0;display:grid;gap:7px;grid-template-columns:1.6fr 1.35fr repeat(3,1fr)}
+#nextRace legend{position:absolute;clip-path:inset(100%)}
+#nextRace label{display:block;min-width:0;font-size:12px}
+#nextRace select{display:block;margin-top:4px;width:100%;min-width:0;padding:6px 2px;min-height:36px;border:1px solid #5885aa;background:#123351;color:white;font-size:13px;border-radius:6px}
+@media(max-width:520px){
+ #nextRace fieldset{grid-template-columns:repeat(6,1fr)}
+ #nextRace label{grid-column:span 2}
+ #nextRace label:nth-of-type(-n+2){grid-column:span 3}
+ #map[data-state=finished] #overlay .card{padding:12px}
+}
+@media(max-height:530px){
+ #map[data-state=finished] #overlay .card{margin:0;padding:8px 14px}
+ #map[data-state=finished] #cup{width:32px}
+ #carBests{max-height:60px}
+ #nextRace{margin:5px 0}
+}
+@media(max-width:580px),(max-height:530px){
+ .driving.drive-mode #mapTools #moreTools{display:inline-flex}
+ .driving #hud[data-options] #extraTools{width:min(222px,80vw)}
+}
+#nextRace details,#nextRace summary{color:#d9edff;background:transparent;text-align:left}
+#nextRace summary::marker{color:#ffda79}
+#carBests li b{color:inherit;font-size:12px}
+#map[data-state=finished] #finishRank button{padding:6px 10px;font-size:13px}
