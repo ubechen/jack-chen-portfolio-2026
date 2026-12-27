@@ -36,20 +36,36 @@
           location.replace(next.href);
         }
 
+        // A suspended mobile tab can regain visibility and connectivity in either order.
+        function whenActive(action) {
+          function resume() {
+            if (document.hidden || navigator.onLine === false) return;
+            document.removeEventListener('visibilitychange', resume);
+            window.removeEventListener('pageshow', resume);
+            window.removeEventListener('online', resume);
+            action();
+          }
+          document.addEventListener('visibilitychange', resume);
+          window.addEventListener('pageshow', resume);
+          window.addEventListener('online', resume);
+          resume();
+        }
+
         let handling = false;
         window.showPageRecovery = function (retryable) {
           if (handling) return;
           handling = true;
-          const retry = retryable && retriedPath !== location.pathname && navigator.onLine !== false;
+          const retry = retryable && retriedPath !== location.pathname;
+          document.documentElement.classList.add('page-recovering');
           function showNotice() {
             const notice = document.getElementById('recovery-template').content.firstElementChild.cloneNode(true);
-            document.getElementById('root').style.display = 'none';
             notice.querySelector('button').onclick = reloadPage;
-            if (retry) {
+            if (navigator.onLine === false) {
+              notice.querySelector('h1').textContent = '目前沒有網路連線';
+              if (retry) notice.querySelector('p').textContent = '恢復連線後會自動重新載入。';
+            } else if (retry) {
               notice.querySelector('h1').textContent = '正在重新載入頁面…';
               notice.querySelector('p').textContent = '正在取得最新版本，請稍候。';
-            } else if (navigator.onLine === false) {
-              notice.querySelector('h1').textContent = '目前沒有網路連線';
             }
             document.body.appendChild(notice);
             notice.focus();
@@ -59,16 +75,51 @@
           } else {
             showNotice();
           }
-          if (retry) reloadPage();
+          if (retry) whenActive(reloadPage);
         };
 
+        const assets = location.origin + '%BASE_URL%assets/';
+        const repairing = new Set();
+        function repairStyle(link) {
+          if (handling || repairing.has(link.href)) return;
+          if (link.hasAttribute('data-style-retry') || navigator.onLine === false) {
+            window.showPageRecovery(true);
+            return;
+          }
+          // Keep the original href in place so the lazy importer sees it.
+          // A second link with a fresh URL bypasses a cached failed response.
+          repairing.add(link.href);
+          whenActive(function () {
+            if (handling) return;
+            const fresh = link.cloneNode(false);
+            fresh.setAttribute('data-style-retry', '');
+            const src = new URL(link.href);
+            src.searchParams.set('retry', String(Date.now()));
+            fresh.href = src.href;
+            link.after(fresh);
+          });
+        }
+
         window.addEventListener('error', function (event) {
-          const script = event.target;
-          if (script instanceof HTMLScriptElement && script.type === 'module' &&
-              script.src.startsWith(location.origin + '%BASE_URL%assets/app-')) {
+          const tag = event.target;
+          if (tag instanceof HTMLLinkElement && tag.rel === 'stylesheet' && tag.href.startsWith(assets)) {
+            repairStyle(tag);
+          } else if (tag instanceof HTMLScriptElement && tag.type === 'module' &&
+              tag.src.startsWith(assets + 'app-')) {
             window.showPageRecovery(true);
           }
         }, true);
+
+        // Vite reports a lazy stylesheet failure again, after the link error.
+        // Only acknowledge CSS handled here. JS exceptions still reach the router.
+        window.addEventListener('vite:preloadError', function (event) {
+          const prefix = 'Unable to preload CSS for %BASE_URL%assets/';
+          const message = event.payload?.message;
+          if (!message?.startsWith(prefix)) return;
+          event.preventDefault();
+          const href = location.origin + message.slice('Unable to preload CSS for '.length);
+          if (!repairing.has(href)) window.showPageRecovery(true);
+        });
       })();
     </script>
 
@@ -85,6 +136,7 @@
 
     <!-- Recovery needs to work even if the app bundle is unavailable. -->
     <style>
+      .page-recovering #root { display: none; }
       #page-recovery {
         outline: none;
         display: grid;

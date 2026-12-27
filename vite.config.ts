@@ -34,6 +34,38 @@ function campusStills() {
   }));
 }
 
+// An iOS tab can resume with an older entry script after Pages has replaced
+// its assets. Keep those URLs valid without shipping a second JS runtime.
+function exhibitStyles(): Plugin {
+  const previous = ["exhibit-CFBXqovW.css", "exhibit-_xBgvlYT.css", "exhibit-B73qzhn_.css"];
+  let base: string;
+  let sheet: string | undefined;
+  return {
+    name: "exhibit-styles",
+    apply: "build",
+    enforce: "post",
+    configResolved(config) {
+      base = config.base;
+    },
+    transformIndexHtml(_html, { bundle }) {
+      // Load the shared CSS in the document before React.lazy runs. Vite
+      // recognises the existing link by its exact href and skips the preload.
+      sheet = Object.keys(bundle ?? {}).find(file => /^assets\/exhibit-[\w-]+\.css$/.test(file));
+      if (!sheet) return;
+      // Append after the recovery script and the app's base stylesheet.
+      return [{ tag: "link", injectTo: "head", attrs: { rel: "stylesheet", crossorigin: "", href: base + sheet } }];
+    },
+    generateBundle(_options, bundle) {
+      const css = sheet && bundle[sheet];
+      if (!css || css.type !== "asset") return;
+      for (const name of previous) {
+        const fileName = "assets/" + name;
+        if (!bundle[fileName]) this.emitFile({ type: "asset", fileName, source: css.source });
+      }
+    },
+  };
+}
+
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => ({
   // Custom domain (taiyun.design) uses base = "/"
@@ -55,6 +87,7 @@ export default defineConfig(({ mode }) => ({
   },
   plugins: [
     react(),
+    exhibitStyles(),
     {
       name: "retry-module-urls",
       apply: "build",
