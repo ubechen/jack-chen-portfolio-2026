@@ -7,21 +7,15 @@
 @media(orientation:landscape) and (max-height:500px){
  .cityTour #map{min-height:clamp(205px,calc(100dvh - 144px),370px)}
 }
-</style><link rel="stylesheet" href="race.css?v=touch4"><link rel="stylesheet" href="showroom.css?v=skyboard3"><body data-page="race" data-picking>
+</style><link rel="stylesheet" href="race.css?v=grid5"><link rel="stylesheet" href="showroom.css?v=grid5"><body data-page="race" data-picking>
 <dialog id="skyBoard" aria-labelledby="rankTitle">
  <div class="rankHeader"><div><small>SKY RUSH　/　TIME ATTACK</small><h2 id="rankTitle">最速排行榜</h2></div>
  <button id="closeBoard" type="button" aria-label="關閉排行榜">×</button></div>
- <form id="rankForm" hidden>
-  <strong id="runInfo"></strong>
-  <label for="rankName">公開暱稱</label>
-  <div><input id="rankName" maxlength="12" required placeholder="輸入暱稱" autocomplete="off"><button id="rankSend" type="submit">公開登錄</button></div>
-  <p>公開暱稱、車款、車色與成績。只保留此瀏覽器在同組的最快紀錄。</p>
- </form>
  <div class="rankFilters">
   <select id="rankTrack" aria-label="賽道"><option value="exhibit">展場賽道</option><option value="outer">四彎外圈</option></select>
   <select id="rankDir" aria-label="方向"><option value="forward">正向</option><option value="reverse">反向</option></select>
   <select id="rankLevel" aria-label="難度"><option value="easy">簡單</option><option value="sport">運動</option><option value="hard">困難</option></select>
-  <select id="rankGrade" aria-label="車級"><option value="all">全部車級</option><option>SS</option><option>S</option><option>A</option><option>B</option><option>C</option></select>
+  <select id="rankGrade" aria-label="車級"><option value="all">全部車級</option><option>SS</option><option>S</option><option>A</option><option>B</option><option>C</option><option>T1</option><option>T2</option><option>T3</option></select>
  </div>
  <div class="rankSub"><b>兩圈總成績 · 前 10 名</b><button id="reloadBoard" type="button">重新整理</button></div>
  <p role="status" id="rankStatus"></p>
@@ -96,7 +90,7 @@
  <h3>簡單</h3>
  <p>預設開啟轉向和煞車輔助。入彎前放開油門，輕點方向鍵調整路線，出彎再加速。速度太快仍會打滑。</p>
  <h3>運動 · 預設</h3>
- <p>輕點方向鍵微調。一般彎道放開油門、按住方向鍵，出彎再加速。急彎要先煞車。成績暫存本機。</p>
+ <p>輕點方向鍵微調。一般彎道放開油門、按住方向鍵，出彎再加速。急彎要先煞車。完賽後可登錄運動模式排行榜。</p>
  <h3>困難</h3>
  <p>沒有轉向和煞車輔助。你要自己抓煞車時機和轉向角度。高速撞上護欄可能會側滑，按「回正」就能回到賽道中央。</p>
  <p class="levelNote">雙車競賽和自由探索都沿用這項設定。簡單模式可在暫停選單分別關閉兩項輔助。</p>
@@ -194,8 +188,12 @@
  </svg>
  <small>極速天際 SKY RUSH</small><h2 id="result" role="status"></h2><p id="summary"></p>
  <div id="scores"><div>總成績<b id="total"></b></div><div><span id="timeLabel"></span><b id="timeGap"></b></div><div><span id="metersLabel"></span><b id="metersGap"></b></div></div><div id="finishRank" hidden>
- <div id="personalBest"></div><button type="button" id="finishBoard">全車級排名</button>
- <button type="button" id="publishRun">登錄成績</button>
+ <div class="bestLine"><div id="personalBest"></div><button type="button" id="finishBoard">全車級排名</button></div>
+ <form id="rankForm">
+  <input id="rankName" maxlength="12" required aria-label="排行榜公開暱稱" placeholder="輸入公開暱稱" autocomplete="off" enterkeyhint="send" autocapitalize="off" spellcheck="false">
+  <button type="submit" id="publishRun">公開登錄</button>
+ </form>
+ <div id="runInfo" role="status"></div>
  </div>
  <section id="nextRace" hidden>
   <details open><summary>本機車款排行 · 同賽道、方向與難度</summary><ol id="carBests"></ol></details>
@@ -360,4 +358,4 @@
  <p id="leaveNote">開啟連結將離開遊戲，返回時需重新載入。</p>
  <div id="guideLinks"></div>
  <button id="driveOn">繼續探索</button>
-</dialog><script src="route.js?v=touch4"></script></html>
+</dialog><script src="route.js?v=grid5"></script></html>

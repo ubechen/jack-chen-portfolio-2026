@@ -289,7 +289,7 @@ body[data-picking] > :is(main,header),body:not([data-picking]) #picker{display:n
 /* The portfolio owns this button when embedded. Standalone play has its own system bar. */
 #systemBar:not([hidden]){display:flex;align-items:center;justify-content:flex-end;grid-column:1/-1;margin-bottom:6px}
 #picker:has(#systemBar:not([hidden])){grid-template-rows:auto 1fr auto}
-#picker #systemBar[hidden],#skyBoard [hidden],#courses #garageBoard[hidden],#overlay #finishRank[hidden],#overlay #publishRun[hidden]{display:none}
+#picker #systemBar[hidden],#skyBoard [hidden],#courses #garageBoard[hidden],#overlay #finishRank[hidden],#overlay #rankForm[hidden]{display:none}
 #courses .courseActions{display:grid;grid-template-columns:1.16fr 1fr;gap:10px;margin-top:3px}
 #courses.scenic .courseActions{grid-template-columns:1fr}
 #courses .courseActions :is(#tourLink,#garageBoard){
@@ -298,7 +298,7 @@ body[data-picking] > :is(main,header),body:not([data-picking]) #picker{display:n
 }
 #courses .courseActions #tourLink{font-size:16px}
 #courses #garageBoard{background:#ffd260;color:#132e49}
-#courses #garageBoard:hover,#skyBoard #rankSend:hover{background:#ffe496}
+#courses #garageBoard:hover,#overlay #publishRun:hover{background:#ffe496}
 #courseInfo{display:block;text-align:right}
 @media(max-width:365px){
  #courses .courseActions{gap:7px}
@@ -315,18 +315,24 @@ body[data-picking] > :is(main,header),body:not([data-picking]) #picker{display:n
 #skyBoard :focus-visible{outline:3px solid #ffcd48;outline-offset:1px}
 #skyBoard button{background:#27496a;border:0;color:white;cursor:pointer}
 #skyBoard button:disabled{opacity:.6;cursor:wait}
-#skyBoard .rankHeader,#skyBoard .rankSub,#rankMine,#rankForm>div{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#skyBoard .rankHeader,#skyBoard .rankSub,#rankMine{display:flex;justify-content:space-between;align-items:center;gap:8px}
 #skyBoard .rankHeader small{font:750 11px system-ui;letter-spacing:.13em;color:#ffcf58}
 #skyBoard h2{font-size:26px;font-weight:800;line-height:1.4;margin:2px 0 0}
 #skyBoard #closeBoard{width:40px;border-radius:50%;font:26px/1 system-ui;padding:0}
 #skyBoard .rankFilters{display:grid;grid-template-columns:1.32fr 1fr 1fr 1.2fr;gap:6px;margin:16px 0 6px}
 #skyBoard :is(select,input){min-width:0;width:100%;color:#122f4c;background:#f6faff;border:0}
 #skyBoard #reloadBoard{color:#a7deff;background:transparent;font-size:13px}
-#rankForm{border-radius:14px;padding:13px;margin-top:12px;background:#1c4062}
-#rankForm strong{display:block;color:#a7ffe9;margin-bottom:8px}
-#rankForm label{display:block;font-size:13px;margin-bottom:4px}
-#skyBoard #rankSend,#overlay #publishRun{background:#ffcf51;color:#142d49;white-space:nowrap}
-#rankForm p{margin:7px 0 0;font-size:12px;color:#daeafa}
+#finishRank .bestLine,#overlay #rankForm{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#finishRank .bestLine{margin-bottom:7px}
+#finishRank #personalBest{margin:0;text-align:left}
+#overlay #rankName{flex:1;min-width:0;width:0;min-height:42px;background:#f5faff;color:#102d4b;border:1px solid #9bc6eb;border-radius:10px;padding:7px 10px;font:500 16px/1.3 system-ui;user-select:text;-webkit-user-select:text;touch-action:manipulation}
+#overlay #rankName::placeholder{color:#516a80}
+#overlay #rankName:focus-visible{outline:2px solid #ffda79;outline-offset:1px}
+#overlay #publishRun{background:#ffcf51;color:#142d49}
+#overlay #finishRank :is(#publishRun,#finishBoard){margin:0;white-space:nowrap;min-width:92px}
+#overlay #runInfo{font-size:12px;color:#d0e2f2;line-height:1.5;text-align:left;margin-top:5px}
+#overlay #runInfo[data-alert]{color:#ffdf89}
+#overlay #rankForm :disabled{opacity:.65}
 #skyBoard #rankStatus{color:#ffdf89;margin:10px 0;line-height:1.6}
 #rankStatus:empty{display:none}
 #rankRows{margin:0;padding:0;list-style:none;display:grid;gap:4px}
@@ -363,4 +369,3 @@ body[data-picking] > :is(main,header),body:not([data-picking]) #picker{display:n
  #picker:has(#systemBar:not([hidden])) #systemBar{grid-row:1}
  #picker:has(#systemBar:not([hidden])) .specPanel{grid-row:2/4}
 }
-#skyBoard:has(#rankForm:not([hidden])) .rankFilters{display:none}
