@@ -76,18 +76,13 @@ kbd{display:inline-block;min-width:25px;background:#fff;border:1px solid #0002;b
 .paints button{box-sizing:border-box;background:var(--paint);width:24px;height:24px;border:2px solid #fff;padding:0;border-radius:50%;box-shadow:0 0 0 1px #15283c27;margin:1px}
 .paints button[aria-pressed=true]{background:var(--paint);box-shadow:0 0 0 1.7px #043161}
 .paints button:hover{transform:scale(1.1)}
-#plateEditor{display:flex;gap:8px;align-items:center;font-size:13px}
-#plateName{cursor:text;flex:1;width:0;min-width:0;padding:8px 9px;border:1px solid #c8d5df;border-radius:7px;font:inherit}
-#inspectPlate{padding:7px 10px}
-#plateEditor+div{margin-top:0}
-body[data-page=tour] #plateEditor{margin:12px 0}
 body[data-page=race] #miniMap{height:clamp(85px,14vh,137px)}
 body[data-page=race] #people{padding-bottom:10px}
 
 body[data-page=race] aside{gap:9px}
 #controls button:disabled{opacity:.55}
 @media(max-width:1100px){.paints button{width:22px;height:22px}.racer b{font-size:12px}.racer small{font-size:10px}}
-@media(max-width:930px){.paints button{width:29px;height:29px}.racer b{font-size:14px}#plateName{font-size:16px}}
+@media(max-width:930px){.paints button{width:29px;height:29px}.racer b{font-size:14px}}
 
 .racer small{font:500 11.5px/1.5 system-ui;letter-spacing:0;color:#465a6f;font-variant-numeric:tabular-nums;margin-top:3px}
 .paints{grid-row:1}
@@ -647,7 +642,7 @@ body[data-page=tour]>header{display:none}
 .driving #message[data-state=gas]{background:#88daff}
 .driving #message:is([data-state=lift],[data-state=gas]) strong{font-size:inherit;font-weight:850;letter-spacing:.055em}
 .driving #message:is([data-state=lift],[data-state=gas]) span{color:inherit;font-size:.82em;font-weight:650}
-.driving #controls{pointer-events:auto;position:absolute;bottom:var(--bottom);width:min(55vw,668px);left:50%;transform:translateX(-50%);gap:6px}
+.driving #controls{pointer-events:auto;position:absolute;bottom:var(--bottom);width:min(55vw,668px);left:50%;transform:translateX(-50%);gap:8px}
 .driving #controls button{height:var(--pad);padding:0 4px;background:var(--panel);border:1px solid #ffffff40;color:white;white-space:nowrap}
 .driving #controls button[data-key=nitro]{color:#a6e5ff;background:#093768ed}
 .driving #controls button[data-key=brake]{color:#ffddca;background:#632f23e6}
@@ -890,7 +885,7 @@ body #trackLoad:not([hidden])~main{visibility:hidden}
 #lookBack{touch-action:none;user-select:none;-webkit-touch-callout:none}
 #mapTools #vehicleCall[aria-pressed=true]{background:#ffc746;color:#102b49}
 #mapTools :is(#lookBack,#driveLights)[aria-pressed=true]{background:#245f86;color:#fff}
-#mapTools #lookBack[aria-pressed=true] svg,#mapTools #driveLights[aria-pressed=true] svg{color:#fff3a1}
+#mapTools #lookBack,#mapTools #lookBack svg{color:#fff}
 #map[data-state=finished] #overlay .card{width:min(94vw,530px);max-width:94vw;padding:16px 20px;overscroll-behavior:contain;touch-action:pan-y;max-height:94dvh}
 #map[data-state=finished] #cup{width:52px;display:inline-block;vertical-align:middle;margin:0 10px 0 0}
 #map[data-state=finished] h2{display:inline-block;font-size:24px;margin:0;vertical-align:middle}
@@ -924,3 +919,52 @@ body #trackLoad:not([hidden])~main{visibility:hidden}
 #nextRace summary::marker{color:#ffda79}
 #carBests li b{color:inherit;font-size:12px}
 #map[data-state=finished] #finishRank button{padding:6px 10px;font-size:13px}
+
+/* One-tap controls. Keep the driving surface clear under both thumbs. */
+.driving #hold,.driving #quickTools button{
+ background:var(--panel);border:1px solid #ffffff42;color:white;border-radius:14px;
+ display:flex;align-items:center;justify-content:center;gap:6px;padding:0 12px;
+ min-width:46px;height:46px;font:650 14px/1.25 system-ui;pointer-events:auto;touch-action:none
+}
+.driving #hold,.driving #quickTools{position:absolute;left:var(--left);top:var(--top);z-index:2}
+.driving #quickTools{left:calc(var(--left) + 102px);display:flex;gap:9px}
+.driving #quickTools button[aria-pressed=true]{background:#ffda74;color:#09243f;border-color:#ffe9b0}
+.driving #quickTools button:active,.driving #hold:active{background:#3072a3}
+.driving #positionBox .position{text-align:center;line-height:1}
+.driving #positionBox .position small{display:block;font:650 11px/1.12 system-ui;letter-spacing:.1em;color:#c3e2ff}
+.driving #positionBox .position em{display:inline;vertical-align:2px;font-size:13px}
+.driving #map:is([data-state=paused],[data-state=finished]) :is(#mapTools,#positionBox,#wanderLabel,#quickTools,#hold){display:none}
+#raceActions{display:flex;align-items:stretch;justify-content:center;gap:10px}
+#overlay #raceActions :is(#again,#resume,#resultMenu){flex:1 1 0;width:auto;margin:0;min-width:0}
+#overlay #raceActions [hidden]{display:none}
+#map[data-state=paused] #raceActions :is(#again,#resultMenu,#resume){font-size:clamp(12px,3.3vw,14px)}
+@media(max-width:355px){#raceActions{gap:8px}#map[data-state=paused] #raceActions svg{display:none}}
+.driving #split[data-rival]::before{content:attr(data-rival);display:block;color:#bfdef7;font:600 12px/1.35 system-ui;margin-bottom:2px}
+.driving #map[data-state=ready] #chooseAgain{width:46px;padding:0;justify-content:center}
+.driving #map[data-state=ready] #chooseAgain span{display:none}
+#map[data-state=paused] #resultMenu svg{display:none}
+#localResults{text-align:left;font-size:13px;margin:12px 0}
+#localResults summary{cursor:pointer;font-weight:700;padding:5px 0;color:#e0efff}
+#localResults summary::marker{color:#ffda79}
+#localLaps{color:#b2cee7;font-size:11px;font-weight:500;margin-left:5px}
+#map[data-state=finished] #carBests{max-height:min(20dvh,162px)}
+#map[data-state=finished] #carBests li{line-height:1.5}
+@media(max-width:1100px),(max-height:620px),(pointer:coarse){
+ html.driving #hold{width:44px;height:44px;padding:0}
+ html.driving #hold span{display:none}
+ html.driving #hud :is(#positionBox,#wanderLabel){top:var(--top);left:calc(var(--left) + 53px);height:44px;padding:4px 9px}
+ html.driving #positionBox strong{font-size:18px}
+ html.driving #quickTools{left:var(--left);top:calc(var(--top) + 53px)}
+ html.driving #quickTools button{padding:0 9px;font-size:12px;gap:4px;height:44px}
+ html.driving #map:has(#hud[data-options]) #quickTools{visibility:hidden}
+}
+@media(max-width:580px),(max-height:530px){
+ html.driving body[data-solo=true] #quickTools{top:calc(var(--top) + 102px)}
+}
+@media(max-width:380px),(max-height:480px){
+ html.driving #quickTools button span{display:none}
+ html.driving #quickTools button{width:44px;min-width:44px}
+}
+@media(orientation:landscape) and (max-height:530px){
+ html.driving body[data-solo=true] #quickTools{left:calc(var(--left) + 158px);top:var(--top)}
+}

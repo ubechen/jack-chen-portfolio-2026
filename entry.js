@@ -19,7 +19,7 @@ if (query.get('quick') === '1' && enter && document.getElementById('picker')) {
   function checkCar() {
     if (!enter.disabled) {
       restore();
-      if (document.getElementById('carTitle')?.textContent === query.get('car')) enter.click();
+      if (document.getElementById('carTitle')?.dataset.code === query.get('car')) enter.click();
     } else if (document.getElementById('retryCar')?.hidden === false) restore();
   }
   observer.observe(document.getElementById('picker'), { attributes: true, attributeFilter: ['data-ready'] });

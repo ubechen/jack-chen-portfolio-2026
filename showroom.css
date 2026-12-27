@@ -7,8 +7,7 @@ body[data-picking] > :is(main,header),body:not([data-picking]) #picker{display:n
 .segments,.shopTools,.shopHelp,.pairLabel,.idRow,.viewInfo{display:flex;align-items:center}
 .shopTools,.shopHelp,.pairLabel,.idRow{justify-content:space-between}
 
-#tourLink{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 15px;border-radius:12px;background:#92e5d4;color:#152f4b;font-size:14px;font-weight:700;white-space:nowrap}
-#tourLink:hover{background:#b5f8eb;text-decoration:none}
+#tourLink{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 15px;border-radius:12px;font-size:14px;font-weight:700;white-space:nowrap}
 @media(max-width:575px){#tourLink{min-height:36px;padding:0 10px;gap:5px;font-size:13px}}
 @media(max-width:370px){#tourLink svg{display:none}}
 .segments{padding:4px;background:#e0e9f0;border-radius:13px;gap:2px}
@@ -60,8 +59,6 @@ body[data-picking] > :is(main,header),body:not([data-picking]) #picker{display:n
 #shopPaints{gap:12px;margin:1px 0 11px;display:flex}
 #picker #shopPaints button{width:31px;height:31px;border:2px solid #193953;box-shadow:0 0 0 1px #b7d9d550}
 #picker #shopPaints [aria-pressed=true]{box-shadow:0 0 0 2px white}
-#playerName{background:#081d3480;cursor:text;border:1px solid #aacac24d;color:white;font:inherit;border-radius:10px;padding:10px 13px}
-#playerName::placeholder{color:#abbed2}
 #departures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:5px}
 #picker #departures button{display:grid;justify-items:center;align-content:center;gap:3px;padding:10px 2px;border:0;border-radius:13px;background:#a1e6dc;color:#103b36;transition:filter .15s,transform .15s}
 #picker #departures[data-primary=duel] #enterTrack,#picker #departures[data-primary=explore] #enterExplore{background:#92e5d4;color:#143c28}
@@ -91,7 +88,6 @@ body[data-picking] > :is(main,header),body:not([data-picking]) #picker{display:n
 .specPanel>*{grid-column:1/-1}.idRow{justify-content:flex-start;gap:16px}#carTitle{font-size:38px}#grade{font-size:18px;padding:3px 12px}
 #numbers{margin:2px 0;padding:12px 0}#numbers strong{font-size:23px}
 #shopPaints{margin-bottom:3px}
-#playerName{font-size:16px}
 #picker .step{width:34px;height:34px}.step svg{width:17px}
 .shopHelp,.viewInfo,.shopTools{left:12px;right:12px}.shopTools{top:12px}.viewInfo{top:57px;font-size:11px}.shopHelp{bottom:10px;font-size:11px}#carNumber{font-size:12px}
 #picker .shopTools .segments button{font-size:12px;padding:5px 11px}#picker #homeView{width:36px;height:36px}
@@ -131,6 +127,13 @@ body[data-picking] > :is(main,header),body:not([data-picking]) #picker{display:n
 @media(max-width:620px){#picker #garageMusic{gap:4px;min-height:36px;padding:0 9px;font-size:12px}}
 @media(max-width:450px){#tourLink{padding:0 7px;font-size:12px}}
 
+#garageOptions{display:flex;flex-direction:column;gap:inherit}
+@media(max-width:900px){
+ body #picker .specPanel{display:contents}
+ #garageOptions{order:3}
+ #picker .courseActions{order:4}
+ #picker #departures{order:5}
+}
 /* Keep the paired selector below the studio and let the settings span both rows. */
 #picker{width:min(97%,1600px);padding:12px 0}
 #picker .specPanel{background:none;overflow:visible;gap:10px;padding:0;display:flex;justify-content:center}
@@ -140,7 +143,6 @@ body[data-picking] > :is(main,header),body:not([data-picking]) #picker{display:n
 #tourLink svg{width:17px}
 #picker #difficulty{margin:0}
 #numbers{margin:1px 0;padding:10px 0}
-#playerName{padding:8px 10px;width:100%}
 #carTitle{font-size:clamp(35px,3vw,50px)}
 #shopPaints{margin:0;flex-wrap:wrap}
 #picker #departures{margin:0}
@@ -152,7 +154,7 @@ body[data-picking] > :is(main,header),body:not([data-picking]) #picker{display:n
 .shopHelp{gap:8px}
 #carNumber{margin-right:auto}
 #fleet{margin:0;display:flex;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#72958a transparent;scroll-snap-type:x proximity;gap:9px;padding:0 0 4px}
-.carPair{display:flex;align-items:center;gap:4px;padding:5px;flex:1 0 230px;background:#dfe8ef;border-radius:16px;scroll-snap-align:center;border:1px solid #cbd8e2}
+.carPair{display:flex;align-items:center;gap:8px;padding:6px;flex:1 0 230px;background:#dfe8ef;border-radius:16px;scroll-snap-align:center;border:1px solid #cbd8e2}
 .carPair strong{text-align:center;min-width:26px;font:italic 800 15px Arial}
 .carPair.chosenPair{background:#152f4b;color:#a5f3e5;border-color:#152f4b}
 #fleet button{padding:15px 5px 4px;font-size:13px;flex:1;min-width:0;border-radius:11px;scroll-snap-align:none}
@@ -160,10 +162,15 @@ body[data-picking] > :is(main,header),body:not([data-picking]) #picker{display:n
 #fleet img{width:100%;height:44px}
 #fleet .chosenPair button[aria-pressed=true]{background:#ffedb3;box-shadow:none;border-color:#ffca39}
 @media(min-width:901px){
- #picker{display:grid;grid-template-columns:minmax(0,1fr) clamp(340px,28vw,415px);grid-template-rows:1fr auto;gap:12px;min-height:min(100dvh,960px)}
+ #picker{display:grid;grid-template-columns:minmax(0,1fr) clamp(340px,28vw,415px);grid-template-rows:auto minmax(0,1fr) auto;gap:12px;height:clamp(570px,100dvh,1000px)}
  .selection{display:contents}
  #studio{min-height:370px}
- .specPanel{grid-row:1/3;grid-column:2}
+ #picker .specPanel{grid-row:1/4;grid-column:2;min-height:0}
+ #picker #systemBar{grid-column:1;grid-row:1;justify-self:end;margin:0}
+ #picker #studio{grid-column:1;grid-row:2}
+ #picker #fleetRail{grid-column:1;grid-row:3}
+ #garageOptions{flex:1;min-height:0;overflow-y:auto;border-radius:20px;scrollbar-width:thin;scrollbar-color:#7896ab transparent}
+ #departures{flex:none}
 }
 @media(max-height:735px) and (min-width:901px){
  .vehicleBlock,#courses{padding:11px 16px;gap:5px}
@@ -215,8 +222,8 @@ body[data-picking] > :is(main,header),body:not([data-picking]) #picker{display:n
 .vehicleBlock>.pairLabel:first-child,#courses>.pairLabel{font-size:19px;font-weight:750;line-height:1.4}
 .vehicleBlock>.pairLabel:first-child{padding-bottom:3px}
 #courses>.pairLabel{gap:8px;flex-wrap:wrap}
-#courses #tourLink{min-height:46px;justify-content:center;gap:9px;font-size:16px;padding-inline:6px;border-radius:12px}
-#courses #tourLink svg{width:20px;height:20px;display:block}
+#picker #tourLink{min-height:46px;justify-content:center;gap:9px;font-size:16px;padding-inline:6px;border-radius:12px}
+#picker #tourLink svg{width:20px;height:20px;display:block}
 #courseInfo{margin-top:3px}
 #picker .specPanel{gap:12px}
 #picker .vehicleBlock{gap:8px}
@@ -243,7 +250,7 @@ body[data-picking] > :is(main,header),body:not([data-picking]) #picker{display:n
  #picker #courses{gap:7px}
 }
 @media(max-width:365px){
- #courses #tourLink{font-size:15px}
+ #picker #tourLink{font-size:15px}
  #courseInfo{font-size:11px}
 }
 
@@ -288,21 +295,32 @@ body[data-picking] > :is(main,header),body:not([data-picking]) #picker{display:n
 
 /* The portfolio owns this button when embedded. Standalone play has its own system bar. */
 #systemBar:not([hidden]){display:flex;align-items:center;justify-content:flex-end;grid-column:1/-1;margin-bottom:6px}
-#picker:has(#systemBar:not([hidden])){grid-template-rows:auto 1fr auto}
-#picker #systemBar[hidden],#skyBoard [hidden],#courses #garageBoard[hidden],#overlay #finishRank[hidden],#overlay #rankForm[hidden]{display:none}
-#courses .courseActions{display:grid;grid-template-columns:1.16fr 1fr;gap:10px;margin-top:3px}
-#courses.scenic .courseActions{grid-template-columns:1fr}
-#courses .courseActions :is(#tourLink,#garageBoard){
+#picker #systemBar[hidden],#skyBoard [hidden],#picker #garageBoard[hidden],#overlay #finishRank[hidden],#overlay #rankForm[hidden]{display:none}
+#picker .courseActions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#picker .courseActions:has(#garageBoard[hidden]){grid-template-columns:1fr}
+#picker .courseActions svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linejoin:round}
+#picker .courseActions :is(#tourLink,#garageBoard){
  display:inline-flex;align-items:center;gap:7px;justify-content:center;min-height:46px;
- padding:0 6px;border:0;border-radius:12px;white-space:nowrap;font-weight:750;font-size:15px
+ padding:0 6px;border:1px solid var(--edge);border-radius:12px;white-space:nowrap;font-weight:750;font-size:15px;
+ background:var(--tint);color:var(--ink);touch-action:manipulation;transition:background-color .14s
 }
-#courses .courseActions #tourLink{font-size:16px}
-#courses #garageBoard{background:#ffd260;color:#132e49}
-#courses #garageBoard:hover,#overlay #publishRun:hover{background:#ffe496}
+@media(min-width:901px){
+ #picker .courseActions{grid-column:1;grid-row:1;justify-self:start}
+ #picker .courseActions :is(#tourLink,#garageBoard){min-height:40px;padding-inline:17px;font-size:14px}
+}
+@media(min-width:901px) and (max-height:765px){#picker #plateTip{display:none}}
+/* Keep navigation visually distinct from the filled race and explore controls. */
+#picker #tourLink{--tint:#e2efff;--ink:#154d85;--edge:#6388b0;--over:#cfe4ff;--pressed:#bbd9f8}
+#picker #garageBoard{--tint:#efe9ff;--ink:#58348a;--edge:#9079b4;--over:#e3d8ff;--pressed:#d8c8fa}
+@media(hover:hover){
+ #picker .courseActions :is(#tourLink,#garageBoard):hover{background:var(--over)}
+}
+#picker .courseActions :is(#tourLink,#garageBoard):active{background:var(--pressed)}
+#overlay #publishRun:hover{background:#ffe496}
 #courseInfo{display:block;text-align:right}
 @media(max-width:365px){
- #courses .courseActions{gap:7px}
- #courses .courseActions :is(#tourLink,#garageBoard){gap:5px;font-size:14px}
+ #picker .courseActions{gap:10px}
+ #picker .courseActions :is(#tourLink,#garageBoard){gap:5px;font-size:14px}
 }
 
 #skyBoard{
@@ -365,7 +383,121 @@ body[data-picking] > :is(main,header),body:not([data-picking]) #picker{display:n
  #overlay #finishRank{margin:3px 0 6px}
  #personalBest{margin-bottom:4px}
 }
-@media(min-width:901px){
- #picker:has(#systemBar:not([hidden])) #systemBar{grid-row:1}
- #picker:has(#systemBar:not([hidden])) .specPanel{grid-row:2/4}
+
+#picker .carPair button{white-space:nowrap}
+#carTitle[data-code=Hwy],#carTitle[data-code=Van],#carTitle[data-code=Post]{font:800 clamp(30px,4vw,41px)/1.15 system-ui;letter-spacing:.01em}
+.raceSettings .settingFields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(108px,1.45fr);gap:10px}
+.raceSettings label{display:grid;gap:4px;color:#cbe0f4;font:600 12px/1.35 system-ui;min-width:0}
+.raceSettings select,#nextRace select,#skyBoard .rankFilters select{
+ min-width:0;width:100%;min-height:41px;padding:5px;
+ background:#102e4b;color:white;border:1px solid #7090ae;border-radius:9px;font:600 16px/1.3 system-ui
+}
+#raceSettings{margin-top:4px}
+.gridAdvice,#gridPreview{font:500 12px/1.5 system-ui;color:#addbdc}
+.gridAdvice{margin-top:6px}
+.gridAdvice.overBudget{color:#ffdc81}
+#gridPreview{color:#d5e6f7}
+#courses.scenic #gridPreview{display:none}
+#nextRace{
+ width:min(94vw,468px);margin:auto;max-height:94dvh;overflow:auto;overscroll-behavior:contain;
+ border:1px solid #587998;padding:clamp(14px,4vw,24px);border-radius:18px;
+ background:#102a46;color:#f4f8ff;box-shadow:0 20px 70px #03122385
+}
+#nextRace::backdrop{background:#031325c9;backdrop-filter:blur(4px)}
+#nextRace .nextHeader{display:flex;align-items:center;justify-content:space-between}
+#nextTitle{font:750 23px/1.25 system-ui;margin:0}
+#nextCancel{color:#d8edff;background:transparent;border:1px solid #6685a1;font-weight:600;font-size:14px;min-height:40px;padding:4px 10px;border-radius:9px}
+#nextIntro{margin:8px 0 14px;color:#c7dff4}
+#nextRace fieldset{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px 10px}
+#nextRace fieldset label{grid-column:span 2}
+#nextRace fieldset label:nth-of-type(-n+2){grid-column:span 3}
+#nextSettings{border-top:1px solid #ffffff30;margin:16px 0 12px;padding-top:12px}
+#nextGo{background:#ffd25b;color:#0e2949;min-height:48px;border-radius:12px;font:750 16px system-ui;width:100%;border:none}
+#skyBoard .rankFilters{gap:10px;grid-template-columns:1.42fr 1fr 1fr 1fr 1.42fr}
+@media(max-width:600px){
+ #skyBoard .rankFilters{grid-template-columns:repeat(6,minmax(0,1fr))}
+ #skyBoard .rankFilters select{grid-column:span 2}
+ #skyBoard .rankFilters #rankGrade,#skyBoard .rankFilters #rankLaps{grid-column:span 3}
+ #rankRows li{grid-template-columns:20px minmax(0,1fr) 81px 20px 62px}
+}
+@media(max-height:460px){
+ #nextRace{padding:12px 18px}
+ #nextIntro{display:none}
+ #nextSettings{padding:0;margin:10px 0;border:0}
+ #nextRace .nextHeader{margin-bottom:8px}
+ #nextRace fieldset{gap:9px;grid-template-columns:1.82fr 1.32fr 1fr 1fr 1fr}
+ #nextRace fieldset label:nth-of-type(n){grid-column:auto}
+ #nextRace select{min-height:36px;font-size:16px}
+}
+#nextRace .settingFields label:nth-of-type(n){grid-column:auto}
+#nextRace .settingFields select{margin:0}
+@media(max-height:460px) and (orientation:landscape){
+ #nextRace{width:min(96vw,648px)}
+ #map[data-state=finished] #overlay .card{max-height:96dvh;padding-block:10px}
+ #map[data-state=finished] #carBests{max-height:51px;margin:0}
+ #map[data-state=finished] #localResults{margin:4px 0 8px}
+ #map[data-state=finished] #overlay #scores{margin:5px 0;padding-block:4px}
+ #map[data-state=finished] #overlay #finishRank{margin-block:4px}
+}
+
+/* One inset chevron for native selects, including iOS and photo mode. */
+body select{
+ -webkit-appearance:none;appearance:none;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cpath d='M2 5l5 5 5-5' fill='none' stroke='%231b4162' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important;
+ background-repeat:no-repeat!important;background-position:right 12px center!important;
+ padding-inline:10px 34px!important;text-overflow:ellipsis
+}
+body :is(.raceSettings,#nextRace,#skyBoard,#photoRoom,#plateControls) select{
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cpath d='M2 5l5 5 5-5' fill='none' stroke='%23f4f9ff' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important
+}
+#picker .courseRow,#picker #levelRow,#picker .courseActions,#picker .goRow,#picker #departures{gap:10px}
+#finishRank .bestLine,#overlay #rankForm{gap:10px}
+#finishRank .bestLine{margin-bottom:10px}
+#nextRace .settingFields label{display:grid;gap:5px}
+@media(max-width:660px){
+ body select{background-position:right 10px center!important;padding-inline:9px 30px!important}
+ #skyBoard .rankFilters{grid-template-columns:1.4fr 1fr 1fr;gap:8px}
+ #skyBoard .rankFilters select{grid-column:auto}
+ #skyBoard .rankFilters #rankLaps{grid-column:1}
+ #skyBoard .rankFilters #rankGrade{grid-column:2 / 4}
+}
+@media(max-width:365px){
+ #skyBoard .rankFilters{grid-template-columns:1fr 1fr}
+ #skyBoard .rankFilters #rankLaps{grid-column:auto}
+ #skyBoard .rankFilters #rankGrade{grid-column:1/-1}
+ #nextRace fieldset{grid-template-columns:repeat(6,minmax(0,1fr))}
+ #nextRace fieldset label:first-of-type{grid-column:1/-1}
+ #nextRace fieldset label:nth-of-type(n+2){grid-column:span 3}
+ .raceSettings .settingFields{gap:8px;grid-template-columns:1fr 1fr}
+ .raceSettings .settingFields label:last-child{grid-column:1/-1}
+}
+@media(forced-colors:active){body select{appearance:auto;background-image:none!important}}
+
+/* The plate row stays usable with the mobile keyboard open. */
+#plateControls{display:grid;grid-template-columns:clamp(112px,38%,134px) minmax(0,1fr) 44px;gap:10px;align-items:center}
+#plateControls :is(select,input,button){
+ min-width:0;width:100%;height:44px;margin:0;box-sizing:border-box;border:1px solid #7b9db6;
+ border-radius:10px;background-color:#0a233d;color:#fff;font:600 16px/1.3 system-ui;scroll-margin-block:75px 138px
+}
+#plateControls #playerName{padding:6px 8px;user-select:text;-webkit-user-select:text;text-align:center;letter-spacing:.04em;font:700 18px/1.2 ui-monospace,Menlo,monospace;cursor:text}
+#plateControls #playerName::placeholder{font-weight:500;color:#99b1c7}
+#plateControls #restorePlate{display:grid;place-items:center;padding:0;background-color:#244967}
+#restorePlate svg{width:20px;height:20px}
+#restorePlate:disabled{opacity:.57}
+#plateControls #restorePlate:enabled:hover{background-color:#316489}
+#plateControls #playerName[aria-invalid=true]{border-color:#ffce68}
+#picker label:has(+ #plateControls [aria-invalid=true]) #plateHelp{color:#ffdc91}
+#picker #plateTip{font:500 12px/1.4 system-ui;color:#c5d9eb}
+@media(max-width:370px){
+ #plateControls{grid-template-columns:106px minmax(0,1fr) 42px;gap:8px}
+ #plateControls #playerName{font-size:16px;padding-inline:2px}
+}
+
+@media(min-width:901px) and (max-height:900px){
+ #picker #garageOptions{gap:9px}
+ #picker .vehicleBlock,#picker #courses{padding:12px 16px;gap:7px}
+ #picker .vehicleBlock>.pairLabel:first-child{display:none}
+ #picker #numbers{padding:8px 0;margin:1px 0}
+ #picker label[for=playerName]{margin-top:2px}
+ #picker #carTitle{font-size:34px}
 }

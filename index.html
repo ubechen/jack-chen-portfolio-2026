@@ -7,7 +7,7 @@
 @media(orientation:landscape) and (max-height:500px){
  .cityTour #map{min-height:clamp(205px,calc(100dvh - 144px),370px)}
 }
-</style><link rel="stylesheet" href="race.css?v=grid5"><link rel="stylesheet" href="showroom.css?v=grid5"><body data-page="race" data-picking>
+</style><link rel="stylesheet" href="race.css?v=field9"><link rel="stylesheet" href="showroom.css?v=field11"><body data-page="race" data-picking>
 <dialog id="skyBoard" aria-labelledby="rankTitle">
  <div class="rankHeader"><div><small>SKY RUSH　/　TIME ATTACK</small><h2 id="rankTitle">最速排行榜</h2></div>
  <button id="closeBoard" type="button" aria-label="關閉排行榜">×</button></div>
@@ -15,9 +15,10 @@
   <select id="rankTrack" aria-label="賽道"><option value="exhibit">展場賽道</option><option value="outer">四彎外圈</option></select>
   <select id="rankDir" aria-label="方向"><option value="forward">正向</option><option value="reverse">反向</option></select>
   <select id="rankLevel" aria-label="難度"><option value="easy">簡單</option><option value="sport">運動</option><option value="hard">困難</option></select>
+  <select id="rankLaps" aria-label="圈數"></select>
   <select id="rankGrade" aria-label="車級"><option value="all">全部車級</option><option>SS</option><option>S</option><option>A</option><option>B</option><option>C</option><option>T1</option><option>T2</option><option>T3</option></select>
  </div>
- <div class="rankSub"><b>兩圈總成績 · 前 10 名</b><button id="reloadBoard" type="button">重新整理</button></div>
+ <div class="rankSub"><b id="rankCaption">總成績 · 前 10 名</b><button id="reloadBoard" type="button">重新整理</button></div>
  <p role="status" id="rankStatus"></p>
  <ol id="rankRows"></ol>
  <div id="rankMine"></div>
@@ -28,8 +29,32 @@
  <span id="loadStep" role="status">準備賽道中…</span>
  <a id="loadBack" href="route.html">返回車輛賽道選單</a>
 </div>
+<dialog id="nextRace" aria-labelledby="nextTitle">
+ <div class="nextHeader"><h2 id="nextTitle">再跑一場</h2><button id="nextCancel" type="button" aria-label="返回成績">返回成績</button></div>
+ <p id="nextIntro">沿用上一場設定，也可以直接修改。</p>
+  <fieldset><legend>下一場</legend>
+   <label>車款<select id="nextCar"></select></label>
+   <label>賽道<select id="nextCourse"><option value="exhibit">展場賽道</option><option value="outer">四彎外圈</option></select></label>
+   <label>方向<select id="nextDir"><option value="forward">正向</option><option value="reverse">反向</option></select></label>
+   <label>時間<select id="nextPeriod"><option value="day">白天</option><option value="dusk">黃昏</option><option value="night">夜晚</option></select></label>
+   <label>難度<select id="nextLevel"><option value="easy">簡單</option><option value="sport">運動</option><option value="hard">困難</option></select></label>
+  </fieldset>
+<div class="raceSettings" id="nextSettings">
+  <div class="settingFields">
+   <label>圈數<select id="nextLaps"></select></label>
+   <label>對手數<select id="nextRivals"></select></label>
+   <label>配對方式<select id="nextMatchup"></select></label>
+  </div>
+  <div class="gridAdvice" id="nextAdvice" role="status"></div>
+ </div>
+ <button id="nextGo" type="button">沿用設定出發</button>
+</dialog>
 <section id="picker" aria-label="選車與出發">
  <div id="systemBar"><button type="button" id="garageMusic" aria-label="背景音樂" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true" width="17" height="17" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><g class="playing"><path d="M9 18V5l12-3v13M9 9l12-3"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="18" cy="15" rx="3" ry="2.5"/></g><path class="muted" d="M11 5 6 9H2v6h4l5 4zM16 9l6 6m0-6-6 6"/></svg><span>音樂開</span></button></div>
+    <div class="courseActions">
+     <a id="tourLink" href="route.html?mode=tour"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m3 5 6-3 6 3 6-3v17l-6 3-6-3-6 3zM9 2v17M15 5v17"/></svg>賽道導覽</a>
+     <button id="garageBoard" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 3h10v7a5 5 0 0 1-10 0zM7 5H3a6 6 0 0 0 4 6m10-6h4a6 6 0 0 1-4 6m-5 4v5m-4 1h8"/></svg>排行榜</button>
+    </div>
  <div class="selection">
   <div id="studio">
    <div id="viewport" tabindex="0" aria-label="車輛 3D 預覽，拖曳旋轉，滾輪縮放"></div>
@@ -54,6 +79,7 @@
    <div class="shopHelp"><span id="carNumber"></span><button id="spin" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 4 3-4 3M13 8H9a9 5 0 1 0 8 1"/></svg><span>自動旋轉</span></button></div>
   </div>
   <section class="specPanel" aria-label="車輛規格與設定">
+   <div id="garageOptions">
    <section class="vehicleBlock" aria-label="車輛設定">
    <div class="pairLabel">車輛設定</div>
    <div class="idRow" aria-live="polite"><h1 id="carTitle"></h1><b id="grade"></b></div>
@@ -65,8 +91,20 @@
    </div>
    <div class="pairLabel">車身配色 <span id="finishName"></span></div>
    <div id="shopPaints" class="paints" role="group" aria-label="車身配色"></div>
-   <label for="playerName" class="pairLabel">車牌名字 <span>選填 · 最多 8 字</span></label>
-   <input id="playerName" placeholder="留白不掛牌" autocomplete="off" spellcheck="false" autocapitalize="off">
+   <label for="playerName" class="pairLabel">車牌號碼 <span id="plateHelp" role="status"></span></label>
+   <div id="plateControls">
+    <select id="plateFormat" aria-label="車牌格式"></select>
+    <input id="playerName" type="text" aria-describedby="plateHelp plateTip" placeholder="ABC-5678" autocomplete="off" autocorrect="off" spellcheck="false" autocapitalize="characters" enterkeyhint="done">
+    <button type="button" id="restorePlate">
+     <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <defs>
+       <path id="plateResetIcon" d="M3 11a9 9 0 1 1 2 7M3 5v6h6"/>
+       <path id="plateClearIcon" d="m6 6 12 12M6 18 18 6"/>
+      </defs><use href="#plateClearIcon"/>
+     </svg>
+    </button>
+   </div>
+   <small id="plateTip">輸入英數即可，自動加上「-」</small>
    </section>
    <section id="courses" aria-label="賽道與方向">
     <div class="pairLabel">選擇賽道 <span id="courseInfo"></span></div>
@@ -81,10 +119,15 @@
   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="7.5" r="1.2" fill="currentColor" stroke="none"/><path d="M10.5 11H12v5.5M10 16.5h4" stroke-linecap="round" stroke-linejoin="round"/></svg>
  </button>
 </div>
-    <div class="courseActions">
-     <a id="tourLink" href="route.html?mode=tour"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m3 5 6-3 6 3 6-3v17l-6 3-6-3-6 3zM9 2v17M15 5v17"/></svg>賽道導覽</a>
-     <button id="garageBoard" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 3h10v7a5 5 0 0 1-10 0zM7 5H3a6 6 0 0 0 4 6m10-6h4a6 6 0 0 1-4 6m-5 4v5m-4 1h8"/></svg>排行榜</button>
-    </div>
+    <div class="raceSettings" id="raceSettings">
+  <div class="settingFields">
+   <label>圈數<select id="raceLaps"></select></label>
+   <label>對手數<select id="raceRivals"></select></label>
+   <label>配對方式<select id="raceMatchup"></select></label>
+  </div>
+  <div class="gridAdvice" id="raceAdvice" role="status"></div>
+ </div>
+    <div id="gridPreview"></div>
 <dialog id="levelGuide" aria-labelledby="levelTitle">
  <h2 id="levelTitle">難度有什麼不同？</h2>
  <h3>簡單</h3>
@@ -93,14 +136,15 @@
  <p>輕點方向鍵微調。一般彎道放開油門、按住方向鍵，出彎再加速。急彎要先煞車。完賽後可登錄運動模式排行榜。</p>
  <h3>困難</h3>
  <p>沒有轉向和煞車輔助。你要自己抓煞車時機和轉向角度。高速撞上護欄可能會側滑，按「回正」就能回到賽道中央。</p>
- <p class="levelNote">雙車競賽和自由探索都沿用這項設定。簡單模式可在暫停選單分別關閉兩項輔助。</p>
+ <p class="levelNote">競賽和自由探索都沿用這項設定。簡單模式可在暫停選單分別關閉兩項輔助。</p>
  <form method="dialog"><button autofocus>我知道了</button></form>
 </dialog>
 </section>
+   </div>
    <div id="departures" role="group" aria-label="選擇玩法並出發">
     <button id="enterTrack" disabled>
-     <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V4c5-4 11 4 16 0v11c-5 4-11-4-16 0"/></svg>雙車競賽</span>
-     <small id="match">和 Jack 跑 2 圈</small>
+     <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V4c5-4 11 4 16 0v11c-5 4-11-4-16 0"/></svg><b id="matchType">雙車競賽</b></span>
+     <small id="match">2 圈 · 1 台對手</small>
     </button>
     <button id="enterExplore" disabled>
      <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="m16 8-2.7 5.3L8 16l2.7-5.3Z"/></svg>自由探索</span>
@@ -131,8 +175,13 @@
 <div id="screenNote" role="status" hidden></div>
 <div id="hud" class="raceOnly">
 <a id="chooseAgain" aria-label="返回車輛賽道選單" href="route.html"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span>返回車輛賽道選單</span></a>
+  <button id="hold" title="P 暫停" aria-label="暫停" disabled><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path fill="currentColor" class="play" d="M6 4v16l13-8Z"/><path class="pause" stroke-width="4" d="M8 5v14M16 5v14"/></svg><span id="holdLabel">暫停</span></button>
+<div id="quickTools" role="group" aria-label="車輛控制">
+  <button id="driveLights" aria-label="頭燈" title="L 開關頭燈" aria-pressed="false"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5Q31 12 11 19Q7 12 11 5ZM2 7h5M1 12h6M2 17h5"/></svg><span>頭燈</span></button>
+  <button id="vehicleCall" aria-keyshortcuts="G" aria-pressed="false" title="G 鳴笛"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 10h5l8-5v14l-8-5H3zM8 10v4m11-5q3 3 0 6M5 14l1 5h3l-1-5"/></svg><span>鳴笛</span></button>
+</div>
 <div id="raceInfo"><div id="courseLabel"><span id="courseTitle"></span><strong id="levelName"></strong></div></div>
- <div class="solo" id="wanderLabel">自由探索</div><div id="positionBox"><strong id="place">1</strong><em>/ 2</em><div><small id="lap">第 1 / 2 圈</small><span id="clock">0:00.00</span></div></div>
+ <div class="solo" id="wanderLabel">自由探索</div><div id="positionBox"><section class="position"><small>排名</small><strong id="place">1</strong><em id="fieldSize"> / 2</em></section><div><small id="lap">第 1 / 2 圈</small><span id="clock">0:00.00</span></div></div>
  <div id="gridStart" hidden>
   <div class="startLights" aria-hidden="true"><i></i><i></i><i></i></div>
   <strong id="countDigit" aria-live="assertive"></strong>
@@ -147,13 +196,10 @@
   <button id="moreTools" aria-label="音樂、音效、教學與賽道資訊" aria-expanded="false" aria-controls="extraTools raceInfo"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
   <button id="lookBack" aria-label="按住後視" aria-pressed="false" title="按住 B 後視"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="11" rx="4"/><path d="M12 6V2M8 17l3-6m5 6-3-6"/></svg><span>後視</span></button>
   <div id="extraTools">
-  <button id="driveLights" aria-label="頭燈" title="L 開關頭燈" aria-pressed="false"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5Q31 12 11 19Q7 12 11 5ZM2 7h5M1 12h6M2 17h5"/></svg><span>頭燈</span></button>
-  <button id="vehicleCall" aria-keyshortcuts="G" aria-pressed="false" title="G 鳴笛"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 10h5l8-5v14l-8-5H3zM8 10v4m11-5q3 3 0 6M5 14l1 5h3l-1-5"/></svg><span>鳴笛</span></button>
   <button id="music" aria-label="背景音樂" aria-pressed="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8 17V6l12-3v12M8 10l12-3"/><g fill="currentColor"><ellipse cx="5.5" cy="18" rx="2.7" ry="2"/><ellipse cx="17.5" cy="15.5" rx="2.7" ry="2"/></g><path class="silent" d="M2 2l20 20" stroke="#0d2238" stroke-width="5"/><path class="silent" d="M2 2l20 20"/></svg><span>音樂</span></button>
   <button id="mute" aria-label="音效" aria-pressed="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path class="waves" d="M15.5 8a6 6 0 0 1 0 8M18.5 5a10 10 0 0 1 0 14"/><path class="silent" d="m16 9 6 6m0-6-6 6"/></svg><span>音效</span></button>
   <button id="howTo" aria-label="操作方式與過彎技巧" title="操作方式與過彎技巧" aria-haspopup="dialog"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 5 2.24c-1.25.95-2 1.12-2 2.76M12 17h.01"/></svg><span>教學</span></button>
   </div>
-  <button id="hold" title="P 暫停" aria-label="暫停" disabled><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path fill="currentColor" class="play" d="M6 4v16l13-8Z"/><path class="pause" stroke-width="4" d="M8 5v14M16 5v14"/></svg><span id="holdLabel">暫停</span></button>
   <button id="driveScreen" type="button" title="全螢幕" aria-label="全螢幕" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="expand" d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/><path class="shrink" d="M4 9h5V4m6 0v5h5M9 20v-5H4m16 0h-5v5"/></svg><span>全螢幕</span></button>
  </div>
  <div id="telemetry" aria-label="行駛儀表">
@@ -176,7 +222,7 @@
   <div id="tank"><div id="energy"></div></div>
   <div id="pedal" hidden></div>
  </div>
- <div id="message"><strong id="cue">載入雙車…</strong><span id="hint"></span></div>
+ <div id="message"><strong id="cue">載入車輛…</strong><span id="hint"></span></div>
  <div id="overlay" hidden><div class="card">
  <svg id="cup" viewBox="0 0 140 102" aria-hidden="true">
   <defs><linearGradient id="gold"><stop stop-color="#ee9d30"/><stop offset=".34" stop-color="#fff5ab"/><stop offset=".72" stop-color="#ffc148"/><stop offset="1" stop-color="#dc8524"/></linearGradient></defs>
@@ -195,17 +241,10 @@
  </form>
  <div id="runInfo" role="status"></div>
  </div>
- <section id="nextRace" hidden>
-  <details open><summary>本機車款排行 · 同賽道、方向與難度</summary><ol id="carBests"></ol></details>
-  <fieldset><legend>下一場</legend>
-   <label>車款<select id="nextCar"></select></label>
-   <label>賽道<select id="nextCourse"><option value="exhibit">展場賽道</option><option value="outer">四彎外圈</option></select></label>
-   <label>方向<select id="nextDir"><option value="forward">正向</option><option value="reverse">反向</option></select></label>
-   <label>時間<select id="nextPeriod"><option value="day">白天</option><option value="dusk">黃昏</option><option value="night">夜晚</option></select></label>
-   <label>難度<select id="nextLevel"><option value="easy">簡單</option><option value="sport">運動</option><option value="hard">困難</option></select></label>
-  </fieldset>
+ <section id="localResults" hidden>
+  <details open><summary>本機車款排名 <span id="localLaps"></span></summary><ol id="carBests"></ol></details>
  </section>
- <button id="again" disabled>重新起跑</button><a id="resultMenu" href="route.html" hidden><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><path d="M20 12H4m7-7-7 7 7 7"/></svg>返回選單</a><button id="resume"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path fill="currentColor" class="play" d="M6 4v16l13-8Z"/></svg><span id="resumeLabel">繼續比賽</span></button></div></div>
+ <div id="raceActions"><button id="again" disabled>重新起跑</button><a id="resultMenu" href="route.html" hidden><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><path d="M20 12H4m7-7-7 7 7 7"/></svg>返回選單</a><button id="resume"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path fill="currentColor" class="play" d="M6 4v16l13-8Z"/></svg><span id="resumeLabel">繼續比賽</span></button></div></div></div>
 </div>
 <div id="spot" class="tourOnly"><span class="num" id="number">01</span><div><b id="landmark">載入展場</b><div id="tip"></div></div></div></div>
 <section class="console raceOnly">
@@ -250,8 +289,8 @@
  <button id="brakeAssist" aria-pressed="true" title="J 切換煞車輔助"><span>煞車輔助</span><b>開</b></button>
 </div>
 <div id="people"></div>
-<input id="plateName" type="hidden"><div id="driverPanel" class="raceOnly">
-<div id="miniPanel"><div class="row"><small><span class="duel">雙圈</span><span class="solo">單人</span>　/　自排</small><small id="roadLength"></small></div>
+<div id="driverPanel" class="raceOnly">
+<div id="miniPanel"><div class="row"><small><span class="duel" id="rounds">2 圈</span><span class="solo">單人</span>　/　自排</small><small id="roadLength"></small></div>
 <svg id="miniMap" viewBox="-14 -7.8 28 20" aria-label="展場賽道即時位置">
 <path id="roadLine" stroke="#a9bcca" fill="none" stroke-width="1.25"/><path id="past" stroke="#0d498a" stroke-width="1.25" fill="none" pathLength="100"/>
 <circle id="dotCPU" r=".88" fill="#ef8327"/><circle id="dotMe" r=".72" fill="#013f81"/></svg></div>
@@ -267,21 +306,21 @@
 
 <p>運動模式由你選擇路線。輕點方向鍵微調，按住過彎。入彎前先收油，急彎再踩煞車，出彎鬆開方向鍵再加速。</p>
 <section class="duel raceTips" aria-labelledby="tipsTitle">
- <h3 id="tipsTitle">簡單模式必勝秘笈</h3>
- <p>開啟轉向與煞車輔助，跟著提示收放油門就能挑戰 Jack。</p>
+ <h3 id="tipsTitle">簡單模式過彎技巧</h3>
+ <p>開啟轉向與煞車輔助，跟著提示收放油門就能挑戰對手。</p>
  <ol>
   <li><b>起跑</b><span>倒數時先按住油門，GO！就出發。</span></li>
   <li><b>收油</b><span>看到橘色提示就放開油門，讓車滑過彎，不必踩煞車。</span></li>
   <li><b>補油</b><span>看到藍色提示就踩回油門，別等到彎道完全結束。</span></li>
   <li><b>氮氣</b><span>直線上按住油門和氮氣追車。掌握收放節奏，不用氮氣也能贏。</span></li>
  </ol>
- <p>起跑落後也別急，還有兩圈可以超車。一直踩到底容易外滑，開氮氣也會損失速度。</p>
+ <p>起跑落後也別急，把握直線超車。一直踩到底容易外滑，開氮氣也會損失速度。</p>
 </section>
 <p>按 G 或點鳴笛。垃圾車播放《給愛麗絲》，警車開啟警笛，再按一次停止。其他車輛短鳴一次。關閉音效會停止鳴笛。</p>
-<p class="duel">簡單模式暫停後可分別切換轉向輔助（H）和煞車輔助（J）。困難模式需自行轉向、彎前減速，Jack 會維持自己的配速。</p>
+<p class="duel">簡單模式暫停後可分別切換轉向輔助（H）和煞車輔助（J）。困難模式需自行轉向、彎前減速，對手會維持自己的配速。</p>
 <p class="solo">簡單模式輔助轉向和彎前減速，可按 H、J 或暫停後分別關閉。困難模式自行操控。低速迴轉與倒車時由你掌舵。不限時間與圈數。按 C 或點「拍照」暫停取景，可旋轉、平移、縮放並下載合照。展區 24 公尺內降到 20 km/h 以下，按 E 自動停車並閱讀導覽，Esc 關閉。停穩再按 ↓，搭配左右鍵倒車。按 ↑ 煞停後反打方向前進，或停妥按 U 快速迴轉。R 回入口。離開頁面會結束探索。</p><p>按 L 開關頭燈，按住 B 或後視按鈕查看車後，放開回到原視角。全車自動換檔。↑ 加速，↓ 煞車，← 和 → 轉向，可與加速或煞車同時按。停穩後放開再按 ↓ 倒車，按住 ↑ 煞停並前進。競賽限倒退 12 公尺，自由探索可往兩個方向行駛。輔助開啟時，輕點左右調整車道，關閉後自行掌舵。</p>
 <p>按住 Shift 和 ↑ 持續使用氮氣，不限次數或秒數。在北側大直線對正車頭，可短暫逼近極速。藍色亮格越多，推力越強。彎前放開 ↑，出彎再加速，Shift 可以一直按住。V 切換跟車、近車尾、座艙、車頭與高空視角，T 回到車道中央，P 或 Esc 暫停，R 重來。手機點「全螢幕」可放大賽道，橫拿時左手轉向，右手按住油門。氮氣可和油門一起按。</p>
-<p>車款、車色及車牌可以回車庫設定。<span class="duel">連續兩圈，先過終點獲勝。</span>輕擦護欄會稍微減速，撞擊角度越大，損失的速度越多。路線與車輛採縮尺，速度和距離為遊戲模擬值。</p></div><form method="dialog"><button autofocus>返回駕駛</button></form></dialog>
+<p>車款、車色及車牌可以回車庫設定。<span class="duel">完成指定圈數，先過終點獲勝。車輛可互相碰撞，偏側追撞容易甩尾，收油並反打方向可以穩住車身。</span>輕擦護欄會稍微減速，撞擊角度越大，損失的速度越多。路線與車輛採縮尺，速度和距離為遊戲模擬值。</p></div><form method="dialog"><button autofocus>返回駕駛</button></form></dialog>
 <dialog id="photoRoom" aria-labelledby="photoTitle" aria-describedby="photoHint">
  <div class="photoHead">
   <strong id="photoTitle">賽道攝影</strong>
@@ -358,4 +397,4 @@
  <p id="leaveNote">開啟連結將離開遊戲，返回時需重新載入。</p>
  <div id="guideLinks"></div>
  <button id="driveOn">繼續探索</button>
-</dialog><script src="route.js?v=grid5"></script></html>
+</dialog><script src="route.js?v=field13"></script></html>
