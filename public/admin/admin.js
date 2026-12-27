@@ -135,7 +135,7 @@ function item(row) {
     const t=row.centis
     const duration=Math.floor(t/6000)+':'+String(Math.floor(t/100)%60).padStart(2,'0')+'.'+String(t%100).padStart(2,'0')
     body.append(element('p',[row.car,row.grade+' 組',duration].join(' · ')),
-      element('p',[row.circuit==='outer'?'四彎外圈':'展場賽道',row.backwards?'反向':'正向',row.difficulty==='hard'?'困難':'簡單'].join(' · ')))
+      element('p',[row.circuit==='outer'?'四彎外圈':'展場賽道',row.backwards?'反向':'正向',row.difficulty==='hard'?'困難':row.difficulty==='sport'?'運動':'簡單'].join(' · ')))
   }
   if(pending) body.append(element('p',(row.revision>1?'原攔截原因 · ':'')+row.reason,'reason'))
   const operations=rule?['edit','delete']:[pending||row.hidden?'restore':'hide','edit','delete']
