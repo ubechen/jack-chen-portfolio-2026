@@ -7,7 +7,7 @@
 @media(orientation:landscape) and (max-height:500px){
  .cityTour #map{min-height:clamp(205px,calc(100dvh - 144px),370px)}
 }
-</style><link rel="stylesheet" href="race.css?v=vinyl1"><link rel="stylesheet" href="showroom.css?v=studio2"><body data-page="race" data-picking>
+</style><link rel="stylesheet" href="race.css?v=fleet1"><link rel="stylesheet" href="showroom.css?v=fleet1"><body data-page="race" data-picking>
 <dialog id="skyBoard" aria-labelledby="rankTitle">
  <div class="rankHeader"><div><small>SKY RUSH　/　TIME ATTACK</small><h2 id="rankTitle">最速排行榜</h2></div>
  <button id="closeBoard" type="button" aria-label="關閉排行榜">×</button></div>
@@ -45,6 +45,7 @@
    <label>對手數<select id="nextRivals"></select></label>
    <label>配對方式<select id="nextMatchup"></select></label>
   </div>
+  <div class="opponentPicks" id="nextOpponents" hidden></div>
   <div class="gridAdvice" id="nextAdvice" role="status"></div>
  </div>
  <button id="nextGo" type="button">沿用設定出發</button>
@@ -106,6 +107,10 @@
    </div>
    <div class="pairLabel">車身配色 <span id="finishName"></span></div>
    <div id="shopPaints" class="paints" role="group" aria-label="車身配色"></div>
+   <div id="fleetStickers" hidden>
+    <div class="pairLabel">多元計程車貼紙 <span id="stickerName" aria-live="polite"></span></div>
+    <div id="stickerChoices" role="group" aria-label="多元計程車貼紙"></div>
+   </div>
    <label for="playerName" class="pairLabel">車牌號碼 <span id="plateHelp" role="status"></span></label>
    <div id="plateControls">
     <select id="plateFormat" aria-label="車牌格式"></select>
@@ -140,6 +145,7 @@
    <label>對手數<select id="raceRivals"></select></label>
    <label>配對方式<select id="raceMatchup"></select></label>
   </div>
+  <div class="opponentPicks" id="raceOpponents" hidden></div>
   <div class="gridAdvice" id="raceAdvice" role="status"></div>
  </div>
     <div id="gridPreview"></div>
@@ -184,9 +190,13 @@
     <div class="rimHead"><h2 id="rimTitle">改裝輪圈</h2><span id="rimModel"></span></div>
     <div class="rimRow">
      <div aria-live="polite"><strong id="rimChoice"></strong><small id="rimFinish"></small></div>
-     <button id="stockRim" aria-pressed="false">原廠輪圈</button>
+     <button id="stockRim" aria-pressed="false">原廠樣式</button>
     </div>
     <div id="rimGrid" role="group" aria-label="選擇輪圈款式"></div>
+    <div class="sizeRow">
+     <strong id="sizeTitle">尺寸</strong>
+     <div id="sizeGrid" role="group" aria-labelledby="sizeTitle"></div>
+    </div>
     <div class="caliperBlock">
      <div class="caliperHead">
       <strong id="caliperTitle">卡鉗顏色</strong>
@@ -470,4 +480,4 @@
  <p id="leaveNote">開啟連結將離開遊戲，返回時需重新載入。</p>
  <div id="guideLinks"></div>
  <button id="driveOn">繼續探索</button>
-</dialog><script src="route.js?v=vinyl1"></script><script type="module" src="entry.js?v=field6"></script></html>
+</dialog><script src="route.js?v=fleet1"></script><script type="module" src="entry.js?v=field6"></script></html>

@@ -66,6 +66,11 @@ body[data-picking] > :is(main,header),body:not([data-picking]) #picker{display:n
 #shopPaints{gap:12px;margin:1px 0 11px;display:flex}
 #picker #shopPaints button{width:31px;height:31px;border:2px solid #193953;box-shadow:0 0 0 1px #b7d9d550}
 #picker #shopPaints [aria-pressed=true]{box-shadow:0 0 0 2px white}
+#fleetStickers{margin-block:4px}
+#stickerChoices{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:9px}
+#picker #stickerChoices button{background:var(--fleet);border:1px solid #ffffff38;border-radius:9px;padding:4px;min-height:44px;display:grid;place-items:center}
+#picker #stickerChoices button[aria-pressed=true]{box-shadow:0 0 0 2px #132d46,0 0 0 4px #99f5e2}
+#stickerChoices canvas{position:static;display:block;width:100%;max-width:62px;height:auto;pointer-events:none}
 #departures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:5px}
 #picker #departures button{display:grid;justify-items:center;align-content:center;gap:3px;padding:10px 2px;border:0;border-radius:13px;background:#a1e6dc;color:#103b36;transition:filter .15s,transform .15s}
 #picker #departures[data-primary=duel] #enterTrack,#picker #departures[data-primary=explore] #enterExplore{background:#92e5d4;color:#143c28}
@@ -398,6 +403,16 @@ body[data-picking] > :is(main,header),body:not([data-picking]) #picker{display:n
  background:#102e4b;color:white;border:1px solid #7090ae;border-radius:9px;font:600 16px/1.3 system-ui
 }
 #raceSettings{margin-top:4px}
+.raceSettings .opponentPicks:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr);gap:9px;margin-top:12px;padding-top:12px;border-top:1px solid #ffffff29}
+.raceSettings .opponentPicks label:not([hidden]){grid-template-columns:auto 60px minmax(0,1fr);gap:10px;align-items:center}
+#nextRace .opponentPicks label:nth-of-type(n){display:grid;grid-column:1/-1}
+body :is(#nextRace,#raceSettings) .opponentPicks label[hidden]{display:none}
+.opponentPicks img{width:60px;height:41px;object-fit:contain;background:#edf4f9;border-radius:9px}
+#nextRace .opponentPicks select{margin:0}
+@media(max-width:370px){
+ .raceSettings .opponentPicks label:not([hidden]){grid-template-columns:auto 45px minmax(0,1fr);gap:7px}
+ .opponentPicks img{width:45px;height:36px}
+}
 .gridAdvice,#gridPreview{font:500 12px/1.5 system-ui;color:#addbdc}
 .gridAdvice{margin-top:6px}
 .gridAdvice.overBudget{color:#ffdc81}
@@ -611,10 +626,23 @@ body:has(#rimEditor[open]){overflow:hidden}
 .heightHead{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:15px;margin-bottom:8px}
 #heightNote{font-size:12px;color:#bbd3e7}
 .heightBlock:has([data-height=tuck][aria-pressed=true]) #heightNote{color:#ffda83}
-#heightGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-#picker #heightGrid button{padding:6px 4px;border:1px solid #577795;background:#112b45;color:#deefff;border-radius:11px;min-height:42px;font-size:14px;white-space:nowrap}
-#picker #heightGrid button:hover{border-color:#ace2ff}
-#picker #heightGrid [aria-pressed=true]{color:#a9ffed;border-color:#8ae4cf;box-shadow:inset 0 0 0 1px #8ae4cf;background:#19505a}
+.sizeRow{display:flex;align-items:center;gap:10px;font-size:14px;white-space:nowrap}
+#sizeGrid{flex:1;min-width:0;font-variant-numeric:tabular-nums}
+#heightGrid,#sizeGrid{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}
+#picker :is(#heightGrid,#sizeGrid) button{padding:6px 3px;border:1px solid #577795;background:#112b45;color:#deefff;border-radius:11px;min-height:42px;font-size:14px;white-space:nowrap}
+#picker :is(#heightGrid,#sizeGrid) button:hover{border-color:#ace2ff}
+#picker :is(#heightGrid,#sizeGrid) [aria-pressed=true]{color:#a9ffed;border-color:#8ae4cf;box-shadow:inset 0 0 0 1px #8ae4cf;background:#19505a}
+@media(max-width:370px),(max-height:510px) and (min-width:561px){
+ #sizeGrid,.sizeRow{gap:6px}
+ #picker #sizeGrid button{font-size:13px;padding-inline:1px}
+}
+@media(max-height:780px){
+ #picker #sizeGrid button{min-height:36px;padding-block:4px}
+}
+@media(max-width:800px){
+ .rimPanel{min-width:0}
+}
+#picker #rimEditor [hidden]{display:none}
 .caliperBlock{border-top:1px solid #ffffff29;padding-top:9px}
 .caliperHead{display:flex;align-items:center;gap:9px;margin-bottom:7px;font-size:15px}
 #caliperChoice{color:#9fe7da;font-size:13px;font-weight:600}
@@ -669,7 +697,7 @@ body:has(#rimEditor[open]){overflow:hidden}
  #rimGrid canvas{max-width:42px}
  #picker #rimGrid button{padding:6px 4px 4px;gap:3px}
 }
-@media(max-height:790px),(max-width:360px){
+@media(max-height:860px),(max-width:360px){
  .rimPanel{gap:9px;padding:12px}
  #rimGrid,#caliperGrid{gap:6px}
  .rimRow{padding-top:7px}
@@ -685,14 +713,14 @@ body:has(#rimEditor[open]){overflow:hidden}
  #picker #rimPhoto{min-height:40px;padding:6px 10px}
  #picker #rimCamera button{padding:5px 12px;min-height:34px}
 }
-@media(max-height:700px) and (max-width:560px),(max-height:510px) and (min-width:561px){
+@media(max-height:768px) and (max-width:800px),(max-height:510px) and (min-width:561px){
  .rimHead{display:none}
  .rimRow{padding-top:0;border:0}
  .rimPanel{padding:10px 12px;gap:8px}
  #rimGrid canvas{max-width:30px}
  #picker .rimActions button,#picker #stockRim{min-height:38px;padding:6px 10px}
 }
-@media(max-height:645px) and (max-width:560px),(max-height:420px) and (min-width:561px){
+@media(max-height:680px) and (max-width:560px),(max-height:420px) and (min-width:561px){
  .rimHead{display:none}
  .rimRow{padding-top:0;border:0}
  #rimGrid canvas{max-width:26px}
@@ -710,7 +738,7 @@ body:has(#rimEditor[open]){overflow:hidden}
  #caliperGrid button::before{width:23px;height:23px}
  #heightNote{font-size:11px}
 }
-@media(max-height:605px) and (max-width:560px),(max-height:384px) and (min-width:561px){
+@media(max-height:654px) and (max-width:560px),(max-height:480px) and (min-width:561px){
  .heightHead{margin:0;font-size:13px}
  .heightBlock,.caliperBlock{padding-top:0;border:none}
  #picker #heightGrid button,#picker #caliperGrid button{min-height:33px;padding:3px}
@@ -718,4 +746,13 @@ body:has(#rimEditor[open]){overflow:hidden}
  #picker #stockCaliper{min-height:27px;padding:3px 8px}
  #picker #rimGrid button{flex-direction:row;gap:3px;padding:4px 1px;font-size:10px}
  #rimGrid canvas{max-width:22px;width:53%}
+}
+#rimGrid.truckStyles{grid-template-columns:repeat(2,minmax(0,1fr))}
+#picker #rimGrid.truckStyles button{flex-direction:row;gap:10px;padding:6px;font-size:14px}
+#rimGrid.truckStyles canvas{width:34%;max-width:52px}
+@media(max-height:446px) and (min-width:561px){
+ #rimGrid.truckStyles canvas{max-width:32px}
+}
+@media(max-height:365px) and (min-width:561px){
+ .rimPanel{max-height:96dvh;overflow:auto}
 }

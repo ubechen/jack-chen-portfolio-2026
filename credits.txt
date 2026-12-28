@@ -202,6 +202,19 @@ https://www.hrewheels.com/wheels/520-series/522m
 12 · RUF Speedline · gunis.david
 https://sketchfab.com/3d-models/ruf-speedline-93c2088edd4144b3b3ba00de1267b945
 
+貨車專用 · 六孔鍛造與橢圓孔鋼圈
+依商用車六螺栓、六通風孔結構建模，前凸後凹。孔形、配色與可調尺寸為遊戲設定。
+https://www.americantruckwheels.net/products/aluminum-wheel-16-x-6-00-dual-6holes-x-8-75-222-25mm-for-hino-195-isuzu-npr-nrr-16x6-00-6holes-x-8-75-pcd-package-6pcs-polished-aluminum-wheels
+https://www.go-parts.com/hl-product.php?make=Isuzu&model=NPR-HD&sku=560-ISHL99-12302126
+
+多元計程車貼紙 · 標誌圖形來源
+以下標誌屬各品牌所有，僅用於遊戲車輛外觀選項，無合作或代言關係。貼紙底色與尺寸為遊戲設計。
+Uber · Uber Technologies · https://commons.wikimedia.org/wiki/File:Uber_logo_2018.svg
+55688 · 台灣大車隊 · https://www.55688.com.tw/
+LINE GO · https://www.linego.me/
+yoxi · https://www.yoxi.app/assets/images/yoxiLogoRed.svg
+Bolt · https://bolt.eu/en/company/media/
+
 警徽 · https://commons.wikimedia.org/wiki/File:Republic_of_China_Police_Logo.svg · PD-ROC-exempt
 
 Original music · SKY RUSH · Slipstream (race) and D-major menu theme
