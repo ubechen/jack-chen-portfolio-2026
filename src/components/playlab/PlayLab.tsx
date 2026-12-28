@@ -45,7 +45,7 @@ function Turntable({ car }: { car: Vehicle }) {
   const [loaded, setLoaded] = useState('');
   const [failed, setFailed] = useState(false);
   const [attempt, retry] = useState(0);
-  const url = gameURL('turntable.html?v=mist1');
+  const url = gameURL('turntable.html?v=charcoal3');
   const ready = loaded === car.code;
 
   function sync() {
@@ -192,7 +192,7 @@ export default function PlayLab({ initial, initialCar, audio, night }: Props) {
     // Give the game its own document and release the campus WebGL scene.
     const url = gameURL('./');
     url.search = new URLSearchParams({
-      v: 'mist1', car: car.code, lighting: night ? 'night' : 'day', course: course.id,
+      v: 'charcoal3', car: car.code, lighting: night ? 'night' : 'day', course: course.id,
     }).toString();
     window.location.assign(url.href);
   }
@@ -205,7 +205,7 @@ export default function PlayLab({ initial, initialCar, audio, night }: Props) {
           <span>模型車櫃<small>拖曳旋轉 · 滾輪或雙指縮放</small></span>
           {close}
         </header>
-        <iframe title="模型車櫃" src={gameURL('case.html?v=mist1').href}
+        <iframe title="模型車櫃" src={gameURL('case.html?v=charcoal3').href}
           onLoad={(e) => e.currentTarget.focus()} allow="fullscreen; gamepad; autoplay" />
       </section>
     );
