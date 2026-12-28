@@ -19,6 +19,9 @@
   gap: 8px;
 }
 .pl-modal :is(button, a) {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
   min-height: 42px;
   justify-content: center;
   font-weight: 600;
