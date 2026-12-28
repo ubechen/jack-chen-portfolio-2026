@@ -7,7 +7,7 @@
 @media(orientation:landscape) and (max-height:500px){
  .cityTour #map{min-height:clamp(205px,calc(100dvh - 144px),370px)}
 }
-</style><link rel="stylesheet" href="race.css?v=field9"><link rel="stylesheet" href="showroom.css?v=field11"><body data-page="race" data-picking>
+</style><link rel="stylesheet" href="race.css?v=trim10"><link rel="stylesheet" href="showroom.css?v=trim10"><body data-page="race" data-picking>
 <dialog id="skyBoard" aria-labelledby="rankTitle">
  <div class="rankHeader"><div><small>SKY RUSH　/　TIME ATTACK</small><h2 id="rankTitle">最速排行榜</h2></div>
  <button id="closeBoard" type="button" aria-label="關閉排行榜">×</button></div>
@@ -50,7 +50,7 @@
  <button id="nextGo" type="button">沿用設定出發</button>
 </dialog>
 <section id="picker" aria-label="選車與出發">
- <div id="systemBar"><button type="button" id="garageMusic" aria-label="背景音樂" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true" width="17" height="17" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><g class="playing"><path d="M9 18V5l12-3v13M9 9l12-3"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="18" cy="15" rx="3" ry="2.5"/></g><path class="muted" d="M11 5 6 9H2v6h4l5 4zM16 9l6 6m0-6-6 6"/></svg><span>音樂開</span></button></div>
+ <div id="systemBar"><a id="labHome" href="../#play-lab"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12H3m8-8-8 8 8 8"/></svg>返回展場</a><strong>SKY RUSH</strong><button type="button" id="garageMusic" aria-label="背景音樂" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true" width="17" height="17" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><g class="playing"><path d="M9 18V5l12-3v13M9 9l12-3"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="18" cy="15" rx="3" ry="2.5"/></g><path class="muted" d="M11 5 6 9H2v6h4l5 4zM16 9l6 6m0-6-6 6"/></svg><span>音樂開</span></button></div>
     <div class="courseActions">
      <a id="tourLink" href="route.html?mode=tour"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m3 5 6-3 6 3 6-3v17l-6 3-6-3-6 3zM9 2v17M15 5v17"/></svg>賽道導覽</a>
      <button id="garageBoard" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 3h10v7a5 5 0 0 1-10 0zM7 5H3a6 6 0 0 0 4 6m10-6h4a6 6 0 0 1-4 6m-5 4v5m-4 1h8"/></svg>排行榜</button>
@@ -64,6 +64,8 @@
      <button id="inside" aria-pressed="false" disabled>內裝 360°</button>
     </div>
     <div class="panelTools">
+    <button id="beacon" type="button" hidden aria-pressed="false"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16v-3H4z M6 17l.9-7a5.2 5.2 0 0 1 10.2 0l.9 7 M10 13l.3-2.4M12 2V1M4 6 2 4m18 2 2-2"/></svg><span>警示燈</span></button>
+    <button id="callPreview" type="button" hidden aria-pressed="false"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9v6h4l5 4V5L7 9zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg><span>警笛</span></button>
     <button id="wing" hidden aria-pressed="false" aria-label="升起尾翼"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10h20l-2 3H4zM7 13l1 6m9-6-1 6M4 19h16"/><path class="lift" d="M9 5l3-3 3 3m-3-3v5"/></svg><span>升尾翼</span></button>
     <button id="hood" hidden aria-pressed="false" aria-label="開啟引擎蓋"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 17v-5l4-5h6l3 5h4l1 5h-2M3 17h2m4 0h6M4 12h12l5-8"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg><span>開引擎蓋</span></button>
     <button id="doors" hidden aria-pressed="false" aria-label="開啟左右車門"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 12 10 4h11v16H3zM3 12h18m-7 3h4"/></svg><span>開車門</span></button>
@@ -293,7 +295,11 @@
 <div id="miniPanel"><div class="row"><small><span class="duel" id="rounds">2 圈</span><span class="solo">單人</span>　/　自排</small><small id="roadLength"></small></div>
 <svg id="miniMap" viewBox="-14 -7.8 28 20" aria-label="展場賽道即時位置">
 <path id="roadLine" stroke="#a9bcca" fill="none" stroke-width="1.25"/><path id="past" stroke="#0d498a" stroke-width="1.25" fill="none" pathLength="100"/>
-<circle id="dotCPU" r=".88" fill="#ef8327"/><circle id="dotMe" r=".72" fill="#013f81"/></svg></div>
+<circle id="dotCPU" r=".85"/>
+<g id="dotMe" role="img" aria-label="我的車與行駛方向">
+ <path d="M0 -1.98 1.38 1.44 0 .94 -1.38 1.44Z" fill="none" stroke="#061627" stroke-width=".98"/>
+ <path d="M0 -1.98 1.38 1.44 0 .94 -1.38 1.44Z" stroke="white" stroke-width=".38"/>
+</g></svg></div>
 <div class="solo" id="upcoming"><span>下一站</span><strong id="nextStop"></strong></div>
 <p id="tipBox">看到「收油」就放開 ↑，讓車滑過彎心。「補油」時再按 ↑，← → 可微調路線。</p>
 
@@ -397,4 +403,4 @@
  <p id="leaveNote">開啟連結將離開遊戲，返回時需重新載入。</p>
  <div id="guideLinks"></div>
  <button id="driveOn">繼續探索</button>
-</dialog><script src="route.js?v=field13"></script></html>
+</dialog><script src="route.js?v=trim10"></script></html>

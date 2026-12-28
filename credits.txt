@@ -176,7 +176,7 @@ Tires · Maximilian Feix / PlinkFX · https://github.com/Robj1925/free-sfx-libra
 
 Impact · HoBoTrails · https://freesound.org/people/HoBoTrails/sounds/426021/
 
-MeshoptDecoder
+MeshoptDecoder & MeshoptSimplifier (meshoptimizer)
 
 The MIT License
 

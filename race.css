@@ -629,7 +629,9 @@ body[data-page=tour]>header{display:none}
 .driving body[data-page=race] #miniMap{height:auto;aspect-ratio:1.4}
 .driving #roadLine{stroke:#7495b3}
 .driving #past{stroke:#7cd1ff}
-.driving #dotMe{fill:#0677ed;stroke-width:.28}
+#miniMap #dotMe{stroke-linejoin:round}
+#miniMap :is(#dotCPU,.rivalDot){stroke-width:.23;stroke:white}
+#miniMap{overflow:visible}
 .driving #miniPanel .row{display:none}
 .driving #split,.driving #upcoming{font-size:12px;text-align:center;display:block;color:white;margin:3px 0 0}
 .driving #upcoming span{display:none}
