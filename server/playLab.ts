@@ -60,6 +60,7 @@ async function gameFiles(root: string) {
         'export default {cars, courses, models: models.map(inGame)}',
       ].join('\n'),
     },
+    loader: { '.webp': 'dataurl' },
     platform: 'node',
     bundle: true,
     format: 'esm',
@@ -73,6 +74,11 @@ async function gameFiles(root: string) {
   for (const { id, code } of cars) {
     ids.add(id);
     asset('lineup/' + code + '.webp');
+  }
+  // Cross variants share a race mesh. loadCar also selects meshes by slot.
+  if (ids.has('tw-taxi') || ids.has('tw-uber')) {
+    asset('models/cross-garage.glb');
+    asset('models/cross-rival.glb');
   }
   // The remaining four display-only vehicles are outside the racing roster.
   for (const id of ['mazda-rx7-fd', 'nissan-skyline-gt-r-r34', 'audi-tt-roadster', 'mazda-mx5-na'])
@@ -164,6 +170,7 @@ async function gameFiles(root: string) {
       '模型與縮圖依場景調整比例、材質、車色、車牌與輪軸，部分模型經過壓縮。各車的調整版本與縮圖沿用下列各自的授權。',
       'Objaverse · Allen Institute for AI · https://huggingface.co/datasets/allenai/objaverse · https://opendatacommons.org/licenses/by/1-0/',
       'Chassis Lab · https://github.com/GeorgeAndreouGA/chassis-lab',
+      '2021 Toyota Corolla Cross · Ddiaz Design · 原作者另致謝 GameModels Community Discord Server。車庫、玩家、對手三版及計程車與 Uber 縮圖均沿用 CC BY-NC-SA 4.0。製作內容含頂點明暗、車門與尾門動畫、車頂燈與座艙設備。',
       ...credits,
       '警徽 · https://commons.wikimedia.org/wiki/File:Republic_of_China_Police_Logo.svg · PD-ROC-exempt',
       'Original music · SKY RUSH · Slipstream (race) and D-major menu theme',

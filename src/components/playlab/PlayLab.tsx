@@ -14,7 +14,7 @@ import { menuMusic, musicEnabled } from './menuMusic';
 import './play-lab.css';
 
 const fleetLabels: Record<string,string> = {
-  Patrol: '警車', Hwy: '國道警車', Taxi: '計程車', Van: '郵局廂車', Post: '郵局貨車', Bin: '垃圾車',
+  Patrol: '警車', Hwy: '國道警車', Taxi: '計程車', Uber: 'Uber', Van: '郵局廂車', Post: '郵局貨車', Bin: '垃圾車',
 };
 const displayCar = (code: string) => fleetLabels[code] ?? code;
 
@@ -45,7 +45,7 @@ function Turntable({ car }: { car: Vehicle }) {
   const [loaded, setLoaded] = useState('');
   const [failed, setFailed] = useState(false);
   const [attempt, retry] = useState(0);
-  const url = gameURL('turntable.html?v=trim10');
+  const url = gameURL('turntable.html?v=cross2');
   const ready = loaded === car.code;
 
   function sync() {
@@ -132,7 +132,7 @@ export default function PlayLab({ initial, initialCar, audio, night }: Props) {
     const timer = window.setTimeout(() => controller.abort(), 10000);
     let active = true;
     setError(false);
-    fetch(gameURL('catalog.json?v=skyline1'), { signal: controller.signal, cache: 'no-cache' })
+    fetch(gameURL('catalog.json?v=cross2'), { signal: controller.signal, cache: 'no-cache' })
       .then(async (res) => {
         if (!res.ok) throw Error();
         const data: Catalog = await res.json();
@@ -205,7 +205,7 @@ export default function PlayLab({ initial, initialCar, audio, night }: Props) {
           <span>模型車櫃<small>拖曳旋轉 · 滾輪或雙指縮放</small></span>
           {close}
         </header>
-        <iframe title="模型車櫃" src={gameURL('case.html?v=trim10').href}
+        <iframe title="模型車櫃" src={gameURL('case.html?v=cross2').href}
           onLoad={(e) => e.currentTarget.focus()} allow="fullscreen; gamepad; autoplay" />
       </section>
     );
@@ -290,7 +290,7 @@ export default function PlayLab({ initial, initialCar, audio, night }: Props) {
                 onClick={() => choose(v.code)}
                 aria-pressed={v.code === car.code}
               >
-                <img src={gameURL('lineup/' + v.code + '.webp' + (v.code === 'GC8' ? '?v=gc805' : (v.code in fleetLabels || ['Chiron','500'].includes(v.code)) ? '?v=trim10' : '')).href} alt="" />
+                <img src={gameURL('lineup/' + v.code + '.webp' + (['Taxi', 'Uber'].includes(v.code) ? '?v=cross2' : v.code === 'GC8' ? '?v=gc805' : (v.code in fleetLabels || ['Chiron','500'].includes(v.code)) ? '?v=trim10' : '')).href} alt="" />
                 {displayCar(v.code)}
               </button>
             ))}
