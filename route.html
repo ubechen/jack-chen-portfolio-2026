@@ -7,7 +7,7 @@
 @media(orientation:landscape) and (max-height:500px){
  .cityTour #map{min-height:clamp(205px,calc(100dvh - 144px),370px)}
 }
-</style><link rel="stylesheet" href="race.css?v=cockpit1"><link rel="stylesheet" href="showroom.css?v=rims6"><body data-page="race" data-picking>
+</style><link rel="stylesheet" href="race.css?v=cockpit1"><link rel="stylesheet" href="showroom.css?v=studio2"><body data-page="race" data-picking>
 <dialog id="skyBoard" aria-labelledby="rankTitle">
  <div class="rankHeader"><div><small>SKY RUSH　/　TIME ATTACK</small><h2 id="rankTitle">最速排行榜</h2></div>
  <button id="closeBoard" type="button" aria-label="關閉排行榜">×</button></div>
@@ -171,10 +171,13 @@
  <dialog id="rimEditor" aria-labelledby="rimTitle">
   <div class="rimLayout">
    <div id="rimStage">
+    <div class="rimTools">
     <div id="rimCamera" class="segments" role="group" aria-label="試裝視角">
      <button data-view="body" aria-pressed="true">全車</button>
      <button data-view="front" aria-pressed="false">前輪</button>
      <button data-view="rear" aria-pressed="false">後輪</button>
+    </div>
+    <button id="rimPhoto" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg>拍照</button>
     </div>
    </div>
    <div class="rimPanel">
@@ -184,7 +187,25 @@
      <button id="stockRim" aria-pressed="false">原廠輪圈</button>
     </div>
     <div id="rimGrid" role="group" aria-label="選擇輪圈款式"></div>
-    <div class="rimActions"><button id="rimCancel">取消</button><button id="rimApply">套用輪圈</button></div>
+    <div class="caliperBlock">
+     <div class="caliperHead">
+      <strong id="caliperTitle">卡鉗顏色</strong>
+      <span id="caliperChoice" aria-live="polite"></span>
+      <button id="stockCaliper" type="button" aria-label="還原原廠卡鉗顏色">
+       <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v6h6M4 10a8.3 8.3 0 1 1 1.1 7"/></svg>原廠色
+      </button>
+     </div>
+     <div id="caliperGrid" role="group" aria-labelledby="caliperTitle"></div>
+    </div>
+    <div class="heightBlock">
+     <div class="heightHead"><strong id="heightTitle">車高</strong><span id="heightNote" aria-live="polite"></span></div>
+     <div id="heightGrid" role="group" aria-labelledby="heightTitle" aria-describedby="heightNote">
+      <button data-height="stock">原廠</button>
+      <button data-height="low">低車身</button>
+      <button data-height="tuck">藏輪</button>
+     </div>
+    </div>
+    <div class="rimActions"><button id="rimCancel">取消</button><button id="rimApply">套用改裝</button></div>
    </div>
   </div>
  </dialog>
@@ -373,6 +394,18 @@
   <button id="exitPhoto" aria-label="返回探索"><span>返回探索</span><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
  </div>
  <div id="photoBody">
+  <fieldset id="garageSettings" hidden aria-label="拍攝設定">
+   <div class="garageLenses">
+    <div id="garageScenes" class="photoSwitch" role="group" aria-label="拍攝場景">
+     <button id="indoorShot" aria-pressed="true">車庫</button>
+     <button id="circuitShot" aria-pressed="false">賽道</button>
+    </div>
+    <label for="shotLens">焦距</label>
+    <input id="shotLens" type="range" min="20" max="120" value="45" step="1">
+    <output for="shotLens" id="lensValue">45 mm</output>
+   </div>
+   <div id="shotPanels" role="group" aria-label="車身開關"></div>
+  </fieldset>
   <fieldset id="shotSettings" aria-label="合照與光線">
    <div class="shotLine">
     <div class="photoSwitch" id="shotHours" role="group" aria-label="場景時段">
@@ -436,4 +469,4 @@
  <p id="leaveNote">開啟連結將離開遊戲，返回時需重新載入。</p>
  <div id="guideLinks"></div>
  <button id="driveOn">繼續探索</button>
-</dialog><script src="route.js?v=rims6"></script><script type="module" src="entry.js?v=field6"></script></html>
+</dialog><script src="route.js?v=studio2"></script><script type="module" src="entry.js?v=field6"></script></html>
