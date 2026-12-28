@@ -35,9 +35,14 @@
   background: #152f4b;
   color: white;
 }
+.cp-guide-note {
+  margin: 12px 10px 0;
+  font-size: 14px;
+  font-weight: 600;
+}
 .cp-guide-actions .cp-guide-list {
   margin-top: 9px;
-  max-height: min(248px, 34dvh);
+  max-height: min(270px, 39dvh);
   overflow: auto;
   overscroll-behavior: contain;
 }
@@ -144,18 +149,10 @@
 .campus .cp-welcome:has(.cp-guide-menu) .cp-guide-menu {
   width: 100%;
 }
-.campus .cp-welcome .cp-feature {
-  display: inline;
-  padding: 0;
-  font: inherit;
-  color: hsl(var(--primary));
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  text-decoration-thickness: 1px;
-}
 .campus .cp-welcome .cp-guide-list small {
   display: block;
   letter-spacing: normal;
+  margin-bottom: 0;
 }
 @media (max-width: 380px) {
   .campus .cp-welcome .cp-row {

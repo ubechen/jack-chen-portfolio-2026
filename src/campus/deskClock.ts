@@ -8,6 +8,8 @@ export function deskClock() {
   panel.height = 356;
   const c = panel.getContext('2d')!;
   const texture = new T.CanvasTexture(panel);
+  const monthDay = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric' });
+  const weekday = new Intl.DateTimeFormat('en-US', { weekday: 'short' });
   texture.colorSpace = T.SRGBColorSpace;
   texture.anisotropy = 4;
   const segments = ['abcdef', 'bc', 'abdeg', 'abcdg', 'bcfg', 'acdfg', 'acdefg', 'abc', 'abcdefg', 'abcdfg'];
@@ -57,15 +59,11 @@ export function deskClock() {
       c.arc(288, y, 12, 0, Math.PI * 2);
       c.fill();
     }
-    c.fillStyle = '#fffdf6';
-    c.fillRect(0, 275, 576, 81);
-    c.fillStyle = '#f36631';
-    for (const x of [175, 380]) c.fillRect(x, 299, 21, 35);
-    c.fillStyle = '#182e40';
     c.textAlign = 'center';
     c.textBaseline = 'middle';
-    c.font = '900 54px "PingFang TC","Noto Sans TC",sans-serif';
-    c.fillText('洋 流', 288, 319);
+    c.font = 'bold 58px Arial, sans-serif';
+    const calendar = monthDay.format(date) + '  ·  ' + weekday.format(date);
+    c.fillText(calendar.toUpperCase(), 288, 298, 490);
     texture.needsUpdate = true;
   }
   refresh();

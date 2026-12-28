@@ -15,6 +15,7 @@ import {
 } from '../campus/lighting';
 import {
   Baby,
+  Gamepad2,
   TreePine,
   ScanEye,
   LayoutGrid,
@@ -112,7 +113,7 @@ const selfieViews: Record<SelfieView, string> = {
   cable: '貓空纜車',
   port: '台北港',
 };
-type Panel = Stop | 'christmas' | 'menu' | 'chat' | 'controls' | 'selfie' | null;
+type Panel = Stop | 'christmas' | 'garage' | 'menu' | 'chat' | 'controls' | 'selfie' | null;
 const title = (id: Panel) =>
   id === 'christmas'
     ? '聖誕許願樹'
@@ -467,7 +468,7 @@ export default function Campus() {
   function props(id: Panel) {
     return { open: panel === id, onOpenChange: (v: boolean) => open(v ? id : null) };
   }
-  const lab = panel === 'media' || panel === 'collection';
+  const lab = panel === 'garage' ? 'media' : panel === 'media' || panel === 'collection' ? panel : undefined;
   const menu = guideMenu && <GuideMenu initial={guideMenu} interest={interest} start={startWalk}
     close={() => setGuideMenu(undefined)} />;
   const invite = status.invitation && !status.activity && !going && !status.doorway;
@@ -743,7 +744,7 @@ export default function Campus() {
           {menu || <>
           <div>
             <small>JACK’S PRODUCT CAMPUS</small>
-            <h1>嗨，我是 Jack！想先 <button className="cp-feature" onClick={() => go('moldmage')}>看 MoldMage</button>，還是一起逛逛？</h1>
+            <h1><span>嗨，我是 Jack！第一次來嗎？</span><span>讓我帶你逛逛吧。</span></h1>
             <ViewingTip />
           </div>
           <div className="cp-row">
@@ -759,7 +760,7 @@ export default function Campus() {
         </section>
       ) : (
         <div className="cp-play">
-          {status.atLimit && (
+          {status.atLimit && !status.garage && (
             <div className="cp-boundary" role="status">
               <Ban aria-hidden="true" />
               已到園區邊界，請換個方向
@@ -821,7 +822,23 @@ export default function Campus() {
               </button>
             </div>
           )}
-          {!guideVisible && !(sleeping && status.atBed) && (!status.friend || near || going || status.activity) && (
+          {!guideVisible && status.garage && (
+            <div className="cp-prompt cp-garage" aria-live="polite">
+              <div>
+                <strong>Sky Rush 車庫</strong>
+                <p>
+                  {status.garage === 'both'
+                    ? 'F40 和 Supra 都能在遊戲裡開'
+                    : `可以開這輛 ${status.garage === 'F40' ? 'F40' : 'Supra A80'} 上場`}
+                </p>
+              </div>
+              <button className="hot" onClick={() => open('garage')}>
+                <Gamepad2 aria-hidden="true" />試玩賽車{!touchDevice && <kbd>E</kbd>}
+              </button>
+              <button aria-label="關閉車庫提示" onClick={() => engine.current.dismissGarage()}><X /></button>
+            </div>
+          )}
+          {!guideVisible && !status.garage && !(sleeping && status.atBed) && (!status.friend || near || going || status.activity) && (
             <div className="cp-prompt" aria-live="polite">
               {status.birdNearby && !near && !going && !status.activity ? (
                 <button className="hot" onClick={() => engine.current.greetBird()}>
@@ -929,9 +946,14 @@ export default function Campus() {
           >
             {lab ? (
               <>
-                <Dialog.Title className="sr-only">{title(panel)}</Dialog.Title>
+                <Dialog.Title className="sr-only">{title(lab)}</Dialog.Title>
                 <Suspense fallback={<Dialog.Close className="cp-close" aria-label="關閉"><X /></Dialog.Close>}>
-                  <PlayLab initial={panel} audio={audio.current} night={night} />
+                  <PlayLab
+                    initial={lab}
+                    initialCar={panel === 'garage' ? (status.garage === 'A80' ? 'A80' : 'F40') : undefined}
+                    audio={audio.current}
+                    night={night}
+                  />
                 </Suspense>
               </>
             ) : panel === 'studio' ? (

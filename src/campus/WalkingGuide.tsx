@@ -3,7 +3,7 @@ import { ArrowRight, ChevronRight, Footprints, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { exhibits } from '../components/exhibit/data';
 import { byId, type Stop } from './navigation';
-import { face, interests, itinerary, visits, type Interest, type Walk } from './visits';
+import { face, interests, visits, type Interest, type Walk } from './visits';
 import './walking.css';
 
 export function GuideMenu({
@@ -25,24 +25,25 @@ export function GuideMenu({
       <header>
         <img src={face()} alt="Jack" />
         <button aria-pressed={routes} onClick={() => setPage('routes')}>
-          精選三站
+          推薦路線
         </button>
         <button aria-pressed={!routes} onClick={() => setPage('projects')}>
-          指定專案
+          自己選專案
         </button>
         <button aria-label="收起導覽" onClick={close}>
           <X />
         </button>
       </header>
-      <div className="cp-guide-list">
+      {routes && <p className="cp-guide-note">想先了解什麼？我會帶你逛三站。</p>}
+      <div className="cp-guide-list" key={page}>
         {routes
           ? order.map((id) => {
               const v = visits[id];
               return (
                 <button key={id} onClick={() => start({ stops: v.stops, index: 0, interest: id })}>
                   <span>
-                    {v.label}
-                    <small>{itinerary(id)}</small>
+                    {v.routeTitle}
+                    <small>{v.description}</small>
                   </span>
                   <ChevronRight />
                 </button>
@@ -51,7 +52,10 @@ export function GuideMenu({
           : exhibits.map((e) => (
               <button key={e.id} onClick={() => start({ stops: [e.id], index: 0 })}>
                 <img src={e.thumbnail} alt="" />
-                <span>{e.title}</span>
+                <span>
+                  {e.title}
+                  <small>{e.id === 'moldmage' && '精選案例 · '}{e.subtitle}</small>
+                </span>
                 <ChevronRight />
               </button>
             ))}

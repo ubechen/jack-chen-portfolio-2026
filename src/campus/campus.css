@@ -211,6 +211,9 @@
   font-weight: 700;
   text-wrap: balance;
 }
+.cp-welcome h1 span {
+  display: inline-block;
+}
 .cp-row {
   flex-wrap: wrap;
 }
@@ -276,6 +279,42 @@
 }
 .cp-play .cp-row {
   order: 2;
+}
+.cp-prompt.cp-garage {
+  max-width: 100%;
+  padding: 8px 8px 8px 20px;
+  border-radius: 22px;
+  gap: 8px;
+  line-height: 1.4;
+}
+.cp-garage strong {
+  font-size: 15px;
+}
+.cp-garage p {
+  margin: 2px 0 0;
+  color: #485f77;
+  font-size: 13px;
+  text-wrap: balance;
+}
+.cp-garage button:last-child {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+}
+@media (max-width: 520px) {
+  .cp-prompt.cp-garage {
+    padding-inline: 14px 4px;
+    gap: 4px;
+  }
+  .cp-prompt.cp-garage .hot {
+    font-size: 14px;
+    padding: 0 12px;
+  }
+  .cp-garage .hot :is(kbd, svg) {
+    display: none;
+  }
 }
 .cp-play .cp-row button {
   border: 0;

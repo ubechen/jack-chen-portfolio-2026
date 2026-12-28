@@ -26,7 +26,8 @@ const fs = require('fs'),
       rec.start();
     });
     await p.waitForTimeout(1800);
-    await p.getByRole('button', { name: '看 MoldMage' }).click();
+    await p.getByRole('button', { name: '選專案', exact: true }).click();
+    await p.locator('.cp-guide-list button').filter({ hasText: 'MoldMage' }).click();
     await p.waitForSelector('[data-near=moldmage]', { timeout: 15000 });
     await p.waitForTimeout(2700);
     const video = await p.evaluate(() => endRecording());

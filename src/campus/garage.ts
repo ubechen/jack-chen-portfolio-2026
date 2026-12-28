@@ -3,9 +3,16 @@ import { contact, paint } from './world';
 import type { Point } from './navigation';
 
 const bays = [
-  { name: 'ferrari-f40', x: -1.93, yaw: 0.39 },
-  { name: 'toyota-supra-mk4', x: 1.93, yaw: 0.39 },
+  { name: 'ferrari-f40', code: 'F40', x: -1.93, yaw: 0.39 },
+  { name: 'toyota-supra-mk4', code: 'A80', x: 1.93, yaw: 0.39 },
 ] as const;
+export type GarageChoice = (typeof bays)[number]['code'] | 'both';
+
+// Only the path beside the hedge is walkable. Orbiting the camera alone
+// should never trigger a suggestion.
+export function besideGarage([x, z]: Point) {
+  return x <= -11.65 && z >= 0 && z <= 8.35;
+}
 
 // A display on the far side of the planted boundary, outside the walkable grid.
 // One batch for the apron, markings, wheel stops, low rail and sign supports.
@@ -75,12 +82,13 @@ function forecourt() {
   const sign = new T.Mesh(new T.PlaneGeometry(8.4, 0.94), new T.MeshBasicMaterial({ map }));
   sign.position.set(0, 2.69, -3.105);
   root.add(sign);
-  return root;
+  return { root, sign };
 }
 
 type Level = 'vista' | 'detail';
 export function skyRushGarage(parent: T.Object3D, free: (o: T.Object3D) => void) {
-  const root = forecourt();
+  const { root, sign } = forecourt();
+  const bounds = new WeakMap<T.Object3D, T.Box3>();
   root.visible = false;
   parent.add(root);
   const loaded: Partial<Record<Level, T.Group>> = {};
@@ -126,6 +134,29 @@ export function skyRushGarage(parent: T.Object3D, free: (o: T.Object3D) => void)
   }
   void load('vista');
   return {
+    pick(ray: T.Raycaster, hover: boolean, best: number) {
+      const cars = loaded.detail?.visible ? loaded.detail : loaded.vista;
+      if (!root.visible || !cars?.visible) return;
+      let choice: GarageChoice | undefined;
+      function test(target: T.Object3D, code: GarageChoice) {
+        // Static models. Only test the detailed triangles on a tap inside the bounds.
+        let box = bounds.get(target);
+        if (!box) {
+          box = new T.Box3().setFromObject(target);
+          bounds.set(target, box);
+        }
+        const point = ray.ray.intersectBox(box, new T.Vector3());
+        if (!point || point.distanceTo(ray.ray.origin) >= best) return;
+        const distance = hover ? point.distanceTo(ray.ray.origin) : ray.intersectObject(target)[0]?.distance;
+        if (distance < best) {
+          best = distance;
+          choice = code;
+        }
+      }
+      test(sign, 'both');
+      for (const bay of bays) test(cars.getObjectByName(bay.name), bay.code);
+      return choice;
+    },
     update([x, z]: Point, time: number, eye?: T.Vector3) {
       // Orbit and pan can bring the lens close while the visitor is still far away.
       const d2 = Math.min(

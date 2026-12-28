@@ -1334,9 +1334,8 @@ export function world({ detailedCabinet = false, garage = false } = {}) {
       box(bone, 0.904, y, 0.635, 0.608, 0.302, 0.062, 0, true);
       box(navy, 0.904, y + 0.046, 0.678, 0.205, 0.038, 0.045, 0, true);
     }
-    // A small freestanding plaque shares the existing workbench interaction.
-    box(wood, 1.01, h + 0.026, 0.631, 0.73, 0.052, 0.146, 0, true);
-    box(navy, 1.01, h + 0.177, 0.631, 0.696, 0.262, 0.044);
+    // Mount the plaque on the desk edge, below the clock's calendar line.
+    box(navy, 1.01, h - 0.098, 0.798, 0.696, 0.262, 0.044);
     plane(paint(512, 184, (c) => {
       c.fillStyle = navy;
       c.fillRect(0, 0, 512, 184);
@@ -1348,7 +1347,7 @@ export function world({ detailedCabinet = false, garage = false } = {}) {
       c.fillText("JACK'S WORKSHOP", 256, 88, 478);
       c.font = '35px Arial, sans-serif';
       c.fillText('Resources & Services', 256, 142);
-    }), 1.01, h + 0.177, 0.657, 0.685, 0.246);
+    }), 1.01, h - 0.098, 0.824, 0.685, 0.246);
     // Monitor with a cast-metal pedestal, camera and 16:9 design canvas.
     box(steel, 0, h + 0.035, -0.345, 0.674, 0.07, 0.424, 0, true);
     box(steel, 0, h + 0.218, -0.419, 0.149, 0.38, 0.11);

@@ -48,7 +48,8 @@ const { chromium } = require('playwright'),
     await check(['suspended']);
     await click('開啟音效');
     await check(['running']);
-    await btn('看 MoldMage');
+    await btn('選專案');
+    await p.locator('.cp-guide-list button').filter({ hasText: 'MoldMage' }).click();
     await p.waitForSelector('[data-going=moldmage]');
     await click('園區導覽');
     await btn('工作室');

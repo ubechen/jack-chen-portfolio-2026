@@ -46,8 +46,16 @@ require('node:fs').mkdirSync('previews.local/p0', { recursive: true });
         wait = (s) => p.locator(s).first().waitFor();
       await wait('.cp-welcome .hot');
       await shot('entry');
-      await wait('.cp-welcome .cp-feature');
+      assert.equal(await p.locator('.cp-welcome h1').innerText(), '嗨，我是 Jack！第一次來嗎？讓我帶你逛逛吧。');
+      assert.equal(await p.locator('.cp-welcome h1 button').count(), 0);
       await click('帶我導覽');
+      await wait('.cp-guide-note');
+      const routes = p.locator('.cp-guide-list button');
+      assert.deepEqual(await routes.locator('span').evaluateAll((spans) => spans.map(s => s.firstChild.textContent)),
+        ['了解我的工作經驗', '看看產品怎麼設計', '一起玩遊戲、看收藏']);
+      await click('自己選專案');
+      assert.match(await routes.first().innerText(), /MoldMage[\s\S]*精選案例/);
+      await click('推薦路線');
       await shot('routes');
       await p.locator('.cp-guide-list button').first().click();
       if (!mobile) {
@@ -102,7 +110,7 @@ require('node:fs').mkdirSync('previews.local/p0', { recursive: true });
       await shot('invite');
       await p.locator('.cp-invite button').first().click();
       await wait('.cp-guide-menu');
-      await p.locator('.cp-guide-list button').filter({ hasText: '輕鬆逛園區' }).click();
+      await p.locator('.cp-guide-list button').filter({ hasText: '一起玩遊戲、看收藏' }).click();
       for (const id of ['media', 'collection', 'booth']) {
         if (!mobile) await click('略過移動');
         await wait('[data-near=' + id + '] .cp-walk');
@@ -110,7 +118,8 @@ require('node:fs').mkdirSync('previews.local/p0', { recursive: true });
       }
       await click('結束導覽');
       await click('回入口');
-      await click('看 MoldMage');
+      await p.getByTitle('園區導覽', { exact: true }).click();
+      await p.locator('[data-station="moldmage"]').click();
       if (!mobile) await click('略過移動');
       await wait('[data-near=moldmage] .cp-invite');
       await click('介紹這件作品');

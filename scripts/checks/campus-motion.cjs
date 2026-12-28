@@ -57,7 +57,8 @@ const url = (process.env.SITE || 'http://127.0.0.1:8096/campus-preview') + '?mea
         results.push({ mobile, mode, ...data, stats: await stats() });
         console.log(mobile ? 'phone' : 'desktop', mode, JSON.stringify(data));
       };
-      await p.getByRole('button', { name: '看 MoldMage', exact: true }).click();
+      await p.getByRole('button', { name: '選專案', exact: true }).click();
+      await p.locator('.cp-guide-list button').filter({ hasText: 'MoldMage' }).click();
       await mark();
       await p.waitForSelector('[data-near=moldmage]', { timeout: 20000 });
       await p.waitForTimeout(300);

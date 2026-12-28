@@ -45,6 +45,10 @@ fs.mkdirSync(out, { recursive: true });
       const canvas = page.locator('.campus canvas');
       const stats = () => canvas.evaluate((el) => JSON.parse(el.dataset.stats));
       const near = (id) => page.waitForSelector('[data-near="' + id + '"]');
+      const goMoldMage = async () => {
+        await title('園區導覽');
+        await page.locator('[data-station="moldmage"]').click();
+      };
       const travel = async (name, id, skip = true) => {
         await title('園區導覽');
         await btn(name);
@@ -160,7 +164,7 @@ fs.mkdirSync(out, { recursive: true });
       await wait(910);
       assert.notDeepEqual((await stats()).v, before.v);
       await home();
-      await btn('看 MoldMage');
+      await goMoldMage();
       await wait(700);
       await page.keyboard.down('w');
       await wait(800);
@@ -175,7 +179,7 @@ fs.mkdirSync(out, { recursive: true });
       assert.deepEqual((await stats()).v, still);
       await close();
       await home();
-      await btn('看 MoldMage');
+      await goMoldMage();
       if (mobile) await btn('略過移動');
       await near('moldmage');
       await snap('lab', 1050);
@@ -283,7 +287,7 @@ fs.mkdirSync(out, { recursive: true });
         await close();
         await home();
         await page.emulateMedia({ reducedMotion: 'reduce' });
-        await btn('看 MoldMage');
+        await goMoldMage();
         await near('moldmage');
       }
       await page.close();

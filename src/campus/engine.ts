@@ -1,4 +1,4 @@
-import { skyRushGarage } from './garage';
+import { besideGarage, skyRushGarage, type GarageChoice } from './garage';
 import { gateBird } from './bulbul';
 import { startLead } from './lead';
 import { visits, type Walk } from './visits';
@@ -132,6 +132,7 @@ const greetings = [
 ];
 const idleSeconds = 9;
 export type Status = {
+  garage?: GarageChoice;
   invitation?: boolean;
   walk?: Walk;
   atLimit?: boolean;
@@ -154,7 +155,7 @@ export type View = 'custom' | 'front' | 'side' | 'back' | 'close' | 'spin';
 type Hooks = {
   loading: (step: 2 | 3 | 4) => Promise<void>;
   state: (s: Status) => void;
-  open: (id: Stop | 'christmas') => void;
+  open: (id: Stop | 'christmas' | 'garage') => void;
   step: () => void;
   chirp: () => void;
   greet: (kind: Pet, goodbye?: boolean) => void;
@@ -640,6 +641,16 @@ export async function createCampus(canvas: HTMLCanvasElement, hooks: Hooks) {
   // The seasonal tree has no permanent station or tour stop. Measure from
   // its planter in every direction, including the wish-card viewing spot.
   let treePrompt = false;
+  let garageSelection: GarageChoice | undefined;
+  let garagePrompt: GarageChoice | undefined;
+  let garageDismissed = false;
+  function garageChoice(): GarageChoice | undefined {
+    if (mode !== 'free' || walk || activity || going || headingToDeck || bed || doorway || garage.level === 'off') return;
+    if (garageSelection) return garageSelection;
+    if (garageDismissed || !besideGarage(visitor.pos)) return;
+    // The outer end of the hedge overlaps the edge of Angleasy's wide trigger.
+    if (!near || near === 'jack' || (near === 'angleasy' && visitor.pos[0] <= -12.35)) return 'both';
+  }
   function withinTree() {
     return !!festive?.fir.visible && distance(visitor.pos, tree) <= 3.35;
   }
@@ -648,10 +659,12 @@ export async function createCampus(canvas: HTMLCanvasElement, hooks: Hooks) {
   }
   function state() {
     treePrompt = canOpenTree();
+    garagePrompt = garageChoice();
     const note = tourNotes()[stopIndex];
     strollerReason = availability();
     campus.illuminate(note ? note.exhibit : mode === 'free' && !going ? near : undefined, night);
     hooks.state({
+      garage: garagePrompt,
       invitation,
       pushing,
       strollerReason,
@@ -768,6 +781,7 @@ export async function createCampus(canvas: HTMLCanvasElement, hooks: Hooks) {
     pointers.clear();
   }
   function cancel() {
+    garageSelection = undefined;
     cancelSelfie();
     waveUntil = 0;
     limitUntil = 0;
@@ -2077,8 +2091,19 @@ export async function createCampus(canvas: HTMLCanvasElement, hooks: Hooks) {
     for (const id of ['dog', 'cat'] as const)
       if (campus.petBeds[id].visible) check(id, ...homes[id].at, 1.52, id === 'dog' ? 1.65 : 0.85, 0.7);
     if (campus.pram.visible) check('pram', campus.pram.position.x, campus.pram.position.z, 1.02, 1.44, 0.61);
+    const car = !activity && !walk && !doorway && !bed && !going && !headingToDeck
+      ? garage.pick(ray, hover, best)
+      : undefined;
     if (hover) {
-      canvas.style.cursor = found ? 'pointer' : 'grab';
+      canvas.style.cursor = car || found ? 'pointer' : 'grab';
+      return;
+    }
+    if (car) {
+      if (mode === 'entry' || visitor.path.length) roam();
+      active();
+      garageDismissed = false;
+      garageSelection = car;
+      state();
       return;
     }
     if (found === 'bird') {
@@ -2268,11 +2293,16 @@ export async function createCampus(canvas: HTMLCanvasElement, hooks: Hooks) {
         act();
         return;
       }
+      if (k === 'e' && garagePrompt && !invitation) {
+        hooks.open('garage');
+        return;
+      }
       if (k === 'e' && (treePrompt || near) && !e.repeat) {
         hooks.open(treePrompt ? 'christmas' : near);
         return;
       }
       if (!['a', 's', 'd', 'w', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(k)) return;
+      garageSelection = undefined;
       e.preventDefault();
       if (overlook) toggleOverlook();
       if (mode === 'entry' || visitor.path.length || activity || going || bed || walk) roam();
@@ -2655,6 +2685,8 @@ export async function createCampus(canvas: HTMLCanvasElement, hooks: Hooks) {
       state();
     }
     garage.update(visitor.pos, elapsed, camera.position);
+    if (garageDismissed && !besideGarage(visitor.pos)) garageDismissed = false;
+    if (garagePrompt !== garageChoice()) state();
     renderer.render(scene, camera);
     if (mode === 'entry' && elapsed > 0.12 && pending.length && dt < 0.04) {
       const texture = pending.pop();
@@ -2787,6 +2819,12 @@ export async function createCampus(canvas: HTMLCanvasElement, hooks: Hooks) {
       greeted = id;
       say(summary);
       until = elapsed + 9;
+      state();
+    },
+    dismissGarage() {
+      garageSelection = undefined;
+      garageDismissed = besideGarage(visitor.pos);
+      active();
       state();
     },
     decline() {

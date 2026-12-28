@@ -8,6 +8,8 @@ export const visits: Record<
   {
     label: string;
     subject: string;
+    routeTitle: string;
+    description: string;
     stops: Stop[];
     questions: string[];
     notes: string[];
@@ -16,6 +18,8 @@ export const visits: Record<
   career: {
     label: '招募與經歷',
     subject: '產品決策與跨部門合作',
+    routeTitle: '了解我的工作經驗',
+    description: '看我如何帶領團隊、規劃產品與跨部門合作',
     stops: ['moldmage', 'ai-pc', 'studio'],
     questions: ['scope', 'validation', 'alignment', 'career'],
     notes: [
@@ -27,6 +31,8 @@ export const visits: Record<
   design: {
     label: '設計與研究',
     subject: '從使用者研究到設計取捨',
+    routeTitle: '看看產品怎麼設計',
+    description: '從使用者研究到設計與 AI 應用',
     stops: ['angleasy', 'moldmage', 'studio'],
     questions: ['origin', 'iteration', 'method', 'review'],
     notes: [
@@ -38,6 +44,8 @@ export const visits: Record<
   explore: {
     label: '輕鬆逛園區',
     subject: '試玩賽車、看收藏、拍紀念照',
+    routeTitle: '一起玩遊戲、看收藏',
+    description: '試玩賽車、欣賞模型車、拍張紀念照',
     stops: ['media', 'collection', 'booth'],
     questions: ['campus', 'baby', 'representative'],
     notes: [

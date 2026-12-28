@@ -30,6 +30,7 @@ type Course = {
 type Catalog = { cars: Vehicle[]; courses: Course[] };
 type Props = {
   initial: 'media' | 'collection';
+  initialCar?: string;
   audio?: { game: (active: boolean) => void };
   night: boolean;
 };
@@ -83,7 +84,7 @@ function Turntable({ car }: { car: Vehicle }) {
       </div>
       <figcaption aria-live="polite">
         <b>{car.tier}</b>
-        {displayCar(car.code)}
+        {car.code === 'A80' ? 'Supra A80' : displayCar(car.code)}
       </figcaption>
     </figure>
   );
@@ -120,12 +121,12 @@ function Circuit({ points, name }: Course) {
   );
 }
 
-export default function PlayLab({ initial, audio, night }: Props) {
+export default function PlayLab({ initial, initialCar, audio, night }: Props) {
   const [catalog, setCatalog] = useState<Catalog>();
   const [error, setError] = useState(false);
   const [attempt, retry] = useState(0);
   const [courseIndex, setCourseIndex] = useState(0);
-  const [code, choose] = useState('Revuelto');
+  const [code, choose] = useState(initialCar ?? 'Revuelto');
   const [page, show] = useState(initial === 'collection' ? 'case.html' : '');
   const [loading, setLoading] = useState(false);
   const [driving, setDriving] = useState(false);
