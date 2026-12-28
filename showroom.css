@@ -52,9 +52,12 @@ body[data-picking] > :is(main,header),body:not([data-picking]) #picker{display:n
 @keyframes loadingCar{to{transform:rotate(360deg)}}
 .specPanel{background:linear-gradient(145deg,#204767,#112d48 80%);color:#fbfffa;display:flex;flex-direction:column;padding:clamp(22px,2.1vw,34px);gap:11px}
 .pairLabel{font-size:14px;font-weight:650}
+.pairLabel:has(#finishName){gap:4px 8px;flex-wrap:wrap}
+#finishName[data-inspired]::before{content:'靈感色';display:inline-block;margin-right:7px;padding:1px 5px;border-radius:5px;background:#88ead629;color:#a0f0de;font-size:11px;font-weight:650}
 .pairLabel span,#layoutInfo,#numbers span{font-size:12px;font-weight:450;color:#c6d9e9;font-variant-numeric:tabular-nums}
 #gearLabel{letter-spacing:.07em}
 .idRow{gap:8px}
+.idRow:has(#carTitle[data-code=Uber]){justify-content:flex-start;gap:16px}
 #carTitle{font:750 clamp(44px,4.1vw,66px)/1.02 Arial,sans-serif;letter-spacing:-.05em;margin:0}
 #grade{font:italic 800 25px Arial,sans-serif;color:#112f4a;background:#92e5d4;padding:3px 15px;border-radius:9px;transform:skewX(-7deg)}
 #layoutInfo{font-size:13px}
@@ -395,7 +398,7 @@ body[data-picking] > :is(main,header),body:not([data-picking]) #picker{display:n
 }
 
 #picker .carPair button{white-space:nowrap}
-#carTitle[data-code=Hwy],#carTitle[data-code=Van],#carTitle[data-code=Post]{font:800 clamp(30px,4vw,41px)/1.15 system-ui;letter-spacing:.01em}
+#carTitle:is([data-code=Hwy],[data-code=Van],[data-code=Post],[data-code=Uber]){font:800 clamp(30px,4vw,41px)/1.15 system-ui;letter-spacing:.01em}
 .raceSettings .settingFields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(108px,1.45fr);gap:10px}
 .raceSettings label{display:grid;gap:4px;color:#cbe0f4;font:600 12px/1.35 system-ui;min-width:0}
 .raceSettings select,#nextRace select,#skyBoard .rankFilters select{
@@ -538,6 +541,14 @@ body :is(.raceSettings,#nextRace,#skyBoard,#photoRoom,#plateControls) select{
 
 /* Keep the viewport mounted while comparing wheels. The list never
    overlays either axle, including on short and landscape phones. */
+#picker #garagePhoto{
+ pointer-events:auto;display:inline-flex;align-items:center;gap:6px;padding:7px 13px;
+ min-height:40px;border-radius:24px;font-weight:700;font-size:13px;
+ background:#ffdb74;color:#102d48;border:1px solid #dbad3c
+}
+#picker #garagePhoto:hover{background:#ffe79e}
+#picker #garagePhoto:disabled{opacity:.55}
+#picker .shopHelp button{white-space:nowrap;flex-shrink:0}
 #picker #fitWheels:not([hidden]){
  display:flex;align-items:center;gap:7px;min-height:40px;padding:7px 13px;pointer-events:auto;
  background:#173957;border:1px solid #284d6e;border-radius:24px;color:#f4fbff;font-size:13px
@@ -545,10 +556,27 @@ body :is(.raceSettings,#nextRace,#skyBoard,#photoRoom,#plateControls) select{
 #fitWheels span{color:#c6eafc;font-size:12px;font-weight:600}
 #picker #fitWheels:hover{background:#305f80}
 #picker #fitWheels[hidden],#picker #studio[data-inside=true] #fitWheels{display:none}
-@media(max-width:680px){
+@media(max-width:1120px){
  #picker #fitWheels:not([hidden]){gap:5px;font-size:12px;padding-inline:10px}
  #fitWheels span,#fitWheels svg:last-child{display:none}
  .shopHelp{gap:8px}
+ #picker #garagePhoto{padding-inline:10px;font-size:12px;gap:5px}
+}
+@media(max-width:389px){
+ #picker #carNumber{display:none}
+ #picker .shopHelp{justify-content:center}
+}
+@media(max-width:430px){
+ #picker .shopHelp #spin{min-height:40px}
+ #picker #shopPaints:has(button:nth-child(7)){column-gap:clamp(6px,2vw,9px);flex-wrap:nowrap}
+ #picker #shopPaints:has(button:nth-child(7)) button{min-width:0;min-height:0;width:min(31px,calc((100% - 54px)/7));height:auto;aspect-ratio:1}
+}
+@media(min-width:390px) and (max-width:430px){
+ #picker #carNumber{letter-spacing:0;font-size:11px;white-space:nowrap}
+}
+@media(max-width:369px){
+ #picker #spin svg,#picker #fitWheels svg:first-child{display:none}
+ #picker .shopHelp button{min-height:40px}
 }
 @media(max-width:334px){
  #picker #fitWheels:not([hidden]),#picker #spin{padding-inline:7px}
@@ -563,6 +591,10 @@ body:has(#rimEditor[open]){overflow:hidden}
 #lensValue{width:59px;color:#9ee9da;text-align:right;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
 #shotPanels{gap:7px;flex-wrap:wrap}
 #photoRoom #shotPanels button{height:38px;padding-inline:12px;border:1px solid #ffffff2b}
+#photoRoom #shotPanels #editFromShot{background:#ffdb74;color:#102d48;font-weight:700}
+@media(max-width:390px){
+ #photoRoom #shotPanels:has(#editFromShot) button{font-size:13px;padding-inline:6px;min-width:40px}
+}
 #photoRoom #shotPanels button[aria-pressed=true]{background:#184856;color:#afffef;border-color:#8ae4cf}
 @media(max-width:950px){
  #garageSettings{flex-direction:column;gap:7px}
