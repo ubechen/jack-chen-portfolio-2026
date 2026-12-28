@@ -176,7 +176,7 @@ async function gameFiles(root: string) {
       'Vehicle recordings · ra_gun · https://freesound.org/people/ra_gun/sounds/82267/',
       'Tires · Maximilian Feix / PlinkFX · https://github.com/Robj1925/free-sfx-library',
       'Impact · HoBoTrails · https://freesound.org/people/HoBoTrails/sounds/426021/',
-      'MeshoptDecoder',
+      'MeshoptDecoder & MeshoptSimplifier (meshoptimizer)',
       decoder,
       read('THREE-LICENSE.txt'),
     ].join('\n\n'),

@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
 import {
-  ArrowLeft,
   ChevronLeft,
   ChevronRight,
   Flag,
@@ -46,7 +45,7 @@ function Turntable({ car }: { car: Vehicle }) {
   const [loaded, setLoaded] = useState('');
   const [failed, setFailed] = useState(false);
   const [attempt, retry] = useState(0);
-  const url = gameURL('turntable.html?v=field13');
+  const url = gameURL('turntable.html?v=trim10');
   const ready = loaded === car.code;
 
   function sync() {
@@ -127,14 +126,7 @@ export default function PlayLab({ initial, initialCar, audio, night }: Props) {
   const [attempt, retry] = useState(0);
   const [courseIndex, setCourseIndex] = useState(0);
   const [code, choose] = useState(initialCar ?? 'Revuelto');
-  const [page, show] = useState(initial === 'collection' ? 'case.html' : '');
-  const [loading, setLoading] = useState(false);
-  const [driving, setDriving] = useState(false);
-  const [tour, setTour] = useState(false);
-  const [inCollection, setInCollection] = useState(false);
-  const [session, restart] = useState(0);
-  const player = useRef<HTMLIFrameElement>(null);
-  const [expanded, setExpanded] = useState(false);
+  const collection = initial === 'collection';
   useEffect(() => {
     const controller = new AbortController();
     const timer = window.setTimeout(() => controller.abort(), 10000);
@@ -169,34 +161,17 @@ export default function PlayLab({ initial, initialCar, audio, night }: Props) {
     };
   }, [attempt]);
 
-  const playing = !!page && !!catalog;
   const menu = useRef<ReturnType<typeof menuMusic>>();
   const [musicOn, setMusicOn] = useState(musicEnabled);
   useEffect(() => {
-    if (page || !catalog) return;
+    if (collection || !catalog) return;
     const instance = menuMusic(setMusicOn, gameURL('audio/music/sky-lobby.mp3').href);
     menu.current = instance;
     return () => {
       menu.current = undefined;
       instance.dispose();
     };
-  }, [page, catalog]);
-  useEffect(() => {
-    if (!playing) return;
-    const origin = gameURL(page).origin;
-    function onScreenChange(event: MessageEvent) {
-      if (event.origin !== origin || !player.current || event.source !== player.current.contentWindow) return;
-      if (event.data?.type === 'play-lab:music' && typeof event.data.on === 'boolean') setMusicOn(event.data.on);
-      if (event.data?.type === 'play-lab:tour') {
-        setTour(event.data.active === true);
-        setDriving(event.data.driving === true);
-      }
-      if (event.data?.type === 'play-lab:fullscreen' && typeof event.data.active === 'boolean')
-        setExpanded(event.data.active);
-    }
-    window.addEventListener('message', onScreenChange);
-    return () => window.removeEventListener('message', onScreenChange);
-  }, [playing, page]);
+  }, [collection, catalog]);
   useEffect(() => {
     // Keep campus audio out of the menu, including when its music is muted.
     audio?.game(true);
@@ -208,77 +183,30 @@ export default function PlayLab({ initial, initialCar, audio, night }: Props) {
     const count = catalog.courses.length;
     setCourseIndex((i) => (i + step + count) % count);
   }
-  const isCase = page === 'case.html' || inCollection;
   const close = (
     <Dialog.Close aria-label="關閉並回到園區" className="pl-close">
       <X />
     </Dialog.Close>
   );
   function launch() {
-    const query = new URLSearchParams({ car: car.code, lighting: night ? 'night' : 'day', v: 'field13' });
-    query.set('course', course.id);
-    setLoading(true);
-    setInCollection(false);
-    setTour(false);
-    setDriving(false);
-    // Re-open the showroom even if the game navigated to the case inside the iframe.
-    restart((n) => n + 1);
-    show('route.html?' + query);
+    // Give the game its own document and release the campus WebGL scene.
+    const url = gameURL('./');
+    url.search = new URLSearchParams({
+      car: car.code, lighting: night ? 'night' : 'day', course: course.id,
+    }).toString();
+    window.location.assign(url.href);
   }
 
-  if (playing) {
-    const src = gameURL(page === 'case.html' ? 'case.html?v=field13' : page).href;
+  if (collection && catalog) {
     return (
       <section className="pl-player">
-        <header hidden={expanded || driving}>
-          {isCase ? (
-            <button onClick={launch}>
-              <Gamepad2 aria-hidden />
-              開啟賽車遊戲
-            </button>
-          ) : (
-            <button onClick={() => {
-              if (tour) player.current?.contentWindow?.postMessage({ type: 'play-lab:garage' }, gameURL(page).origin);
-              else show('');
-            }}>
-              <ArrowLeft aria-hidden />
-              {tour ? '回車庫' : '返回遊戲選單'}
-            </button>
-          )}
-          <span>
-            {isCase ? '模型車櫃' : <><span className="pl-fullname">極速天際 </span>SKY RUSH</>}
-            {isCase && <small>拖曳旋轉 · 滾輪或雙指縮放</small>}
-          </span>
-          {isCase && close}
-          {!isCase && !tour && (
-            <button
-              className="pl-system-music" aria-label="背景音樂" aria-pressed={musicOn}
-              title={musicOn ? '關閉背景音樂' : '開啟背景音樂'}
-              onClick={() => player.current?.contentWindow?.postMessage({ type: 'play-lab:toggle-music' }, gameURL(page).origin)}
-            >
-              {musicOn ? <Music2 aria-hidden /> : <VolumeX aria-hidden />}
-              <b>音樂{musicOn ? '開' : '關'}</b>
-            </button>
-          )}
+        <header>
+          <button onClick={launch}><Gamepad2 aria-hidden />開啟賽車遊戲</button>
+          <span>模型車櫃<small>拖曳旋轉 · 滾輪或雙指縮放</small></span>
+          {close}
         </header>
-        {loading && !isCase && <p role="status">載入中…</p>}
-        <iframe
-          ref={player}
-          key={session}
-          title={isCase ? '模型車櫃' : '極速天際 SKY RUSH 賽車'}
-          src={src}
-          onLoad={(e) => {
-            const doc = e.currentTarget.contentDocument;
-            setTour(doc?.body?.dataset.page === 'tour');
-            setDriving(doc?.body?.dataset.page === 'race' && !doc.body.hasAttribute('data-picking'));
-            e.currentTarget.contentWindow?.postMessage({ type: 'play-lab:host' }, gameURL(page).origin);
-            setInCollection(!!e.currentTarget.contentDocument?.location.pathname.endsWith('/case.html'));
-            setLoading(false);
-            setExpanded(false);
-            e.currentTarget.focus();
-          }}
-          allow="fullscreen; gamepad; autoplay"
-        />
+        <iframe title="模型車櫃" src={gameURL('case.html?v=trim10').href}
+          onLoad={(e) => e.currentTarget.focus()} allow="fullscreen; gamepad; autoplay" />
       </section>
     );
   }
@@ -362,7 +290,7 @@ export default function PlayLab({ initial, initialCar, audio, night }: Props) {
                 onClick={() => choose(v.code)}
                 aria-pressed={v.code === car.code}
               >
-                <img src={gameURL('lineup/' + v.code + '.webp' + (v.code === 'GC8' ? '?v=gc805' : '')).href} alt="" />
+                <img src={gameURL('lineup/' + v.code + '.webp' + (v.code === 'GC8' ? '?v=gc805' : (v.code in fleetLabels || ['Chiron','500'].includes(v.code)) ? '?v=trim10' : '')).href} alt="" />
                 {displayCar(v.code)}
               </button>
             ))}
