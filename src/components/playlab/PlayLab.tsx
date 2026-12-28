@@ -18,7 +18,7 @@ const fleetLabels: Record<string,string> = {
 };
 const displayCar = (code: string) => fleetLabels[code] ?? code;
 
-type Vehicle = { code: string; tier: string };
+type Vehicle = { code: string; tier: string; thumbnail?: string };
 type Course = {
   id: 'exhibit' | 'outer' | 'city';
   name: string;
@@ -132,7 +132,7 @@ export default function PlayLab({ initial, initialCar, audio, night }: Props) {
     const timer = window.setTimeout(() => controller.abort(), 10000);
     let active = true;
     setError(false);
-    fetch(gameURL('catalog.json?v=cross2'), { signal: controller.signal, cache: 'no-cache' })
+    fetch(gameURL('catalog.json?v=fleet16'), { signal: controller.signal, cache: 'no-cache' })
       .then(async (res) => {
         if (!res.ok) throw Error();
         const data: Catalog = await res.json();
@@ -192,7 +192,7 @@ export default function PlayLab({ initial, initialCar, audio, night }: Props) {
     // Give the game its own document and release the campus WebGL scene.
     const url = gameURL('./');
     url.search = new URLSearchParams({
-      v: 'charcoal3', car: car.code, lighting: night ? 'night' : 'day', course: course.id,
+      v: 'fleet16', car: car.code, lighting: night ? 'night' : 'day', course: course.id,
     }).toString();
     window.location.assign(url.href);
   }
@@ -290,7 +290,7 @@ export default function PlayLab({ initial, initialCar, audio, night }: Props) {
                 onClick={() => choose(v.code)}
                 aria-pressed={v.code === car.code}
               >
-                <img src={gameURL('lineup/' + v.code + '.webp' + (['Taxi', 'Uber'].includes(v.code) ? '?v=cross2' : v.code === 'GC8' ? '?v=gc805' : (v.code in fleetLabels || ['Chiron','500'].includes(v.code)) ? '?v=trim10' : '')).href} alt="" />
+                <img src={gameURL(v.thumbnail ?? ('lineup/' + v.code + '.webp')).href} alt="" />
                 {displayCar(v.code)}
               </button>
             ))}

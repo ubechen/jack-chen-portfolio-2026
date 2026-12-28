@@ -1,5 +1,6 @@
 import type { PreviewServer, ViteDevServer } from 'vite';
 import { build } from 'esbuild';
+import { createHash } from 'node:crypto';
 import {
   copyFileSync,
   createReadStream,
@@ -71,9 +72,14 @@ async function gameFiles(root: string) {
     default: { cars, courses, models },
   } = await import(/* @vite-ignore */ url);
   const ids = new Set<string>();
-  for (const { id, code } of cars) {
-    ids.add(id);
-    asset('lineup/' + code + '.webp');
+  // Both the portfolio and the in-game selector use the same versioned URL.
+  const thumbnails: Record<string, string> = {};
+  for (const car of cars) {
+    ids.add(car.id);
+    const image = 'lineup/' + car.code + '.webp';
+    asset(image);
+    const version = createHash('sha256').update(readFileSync(join(dir, image))).digest('hex').slice(0, 12);
+    thumbnails[car.code] = car.thumbnail = image + '?v=' + version;
   }
   // Cross variants share a race mesh. loadCar also selects meshes by slot.
   if (ids.has('tw-taxi') || ids.has('tw-uber')) {
@@ -140,7 +146,10 @@ async function gameFiles(root: string) {
     alias: { 'original-world': join(root, 'src/campus/world.ts'), '@': join(root, 'src') },
     loader: { '.jpg': 'file', '.webp': 'file' },
     assetNames: 'case-assets/[name]',
-    define: { 'import.meta.env.BASE_URL': JSON.stringify('./case-assets/') },
+    define: {
+      'import.meta.env.BASE_URL': JSON.stringify('./case-assets/'),
+      __SKY_THUMBNAILS__: JSON.stringify(thumbnails),
+    },
     plugins: [
       {
         name: 'visitor-assets',
