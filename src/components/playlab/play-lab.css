@@ -275,6 +275,7 @@
   gap: 6px;
 }
 .pl-fleet button {
+  white-space: nowrap;
   flex-direction: column;
   gap: 0;
   border: 2px solid transparent;
@@ -488,6 +489,7 @@ body:has(.pl-player) .cp-shade {
   }
   .pl-fleet {
     gap: 4px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
   .pl-fleet button {
     font-size: clamp(10px, 2.7vw, 12px);
