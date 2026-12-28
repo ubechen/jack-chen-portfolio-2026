@@ -192,7 +192,7 @@ export default function PlayLab({ initial, initialCar, audio, night }: Props) {
     // Give the game its own document and release the campus WebGL scene.
     const url = gameURL('./');
     url.search = new URLSearchParams({
-      v: 'fleet16', car: car.code, lighting: night ? 'night' : 'day', course: course.id,
+      v: 'rims3', car: car.code, lighting: night ? 'night' : 'day', course: course.id,
     }).toString();
     window.location.assign(url.href);
   }
