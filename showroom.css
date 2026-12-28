@@ -520,3 +520,94 @@ body :is(.raceSettings,#nextRace,#skyBoard,#photoRoom,#plateControls) select{
 #picker #labHome,#picker #garageMusic{min-height:42px}
 @media(max-width:410px){#systemBar strong{font-size:14px}#labHome{padding-inline:9px;font-size:12px}}
 @media(max-width:355px),(min-width:901px) and (max-width:1000px){#systemBar strong{display:none}}
+
+/* Keep the viewport mounted while comparing wheels. The list never
+   overlays either axle, including on short and landscape phones. */
+#picker #fitWheels:not([hidden]){
+ display:flex;align-items:center;gap:7px;min-height:40px;padding:7px 13px;pointer-events:auto;
+ background:#173957;border:1px solid #284d6e;border-radius:24px;color:#f4fbff;font-size:13px
+}
+#fitWheels span{color:#c6eafc;font-size:12px;font-weight:600}
+#picker #fitWheels:hover{background:#305f80}
+#picker #fitWheels[hidden],#picker #studio[data-inside=true] #fitWheels{display:none}
+@media(max-width:680px){
+ #picker #fitWheels:not([hidden]){gap:5px;font-size:12px;padding-inline:10px}
+ #fitWheels span,#fitWheels svg:last-child{display:none}
+ #picker #fitWheels[data-custom=true] b{display:none}
+ #picker #fitWheels[data-custom=true] span{display:inline;color:white}
+ .shopHelp{gap:8px}
+}
+@media(max-width:334px){
+ #picker #fitWheels:not([hidden]),#picker #spin{padding-inline:7px}
+ #carNumber{letter-spacing:0}
+}
+body:has(#rimEditor[open]){overflow:hidden}
+#rimEditor{
+ width:min(1140px,96vw);max-width:none;max-height:96dvh;overscroll-behavior:contain;
+ margin:auto;padding:0;border:0;border-radius:22px;color:#eef8ff;background:#132f4b;
+ box-shadow:0 22px 90px #03112059
+}
+#rimEditor::backdrop{background:#051321b8;backdrop-filter:blur(5px)}
+.rimLayout{display:grid;grid-template-columns:minmax(0,1fr) clamp(356px,35vw,422px)}
+#rimStage{
+ position:relative;min-height:0;isolation:isolate;
+ background:radial-gradient(ellipse at 52% 45%,#fff 0%,transparent 72%),linear-gradient(#c5d5e0,#eef3f6 48%,#bdcfde)
+}
+#rimCamera{position:absolute;top:16px;left:50%;transform:translateX(-50%);background:#ffffffdb;box-shadow:0 3px 15px #152f4b18}
+#picker #rimCamera button{white-space:nowrap;min-height:38px;padding:7px 17px}
+.rimPanel{display:flex;flex-direction:column;gap:16px;padding:24px;background:linear-gradient(145deg,#1e4364,#0e263e)}
+@media(min-width:801px) and (min-height:651px){
+ .rimPanel{min-height:435px;justify-content:space-between}
+}
+.rimHead,.rimRow,.rimActions{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.rimHead h2{margin:0;font-size:21px;letter-spacing:.02em;color:inherit}
+#rimModel{font-size:14px;font-weight:750;color:#8fe2d5}
+.rimRow{border-top:1px solid #ffffff29;padding-top:14px}
+.rimRow strong,.rimRow small{display:block}
+.rimRow strong{font-weight:700;font-size:16px;letter-spacing:.02em}
+.rimRow small{font-size:12px;margin-top:3px;color:#bbd3e7}
+#picker #stockRim,#picker .rimActions button,#picker #rimGrid button{
+ border:1px solid #577795;background:#112b45;border-radius:12px;color:#eef8ff;font-size:14px;
+ min-height:42px;font-weight:700;padding:8px 13px;white-space:nowrap
+}
+#rimGrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px}
+#picker #rimGrid button{
+ display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;
+ min-width:0;min-height:0;padding:9px 4px 5px;border-radius:11px;
+ background:linear-gradient(145deg,#2d526f,#10253b);color:#c9e2f6;font-size:12px;font-variant-numeric:tabular-nums
+}
+#rimGrid canvas{position:static;height:auto;width:100%;max-width:65px;aspect-ratio:1;display:block;filter:drop-shadow(0 2px 3px #030a15a6)}
+#picker #rimGrid button:hover,#picker #stockRim:hover{border-color:#ace2ff}
+#picker #rimGrid button:focus-visible{outline:2px solid #ffce4f;outline-offset:1px}
+#picker #rimGrid [aria-pressed=true],#picker #stockRim[aria-pressed=true]{
+ color:#a9ffed;border-color:#8ae4cf;box-shadow:inset 0 0 0 1px #8ae4cf;background:#19505a
+}
+#picker .rimActions button{flex:1;min-height:46px;font-size:15px}
+#picker #rimApply{background:#ffce4f;border-color:#ffce4f;color:#122b43;flex:1.5}
+#picker .rimActions button:hover{filter:brightness(1.09)}
+@media(max-width:800px) and (orientation:portrait),(max-width:560px){
+ #rimEditor{width:min(94vw,480px);border-radius:18px}
+ .rimLayout{grid-template-columns:minmax(0,1fr)}
+ #rimStage{height:clamp(200px,calc(94dvh - 385px),400px)}
+ .rimPanel{padding:16px;gap:12px}
+ #rimCamera{top:10px}
+ #picker #rimCamera button{padding-inline:14px}
+ .rimHead h2{font-size:18px}
+ .rimRow{padding-top:10px}
+ #rimGrid{gap:8px}
+ #picker #rimGrid button{padding:6px 4px 4px;gap:3px}
+}
+@media(max-height:650px),(max-width:360px){
+ .rimPanel{gap:9px;padding:12px}
+ #rimGrid{gap:6px}
+ .rimRow{padding-top:7px}
+ #rimGrid canvas{max-width:43px}
+ #picker #rimGrid button{padding:5px 3px 3px;gap:2px}
+ #rimCamera{top:8px}
+ #picker #rimCamera button{padding:5px 12px;min-height:34px}
+}
+@media(max-height:470px) and (min-width:561px){
+ .rimLayout{grid-template-columns:minmax(0,1fr) clamp(290px,44vw,365px)}
+ .rimHead{display:none}
+ .rimRow{padding-top:0;border:0}
+}

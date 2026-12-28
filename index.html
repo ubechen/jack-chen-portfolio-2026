@@ -7,7 +7,7 @@
 @media(orientation:landscape) and (max-height:500px){
  .cityTour #map{min-height:clamp(205px,calc(100dvh - 144px),370px)}
 }
-</style><link rel="stylesheet" href="race.css?v=cockpit1"><link rel="stylesheet" href="showroom.css?v=seats2"><body data-page="race" data-picking>
+</style><link rel="stylesheet" href="race.css?v=cockpit1"><link rel="stylesheet" href="showroom.css?v=rims3"><body data-page="race" data-picking>
 <dialog id="skyBoard" aria-labelledby="rankTitle">
  <div class="rankHeader"><div><small>SKY RUSH　/　TIME ATTACK</small><h2 id="rankTitle">最速排行榜</h2></div>
  <button id="closeBoard" type="button" aria-label="關閉排行榜">×</button></div>
@@ -85,7 +85,13 @@
    <button class="step" id="previous" aria-label="上一台車" title="上一台車（←）"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
    <button class="step" id="next" aria-label="下一台車" title="下一台車（→）"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
    <div id="waitView" role="status"><span id="modelStatus">載入車輛中…</span><button id="retryCar" hidden>重新載入</button></div>
-   <div class="shopHelp"><span id="carNumber"></span><button id="spin" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 4 3-4 3M13 8H9a9 5 0 1 0 8 1"/></svg><span>自動旋轉</span></button></div>
+   <div class="shopHelp"><span id="carNumber"></span>
+   <button type="button" id="fitWheels" hidden aria-haspopup="dialog">
+    <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="7.2"/><circle cx="12" cy="12" r="1.9"/><path d="M12 5v5m7 0-5 1.4m2.2 6.4-3.1-4.3m-5.3 4.3 3.1-4.3M5 10l5 1.4"/></svg>
+    <b>輪圈試裝</b><span id="rimLabel">原廠輪圈</span>
+    <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+   </button>
+   <button id="spin" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 4 3-4 3M13 8H9a9 5 0 1 0 8 1"/></svg><span>自動旋轉</span></button></div>
   </div>
   <section class="specPanel" aria-label="車輛規格與設定">
    <div id="garageOptions">
@@ -162,6 +168,26 @@
    </div>
   </section>
  </div>
+ <dialog id="rimEditor" aria-labelledby="rimTitle">
+  <div class="rimLayout">
+   <div id="rimStage">
+    <div id="rimCamera" class="segments" role="group" aria-label="試裝視角">
+     <button data-view="body" aria-pressed="true">全車</button>
+     <button data-view="front" aria-pressed="false">前輪</button>
+     <button data-view="rear" aria-pressed="false">後輪</button>
+    </div>
+   </div>
+   <div class="rimPanel">
+    <div class="rimHead"><h2 id="rimTitle">輪圈試裝</h2><span id="rimModel"></span></div>
+    <div class="rimRow">
+     <div aria-live="polite"><strong id="rimChoice"></strong><small id="rimFinish"></small></div>
+     <button id="stockRim" aria-pressed="false">原廠輪圈</button>
+    </div>
+    <div id="rimGrid" role="group" aria-label="選擇輪圈款式"></div>
+    <div class="rimActions"><button id="rimCancel">取消</button><button id="rimApply">套用輪圈</button></div>
+   </div>
+  </div>
+ </dialog>
  <div id="fleetRail">
   <button id="fleetPrev" class="fleetArrow" aria-label="顯示前一組車款" aria-controls="fleet" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
   <div id="fleet" role="group" aria-label="車款列表"></div>
@@ -410,4 +436,4 @@
  <p id="leaveNote">開啟連結將離開遊戲，返回時需重新載入。</p>
  <div id="guideLinks"></div>
  <button id="driveOn">繼續探索</button>
-</dialog><script src="route.js?v=fleet16"></script></html>
+</dialog><script src="route.js?v=rims3"></script></html>
