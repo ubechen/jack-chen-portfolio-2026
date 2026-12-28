@@ -7,7 +7,7 @@
 @media(orientation:landscape) and (max-height:500px){
  .cityTour #map{min-height:clamp(205px,calc(100dvh - 144px),370px)}
 }
-</style><link rel="stylesheet" href="race.css?v=cockpit1"><link rel="stylesheet" href="showroom.css?v=studio2"><body data-page="race" data-picking>
+</style><link rel="stylesheet" href="race.css?v=vinyl1"><link rel="stylesheet" href="showroom.css?v=studio2"><body data-page="race" data-picking>
 <dialog id="skyBoard" aria-labelledby="rankTitle">
  <div class="rankHeader"><div><small>SKY RUSH　/　TIME ATTACK</small><h2 id="rankTitle">最速排行榜</h2></div>
  <button id="closeBoard" type="button" aria-label="關閉排行榜">×</button></div>
@@ -381,7 +381,7 @@
 <p class="solo">簡單模式輔助轉向和彎前減速，可按 H、J 或暫停後分別關閉。困難模式自行操控。低速迴轉與倒車時由你掌舵。不限時間與圈數。按 C 或點「拍照」暫停取景，可旋轉、平移、縮放並下載合照。展區 24 公尺內降到 20 km/h 以下，按 E 自動停車並閱讀導覽，Esc 關閉。停穩再按 ↓，搭配左右鍵倒車。按 ↑ 煞停後反打方向前進，或停妥按 U 快速迴轉。R 回入口。離開頁面會結束探索。</p><p>按 L 開關頭燈，按住 B 或後視按鈕查看車後，放開回到原視角。全車自動換檔。↑ 加速，↓ 煞車，← 和 → 轉向，可與加速或煞車同時按。停穩後放開再按 ↓ 倒車，按住 ↑ 煞停並前進。競賽限倒退 12 公尺，自由探索可往兩個方向行駛。輔助開啟時，輕點左右調整車道，關閉後自行掌舵。</p>
 <p>按住 Shift 和 ↑ 持續使用氮氣，不限次數或秒數。在北側大直線對正車頭，可短暫逼近極速。藍色亮格越多，推力越強。彎前放開 ↑，出彎再加速，Shift 可以一直按住。V 切換跟車、近車尾、座艙、車頭與高空視角，T 回到車道中央，P 或 Esc 暫停，R 重來。手機點「全螢幕」可放大賽道，橫拿時左手轉向，右手按住油門。氮氣可和油門一起按。</p>
 <p>車款、車色及車牌可以回車庫設定。<span class="duel">完成指定圈數，先過終點獲勝。車輛可互相碰撞，偏側追撞容易甩尾，收油並反打方向可以穩住車身。</span>輕擦護欄會稍微減速，撞擊角度越大，損失的速度越多。路線與車輛採縮尺，速度和距離為遊戲模擬值。</p></div><form method="dialog"><button autofocus>返回駕駛</button></form></dialog>
-<dialog id="photoRoom" aria-labelledby="photoTitle" aria-describedby="photoHint">
+<dialog id="photoRoom" autofocus aria-labelledby="photoTitle" aria-describedby="photoHint">
  <div class="photoHead">
   <strong id="photoTitle">賽道攝影</strong>
   <div id="composition">
@@ -461,6 +461,7 @@
  <div id="photoActions" hidden>
   <button id="retake"><svg viewBox="0 0 24 24"><path d="M4 5v5h5M4 10a8.5 8.5 0 1 1 1 7"/></svg>重新取景</button>
   <a id="savePhoto" download><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>下載照片</a>
+  <button id="sharePhoto" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V2m-4 4 4-4 4 4M7 9H4v12h16V9h-3"/></svg>分享與儲存</button>
  </div>
 </dialog>
 <dialog id="guide" aria-labelledby="guideTitle">
@@ -469,4 +470,4 @@
  <p id="leaveNote">開啟連結將離開遊戲，返回時需重新載入。</p>
  <div id="guideLinks"></div>
  <button id="driveOn">繼續探索</button>
-</dialog><script src="route.js?v=studio2"></script><script type="module" src="entry.js?v=field6"></script></html>
+</dialog><script src="route.js?v=vinyl1"></script><script type="module" src="entry.js?v=field6"></script></html>
