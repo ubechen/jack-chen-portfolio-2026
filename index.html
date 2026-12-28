@@ -180,7 +180,7 @@
   <button id="hold" title="P 暫停" aria-label="暫停" disabled><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path fill="currentColor" class="play" d="M6 4v16l13-8Z"/><path class="pause" stroke-width="4" d="M8 5v14M16 5v14"/></svg><span id="holdLabel">暫停</span></button>
 <div id="quickTools" role="group" aria-label="車輛控制">
   <button id="driveLights" aria-label="頭燈" title="L 開關頭燈" aria-pressed="false"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5Q31 12 11 19Q7 12 11 5ZM2 7h5M1 12h6M2 17h5"/></svg><span>頭燈</span></button>
-  <button id="vehicleCall" aria-keyshortcuts="G" aria-pressed="false" title="G 鳴笛"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 10h5l8-5v14l-8-5H3zM8 10v4m11-5q3 3 0 6M5 14l1 5h3l-1-5"/></svg><span>鳴笛</span></button>
+  <button id="vehicleCall" aria-keyshortcuts="G" aria-pressed="false" title="G 喇叭"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 10h5l8-5v14l-8-5H3zM8 10v4m11-5q3 3 0 6M5 14l1 5h3l-1-5"/></svg><span id="callLabel">喇叭</span></button>
 </div>
 <div id="raceInfo"><div id="courseLabel"><span id="courseTitle"></span><strong id="levelName"></strong></div></div>
  <div class="solo" id="wanderLabel">自由探索</div><div id="positionBox"><section class="position"><small>排名</small><strong id="place">1</strong><em id="fieldSize"> / 2</em></section><div><small id="lap">第 1 / 2 圈</small><span id="clock">0:00.00</span></div></div>
@@ -193,7 +193,7 @@
   </div>
  </div>
  <div id="mapTools" role="group" aria-label="行駛控制">
-  <button id="view" aria-label="切換視角，目前跟車" title="V 切換視角"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></svg><span id="viewLabel">跟車</span></button>
+  <button id="view" aria-label="切換視角，目前跟車" title="V 切換視角"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="2" y="5.5" width="13.5" height="13" rx="2.4"/><path d="M15.5 10 22 6.5v11L15.5 14Z"/></svg><span id="viewLabel">跟車</span></button>
   <button id="recover" title="T 回到賽道中央，保留計時" aria-label="回正" disabled><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 4v6h6M3.5 10a9 9 0 1 1 1 7"/></svg><span>回正</span></button>
   <button id="moreTools" aria-label="音樂、音效、教學與賽道資訊" aria-expanded="false" aria-controls="extraTools raceInfo"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
   <button id="lookBack" aria-label="按住後視" aria-pressed="false" title="按住 B 後視"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="11" rx="4"/><path d="M12 6V2M8 17l3-6m5 6-3-6"/></svg><span>後視</span></button>
@@ -322,7 +322,7 @@
  </ol>
  <p>起跑落後也別急，把握直線超車。一直踩到底容易外滑，開氮氣也會損失速度。</p>
 </section>
-<p>按 G 或點鳴笛。垃圾車播放《給愛麗絲》，警車開啟警笛，再按一次停止。其他車輛短鳴一次。關閉音效會停止鳴笛。</p>
+<p>按 G 或點「喇叭」提醒前車。警車可開關警笛，垃圾車可播放清運音樂，再按一次停止。關閉音效也會停止播放。</p>
 <p class="duel">簡單模式暫停後可分別切換轉向輔助（H）和煞車輔助（J）。困難模式需自行轉向、彎前減速，對手會維持自己的配速。</p>
 <p class="solo">簡單模式輔助轉向和彎前減速，可按 H、J 或暫停後分別關閉。困難模式自行操控。低速迴轉與倒車時由你掌舵。不限時間與圈數。按 C 或點「拍照」暫停取景，可旋轉、平移、縮放並下載合照。展區 24 公尺內降到 20 km/h 以下，按 E 自動停車並閱讀導覽，Esc 關閉。停穩再按 ↓，搭配左右鍵倒車。按 ↑ 煞停後反打方向前進，或停妥按 U 快速迴轉。R 回入口。離開頁面會結束探索。</p><p>按 L 開關頭燈，按住 B 或後視按鈕查看車後，放開回到原視角。全車自動換檔。↑ 加速，↓ 煞車，← 和 → 轉向，可與加速或煞車同時按。停穩後放開再按 ↓ 倒車，按住 ↑ 煞停並前進。競賽限倒退 12 公尺，自由探索可往兩個方向行駛。輔助開啟時，輕點左右調整車道，關閉後自行掌舵。</p>
 <p>按住 Shift 和 ↑ 持續使用氮氣，不限次數或秒數。在北側大直線對正車頭，可短暫逼近極速。藍色亮格越多，推力越強。彎前放開 ↑，出彎再加速，Shift 可以一直按住。V 切換跟車、近車尾、座艙、車頭與高空視角，T 回到車道中央，P 或 Esc 暫停，R 重來。手機點「全螢幕」可放大賽道，橫拿時左手轉向，右手按住油門。氮氣可和油門一起按。</p>
@@ -403,4 +403,4 @@
  <p id="leaveNote">開啟連結將離開遊戲，返回時需重新載入。</p>
  <div id="guideLinks"></div>
  <button id="driveOn">繼續探索</button>
-</dialog><script src="route.js?v=cross2"></script></html>
+</dialog><script src="route.js?v=mist1"></script></html>
