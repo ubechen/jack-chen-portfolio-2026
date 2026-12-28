@@ -35,6 +35,13 @@ body[data-picking] > :is(main,header),body:not([data-picking]) #picker{display:n
 .viewInfo{top:73px;gap:10px;font-size:12px;color:#46635a}
 #cabInfo{padding:2px 5px;border-radius:5px}
 #picker #seat{font-size:12px;padding:5px 9px}
+#seatViews[hidden]{display:none}
+#seatViews:not([hidden]){pointer-events:auto;gap:5px;background:#f7fbffef;box-shadow:0 2px 9px #10213225}
+#picker #seatViews button{padding:6px 11px;min-height:32px;font-size:12px}
+@media(max-width:575px){
+ #studio[data-inside=true] .viewInfo:has(#seatViews:not([hidden])){top:auto;bottom:9px;right:10px;left:auto;z-index:2}
+ #picker #seatViews button{min-height:36px;padding-inline:9px}
+}
 #studio[data-inside=true] :is(.shopHelp,#cabInfo){color:white;text-shadow:0 1px 3px #0009}
 #studio[data-inside=true] #cabInfo{background:#132e2c99}
 #studio[data-inside=true] .shopHelp{background:linear-gradient(transparent,#081d1abc);inset:auto 0 0;padding:42px 22px 19px}
@@ -103,11 +110,6 @@ body[data-picking] > :is(main,header),body:not([data-picking]) #picker{display:n
 #picker #lamps:hover{box-shadow:0 0 0 2px #1b655645}
 @media(max-width:930px){#picker #lamps{height:36px;padding:0 11px;font-size:12px}}
 @media(max-width:410px){#picker #lamps span{display:none}#picker #lamps{width:36px;padding:0;margin-right:5px}}
-#picker :is(#doors,#hood,#hatch,#wing,#beacon,#callPreview){pointer-events:auto;display:flex;align-items:center;gap:5px;margin-left:auto;background:#ffffffed;color:#133451;border:1px solid #1536271f;border-radius:22px;font-size:13px;font-weight:640;height:42px;padding:0 13px}
-#picker :is(#doors,#hood,#hatch,#wing,#beacon,#callPreview)[aria-pressed=true]{color:white;background:#152f4b}
-
-@media(max-width:930px){#picker :is(#doors,#hood,#hatch,#wing,#beacon,#callPreview){height:36px;padding:0 9px}}
-@media(max-width:490px){#picker #hood span,#picker #doors span,#picker #doors:not([hidden])+#lamps span{display:none}#picker :is(#doors,#hood,#hatch,#wing,#beacon,#callPreview){padding:0 8px}}
 @media(max-width:365px){#picker .shopTools .segments button{padding-inline:6px}#picker .shopTools{gap:2px;left:6px;right:6px}}
 
 #courses{display:grid;gap:7px}
@@ -201,7 +203,7 @@ body[data-picking] > :is(main,header),body:not([data-picking]) #picker{display:n
 @media(max-width:900px){
  #fleetRail{min-height:102px;gap:5px}
  #picker .fleetArrow{flex-basis:40px;height:52px}
- #picker #spin,#picker #garageMusic,#picker #doors,#picker #lamps,#picker #homeView{min-height:40px}
+ #picker #spin,#picker #garageMusic,#picker #lamps,#picker #homeView{min-height:40px}
  #picker .step{width:40px;height:40px}
  #picker #tourLink,#courses button,#picker #difficulty label{min-height:40px}
  #picker #difficulty span{display:grid;place-items:center;height:100%}
@@ -269,22 +271,24 @@ body[data-picking] > :is(main,header),body:not([data-picking]) #picker{display:n
 #levelGuide .levelNote{background:#e5f1fc;color:#173d61;padding:12px 14px;border-radius:12px;margin:16px 0}
 #courses #levelGuide button{display:block;width:100%;padding:11px;border:0;border-radius:12px;background:#15395b;color:white;font-size:15px;font-weight:700}
  
-.panelTools{display:flex;gap:6px;margin-left:auto}
+/* The DOM follows the car from nose to tail, including keyboard navigation. */
+.panelTools{display:flex;align-items:center;gap:8px;margin-left:auto;padding-left:8px}
 #studio[data-inside=true] .panelTools,.panelTools:not(:has(button:not([hidden]))){display:none}
-#picker #studio:not([data-inside=true]) .panelTools:has(button:not([hidden]))+#lamps{margin-left:7px}
-#picker .panelTools :is(#doors,#hood,#hatch,#wing,#beacon,#callPreview){margin:0;white-space:nowrap}
+#picker .panelTools button{pointer-events:auto;display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;background:#ffffffed;color:#133451;border:1px solid #1536271f;border-radius:22px;font-size:13px;font-weight:640;height:42px;padding:0 12px}
+#picker .panelTools button[aria-pressed=true]{color:white;background:#152f4b}
+#picker #studio:not([data-inside=true]) .panelTools:has(button:not([hidden]))+#lamps{margin-left:8px}
+@media(max-width:930px){
+ #picker .panelTools button{height:40px;padding-inline:9px;font-size:12px}
+}
 @media(max-width:710px),(min-width:901px) and (max-width:1150px){
- #picker .panelTools:has(:is(#hatch,#wing,#beacon):not([hidden])){position:absolute;right:0;top:calc(100% + 8px);gap:5px}
- #picker #studio:not([data-inside=true]) .panelTools:has(:is(#hatch,#wing,#beacon):not([hidden]))+#lamps{margin-left:auto}
- #picker .panelTools:has(:is(#hatch,#wing,#beacon):not([hidden])) :is(#hood,#doors,#hatch,#wing){min-height:34px;height:34px;padding:0 9px;font-size:12px;gap:3px}
- #picker .panelTools:has(:is(#hatch,#wing,#beacon):not([hidden])) span{display:inline}
-
+ #picker .panelTools{position:absolute;right:0;top:calc(100% + 8px);padding-left:0}
+ #picker #studio:not([data-inside=true]) .panelTools:has(button:not([hidden]))+#lamps{margin-left:auto}
+ #picker .panelTools button{height:40px;padding-inline:10px;font-size:12px;gap:4px}
 }
-@media(max-width:480px){
- #picker .panelTools:not(:has(:is(#hatch,#wing,#beacon):not([hidden]))) span{display:none}
- #picker .panelTools:has(:is(#hatch,#wing,#beacon):not([hidden])) svg{width:16px}
+@media(max-width:365px){
+ #picker .panelTools button{padding-inline:7px;gap:3px}
+ #picker .panelTools svg{width:18px}
 }
-
 #wing[aria-pressed=true] .lift{transform:translateY(9px) scaleY(-1)}
 
 #courses .courseRow:not(.directionRow) button{flex:1 1 0;min-width:0;flex-direction:column;gap:3px;padding:7px 1px;white-space:nowrap}
@@ -503,8 +507,6 @@ body :is(.raceSettings,#nextRace,#skyBoard,#photoRoom,#plateControls) select{
  #picker #carTitle{font-size:34px}
 }
 
-#picker .panelTools:has(#beacon:not([hidden])){gap:8px}
-#picker .panelTools :is(#beacon,#callPreview){min-height:38px;padding-inline:12px}
 #picker .panelTools :is(#beacon,#callPreview)[aria-pressed=true] svg{color:#ffcf5e}
 @media(max-width:390px){
  #picker .panelTools:has(#beacon:not([hidden])) :is(#beacon,#callPreview){padding-inline:7px;font-size:11px}

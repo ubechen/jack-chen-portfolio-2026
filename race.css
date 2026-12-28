@@ -139,8 +139,12 @@ body[data-solo=true] #map{height:clamp(390px,calc(100dvh - 239px),830px)}
 #cup,#scores,#overlay[data-outcome] p{display:none}
 #overlay[data-outcome=won] #cup{display:block;margin:0 auto 11px;width:134px;filter:drop-shadow(0 4px 16px #ffd76633);animation:raise .55s ease-out}
 #overlay[data-outcome=won] h2{color:#ffde83;font-size:36px}
-#overlay[data-outcome] #scores{display:grid;grid-template-columns:repeat(3,1fr);font-size:12px;color:#b5d2e8;padding:14px 0;border-block:1px solid #ffffff30;margin:15px 0 20px}
+#overlay[data-outcome] #scores{display:grid;grid-template-columns:repeat(4,1fr);font-size:12px;color:#b5d2e8;padding:14px 0;border-block:1px solid #ffffff30;margin:15px 0 20px}
 #scores div+div{border-left:1px solid #ffffff30}
+@media(max-width:540px){
+ #overlay[data-outcome] #scores{grid-template-columns:1fr 1fr;row-gap:8px}
+ #scores div:nth-child(3){border-left:0}
+}
 #scores b{display:block;font:700 19px/1.5 ui-monospace,monospace;color:white;white-space:nowrap}
 #overlay[data-outcome] button{padding:10px 40px}
 #overlay[data-outcome=won] button{background:#ffda79}
