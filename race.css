@@ -970,3 +970,8 @@ body #trackLoad:not([hidden])~main{visibility:hidden}
 @media(orientation:landscape) and (max-height:530px){
  html.driving body[data-solo=true] #quickTools{left:calc(var(--left) + 158px);top:var(--top)}
 }
+
+#map[data-state=finished] #overlay[data-outcome] #summary:not(:empty){
+ display:block;color:#a7e9db;margin:7px 0 0;font-size:clamp(11px,3.25vw,14px);
+ font-variant-numeric:tabular-nums;line-height:1.45
+}

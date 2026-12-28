@@ -6,6 +6,8 @@ Objaverse · Allen Institute for AI · https://huggingface.co/datasets/allenai/o
 
 Chassis Lab · https://github.com/GeorgeAndreouGA/chassis-lab
 
+2021 Toyota Corolla Cross · Ddiaz Design · 原作者另致謝 GameModels Community Discord Server。車庫、玩家、對手三版及計程車與 Uber 縮圖均沿用 CC BY-NC-SA 4.0。製作內容含頂點明暗、車門與尾門動畫、車頂燈與座艙設備。
+
 Lamborghini Revuelto
 ALIEEEN
 https://sketchfab.com/3d-models/free-lamborghini-revuelto-cf52245eb68f48daa909c7ad2a8deaa3
@@ -26,6 +28,7 @@ Black Snow (https://sketchfab.com/BlackSnow02)
 https://sketchfab.com/3d-models/ferrari-f40-52a66c41cfcd4f999fb1b1c49bf24d70
 CC BY 4.0
 https://creativecommons.org/licenses/by/4.0/
+None
 
 Jaguar XJ220
 Comrade1280
@@ -78,6 +81,7 @@ Katerina Novakova
 https://sketchfab.com/3d-models/fiat-500-2016-c2fd07f3ec3e4294aed96fdce666fe3e
 CC BY-NC-SA 4.0
 https://creativecommons.org/licenses/by-nc-sa/4.0/
+None
 
 市區巡邏車
 David_Holiday
@@ -95,21 +99,21 @@ CC BY 4.0
 https://creativecommons.org/licenses/by/4.0/
 調整比例與座標、重製材質、合併網格、配置輪軸及車燈，採 Meshopt 壓縮。減面、移除廠徽，重製車門及後視鏡，搭配警示燈與紅白國道塗裝。
 
-台北小黃
-Isidor Goo
-Airplane Chef (https://sketchfab.com/AirplaneChef)
-https://sketchfab.com/3d-models/toyota-prius-aa599d492d3d4618a1bf5f3786e1bbd9
-CC BY 4.0
-https://creativecommons.org/licenses/by/4.0/
-調整比例與座標、重製材質、合併網格、配置輪軸及車燈，採 Meshopt 壓縮。修正面向、移除廠徽與車型銘牌，加裝後視鏡、車頂燈與可變編號的計程車塗裝。
+計程車
+Ddiaz Design
+Ddiaz Design / GameModels Community Discord Server
+https://sketchfab.com/3d-models/2021-toyota-corolla-cross-6412b1bba68848af88169be2c75e10a6
+CC BY-NC-SA 4.0
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+車體減面、門板分離、材質、座艙、燈具、輪軸、導航與車隊塗裝。
 
-郵務廂型車
-beastblox124
-beastblox124 (https://sketchfab.com/beastblox124)
-https://sketchfab.com/3d-models/hyundai-starex-2018-0cd483437f464f00b0d892d4cf31e479
-CC BY 4.0
-https://creativecommons.org/licenses/by/4.0/
-調整比例與座標、重製材質、合併網格、配置輪軸及車燈，採 Meshopt 壓縮。減面、移除廠徽與車型銘牌，補建輪組與郵務塗裝。
+Uber
+Ddiaz Design
+Ddiaz Design / GameModels Community Discord Server
+https://sketchfab.com/3d-models/2021-toyota-corolla-cross-6412b1bba68848af88169be2c75e10a6
+CC BY-NC-SA 4.0
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+車體減面、門板分離、材質、座艙、燈具、輪軸、導航與車隊塗裝。
 
 郵政貨車
 mekanismo
@@ -132,6 +136,7 @@ Lexyc16
 https://sketchfab.com/3d-models/mazda-rx-7-fd-d35ff630df614771b82e7b2f59035b1e
 CC BY 4.0
 https://creativecommons.org/licenses/by/4.0/
+None
 
 Nissan Skyline GT-R
 Lexyc16
@@ -139,26 +144,27 @@ Lexyc16 (https://sketchfab.com/Lexyc16)
 https://sketchfab.com/3d-models/nissan-skyline-r34-gt-r-ff8fb2251dfa4bb9979e7022c5a6666c
 CC BY 4.0
 https://creativecommons.org/licenses/by/4.0/
+None
 
 Audi TT Roadster
 razor24
 https://sketchfab.com/3d-models/2015-audi-tt-convertible-80cc29628e1b407d8e14d5ae0710f6fe
 CC BY 4.0
 https://creativecommons.org/licenses/by/4.0/
+None
 
 Mazda MX-5
 Lexyc16
 https://sketchfab.com/3d-models/mazda-miata-mx-5-na-d51fcd44b74f4daf8012c41e0400c041
 CC BY 4.0
 https://creativecommons.org/licenses/by/4.0/
+None
 
 警徽 · https://commons.wikimedia.org/wiki/File:Republic_of_China_Police_Logo.svg · PD-ROC-exempt
 
 Original music · SKY RUSH · Slipstream (race) and D-major menu theme
 
 Sound effects · CC0 · https://creativecommons.org/publicdomain/zero/1.0/
-
-Engine · domasx2 · https://opengameart.org/content/racing-car-engine-sound-loops
 
 Vehicle recordings · t33kno · https://freesound.org/people/t33kno/sounds/369797/
 
