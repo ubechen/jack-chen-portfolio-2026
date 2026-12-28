@@ -160,9 +160,9 @@ CC BY 4.0
 https://creativecommons.org/licenses/by/4.0/
 None
 
-輪圈試裝 · 造型參考（Sketchfab）
+改裝輪圈 · 造型參考
 參考下列作者的預覽圖，重新繪製輪輻輪廓、建立輕量 3D 幾何與選單圖示。比例、材質、輪轂和細節均有調整，未使用原模型檔案。
-CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/
+Sketchfab 參考作品 · CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/
 
 01 · Racing Wheel - Work Emotion CR-KAI · GORDEYKOMARK
 https://sketchfab.com/3d-models/racing-wheel-work-emotion-cr-kai-3025fa1677784df99abcf1cd2a30c5fa
@@ -191,11 +191,13 @@ https://sketchfab.com/3d-models/enkie-rpf1-43182083d4134e918a81f115905d5483
 09 · VOSSEN VFS1 · jonver87
 https://sketchfab.com/3d-models/vossen-vfs1-b5ecbbe9ce254c20941d9db6dc3be57b
 
-10 · Fifteen52 Tarmac R43 · Ruben Van Ostaeyen
-https://sketchfab.com/3d-models/fifteen52-tarmac-r43-4d8b2a22d24341deaa0031920a0c8422
+10 · HRE Vintage Series 501 · 原廠外觀參考，交織輪輻與拋光外唇
+https://www.hrewheels.com/wheels/vintage-series/501
 
-11 · ADVAN AVS Model 5 · svzvx
-https://sketchfab.com/3d-models/advan-avs-model-5-bc3b7672b6764266a74ba7ccf3308741
+11 · HRE 522M · jonver87
+https://sketchfab.com/3d-models/hre-522m-17dfb9313e3346d59021dbcca0142762
+另參考原廠 520 Series 旋向五輻造型，遊戲採用亮銀配色
+https://www.hrewheels.com/wheels/520-series/522m
 
 12 · RUF Speedline · gunis.david
 https://sketchfab.com/3d-models/ruf-speedline-93c2088edd4144b3b3ba00de1267b945

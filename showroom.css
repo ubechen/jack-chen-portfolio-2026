@@ -533,8 +533,6 @@ body :is(.raceSettings,#nextRace,#skyBoard,#photoRoom,#plateControls) select{
 @media(max-width:680px){
  #picker #fitWheels:not([hidden]){gap:5px;font-size:12px;padding-inline:10px}
  #fitWheels span,#fitWheels svg:last-child{display:none}
- #picker #fitWheels[data-custom=true] b{display:none}
- #picker #fitWheels[data-custom=true] span{display:inline;color:white}
  .shopHelp{gap:8px}
 }
 @media(max-width:334px){
