@@ -600,12 +600,6 @@ body :is(.raceSettings,#nextRace,#skyBoard,#photoRoom,#plateControls) select{
 #picker #shopPaints:has(button:nth-child(12)) button{
  width:min(100%,36px);min-width:0;height:auto;min-height:0;aspect-ratio:1
 }
-/* The expanded 500 palette fits four rows on wider phones. */
-@media(min-width:370px){
- #picker #shopPaints:not([hidden]):has(button:nth-child(28)){
-  grid-template-columns:repeat(7,minmax(0,1fr))
- }
-}
 @media(max-width:369px){
  #picker #spin svg,#picker #fitWheels svg:first-child{display:none}
  #picker .shopHelp button{min-height:40px}
@@ -616,11 +610,28 @@ body :is(.raceSettings,#nextRace,#skyBoard,#photoRoom,#plateControls) select{
 }
 body:has(#rimEditor[open]){overflow:hidden}
 /* Photograph the current fit without dismissing the modification dialog. */
-#garageSettings,.garageLenses,#shotPanels{display:flex;align-items:center;justify-content:center;gap:9px;min-width:0}
+#garageSettings,#shotPanels{display:flex;align-items:center;justify-content:center;gap:9px;min-width:0}
 #garageSettings{gap:18px;border:0;padding:0;margin:0;font-weight:600}
-#garageScenes{margin-right:6px}
-#shotLens{accent-color:#8ae4cf;cursor:pointer;min-width:0;width:clamp(100px,14vw,204px);height:34px;margin:0;touch-action:none}
-#lensValue{width:59px;color:#9ee9da;text-align:right;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+#photoRoom:not(.garageShot) :is(#garageScenes,#shotModes),
+#photoRoom.garageShot #shotSteering label{display:none}
+#photoRoom #shotModes button{gap:0}
+#photoRoom.garageShot .photoHead:has(#composition:not([hidden])){grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+@media(max-width:810px){
+ #photoRoom.garageShot .photoHead:has(#composition:not([hidden])){grid-template-columns:1fr auto;gap:8px}
+ #photoRoom.garageShot .photoHead:has(#composition:not([hidden])) #photoTitle{display:none}
+ #photoRoom.garageShot #composition{grid-column:1;justify-content:space-between;gap:6px}
+ #photoRoom.garageShot .photoHead:has(#composition:not([hidden])) #exitPhoto{grid-column:2}
+ #photoRoom.garageShot #exitPhoto span{display:none}
+}
+@media(max-width:455px){
+ #photoRoom.garageShot #formats i{display:none}
+ #photoRoom.garageShot #composition button{padding-inline:8px}
+}
+@media(max-width:380px){
+ #photoRoom.garageShot #autoShot span,#shotModes span{display:none}
+ #photoRoom.garageShot #composition button{padding-inline:6px}
+ #photoRoom.garageShot #shotSteering{gap:6px}
+}
 #shotPanels{gap:7px;flex-wrap:wrap}
 #photoRoom #shotPanels button{height:38px;padding-inline:12px;border:1px solid #ffffff2b}
 #photoRoom #shotPanels #editFromShot{background:#ffdb74;color:#102d48;font-weight:700}
@@ -630,25 +641,17 @@ body:has(#rimEditor[open]){overflow:hidden}
 #photoRoom #shotPanels button[aria-pressed=true]{background:#184856;color:#afffef;border-color:#8ae4cf}
 @media(max-width:950px){
  #garageSettings{flex-direction:column;gap:7px}
- .garageLenses{width:min(100%,450px);gap:7px}
- #shotLens{flex:1}
  #photoRoom #shotPanels button{height:34px;padding-inline:9px}
 }
 @media(max-width:540px){
  #photoRoom.garageShot[open]{gap:8px}
  #photoRoom.garageShot #photoBody{gap:8px}
  #garageSettings{font-size:13px}
- #garageScenes{margin-right:0}
  #shotPanels{gap:6px}
  #photoRoom #shotPanels button{padding-inline:8px}
 }
 @media(max-height:500px) and (orientation:landscape){
  #garageSettings{flex:0 0 174px;flex-direction:column;gap:8px;overflow:auto;justify-content:safe center}
- .garageLenses{display:grid;grid-template-columns:auto 1fr;font-size:13px;gap:4px}
- #garageScenes,#shotLens{grid-column:1/-1;width:100%;margin:0}
- #garageScenes button{flex:1}
- #shotLens{grid-row:3;height:24px}
- #lensValue{justify-self:end}
  #shotPanels{display:grid;grid-template-columns:1fr 1fr;gap:6px}
  #photoRoom #shotPanels button{height:31px;padding-inline:5px;font-size:13px}
 }
@@ -862,9 +865,9 @@ body:has(#rimEditor[open]){overflow:hidden}
  #picker .pairLabel:has(#finishName){order:-2}
  #picker #shopPaints{order:-1;flex-wrap:wrap;margin:1px 0 5px}
  #picker #shopPaints:not([hidden]):has(button:nth-child(8)){
-  display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;justify-items:center
+  display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;justify-items:center
  }
- #picker #shopPaints:has(button:nth-child(8)) button{width:min(100%,34px);min-width:0;min-height:0;height:auto;aspect-ratio:1}
+ #picker #shopPaints:has(button:nth-child(8)) button{width:min(100%,36px);min-width:0;min-height:0;height:auto;aspect-ratio:1}
  #picker #layoutInfo{padding-top:6px}
  #picker #numbers{margin:0;padding:10px 0}
  #picker #fleetRail,#picker #fleet{min-height:0}
@@ -885,8 +888,23 @@ body:has(#rimEditor[open]){overflow:hidden}
  #picker #fleet img{height:42px}
  #picker #fleet button[aria-pressed=true]{box-shadow:inset 0 0 0 1px #ffca39}
 }
-@media(max-width:369px) and (orientation:portrait){
- #picker #shopPaints:not([hidden]):has(button:nth-child(8)){grid-template-columns:repeat(6,minmax(0,1fr))}
+
+/* Keep a full-size shutter centered between the garage tools. */
+@media(min-width:320px) and (max-width:730px) and (orientation:portrait){
+ #photoRoom.garageShot #photoTools{
+  --tool:clamp(34px,10.6vw,42px);
+  grid-template-columns:auto var(--tool) 1fr var(--tool) var(--tool) var(--tool);
+  grid-template-areas:"drag grid snap out in reset";
+  column-gap:clamp(4px,1.4vw,7px);max-width:408px
+ }
+ #photoRoom.garageShot #photoTools .photoGroup{display:contents}
+ #photoRoom.garageShot #photoTools .photoSwitch{grid-area:drag}
+ #photoRoom.garageShot #photoTools .photoGroup button{min-width:var(--tool);padding-inline:0}
+ #photoRoom.garageShot #photoTools #shutter{grid-area:snap;justify-self:center}
+ #photoRoom.garageShot #gridShot{grid-area:grid}
+ #photoRoom.garageShot #zoomOut{grid-area:out}
+ #photoRoom.garageShot #zoomIn{grid-area:in}
+ #photoRoom.garageShot #resetShot{grid-area:reset}
 }
 
 /* One control moves between the garage and free exploration fieldsets. */
@@ -896,12 +914,14 @@ body:has(#rimEditor[open]){overflow:hidden}
  margin:0;padding:0;border:0;touch-action:none;accent-color:#8ae4cf;
  background:linear-gradient(#98b6c9,#98b6c9) center / 2px 17px no-repeat
 }
-#steerValue{width:48px;text-align:right;font-size:14px;color:#9ee9da;font-variant-numeric:tabular-nums}
+#photoRoom #shotSteering:has(#adjustLens[aria-pressed=true]) #shotSteer{background:none}
+#steerValue{width:55px;text-align:right;font-size:14px;color:#9ee9da;font-variant-numeric:tabular-nums}
 #photoRoom #shotSteering #straighten{height:36px;min-width:54px;padding:0 10px;border:1px solid #ffffff38;font-size:13px}
-#photoRoom #straighten:disabled{opacity:.55}
+#photoRoom #straighten:disabled{opacity:.55;cursor:default}
 @media(min-width:951px) and (min-height:501px) and (orientation:landscape){
  #garageSettings,#shotSettings{flex-wrap:wrap;gap:8px 20px}
  #shotSteering{flex:0 1 324px}
+ #garageSettings #shotSteering{flex-basis:420px}
 }
 @media(max-width:950px) and (min-height:501px),(orientation:portrait){
  #garageSettings,#shotSettings{flex-direction:column;gap:6px}
@@ -909,6 +929,9 @@ body:has(#rimEditor[open]){overflow:hidden}
  #shotSteering{width:min(100%,450px);font-size:13px}
 }
 @media(max-height:500px) and (orientation:landscape){
+ #photoRoom #shotModes button{min-width:0;font-size:12px;padding-inline:5px}
+ #shotModes span{display:none}
+ #steerValue{width:50px;font-size:12px}
  #shotSteering{display:grid;grid-template-columns:1fr auto auto;width:100%;gap:2px 4px;font-size:12px}
  #photoRoom #shotSteering #shotSteer{grid-row:2;grid-column:1/-1;width:100%;height:29px}
  #photoRoom #shotSteering #straighten{min-width:43px;height:32px;padding-inline:4px}

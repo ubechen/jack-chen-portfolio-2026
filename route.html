@@ -7,7 +7,7 @@
 @media(orientation:landscape) and (max-height:500px){
  .cityTour #map{min-height:clamp(205px,calc(100dvh - 144px),370px)}
 }
-</style><link rel="stylesheet" href="race.css?v=units4"><link rel="stylesheet" href="showroom.css?v=units20-b4e8bb2a"><body data-page="race" data-picking>
+</style><link rel="stylesheet" href="race.css?v=units21"><link rel="stylesheet" href="showroom.css?v=units21-3e8c8cf5"><body data-page="race" data-picking>
 <dialog id="skyBoard" aria-labelledby="rankTitle">
  <div class="rankHeader"><div><small>SKY RUSH　/　TIME ATTACK</small><h2 id="rankTitle">最速排行榜</h2></div>
  <button id="closeBoard" type="button" aria-label="關閉排行榜">×</button></div>
@@ -406,22 +406,21 @@
    <button id="wideShot" aria-pressed="true"><i></i>16:9</button>
    <button id="tallShot" aria-pressed="false"><i></i>4:5</button>
   </div>
-  <button id="autoShot" title="調整鏡頭，讓人物與車身完整入鏡"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5" stroke-linecap="round" stroke-linejoin="round"/><path d="m12 6 1.7 4.3L18 12l-4.3 1.7L12 18l-1.7-4.3L6 12l4.3-1.7Z" fill="currentColor" stroke="none"/></svg>自動構圖</button>
+  <div id="garageScenes" class="photoSwitch" role="group" aria-label="拍攝場景">
+   <button id="indoorShot" aria-pressed="true">車庫</button>
+   <button id="circuitShot" aria-pressed="false">賽道</button>
+  </div>
+  <button id="autoShot" aria-label="自動構圖" title="調整鏡頭，讓人物與車身完整入鏡"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5" stroke-linecap="round" stroke-linejoin="round"/><path d="m12 6 1.7 4.3L18 12l-4.3 1.7L12 18l-1.7-4.3L6 12l4.3-1.7Z" fill="currentColor" stroke="none"/></svg><span>自動構圖</span></button>
   </div>
   <button id="exitPhoto" aria-label="返回探索"><span>返回探索</span><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
  </div>
  <div id="photoBody">
   <fieldset id="garageSettings" hidden aria-label="拍攝設定">
-   <div class="garageLenses">
-    <div id="garageScenes" class="photoSwitch" role="group" aria-label="拍攝場景">
-     <button id="indoorShot" aria-pressed="true">車庫</button>
-     <button id="circuitShot" aria-pressed="false">賽道</button>
-    </div>
-    <label for="shotLens">焦距</label>
-    <input id="shotLens" type="range" min="20" max="120" value="45" step="1">
-    <output for="shotLens" id="lensValue">45 mm</output>
-   </div>
    <div id="shotSteering">
+    <div class="photoSwitch" id="shotModes" role="group" aria-label="調整項目">
+     <button type="button" id="adjustLens" aria-pressed="true">焦距</button>
+     <button type="button" id="adjustWheels" aria-label="前輪轉角" aria-pressed="false">前輪<span>轉角</span></button>
+    </div>
     <label for="shotSteer">前輪轉角</label>
     <input id="shotSteer" type="range" min="-25" max="25" step="1" value="0">
     <output for="shotSteer" id="steerValue">0°</output>
@@ -493,4 +492,4 @@
  <p id="leaveNote">開啟連結將離開遊戲，返回時需重新載入。</p>
  <div id="guideLinks"></div>
  <button id="driveOn">繼續探索</button>
-</dialog><script data-sky-build="units20-b4e8bb2a" src="route.js?v=units20-b4e8bb2a"></script><script type="module" src="entry.js?v=field6"></script></html>
+</dialog><script data-sky-build="units21-3e8c8cf5" src="route.js?v=units21-3e8c8cf5"></script><script type="module" src="entry.js?v=field6"></script></html>

@@ -13,7 +13,7 @@ body[data-page="race"] #people b{display:inline-block;min-width:58px}
 /* Limit touch protection to controls. Text fields and the finished photo
    need their native selection and long-press menus. */
 :is(button,[role=button],summary,a[id]),:is(button,[role=button],summary,a[id]) *,
-label>input:is([type=radio],[type=checkbox])+span,#photoRoom label,#lensValue{
+label>input:is([type=radio],[type=checkbox])+span,#photoRoom label,#steerValue{
  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none
 }
 #hud{position:absolute;inset:0;color:white;pointer-events:none;font-variant-numeric:tabular-nums}
