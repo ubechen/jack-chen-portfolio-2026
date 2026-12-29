@@ -41,7 +41,7 @@ function Turntable({ car }: { car: Vehicle }) {
   const [loaded, setLoaded] = useState('');
   const [failed, setFailed] = useState(false);
   const [attempt, retry] = useState(0);
-  const url = gameURL('turntable.html?v=units19');
+  const url = gameURL('turntable.html?v=units20');
   const ready = loaded === car.code;
 
   function sync() {
@@ -130,7 +130,7 @@ export default function PlayLab({ initial, initialCar, audio, night }: Props) {
     const timer = window.setTimeout(() => controller.abort(), 10000);
     let active = true;
     setError(false);
-    fetch(gameURL('catalog.json?v=units19'), { signal: controller.signal, cache: 'no-cache' })
+    fetch(gameURL('catalog.json?v=units20'), { signal: controller.signal, cache: 'no-cache' })
       .then(async (res) => {
         if (!res.ok) throw Error();
         const data: Catalog = await res.json();
@@ -192,7 +192,7 @@ export default function PlayLab({ initial, initialCar, audio, night }: Props) {
     // Give the game its own document and release the campus WebGL scene.
     const url = gameURL('./');
     url.search = new URLSearchParams({
-      v: 'units19', car: car.code, lighting: night ? 'night' : 'day', course: course.id,
+      v: 'units20', car: car.code, lighting: night ? 'night' : 'day', course: course.id,
     }).toString();
     const selection = manual.current ? 'manual' : initialCar ? 'garage' : 'default';
     url.searchParams.set('entry', source);
@@ -208,7 +208,7 @@ export default function PlayLab({ initial, initialCar, audio, night }: Props) {
           <span>模型車櫃<small>拖曳旋轉 · 滾輪或雙指縮放</small></span>
           {close}
         </header>
-        <iframe title="模型車櫃" src={gameURL('case.html?v=units19').href}
+        <iframe title="模型車櫃" src={gameURL('case.html?v=units20').href}
           onLoad={(e) => e.currentTarget.focus()} allow="fullscreen; gamepad; autoplay" />
       </section>
     );
@@ -226,7 +226,6 @@ export default function PlayLab({ initial, initialCar, audio, night }: Props) {
             onClick={() => menu.current?.toggle()}
           >
             {musicOn ? <Music2 aria-hidden /> : <VolumeX aria-hidden />}
-            音樂{musicOn ? '開' : '關'}
           </button>
         )}
         {close}

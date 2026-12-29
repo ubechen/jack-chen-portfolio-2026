@@ -527,8 +527,10 @@ body:has(.pl-player) .cp-shade {
   }
 }
 .pl-lobby header .pl-music {
-  min-height: 38px;
-  padding: 0 13px;
+  width: 42px;
+  height: 42px;
+  flex: none;
+  padding: 0;
   border: 1px solid #b6cce1;
   border-radius: 22px;
   background: #f5f6f4;
@@ -541,7 +543,6 @@ body:has(.pl-player) .cp-shade {
 }
 .pl-lobby header .pl-music:hover { border-color: #215b98; }
 @media (max-width: 380px) {
-  .pl-lobby header .pl-music { padding: 0 9px; font-size: 12px; gap: 4px; }
   .pl-lobby header > svg:first-child { display: none; }
 }
 
