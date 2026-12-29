@@ -95,8 +95,8 @@ body[data-page=race] aside{gap:9px}
 #freeMode{display:inline-flex;align-items:center;text-decoration:none;background:#d3e5f3;color:#013165;border-radius:9px;padding:7px 14px;font-weight:650}
 #endExplore{background:#fff4ea;border-color:#eadac7;color:#8e421d;padding:7px 12px}
 body:not([data-solo=true]) .solo,body[data-solo=true] :is(.duel,#freeMode,.garageNav,#swap,#positionBox,#split,#raceProgress,#lapLine,#cpu,#dotCPU,#past){display:none!important}
-#wanderLabel{position:absolute;left:14px;top:14px;padding:9px 14px;font-size:14px;font-weight:650;color:white;background:#09213bef;border-radius:11px}
-#wanderLabel:before{display:inline-block;content:"";width:8px;height:8px;border-radius:50%;background:#7bc5fe;margin-right:7px}
+#wanderLabel{position:absolute;left:14px;top:14px;display:flex;align-items:center;justify-content:center;gap:7px;padding:9px 14px;font-size:14px;line-height:1.25;font-weight:650;color:white;background:#09213bef;border-radius:11px}
+#wanderLabel:before{flex:none;content:"";width:8px;height:8px;border-radius:50%;background:#7bc5fe}
 body[data-solo=true] .console>.row:first-child{display:none}
 body[data-solo=true] .console{position:relative}
 #exploreBar{display:flex;align-items:center;gap:8px;margin-bottom:10px}
@@ -352,7 +352,7 @@ article[data-driving-touch],article[data-driving-touch] *{
  -webkit-user-drag:none;touch-action:none
 }
 article[data-driving-touch] #mapTools button{touch-action:none}
-article[data-driving-touch] :is(#controls button,#lookBack) *{pointer-events:none}
+article[data-driving-touch] :is(#controls button,#lookBack,#driveLights,#vehicleCall,#view,#recover) *{pointer-events:none}
 .driving body>header,.driving main>aside{display:none}
 .driving body[data-page=race] main{display:block;margin:0}
 .driving article{
@@ -644,6 +644,13 @@ body[data-page=tour]>header{display:none}
 #raceInfo .racer b{color:white!important;font:650 13px/1.5 system-ui;display:flex!important;justify-content:space-between;align-items:center}
 #raceInfo .racer b i{border:1px solid #ffffff80;width:23px;height:12px}
 #raceInfo .racer+.racer{margin-top:4px}
+/* On wide screens the standings otherwise cover the cockpit mirror. */
+@media(min-width:930px) and (min-height:531px){
+ .driving #hud[data-centre-mirror] #raceInfo{right:auto;left:calc(var(--left) + 226px);top:var(--top)}
+}
+@media(min-width:1101px) and (min-height:621px) and (pointer:fine){
+ .driving #hud[data-centre-mirror] #raceInfo{left:calc(var(--left) + 305px)}
+}
 .driving #telemetry{width:clamp(170px,min(26dvh,20vw),264px);right:var(--right);bottom:var(--bottom)}
 .driving #miniPanel{position:absolute;bottom:var(--bottom);left:var(--left);padding:10px 14px;width:clamp(168px,min(25dvh,20vw),240px)}
 .driving body[data-page=race] #miniMap{height:auto;aspect-ratio:1.4}
