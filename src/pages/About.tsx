@@ -1,4 +1,4 @@
-import { Head } from "vite-react-ssg";
+import SearchHead from "@/components/SearchHead";
 import { Link } from "react-router-dom";
 import { ArrowRight, Mail, Linkedin } from "lucide-react";
 import Navigation from "@/components/Navigation";
@@ -6,8 +6,6 @@ import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import portraitImage from "@/assets/portrait-jack.webp";
 
-const title = "How I Work｜B2B／AI 產品工作方式｜陳泰運 Jack Chen";
-const description = "陳泰運以 MoldMage、Angleasy 與 AI PC 的實務經驗，說明如何從企業工作流程選題、界定 AI 與人工核對的分工，並規劃試用後的驗證。";
 const paragraphClass = "text-lg leading-relaxed text-muted-foreground";
 const headingClass = "mb-8 text-balance text-2xl font-bold leading-snug text-foreground md:text-3xl md:leading-snug";
 
@@ -19,24 +17,7 @@ const MediumIcon = () => (
 
 const About = () => (
   <div className="min-h-screen">
-    <Head>
-      <title>{title}</title>
-      <meta name="description" content={description} />
-      <link rel="canonical" href="https://taiyun.design/about" />
-      <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
-      <meta property="og:title" content={title} />
-      <meta property="og:description" content={description} />
-      <meta property="og:url" content="https://taiyun.design/about" />
-      <meta property="og:type" content="website" />
-      <meta property="og:locale" content="zh_TW" />
-      <meta property="og:site_name" content="Jack Chen Portfolio" />
-      <meta property="og:image" content="https://taiyun.design/portrait-jack.webp" />
-      <meta property="og:image:alt" content="陳泰運 Jack Chen" />
-      <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content={title} />
-      <meta name="twitter:description" content={description} />
-      <meta name="twitter:image" content="https://taiyun.design/portrait-jack.webp" />
-    </Head>
+    <SearchHead />
     <Navigation />
 
     <main>
@@ -44,7 +25,7 @@ const About = () => (
         <div className="mx-auto max-w-4xl">
           <div className="flex items-start justify-between gap-6 md:gap-10">
             <div className="min-w-0">
-              <h1 id="about-title" className="text-4xl font-bold leading-snug text-foreground md:text-5xl">How I Work</h1>
+              <h1 id="about-title" className="text-4xl font-bold leading-snug text-foreground md:text-5xl">陳泰運 Jack Chen<span className="mt-2 block text-xl font-medium text-muted-foreground">How I Work</span></h1>
               <p className="mt-4 text-xl font-semibold leading-snug text-foreground md:text-2xl">我怎麼和團隊做產品決定</p>
             </div>
             <img src={portraitImage} alt="陳泰運 Jack Chen" width={112} height={112} className="h-16 w-16 shrink-0 rounded-full object-cover md:h-28 md:w-28" />
@@ -74,7 +55,7 @@ const About = () => (
             <p className={paragraphClass}>這是我規劃 AI 功能時會和工程、使用者一起談清楚的事：哪個步驟讓工具代勞最有價值？結果有疑義時，誰看得出來，又能在哪裡改回來？</p>
           </div>
           <Button asChild variant="heroOutline" size="lg" className="mt-6 text-lg">
-            <Link to="/project/moldmage#what-we-did"><span className="relative z-10 flex items-center gap-2">MoldMage 案例<ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" /></span></Link>
+            <Link to="/project/moldmage/#what-we-did"><span className="relative z-10 flex items-center gap-2">MoldMage 的現場初測<ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" /></span></Link>
           </Button>
         </div>
       </section>
@@ -87,7 +68,7 @@ const About = () => (
             <p className={paragraphClass}>我會這樣問，也跟以前做 Angleasy 有關。我在緯創黑客松提出「每日膝」，從有膝部復健需求或受膝痛困擾者的抬腿訓練課程開始，以設計師身分一路參與到場域試用和專案結束。現在回看，我希望在試用前就和夥伴約好，下次要回來看哪個行為。譬如治療師再次帶訓練時，會不會主動打開前一次的紀錄？</p>
           </div>
           <Button asChild variant="heroOutline" size="lg" className="mt-6 text-lg">
-            <Link to="/project/angleasy"><span className="relative z-10 flex items-center gap-2">Angleasy 案例<ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" /></span></Link>
+            <Link to="/project/angleasy/#learnings"><span className="relative z-10 flex items-center gap-2">Angleasy 試用後的反思<ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" /></span></Link>
           </Button>
         </div>
       </section>
@@ -100,7 +81,7 @@ const About = () => (
             <p className={paragraphClass}>我想加入能直接接觸企業使用者的團隊，和工程、設計及業務一起排優先順序，也能在交付後回到現場，看到客戶真正怎麼用。</p>
           </div>
           <Button asChild variant="heroOutline" size="lg" className="mt-6 text-lg">
-            <Link to="/project/ai-pc"><span className="relative z-10 flex items-center gap-2">AI PC 案例<ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" /></span></Link>
+            <Link to="/project/ai-pc/#product-decision"><span className="relative z-10 flex items-center gap-2">AI PC 功能排序方法<ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" /></span></Link>
           </Button>
           <div className="mt-10 border-t border-border pt-8">
             <div className="flex flex-col gap-4 sm:flex-row">

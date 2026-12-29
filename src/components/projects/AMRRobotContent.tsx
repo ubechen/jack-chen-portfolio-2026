@@ -87,7 +87,7 @@ const AMRRobotContent = () => {
               {/* Image 1-2 */}
               <ZoomableImage
                 src={imgAMR1_2}
-                alt="整體服務流程架構示意"
+                alt="服務型機器人從後台任務管理到現場操作的服務流程"
                 figcaption="後台系統、機器人 App、品牌溝通"
               />
 
@@ -191,7 +191,7 @@ const AMRRobotContent = () => {
             {/* Image 2-1 */}
             <ZoomableImage
               src={imgAMR2_1}
-              alt="專案角色與協作關係圖"
+              alt="Wifundity 服務型機器人專案的設計角色與跨團隊分工"
               figcaption="跨部門協作網絡"
               className="mt-10"
             />

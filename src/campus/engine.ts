@@ -204,6 +204,8 @@ export async function createCampus(canvas: HTMLCanvasElement, hooks: Hooks) {
     alpha: false,
     powerPreference: 'high-performance',
   });
+  // Start loading Jack only after WebGL succeeds, alongside scene construction.
+  const jackRig = actor();
   await hooks.loading(2);
   const scene = new T.Scene(),
     camera = new T.PerspectiveCamera(44, 1, 0.075, 125);
@@ -221,7 +223,7 @@ export async function createCampus(canvas: HTMLCanvasElement, hooks: Hooks) {
   const meal = tableBreak(campus);
   await hooks.loading(3);
   const visitor = person(await actor(true), spec.spawn.visitor, Math.PI + 0.27);
-  const jack = person(await actor(), spec.spawn.jack, 0.21);
+  const jack = person(await jackRig, spec.spawn.jack, 0.21);
   holiday(readHoliday());
   await hooks.loading(4);
   const service = tableService(campus, jack);

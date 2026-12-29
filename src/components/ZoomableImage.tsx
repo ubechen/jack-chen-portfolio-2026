@@ -1,15 +1,17 @@
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useCallback } from "react";
 import { createPortal } from "react-dom";
 import { cn } from "@/lib/utils";
 
 interface ZoomableImageProps {
   src: string;
   alt: string;
+  /** Most case illustrations are 1920 × 1080 slides. Override for screenshots. */
+  size?: readonly [number, number];
   className?: string;
   figcaption?: string;
 }
 
-const ZoomableImage = ({ src, alt, className, figcaption }: ZoomableImageProps) => {
+const ZoomableImage = ({ src, alt, className, figcaption, size = [1920, 1080] }: ZoomableImageProps) => {
   const [isLoaded, setIsLoaded] = useState(false);
   const [isZoomed, setIsZoomed] = useState(false);
   const [isClosing, setIsClosing] = useState(false);
@@ -49,8 +51,9 @@ const ZoomableImage = ({ src, alt, className, figcaption }: ZoomableImageProps) 
 
   // Recheck canZoom on window resize
   useEffect(() => {
+    if (!isLoaded) return;
     const checkCanZoom = () => {
-      if (!imgRef.current || !isLoaded) return;
+      if (!imgRef.current) return;
       const img = imgRef.current;
       setCanZoom(img.naturalWidth > img.clientWidth || img.naturalHeight > img.clientHeight);
     };
@@ -61,11 +64,22 @@ const ZoomableImage = ({ src, alt, className, figcaption }: ZoomableImageProps) 
 
   // Prevent body scroll when zoomed
   useEffect(() => {
-    document.body.style.overflow = isZoomed ? "hidden" : "";
+    if (!isZoomed) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     return () => {
-      document.body.style.overflow = "";
+      document.body.style.overflow = previous;
     };
   }, [isZoomed]);
+
+  const handleClose = useCallback(() => {
+    if (isClosing) return;
+    setIsClosing(true);
+    setTimeout(() => {
+      setIsZoomed(false);
+      setIsClosing(false);
+    }, 200);
+  }, [isClosing]);
 
   // Handle ESC key to close zoom
   useEffect(() => {
@@ -75,7 +89,7 @@ const ZoomableImage = ({ src, alt, className, figcaption }: ZoomableImageProps) 
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [isZoomed]);
+  }, [isZoomed, handleClose]);
 
   // Auto-close on scroll (but not during pinch or drag)
   useEffect(() => {
@@ -86,7 +100,7 @@ const ZoomableImage = ({ src, alt, className, figcaption }: ZoomableImageProps) 
     };
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
-  }, [isZoomed]);
+  }, [isZoomed, handleClose]);
 
   const handleLoad = (e: React.SyntheticEvent<HTMLImageElement>) => {
     const img = e.currentTarget;
@@ -100,15 +114,6 @@ const ZoomableImage = ({ src, alt, className, figcaption }: ZoomableImageProps) 
     window.dispatchEvent(new CustomEvent("zoomable-close-all"));
     // Small delay to ensure other images close before this one opens
     setTimeout(() => setIsZoomed(true), 10);
-  };
-
-  const handleClose = () => {
-    if (isClosing) return;
-    setIsClosing(true);
-    setTimeout(() => {
-      setIsZoomed(false);
-      setIsClosing(false);
-    }, 200);
   };
 
   // Touch event handlers for pinch-to-zoom and drag detection
@@ -208,12 +213,16 @@ const ZoomableImage = ({ src, alt, className, figcaption }: ZoomableImageProps) 
           />
           <img
             ref={imgRef}
+            width={size[0]}
+            height={size[1]}
+            loading="lazy"
+            decoding="async"
             src={src}
             alt={alt}
             onLoad={handleLoad}
             onClick={handleOpen}
             className={cn(
-              "w-full md:rounded-lg transition-opacity duration-300",
+              "h-auto w-full md:rounded-lg transition-opacity duration-300",
               isLoaded ? "opacity-100" : "opacity-0",
               canZoom && "cursor-zoom-in"
             )}

@@ -13,6 +13,7 @@ const ScrollReveal = ({ children, className, delay = 0 }: ScrollRevealProps) => 
   return (
     <div
       ref={ref}
+      data-reveal=""
       className={cn(
         "transition-all duration-700 ease-out",
         isVisible 

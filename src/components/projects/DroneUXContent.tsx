@@ -345,7 +345,7 @@ const DroneUXContent = () => {
 
                       <ZoomableImage
                         src={imgDrone321}
-                        alt="Icon 與行為規則系統 & 按鍵狀態設計"
+                        alt="地面控制站實體按鍵的圖示、操作規則與狀態對照"
                         figcaption="按鍵與狀態對應設計"
                       />
                     </div>
@@ -401,13 +401,13 @@ const DroneUXContent = () => {
 
                       <ZoomableImage
                         src={imgDrone331}
-                        alt="App IA 架構與任務流程"
+                        alt="無人機地面控制站 App 將操作分為任務前、任務中和任務後三階段"
                         figcaption="任務前/中/後的資訊架構"
                       />
 
                       <ZoomableImage
                         src={imgDrone332}
-                        alt="關鍵畫面 GUI 設計"
+                        alt="無人機地面控制站的地圖、影像和任務資訊畫面示意"
                         figcaption="地圖、影像、警示整合介面"
                       />
                     </div>
@@ -440,7 +440,7 @@ const DroneUXContent = () => {
 
                       <ZoomableImage
                         src={imgDrone34}
-                        alt="實機 Prototype 測試現場"
+                        alt="使用地面控制站樣機與 App 進行任務操作測試"
                         figcaption="模擬任務流程測試"
                       />
 

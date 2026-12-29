@@ -2,6 +2,8 @@ import { useRef, useEffect, useState, useLayoutEffect } from "react";
 import { cn } from "@/lib/utils";
 import { Section } from "@/hooks/useScrollSpy";
 
+const useBrowserLayoutEffect = import.meta.env.SSR ? useEffect : useLayoutEffect;
+
 interface ProjectQuickNavProps {
   sections: Section[];
   activeSection: string;
@@ -35,7 +37,7 @@ export const DesktopQuickNav = ({ sections, activeSection, isVisible }: ProjectQ
   }, [isVisible, hasBeenVisible]);
 
   // Dynamically calculate highlight position based on actual button positions
-  useLayoutEffect(() => {
+  useBrowserLayoutEffect(() => {
     if (!listRef.current || !isVisible) return;
     
     // Use requestAnimationFrame to ensure DOM is fully rendered
@@ -167,7 +169,7 @@ export const MobileQuickNav = ({ sections, activeSection, isVisible }: ProjectQu
   }, [sections, hasBeenVisible]);
 
   // Calculate flowing highlight position using getBoundingClientRect for accuracy
-  useLayoutEffect(() => {
+  useBrowserLayoutEffect(() => {
     if (chipRefs.current[activeIndex] && chipsContainerRef.current) {
       const chip = chipRefs.current[activeIndex];
       const container = chipsContainerRef.current;

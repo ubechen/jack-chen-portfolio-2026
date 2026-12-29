@@ -257,7 +257,7 @@
 }
 .ws .ws-link:hover,
 .ws a:hover .ws-link,
-.ws button:hover .ws-link {
+.ws :is(a, button):hover .ws-link {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
@@ -340,6 +340,9 @@
   border-radius: 16px;
   padding: 16px 18px;
   width: 100%;
+}
+.ws .ws-case + .ws-case {
+  margin-top: 12px;
 }
 .ws-case > span:first-child > span {
   display: block;

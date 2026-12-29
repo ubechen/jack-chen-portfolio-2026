@@ -98,6 +98,7 @@ const ESGBoardGameContent = () => {
                   <div>
                     <div className="aspect-video rounded-lg overflow-hidden bg-muted">
                       <iframe
+                        loading="lazy"
                         src="https://www.youtube.com/embed/LrH-OEzySV8"
                         title="桌遊開發與比賽紀錄"
                         allow="encrypted-media"
@@ -110,6 +111,7 @@ const ESGBoardGameContent = () => {
                   <div>
                     <div className="aspect-video rounded-lg overflow-hidden bg-muted">
                       <iframe
+                        loading="lazy"
                         src="https://www.youtube.com/embed/Tn5rFg947go"
                         title="桌遊玩法教學"
                         allow="encrypted-media"

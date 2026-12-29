@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { Link, useLocation } from 'react-router-dom';
-import { Head } from 'vite-react-ssg';
+import SearchHead from "@/components/SearchHead";
 import * as Dialog from '@radix-ui/react-dialog';
 import * as Menu from '@radix-ui/react-dropdown-menu';
 import {
@@ -65,7 +65,7 @@ import portrait from '../assets/portrait-jack.webp';
 import { angleasyFacebook } from '../content/productReferences';
 import { SelfieEditor } from '../campus/SelfieEditor';
 import { AskJack } from '../components/exhibit/AskJack';
-import { SiteMenu } from '../components/exhibit/SiteMenu';
+import { SiteMenu, ReadingDirectory } from '../components/exhibit/SiteMenu';
 import { useSharedWishes } from '../campus/sharedWishes';
 import { Christmas } from '../campus/WishPanel';
 import { readHoliday, saveHoliday, type Holiday } from '../campus/season';
@@ -250,7 +250,7 @@ export default function Campus() {
   const [coffee, brew] = useState<Drink | ''>(''),
     [stamps, collect] = useState<string[]>([]),
     [outfit, change] = useState(defaults);
-  const { pathname, hash, key: routeKey } = useLocation();
+  const { hash, key: routeKey } = useLocation();
   const opener = useRef<HTMLElement>(),
     openRef = useRef<(id: Panel) => void>();
   const { mode, going, near } = status,
@@ -504,10 +504,8 @@ export default function Campus() {
       data-near={near}
       data-going={going}
     >
-      <Head>
-        <title>Jack’s Product Campus ｜ Jack Chen 陳泰運</title>
-        {pathname.includes('campus-preview') && <meta name="robots" content="noindex" />}
-      </Head>
+      <SearchHead />
+      <ReadingDirectory />
       <canvas
         ref={canvas}
         onPointerDown={() => setGuideMenu(undefined)}
@@ -519,6 +517,9 @@ export default function Campus() {
           {render === 'loading' && lighting && (
             <img
               alt=""
+              width={3000}
+              height={1200}
+              {...{ fetchpriority: 'high' }}
               src={import.meta.env.BASE_URL + __CAMPUS_STILLS__[(night ? 'night' : 'day') + (holiday.enabled ? '-christmas' : '')]}
             />
           )}
@@ -717,7 +718,7 @@ export default function Campus() {
         <div className="cp-fallback">
           <div className="cp-loading-title">
             <Compass />
-            <h1>Jack’s Product Campus</h1>
+            <h1>Jack’s Product Campus<span className="sr-only">｜Jack Chen 陳泰運的 B2B／AI 產品作品集</span></h1>
           </div>
           {render === 'loading' ? (
             <CampusProgress step={loadingStep} />
@@ -726,7 +727,12 @@ export default function Campus() {
           )}
           <div className="cp-row">
             <Link to="/about">關於我</Link>
-            <button onClick={() => open('directory')}>全部作品</button>
+            <Link to="/index-backup/#projects" onClick={event => {
+              if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+                event.preventDefault();
+                open('directory');
+              }
+            }}>全部作品</Link>
           </div>
           <ViewingTip />
         </div>

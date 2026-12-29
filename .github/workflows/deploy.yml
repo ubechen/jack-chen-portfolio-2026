@@ -25,7 +25,6 @@ jobs:
         env:
           GITHUB_PAGES: "true"
           VITE_WISH_API_URL: ${{ vars.VITE_WISH_API_URL }}
-      - run: node scripts/prepare-pages.mjs
       # The game can be released independently and republished via workflow_dispatch.
       - uses: actions/checkout@v4
         with:
@@ -39,6 +38,10 @@ jobs:
           for asset in catalog.json route.html route.js case.html case.js; do
             test -s "dist/play-lab/$asset"
           done
+      - name: Verify search metadata and include the independent game
+        run: |
+          node scripts/prepare-pages.mjs --game
+          npm run check:search -- --game
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { cn } from "@/lib/utils";
 
 interface HeroBackgroundWithSkeletonProps {
@@ -7,43 +6,22 @@ interface HeroBackgroundWithSkeletonProps {
   className?: string;
 }
 
-const HeroBackgroundWithSkeleton = ({ src, scrollY, className }: HeroBackgroundWithSkeletonProps) => {
-  const [isLoaded, setIsLoaded] = useState(false);
-
-  return (
-    <>
-      {/* Skeleton shimmer background */}
-      <div 
-        className={cn(
-          "absolute inset-0 bg-gradient-to-r from-muted via-muted/50 to-muted bg-[length:200%_100%] transition-opacity duration-700",
-          isLoaded ? "opacity-0" : "opacity-100 animate-shimmer"
-        )}
+// The gradient holds the background until the browser can paint the cover.
+// Do not gate the first image on hydration or an opacity transition.
+const HeroBackgroundWithSkeleton = ({ src, scrollY, className }: HeroBackgroundWithSkeletonProps) => (
+  <div aria-hidden="true" className={cn("absolute inset-0 bg-gradient-to-r from-muted via-muted/50 to-muted", className)}>
+    <div className="absolute inset-0" style={{ transform: `translateY(${scrollY * 0.3}px)` }}>
+      <img
+        src={src}
+        alt=""
+        width={1920}
+        height={1080}
+        {...{ fetchpriority: "high" }}
+        className="h-full w-full object-cover"
       />
-      
-      {/* Actual background image */}
-      <div 
-        className={cn(
-          "absolute inset-0 bg-cover bg-center transition-opacity duration-700",
-          isLoaded ? "opacity-100" : "opacity-0",
-          className
-        )}
-        style={{ 
-          backgroundImage: `url(${src})`,
-          transform: `translateY(${scrollY * 0.3}px)`
-        }}
-      >
-        <div className="absolute inset-0 bg-gradient-to-b from-background/20 via-background/60 to-background" />
-      </div>
-      
-      {/* Hidden img to detect load completion */}
-      <img 
-        src={src} 
-        alt="" 
-        className="hidden" 
-        onLoad={() => setIsLoaded(true)} 
-      />
-    </>
-  );
-};
+      <div className="absolute inset-0 bg-gradient-to-b from-background/20 via-background/60 to-background" />
+    </div>
+  </div>
+);
 
 export default HeroBackgroundWithSkeleton;

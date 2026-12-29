@@ -29,8 +29,12 @@ npm run dev
 
 ```sh
 GITHUB_PAGES=true npm run build
-node scripts/prepare-pages.mjs
+npm run check:search
 ```
+
+The postbuild step derives the sitemap from the static HTML and keeps the real 404 page. The Pages build uses self-referencing URLs under the repository path. A root-domain build uses taiyun.design. Use only the build matching the public deployment. A robots.txt inside a Pages project does not control the host root.
+
+After copying the independent game into `dist/play-lab/`, the Pages workflow runs `node scripts/prepare-pages.mjs --game` and `npm run check:search -- --game`. The checks cover metadata, structured data, internal links, PDFs and index exclusions. Only the exported game HTML is annotated.
 
 Push to `main` to build and deploy through GitHub Actions. GitHub Pages must use the GitHub Actions source.
 

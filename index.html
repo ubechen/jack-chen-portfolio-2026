@@ -167,6 +167,19 @@
       #page-recovery button { background: #ffca39; border-color: #ffca39; }
     </style>
 
+    <noscript>
+      <style>
+        .interactive-nav { display: none !important; }
+        @media (max-width: 767px) { .reader-nav { display: inline-flex !important; padding: 12px 4px; } }
+        .campus { position: static !important; min-height: 100vh; background: #fffdf6 !important; }
+        .campus > :not(.cp-reader), .animate-shimmer { display: none !important; }
+        .campus .cp-reader { display: block !important; }
+        .campus .cp-reader a { display: flex; justify-content: space-between; width: 100%; }
+        .campus .cp-reader a svg { width: 16px; }
+        [data-reveal] .max-h-0.opacity-0, [id^="subsection-content-"] { max-height: none !important; opacity: 1 !important; }
+        [data-reveal], img.opacity-0, .bg-cover.opacity-0 { opacity: 1 !important; transform: none !important; }
+      </style>
+    </noscript>
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-JG20116BZ7"></script>
     <script>

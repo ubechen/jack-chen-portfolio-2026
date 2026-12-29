@@ -126,6 +126,7 @@ const homepageProjects = [
     description: "下一代筆電該優先探索哪些功能？我把研究整理成 10 項功能的優先順序與 3 個使用情境，供團隊評估與提案。",
     role: "Strategic UX / Product Designer",
     thumbnail: bgAipc,
+    thumbnailAlt: "AI PC 概念筆電與散熱元件示意",
   },
   {
     title: "Wifundity AMR",
@@ -133,6 +134,7 @@ const homepageProjects = [
     description: "機器人進入醫院、飯店和賣場後，現場人員怎麼管理任務？我參與管理後台與機器人端的流程及介面設計。",
     role: "Product / UX / UI Designer",
     thumbnail: bgAmr,
+    thumbnailAlt: "Wifundity 服務型機器人、管理儀表板與行動介面示意",
   },
   {
     title: "Angleasy",
@@ -150,6 +152,7 @@ const homepageProjects = [
     description: "操作員如何透過地面控制站完成任務？我和研發團隊從競品研究走到實機測試，調整控制器與操作介面。",
     role: "UX / UI Designer",
     thumbnail: bgDrone,
+    thumbnailAlt: "手持地面控制站操作無人機的情境示意",
   },
   {
     title: "Wi-Thrive 緯你同行",
@@ -157,6 +160,7 @@ const homepageProjects = [
     description: "如何讓同仁在遊戲中理解永續議題？我與 ESG、HR 和臺科大團隊合作，把規則原型做成可量產的桌遊。",
     role: "Lead Designer",
     thumbnail: bgEsg,
+    thumbnailAlt: "緯你同行 ESG 桌遊主視覺，一行人沿山徑望向綠色城市",
   },
 ];
 
@@ -168,7 +172,7 @@ const HomepageProjects = () => (
         {homepageProjects.map((project, index) => (
           <Link
             key={project.projectId}
-            to={`/project/${project.projectId}`}
+            to={`/project/${project.projectId}/`}
             className={`group overflow-hidden rounded-xl border border-border bg-card transition-colors hover:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 ${index < 2 ? "flex flex-col" : "flex flex-col sm:flex-row md:col-span-2"}`}
           >
             <div className="flex-1 p-6 md:p-8">
@@ -183,7 +187,10 @@ const HomepageProjects = () => (
             </div>
             <img
               src={project.thumbnail}
-              alt={project.thumbnailAlt ?? `${project.title} 專案縮圖`}
+              alt={project.thumbnailAlt}
+              width={project.projectId === "angleasy" ? 1800 : 1920}
+              height={project.projectId === "angleasy" ? 1280 : 1080}
+              decoding="async"
               loading="lazy"
               className={index < 2 ? "aspect-[2/1] w-full object-cover" : project.projectId === "angleasy" ? "aspect-square w-full object-cover object-left sm:w-48 sm:self-center md:w-64" : "aspect-[2/1] w-full object-cover sm:aspect-auto sm:w-48 md:w-64"}
             />

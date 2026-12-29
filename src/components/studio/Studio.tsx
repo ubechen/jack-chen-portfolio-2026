@@ -21,7 +21,7 @@ import {
   resources,
   type WorkshopResource,
 } from '@/content/studio';
-import { available, hasAsset, type StudioView } from '@/content/studioRoutes';
+import { available, hasAsset, studioPaths, type StudioView } from '@/content/studioRoutes';
 import { MailDraft } from '../exhibit/MailDraft';
 import { record, type Entry } from './events';
 import './studio.css';
@@ -33,6 +33,28 @@ type Props = {
   close?: ReactNode;
   ask: ReactNode;
 };
+
+const headings: Record<StudioView, string> = {
+  studio: '認識 Jack Chen 陳泰運',
+  workshop: '創作與合作',
+  resources: 'ChatGPT 食品包裝設計教學',
+  services: '產品體驗優化諮詢',
+  contact: '聯絡 Jack',
+};
+
+function StudioLink({ dest, go, className, children }: Pick<Props, 'go'> & {
+  dest: StudioView; className: string; children: ReactNode;
+}) {
+  return (
+    <Link className={className} data-dest={dest} to={studioPaths[dest] + '/'} onClick={event => {
+      if (event.button !== 0 || event.altKey || event.ctrlKey || event.shiftKey || event.metaKey) return;
+      event.preventDefault();
+      go(dest);
+    }}>
+      {children}
+    </Link>
+  );
+}
 
 function Points({ items }: { items: typeof profile.skills }) {
   return (
@@ -64,6 +86,11 @@ function Bio({ go, ask }: Pick<Props, 'go' | 'ask'>) {
         </div>
       </div>
       <Points items={profile.skills} />
+      <p>
+        想看我怎麼做取捨？從 <Link className="ws-link" to="/project/ai-pc/#product-decision">AI PC 功能排序</Link>
+        看問卷如何影響提案，或從 <Link className="ws-link" to="/project/drone/#product-decision">無人機地面控制站</Link>
+        看實機操作如何影響按鍵設計。
+      </p>
       <div className="ws-actions">
         <Link className="ws-button" to="/about">
           工作方式
@@ -77,10 +104,10 @@ function Bio({ go, ask }: Pick<Props, 'go' | 'ask'>) {
       </div>
       <div className="ws-foot">
         <p>{profile.note}</p>
-        <button className="ws-link" onClick={() => go('workshop')}>
+        <StudioLink className="ws-link" dest="workshop" go={go}>
           {profile.action}
           <ArrowRight />
-        </button>
+        </StudioLink>
       </div>
     </>
   );
@@ -97,7 +124,7 @@ function Workshop({ go }: Pick<Props, 'go'>) {
           const service = card.view === 'services';
           const Icon = service ? ScanSearch : NotebookPen;
           return (
-            <button key={card.view} data-dest={card.view} className="ws-card" onClick={() => go(card.view)}>
+            <StudioLink key={card.view} dest={card.view} className="ws-card" go={go}>
               <span className="ws-art">
                 <Icon strokeWidth={1.75} />
               </span>
@@ -111,7 +138,7 @@ function Workshop({ go }: Pick<Props, 'go'>) {
                 {card.action}
                 <ArrowRight />
               </span>
-            </button>
+            </StudioLink>
           );
         })}
       </div>
@@ -124,9 +151,10 @@ function Resource({ item, source }: { item: WorkshopResource; source: Entry }) {
   const base = import.meta.env.BASE_URL + 'workshop/';
   const [index, setIndex] = useState(0);
   const ready = available(item);
-  const gallery = (item.examples ?? [{ image: item.coverImage, label: item.title }]).filter((example) =>
-    hasAsset(example.image),
-  );
+  const examples = item.examples ?? [{
+    image: item.coverImage, label: item.title, alt: item.title, width: undefined, height: undefined,
+  }];
+  const gallery = examples.filter((example) => hasAsset(example.image));
   const photo = gallery[index];
   const url = base + item.file;
   return (
@@ -139,6 +167,9 @@ function Resource({ item, source }: { item: WorkshopResource; source: Entry }) {
         ))}
       </ul>
       <p>{item.description}</p>
+      {ready && item.id === 'chatgpt-packaging' && (
+        <p>同一款貢丸，換個銷售情境，包裝要怎麼改？一般款用黑底和色條區分口味，蔬食款用淺色袋身與植物圖案，奢華款則用分格盒和金色文字呈現食材。三組都是設計練習，圖上的成分與數值僅供示意。</p>
+      )}
       {ready && photo && (
         <figure className="ws-preview">
           <a
@@ -148,9 +179,11 @@ function Resource({ item, source }: { item: WorkshopResource; source: Entry }) {
             aria-label={'另開分頁放大' + photo.label + '包裝概念圖'}
           >
             <img
-              loading="lazy"
+              decoding="async"
               className="ws-cover"
-              alt={photo.label + '包裝概念圖'}
+              width={photo.width}
+              height={photo.height}
+              alt={photo.alt}
               src={base + photo.image}
             />
             <span>
@@ -167,6 +200,9 @@ function Resource({ item, source }: { item: WorkshopResource; source: Entry }) {
             </div>
           )}
         </figure>
+      )}
+      {ready && item.id === 'chatgpt-packaging' && (
+        <p>練習時，先寫下希望讀者最先看見的資訊，再一次只改版面、顏色或攝影情境中的一項。把兩張圖縮到手機大小，確認口味還能一眼分辨。想看同一套方法如何用在多張圖上，可以讀 <Link className="ws-link" to="/project/esg-board-game/#product-decision">Wi-Thrive 桌遊插圖案例</Link>。</p>
       )}
       {ready && item.format && <strong className="ws-file">{item.format}</strong>}
       {ready ? (
@@ -244,17 +280,17 @@ function Services({ go, source }: Pick<Props, 'go' | 'source'>) {
         {service.terms.map((line) => (
           <p key={line}>{line}</p>
         ))}
-        <button
+        <StudioLink
           className="ws-button ws-primary"
-          data-dest="contact"
-          onClick={() => {
+          dest="contact"
+          go={() => {
             record('workshop_contact_click', source, 'services', service.id);
             go('contact');
           }}
         >
           {service.action}
           <ArrowRight />
-        </button>
+        </StudioLink>
       </article>
     ));
 }
@@ -329,21 +365,18 @@ export default function Studio({ view, go, source, close, ask }: Props) {
   const Heading = modal ? 'div' : 'h1';
   return (
     <div className="ws" ref={root}>
-      {!top && !modal && <h1 className="sr-only">Jack 工作室 · 創作與合作</h1>}
+      {!top && !modal && <h1 className="sr-only">{headings[view]}</h1>}
       <header className="ws-header">
         {top ? (
           <div>
             <div className="ws-kicker">JACK’S PRODUCT CAMPUS</div>
-            <Heading className="ws-title">Jack 工作室</Heading>
+            <Heading className="ws-title">Jack 工作室{!modal && <span className="sr-only"> · {headings[view]}</span>}</Heading>
           </div>
         ) : (
-          <button
-            className="ws-back ws-link"
-            onClick={() => change(view === 'contact' ? 'services' : 'workshop')}
-          >
+          <StudioLink className="ws-back ws-link" dest={view === 'contact' ? 'services' : 'workshop'} go={change}>
             <ArrowLeft />
             {view === 'contact' ? '返回產品體驗優化' : '返回工作坊'}
-          </button>
+          </StudioLink>
         )}
         {close}
       </header>

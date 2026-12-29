@@ -91,6 +91,8 @@ export const routes: RouteRecord[] = [
       },
       ...["studio", "workshop", "workshop/resources", "workshop/services", "workshop/services/contact"].map(path => ({
         path,
+        // The shared Studio chunk owns the page CSS, including before hydration.
+        entry: "src/components/studio/Studio.tsx",
         element: withSuspense(StudioPage),
       })),
       {
@@ -111,12 +113,7 @@ export const routes: RouteRecord[] = [
           'project/angleasy',
         ],
       },
-      // Pages also serves the generated files directly. Match those URLs on
-      // hydration without asking the static generator for a second .html suffix.
-      ...(import.meta.env.SSR ? [] : [
-        { path: "index.html", element: withSuspense(Campus) },
-        { path: "archive/gallery-2026-v1.html", element: withSuspense(ExhibitPreview) },
-      ]),
+      { path: "404", element: withSuspense(NotFound) },
       {
         path: "*",
         element: withSuspense(NotFound),

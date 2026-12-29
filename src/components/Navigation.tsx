@@ -1,13 +1,12 @@
 import { useState, useEffect } from "react";
 import { Home, ChevronDown } from "lucide-react";
-import { useNavigate, useLocation } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { cn } from "@/lib/utils";
 
 const Navigation = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("");
   const [expandedMobile, setExpandedMobile] = useState<string | null>(null);
-  const navigate = useNavigate();
   const location = useLocation();
   const isHomePage = location.pathname.replace(/\/$/, "") === "/index-backup";
   const isAboutPage = location.pathname.replace(/\/$/, "") === "/about";
@@ -85,34 +84,7 @@ const Navigation = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, [isHomePage]);
 
-  const handleLogoClick = () => { setActiveSection(""); navigate("/"); };
-
-  const handleNavigation = (href: string, isPage: boolean = false) => {
-    if (href.startsWith("/project/") || href === "/about" || href === "/resume" || href === "/workshop") {
-      navigate(href, href === "/workshop" ? { state: { source: "site_menu" } } : undefined);
-      setIsMenuOpen(false);
-      return;
-    }
-
-    if (isPage) {
-      navigate(href);
-      setIsMenuOpen(false);
-      return;
-    }
-
-    const currentIsHomePage = isHomePage;
-    
-    if (!currentIsHomePage) {
-      navigate(`/index-backup${href}`);
-      setIsMenuOpen(false);
-    } else {
-      const element = document.querySelector(href);
-      if (element) {
-        element.scrollIntoView({ behavior: "smooth" });
-        setIsMenuOpen(false);
-      }
-    }
-  };
+  const navTarget = (href: string) => href.startsWith("#") ? "/index-backup/" + href : href + "/";
 
   const getNavItemClass = (href: string, isParentMenu?: boolean) => {
     let isActive = activeSection === href;
@@ -163,9 +135,9 @@ const Navigation = () => {
     )}>
       <div className="container mx-auto px-6 py-0 md:py-4">
         <div className="flex items-center justify-between">
-          <button
+          <Link
             aria-label="回互動展館" title="回互動展館"
-            onClick={handleLogoClick}
+            to="/" onClick={() => setActiveSection("")}
             className="text-xl font-semibold flex items-center gap-2 px-3 py-1.5 rounded-md group"
           >
             {isHomePage ? (
@@ -196,31 +168,31 @@ const Navigation = () => {
             ) : (
               <Home className="h-5 w-5 transition-colors duration-300 text-foreground group-hover:text-primary" />
             )}
-          </button>
+          </Link>
 
           {/* Desktop Menu - Custom hover dropdown */}
           <div className="hidden md:flex items-center gap-8">
             {menuItems.map((item) => (
               item.subItems ? (
                 <div key={item.label} className="relative group">
-                  <button
-                    onClick={() => handleNavigation(item.href, item.isPage)}
+                  <Link
+                    to={navTarget(item.href)} onClick={closeMobileMenu}
                     className={`${getNavItemClass(item.href, true)} flex items-center gap-1`}
                   >
                     {item.label}
                     <ChevronDown className="h-3 w-3 transition-transform group-hover:rotate-180" />
-                  </button>
+                  </Link>
                   <div className="absolute top-full left-0 pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-200">
                     <div className="bg-background border border-border shadow-lg p-2 min-w-[160px] rounded-lg">
                       <ul className="space-y-1">
                         {item.subItems.map((subItem) => (
                           <li key={subItem.label}>
-                            <button
-                              onClick={() => handleNavigation(subItem.href)}
+                            <Link
+                              to={navTarget(subItem.href)} state={subItem.href === "/workshop" ? { source: "site_menu" } : undefined} onClick={closeMobileMenu}
                               className="block w-full text-left px-3 py-2 text-sm text-muted-foreground hover:text-primary hover:font-semibold transition-colors"
                             >
                               {subItem.label}
-                            </button>
+                            </Link>
                           </li>
                         ))}
                       </ul>
@@ -228,21 +200,22 @@ const Navigation = () => {
                   </div>
                 </div>
               ) : (
-                <button
+                <Link
                   key={item.label}
-                  onClick={() => handleNavigation(item.href, item.isPage)}
+                  to={navTarget(item.href)} onClick={closeMobileMenu}
                   className={getNavItemClass(item.href)}
                 >
                   {item.label}
-                </button>
+                </Link>
               )
             ))}
           </div>
 
+          <Link to="/" className="reader-nav hidden text-sm font-semibold">目錄</Link>
           {/* Mobile Menu Button - Animated Hamburger */}
           <button
             className={cn(
-              "md:hidden relative w-11 h-11 rounded-full flex items-center justify-center transition-colors",
+              "interactive-nav md:hidden relative shrink-0 w-11 h-11 rounded-full flex items-center justify-center transition-colors",
               isMenuOpen 
                 ? "bg-muted" 
                 : "bg-transparent hover:bg-muted/50"
@@ -291,11 +264,11 @@ const Navigation = () => {
                     {expandedMobile === item.label && (
                       <div className="pl-4 border-l border-border ml-2">
                         {item.subItems.map((subItem) => {
-                          const isActiveSubItem = location.pathname === subItem.href;
+                          const isActiveSubItem = location.pathname.replace(/\/$/, "") === subItem.href;
                           return (
-                            <button
+                            <Link
                               key={subItem.label}
-                              onClick={() => handleNavigation(subItem.href)}
+                              to={navTarget(subItem.href)} state={subItem.href === "/workshop" ? { source: "site_menu" } : undefined} onClick={closeMobileMenu}
                               className={cn(
                                 "block w-full text-left py-2 text-sm transition-colors",
                                 isActiveSubItem 
@@ -304,19 +277,19 @@ const Navigation = () => {
                               )}
                             >
                               {subItem.label}
-                            </button>
+                            </Link>
                           );
                         })}
                       </div>
                     )}
                   </>
                 ) : (
-                  <button
-                    onClick={() => handleNavigation(item.href, item.isPage)}
+                  <Link
+                    to={navTarget(item.href)} onClick={closeMobileMenu}
                     className={getMobileNavItemClass(item.href)}
                   >
                     {item.label}
-                  </button>
+                  </Link>
                 )}
               </div>
             ))}

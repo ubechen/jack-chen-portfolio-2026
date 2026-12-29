@@ -30,14 +30,14 @@ export const sections = [
     view: 'resources',
     title: '免費資源',
     english: 'Free Resources',
-    description: '分享我實際使用過的 AI 工具、教學與創作經驗。',
+    description: '用 ChatGPT 為同一款食品設計三種包裝。看概念圖的差異，下載免費 PDF 跟著練習。',
     action: '查看資源',
   },
   {
     view: 'services',
     title: '產品體驗優化',
     english: 'Product Experience Review',
-    description: '有網站或產品想改善，卻不知道從哪裡開始？',
+    description: '挑一個網站、App 或企業系統裡容易卡住的步驟，了解第一次諮詢能一起檢查什麼。',
     action: '了解如何合作',
   },
 ] as const;
@@ -49,7 +49,7 @@ export type WorkshopResource = typeof packaging & {
   description: string;
   featured: boolean;
   publishedAt?: string;
-  examples?: { image: string; label: string }[];
+  examples?: { image: string; label: string; alt: string; width: number; height: number }[];
   format?: string;
 };
 export const resources: WorkshopResource[] = [
@@ -57,16 +57,16 @@ export const resources: WorkshopResource[] = [
     ...packaging,
     format: '天泉貢丸 AI 包裝設計 Prompt 套組 · 13 頁 · 2.3 MB',
     examples: [
-      { image: packaging.coverImage, label: '一般款' },
-      { image: 'plant-based.webp', label: '蔬食款' },
-      { image: 'terroir.webp', label: '奢華款' },
+      { image: packaging.coverImage, label: '一般款', alt: '天泉一般款以黑色袋身與六種色條區分貢丸口味，右下角露出食材', width: 1374, height: 1145 },
+      { image: 'plant-based.webp', label: '蔬食款', alt: '四款天泉蔬食丸，以米色袋身搭配不同顏色的葉片和食材照片', width: 1448, height: 1086 },
+      { image: 'terroir.webp', label: '奢華款', alt: '天泉風土珍味系列用黑金標籤與六格餐盒，搭配切開的內餡和擺盤照', width: 1448, height: 1086 },
     ],
     slug: 'chatgpt-packaging',
     title: '用 ChatGPT 製作食品包裝概念圖',
     category: 'AI 創作',
     tags: ['AI 生圖', 'ChatGPT', 'Prompt', 'PDF'],
     description:
-      '這是我在嘗試使用 ChatGPT 製作食品包裝圖片時，整理的一些操作經驗與提示詞，分享給想嘗試 AI 創作的朋友。',
+      '先固定品牌和產品，再換一位購買者。想像他站在超市冷凍櫃前，或正在為餐廳挑選食材。他第一眼需要看見口味、原料，還是上桌的樣子？',
     featured: true,
   },
 ];
@@ -91,7 +91,7 @@ export const services: WorkshopService[] = [
     title: '已經有產品了，還能怎麼變得更好？',
     description: [
       '有些產品功能很完整，使用者卻經常不知道下一步該怎麼操作。也有些流程使用了很多年，大家已經習慣，但其實還有改善的空間。',
-      '我喜歡從實際使用情境出發，和團隊一起考量現有預算、時間與技術條件，找出值得優先改善的地方。',
+      '第一次交流，可以挑一個使用者經常卡住的步驟，帶我走過現有流程。我們一起對照使用者的目標、團隊的預算、時間和技術條件，討論最值得先改善的地方。',
     ],
     benefits: [
       {
@@ -115,7 +115,12 @@ export const services: WorkshopService[] = [
       {
         title: 'MoldMage 模法具人',
         description: '從製造業的報價圖面處理流程，探索 AI 如何協助既有工作。',
-        href: '/project/moldmage',
+        href: '/project/moldmage/#product-decision',
+      },
+      {
+        title: 'Wifundity 服務型機器人',
+        description: '當派送人員看的是後台、取件人看的是機器人，如何找出任務交接時缺少的資訊？',
+        href: '/project/amr-robot/#product-decision',
       },
     ],
     consultationType: '初次交流免費',

@@ -1,7 +1,7 @@
 import { moldmageStatus } from "@/content/projectStatus";
-import { useParams, useNavigate } from "react-router-dom";
+import { useParams, Link } from "react-router-dom";
 import { useState, useEffect } from "react";
-import { Head } from "vite-react-ssg";
+import SearchHead from "@/components/SearchHead";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { ArrowLeft, ArrowRight, ChevronDown, ChevronLeft, ChevronRight, Play, FolderSearch, Briefcase } from "lucide-react";
@@ -11,7 +11,6 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { Link } from "react-router-dom";
 import {
   Dialog,
   DialogContent,
@@ -28,6 +27,9 @@ import aiPcHero from "@/assets/bg_project_aipc.webp";
 import droneHero from "@/assets/bg_projects_drone.webp";
 import amrHero from "@/assets/bg_project_amr.webp";
 import esgHero from "@/assets/bg_project_esg.webp";
+import CaseNotes from "@/components/projects/CaseNotes";
+import CaseOpening from "@/components/projects/CaseOpening";
+import moldmageHero from "@/assets/moldmage-generic-final-review.jpg";
 import angleasyHero from "@/assets/angleasy-product.jpg";
 import DroneUXContent from "@/components/projects/DroneUXContent";
 import MoldMageContent from "@/components/projects/MoldMageContent";
@@ -44,9 +46,6 @@ import imgAipc41 from "@/assets/img_aipc_4-1.webp";
 import imgAipc21 from "@/assets/img_aipc_2-1.webp";
 import imgAipc51 from "@/assets/img_aipc_5-1-2.webp";
 import imgAipc61 from "@/assets/img_aipc_6-1-2.webp";
-
-const moldMageDescription = "陳泰運帶領六人團隊與建名精密合作，聚焦報價前的工程圖面整理，透過企業訪談、現場計時與持續迭代，驗證 AI 工具如何融入業務助理的工作。";
-const angleasyDescription = "陳泰運在緯創黑客松提出「每日膝」，以膝部復健或膝痛族群的抬腿訓練課程為起點，並以設計師身分參與 Angleasy 的研究、產品開發與場域試用。";
 
 const projectData = {
   "ai-pc": {
@@ -153,12 +152,12 @@ const projectData = {
   },
   "angleasy": {
     title: "Angleasy｜穿戴式動作訓練系統",
-    subtitle: "從膝部抬腿訓練課程「每日膝」，到穿戴式訓練系統 Angleasy",
+    subtitle: "同一筆訓練紀錄，誰要看什麼？",
     heroImage: angleasyHero,
     role: "概念發起人 · Product／UX 設計師",
     type: "企業內部創新 · 健康科技 · 軟硬體整合",
     duration: "2018 年起，歷時約四年",
-    summary: "2018 年，我在緯創內部黑客松提出「每日膝」。最初的構想很具體：為需要膝部復健或有膝蓋疼痛困擾的人設計訓練課程，從抬腿練習開始。這個提案後來發展為 Angleasy 穿戴式動作訓練系統。從最初的概念驗證，到 App、場域試用和對外推廣，我以設計師身分一路參與，直到公司停止後續投入。",
+    summary: "練習者抬腿時，想知道角度夠不夠、做了幾次。治療師要比較前後表現，才能調整練習。我們用兩顆感測器記錄動作，在 App 裡分別呈現即時回饋和歷次紀錄。",
     prevProject: { id: "amr-robot", title: "Wifundity AMR" },
     nextProject: { id: "esg-board-game", title: "Wi-Thrive" },
     sections: [
@@ -171,13 +170,12 @@ const projectData = {
   },
   "moldmage": {
     title: "MoldMage 模法具人｜製造業 AI 圖面處理助手",
-    subtitle: "從模具廠業務助理的工作現場，找出報價前最值得先改的一步",
-    heroImage: "",
-    role: "專案組長 · 產品規劃與 UX",
-    type: "B2B 製造業 · 企業合作專題",
-    duration: "2026 年，持續迭代中",
-    tags: ["AI 產品規劃", "使用者研究", "企業現場驗證"],
-    summary: "客戶來詢價時，建名精密的業務助理得先整理工程圖面，才能把資料交給下一位估價的人。我帶領六人團隊，從圖面處理、客戶追蹤和行政作業三個方向中，選擇先縮短整理圖面的時間。我們帶著 MoldMage 回到現場實測，一位業助使用相同兩張圖的操作初測，原工具約 9 分鐘，MoldMage 不到 6 分鐘；完整譯文修正與核對工時仍待驗證。" + moldmageStatus.summary,
+    subtitle: "為什麼從整理工程圖開始？",
+    heroImage: moldmageHero,
+    role: moldmageStatus.role,
+    type: "建名精密 × 緯育 TibaMe 企業合作專題",
+    duration: "2026.07–10 · 結訓後持續迭代",
+    summary: "建名精密的業助來不及整理圖面，估價人員就得等。我帶團隊把遮蔽客戶資訊、核對 AI 譯文和匯出圖面整合到同一個工作台。",
     prevProject: { id: "esg-board-game", title: "Wi-Thrive" },
     nextProject: { id: "ai-pc", title: "AI PC" },
     sections: [
@@ -267,7 +265,6 @@ const ProcessAccordion = ({
 
 const ProjectDetailV2 = () => {
   const { projectId } = useParams();
-  const navigate = useNavigate();
   const isMoldMage = projectId === "moldmage";
   const isAngleasy = projectId === "angleasy";
   const hasLightHero = isMoldMage || isAngleasy;
@@ -293,23 +290,7 @@ const ProjectDetailV2 = () => {
     
     return (
       <div className="min-h-screen bg-background flex flex-col">
-        <Head>
-          <title>找不到這個專案｜Jack Chen（陳泰運）作品集</title>
-          <meta name="description" content="這個專案連結可能已更新或暫時不公開。你可以回到 Projects 列表，瀏覽 AI PC、Drone System、Wifundity AMR、Wi-Thrive ESG 等案例" />
-          <link rel="canonical" href="https://taiyun.design/projects/not-found" />
-          <meta name="robots" content="noindex,follow" />
-          <meta property="og:locale" content="zh_TW" />
-          <meta property="og:type" content="website" />
-          <meta property="og:site_name" content="Jack Chen（陳泰運）作品集" />
-          <meta property="og:title" content="找不到這個專案｜Jack Chen（陳泰運）作品集" />
-          <meta property="og:description" content="此專案連結可能已更新或暫時不公開。回到 Projects 列表瀏覽其他案例" />
-          <meta property="og:url" content="https://taiyun.design/projects/not-found" />
-          <meta property="og:image" content="https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/913ea9b5-713e-47d8-9de2-ad05ff4e2dd3/id-preview-fa2e4b33--de911528-6f96-43b3-a205-2765473bab47.lovable.app-1768453677111.png" />
-          <meta name="twitter:card" content="summary_large_image" />
-          <meta name="twitter:title" content="找不到這個專案｜Jack Chen（陳泰運）作品集" />
-          <meta name="twitter:description" content="此專案連結可能已更新或暫時不公開。回到 Projects 列表瀏覽其他案例" />
-          <meta name="twitter:image" content="https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/913ea9b5-713e-47d8-9de2-ad05ff4e2dd3/id-preview-fa2e4b33--de911528-6f96-43b3-a205-2765473bab47.lovable.app-1768453677111.png" />
-        </Head>
+        <SearchHead />
         
         <Navigation />
         
@@ -372,295 +353,39 @@ const ProjectDetailV2 = () => {
     );
   }
 
-  const seoData: Record<string, {
-    title: string;
-    description: string;
-    canonical: string;
-    ogDescription: string;
-    ogImage: string;
-    ogImageAlt: string;
-    twitterDescription: string;
-    jsonLdArticle: object;
-    jsonLdBreadcrumb: object;
-  }> = {
-    "angleasy": {
-      title: "Angleasy 穿戴式動作訓練系統｜陳泰運 Jack Chen 作品集",
-      description: angleasyDescription,
-      canonical: "https://taiyun.design/project/angleasy",
-      ogDescription: angleasyDescription,
-      ogImage: "https://taiyun.design/images/og-angleasy.png",
-      ogImageAlt: "Angleasy 穿戴式動作訓練系統案例與原產品照片",
-      twitterDescription: angleasyDescription,
-      jsonLdArticle: {
-        "@context": "https://schema.org",
-        "@type": "Article",
-        "inLanguage": "zh-Hant",
-        "headline": "Angleasy｜穿戴式動作訓練系統",
-        "description": angleasyDescription,
-        "mainEntityOfPage": "https://taiyun.design/project/angleasy",
-        "image": "https://taiyun.design/images/og-angleasy.png",
-        "author": { "@type": "Person", "name": "Jack Chen 陳泰運", "url": "https://taiyun.design/" },
-        "about": ["Angleasy", "每日膝", "健康科技", "軟硬體整合", "Product／UX 設計"],
-        "isPartOf": { "@type": "WebSite", "name": "Jack Chen Portfolio", "url": "https://taiyun.design/" }
-      },
-      jsonLdBreadcrumb: {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://taiyun.design/" },
-          { "@type": "ListItem", "position": 2, "name": "Projects", "item": "https://taiyun.design/#projects" },
-          { "@type": "ListItem", "position": 3, "name": "Angleasy", "item": "https://taiyun.design/project/angleasy" }
-        ]
-      }
-    },
-    "moldmage": {
-      title: "MoldMage 模法具人｜製造業 AI 報價圖面處理｜Jack Chen 陳泰運",
-      description: moldMageDescription,
-      canonical: "https://taiyun.design/project/moldmage",
-      ogDescription: moldMageDescription,
-      ogImage: "https://taiyun.design/images/og-moldmage.png",
-      ogImageAlt: "MoldMage 模法具人案例：製造業 AI 圖面處理助手",
-      twitterDescription: moldMageDescription,
-      jsonLdArticle: {
-        "@context": "https://schema.org",
-        "@type": "Article",
-        "inLanguage": "zh-Hant",
-        "headline": "MoldMage 模法具人｜製造業 AI 圖面處理助手",
-        "description": moldMageDescription,
-        "mainEntityOfPage": "https://taiyun.design/project/moldmage",
-        "image": "https://taiyun.design/images/og-moldmage.png",
-        "author": { "@type": "Person", "name": "Jack Chen 陳泰運", "url": "https://taiyun.design/" },
-        "about": ["MoldMage 模法具人", "建名精密", "AI 產品規劃", "使用者研究", "企業現場驗證"],
-        "isPartOf": { "@type": "WebSite", "name": "Jack Chen Portfolio", "url": "https://taiyun.design/" }
-      },
-      jsonLdBreadcrumb: {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://taiyun.design/" },
-          { "@type": "ListItem", "position": 2, "name": "Projects", "item": "https://taiyun.design/#projects" },
-          { "@type": "ListItem", "position": 3, "name": "MoldMage 模法具人", "item": "https://taiyun.design/project/moldmage" }
-        ]
-      }
-    },
-    "ai-pc": {
-      title: "AI PC｜Research & Vision｜Jack Chen 專案",
-      description: "在 AI PC 尚未被清楚定義前，我以研究與情境敘事建立下一代 AI 筆電藍圖，整理關鍵 AI 功能優先序與未來工作情境，協助團隊形成可被討論、可落地的產品方向與 POC 路線",
-      canonical: "https://taiyun.design/project/ai-pc",
-      ogDescription: "用研究與情境敘事勾勒下一代 AI 筆電體驗，建立功能優先序與概念藍圖，協助團隊做出可執行的產品選擇",
-      ogImage: "https://taiyun.design/images/og-ai-pc.png",
-      ogImageAlt: "AI PC 專案代表圖：下一代 AI 筆電願景與情境概念",
-      twitterDescription: "在 AI PC 尚未被定義前，用研究與情境敘事建立下一代 AI 筆電藍圖與 POC 路線",
-      jsonLdArticle: {
-        "@context": "https://schema.org",
-        "@type": "Article",
-        "inLanguage": "zh-Hant",
-        "headline": "AI PC｜Research & Vision",
-        "description": "在 AI PC 尚未被清楚定義前，以研究與情境敘事建立下一代 AI 筆電藍圖，整理關鍵 AI 功能優先序與未來工作情境，協助團隊形成可落地的產品方向與 POC 路線",
-        "mainEntityOfPage": "https://taiyun.design/project/ai-pc",
-        "author": { "@type": "Person", "name": "Jack Chen", "url": "https://taiyun.design/" },
-        "about": ["AI PC", "Laptop Experience", "Strategic UX", "UX Research", "Product Vision"],
-        "keywords": ["AI PC", "筆電體驗設計", "策略型UX", "UX研究", "產品願景", "情境設計", "POC"],
-        "isPartOf": { "@type": "WebSite", "name": "Jack Chen Portfolio", "url": "https://taiyun.design/" }
-      },
-      jsonLdBreadcrumb: {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://taiyun.design/" },
-          { "@type": "ListItem", "position": 2, "name": "Projects", "item": "https://taiyun.design/#projects" },
-          { "@type": "ListItem", "position": 3, "name": "AI PC｜Research & Vision", "item": "https://taiyun.design/project/ai-pc" }
-        ]
-      }
-    },
-    "drone": {
-      title: "Drone System｜Control Experience｜Jack Chen 專案",
-      description: "與國內無人機大廠合作開發地面控制站，從競品研究到實機測試，設計控制器與 App 的任務流程、資訊呈現與操作回饋，讓操作者在任務中能更穩定依賴這套控制體驗",
-      canonical: "https://taiyun.design/project/drone",
-      ogDescription: "地面控制站（控制器＋App）UX：從研究到實機測試，強化任務流程、資訊層級與操作回饋，提升操控可靠性",
-      ogImage: "https://taiyun.design/images/og-drone.png",
-      ogImageAlt: "Drone System 專案代表圖：無人機地面控制站與任務操控情境",
-      twitterDescription: "地面控制站UX：控制器＋App 的任務流程、資訊呈現與回饋設計，從研究到實機測試落地",
-      jsonLdArticle: {
-        "@context": "https://schema.org",
-        "@type": "Article",
-        "inLanguage": "zh-Hant",
-        "headline": "Drone System｜Control Experience",
-        "description": "與國內無人機大廠合作開發地面控制站，從競品研究到實機測試，設計控制器與 App 的任務流程、資訊呈現與操作回饋，讓操作者在任務中能更穩定依賴這套控制體驗",
-        "mainEntityOfPage": "https://taiyun.design/project/drone",
-        "author": { "@type": "Person", "name": "Jack Chen", "url": "https://taiyun.design/" },
-        "about": ["Drone", "Ground Control Station", "Control Experience", "B2B Product Design", "Usability Testing"],
-        "keywords": ["Drone GCS", "地面控制站", "控制系統UX", "任務流程設計", "資訊層級", "可用性測試", "B2B"],
-        "isPartOf": { "@type": "WebSite", "name": "Jack Chen Portfolio", "url": "https://taiyun.design/" }
-      },
-      jsonLdBreadcrumb: {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://taiyun.design/" },
-          { "@type": "ListItem", "position": 2, "name": "Projects", "item": "https://taiyun.design/#projects" },
-          { "@type": "ListItem", "position": 3, "name": "Drone System｜Control Experience", "item": "https://taiyun.design/project/drone" }
-        ]
-      }
-    },
-    "amr-robot": {
-      title: "Wifundity AMR Robot｜Service System Design｜Jack Chen 專案",
-      description: "參與服務型機器人產品線，從競品研究、後台管理系統到機器人端 App 與場域驗證，設計支援賣場、飯店、醫院等多場域的服務流程與營運操作體驗",
-      canonical: "https://taiyun.design/project/amr-robot",
-      ogDescription: "服務型機器人端到端體驗：後台營運、機器人端 App、場域導入驗證，整合多方角色與多場域流程",
-      ogImage: "https://taiyun.design/images/og-amr-robot.png",
-      ogImageAlt: "Wifundity AMR Robot 專案代表圖：服務型機器人與多場域服務情境",
-      twitterDescription: "從後台營運到機器人端 App 與場域驗證，打造多場域服務型機器人的完整服務體驗",
-      jsonLdArticle: {
-        "@context": "https://schema.org",
-        "@type": "Article",
-        "inLanguage": "zh-Hant",
-        "headline": "Wifundity AMR Robot｜Service System Design",
-        "description": "參與服務型機器人產品線，從競品研究、後台管理系統到機器人端 App 與場域驗證，設計支援賣場、飯店、醫院等多場域的服務流程與營運操作體驗",
-        "mainEntityOfPage": "https://taiyun.design/project/amr-robot",
-        "author": { "@type": "Person", "name": "Jack Chen", "url": "https://taiyun.design/" },
-        "about": ["Service Robot", "Fleet Management", "Operations Dashboard", "Service System Design", "B2B2C"],
-        "keywords": ["服務型機器人", "AMR", "後台管理系統", "營運儀表板", "機器人端App", "場域驗證", "B2B2C"],
-        "isPartOf": { "@type": "WebSite", "name": "Jack Chen Portfolio", "url": "https://taiyun.design/" }
-      },
-      jsonLdBreadcrumb: {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://taiyun.design/" },
-          { "@type": "ListItem", "position": 2, "name": "Projects", "item": "https://taiyun.design/#projects" },
-          { "@type": "ListItem", "position": 3, "name": "Wifundity AMR Robot｜Service System Design", "item": "https://taiyun.design/project/amr-robot" }
-        ]
-      }
-    },
-    "esg-board-game": {
-      title: "Wi-Thrive｜ESG Storytelling Game｜Jack Chen 專案",
-      description: "與 ESG 辦公室、HR 與臺科大合作設計《緯你同行》桌遊，結合生成式 AI 圖像工作流與體驗微調，讓同仁、應徵者與夥伴在遊戲中理解公司永續行動，支援內訓、招募與對外溝通",
-      canonical: "https://taiyun.design/project/esg-board-game",
-      ogDescription: "把 ESG 變成能被「玩懂」的體驗：可量產桌遊設計、GenAI 圖像工作流、跨部門協作與內訓/招募落地",
-      ogImage: "https://taiyun.design/images/og-esg-board-game.png",
-      ogImageAlt: "Wi-Thrive ESG 桌遊專案代表圖：企業永續故事化與遊戲化體驗",
-      twitterDescription: "ESG 桌遊《緯你同行》：GenAI 圖像工作流＋體驗微調，支援內訓、招募與對外溝通",
-      jsonLdArticle: {
-        "@context": "https://schema.org",
-        "@type": "Article",
-        "inLanguage": "zh-Hant",
-        "headline": "Wi-Thrive｜ESG Storytelling Game",
-        "description": "與 ESG 辦公室、HR 與臺科大合作設計《緯你同行》桌遊，結合生成式 AI 圖像工作流與體驗微調，讓同仁、應徵者與夥伴在遊戲中理解公司永續行動，支援內訓、招募與對外溝通",
-        "mainEntityOfPage": "https://taiyun.design/project/esg-board-game",
-        "author": { "@type": "Person", "name": "Jack Chen", "url": "https://taiyun.design/" },
-        "about": ["ESG", "Internal Training", "Recruiting", "Service Design", "Generative AI"],
-        "keywords": ["ESG桌遊", "故事化溝通", "內訓設計", "招募體驗", "生成式AI圖像", "跨部門協作", "印刷量產"],
-        "isPartOf": { "@type": "WebSite", "name": "Jack Chen Portfolio", "url": "https://taiyun.design/" }
-      },
-      jsonLdBreadcrumb: {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://taiyun.design/" },
-          { "@type": "ListItem", "position": 2, "name": "Projects", "item": "https://taiyun.design/#projects" },
-          { "@type": "ListItem", "position": 3, "name": "Wi-Thrive｜ESG Storytelling Game", "item": "https://taiyun.design/project/esg-board-game" }
-        ]
-      }
-    }
-  };
-
-  const seo = seoData[projectId as string] || {
-    title: `${project.title} | Jack Chen – Product / UX Designer`,
-    description: project.summary,
-    canonical: `https://taiyun.design/project/${projectId}`,
-    ogDescription: project.summary,
-    ogImage: "https://taiyun.design/images/og-default.png",
-    ogImageAlt: `${project.title} 專案代表圖`,
-    twitterDescription: project.summary,
-    jsonLdArticle: {
-      "@context": "https://schema.org",
-      "@type": "Article",
-      "headline": project.title,
-      "description": project.summary,
-      "author": { "@type": "Person", "name": "Jack Chen" }
-    },
-    jsonLdBreadcrumb: {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://taiyun.design/" },
-        { "@type": "ListItem", "position": 2, "name": "Projects", "item": "https://taiyun.design/#projects" },
-        { "@type": "ListItem", "position": 3, "name": project.title, "item": `https://taiyun.design/project/${projectId}` }
-      ]
-    }
-  };
-
   return (
-    <div className="min-h-screen">
-      <Head>
-        {/* 基本 Meta */}
-        <title>{seo.title}</title>
-        <meta name="description" content={seo.description} />
-        <link rel="canonical" href={seo.canonical} />
-        <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
-        <meta name="author" content="Jack Chen" />
-
-        {/* Open Graph */}
-        <meta property="og:locale" content="zh_TW" />
-        <meta property="og:type" content="article" />
-        <meta property="og:title" content={seo.title} />
-        <meta property="og:description" content={seo.ogDescription} />
-        <meta property="og:url" content={seo.canonical} />
-        <meta property="og:site_name" content="Jack Chen Portfolio" />
-        <meta property="og:image" content={seo.ogImage} />
-        <meta property="og:image:alt" content={seo.ogImageAlt} />
-
-        {/* Twitter */}
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={seo.title} />
-        <meta name="twitter:description" content={seo.twitterDescription} />
-        <meta name="twitter:image" content={seo.ogImage} />
-
-        {/* JSON-LD */}
-        <script type="application/ld+json">{JSON.stringify(seo.jsonLdArticle)}</script>
-        <script type="application/ld+json">{JSON.stringify(seo.jsonLdBreadcrumb)}</script>
-      </Head>
+    <div className={cn("min-h-screen", !hasLightHero && "[&_section[id]]:scroll-mt-28")}>
+      <SearchHead />
       <Navigation />
       
       {/* Desktop Quick Nav */}
       <DesktopQuickNav sections={sections} activeSection={activeSection} isVisible={showNav} />
       
-      {/* Hero Section */}
+      {hasLightHero ? (
+        <CaseOpening project={isMoldMage ? projectData.moldmage : projectData.angleasy} isMoldMage={isMoldMage} />
+      ) : (
+      <>
       <section className="relative min-h-[50vh] overflow-hidden">
-        {hasLightHero ? (
-          <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-br from-primary/10 via-background to-secondary" />
-        ) : (
-          <HeroBackgroundWithSkeleton src={project.heroImage} scrollY={scrollY} />
-        )}
-        <div className={cn("relative h-full flex items-end px-4 md:px-6", hasLightHero ? "pt-20 md:pt-28 pb-8" : "pt-32 pb-16")}>
-          <div className={cn("container mx-auto max-w-6xl", isAngleasy && "grid items-center gap-8 md:grid-cols-2 md:gap-12")}>
-            {isAngleasy && (
-              <img
-                src={project.heroImage}
-                alt="Angleasy 的兩顆穿戴式感測器、綁帶與顯示訓練紀錄的手機"
-                width={1800}
-                height={1280}
-                className="order-2 aspect-square w-full rounded-xl object-cover object-left md:order-1"
-              />
-            )}
-            <div className={cn(isAngleasy && "order-1 min-w-0 md:order-2")}>
+        <HeroBackgroundWithSkeleton src={project.heroImage} scrollY={scrollY} />
+        <div className="relative flex h-full items-end px-4 pb-16 pt-32 md:px-6">
+          <div className="container mx-auto max-w-6xl">
+            <div>
             <Button
               variant="ghost"
-              className={cn("mb-8 relative overflow-hidden border border-white/50 text-white before:content-[''] before:absolute before:inset-0 before:origin-right before:scale-x-0 before:bg-white/20 before:transition-transform before:duration-300 before:ease-out hover:before:origin-left hover:before:scale-x-100 hover:bg-transparent hover:text-white animate-fade-in", hasLightHero && "mb-5 border-border text-foreground hover:text-primary")}
+              className="mb-8 relative overflow-hidden border border-white/50 text-white before:content-[''] before:absolute before:inset-0 before:origin-right before:scale-x-0 before:bg-white/20 before:transition-transform before:duration-300 before:ease-out hover:before:origin-left hover:before:scale-x-100 hover:bg-transparent hover:text-white animate-fade-in"
               style={{ animationDelay: '100ms', animationFillMode: 'both' }}
-              onClick={() => navigate("/index-backup#projects")}
+              asChild
             >
-              <span className="relative z-10 flex items-center">
+              <Link to="/index-backup/#projects" className="relative z-10 flex items-center">
                 <ArrowLeft className="mr-2 h-4 w-4" />
-                Projects
-              </span>
+                全部作品
+              </Link>
             </Button>
             <h1 
               className="text-3xl md:text-5xl font-bold mb-2 text-foreground animate-fade-in"
               style={{ animationDelay: '200ms', animationFillMode: 'both' }}
             >
-              {project.title.split('｜')[0]}
+              {projectId === 'drone' ? '無人機地面控制站 GCS' : project.title.split('｜')[0]}
             </h1>
             <p 
               className="text-xl md:text-3xl font-medium text-foreground/70 mb-4 animate-fade-in"
@@ -681,23 +406,11 @@ const ProjectDetailV2 = () => {
                 style={{ animationDelay: '350ms', animationFillMode: 'both' }}
               >
                 {(project.tags as string[]).map((tag: string) => (
-                  <span key={tag} className={cn("text-sm", hasLightHero && "text-muted-foreground")} style={hasLightHero ? undefined : { color: 'rgba(70, 70, 70, 0.6)' }}>
+                  <span key={tag} className="text-sm" style={{ color: 'rgba(70, 70, 70, 0.6)' }}>
                     #{tag}
                   </span>
                 ))}
               </div>
-            )}
-            {isMoldMage && (
-              <div className="max-w-4xl animate-fade-in" style={{ animationDelay: '350ms', animationFillMode: 'both' }}>
-                <h2 className="text-sm font-semibold text-muted-foreground mb-2 tracking-wider">簡述</h2>
-                <p className="text-foreground text-base md:text-lg leading-relaxed">{project.summary}</p>
-              </div>
-            )}
-            {isAngleasy && (
-              <a href="#resources" className="mt-2 inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-background px-5 text-sm font-semibold hover:text-primary">
-                <Play aria-hidden="true" className="size-4" />
-                產品影片與專利
-              </a>
             )}
             {/* Video Button for ESG project */}
             {'heroVideo' in project && project.heroVideo && (
@@ -721,13 +434,13 @@ const ProjectDetailV2 = () => {
                 <TooltipProvider>
                   <Tooltip>
                     <TooltipTrigger asChild>
-                      <button
+                      <Link
                         aria-label={`上一個專案：${project.prevProject.title}`}
-                        onClick={() => navigate(`/project/${project.prevProject.id}`)}
+                        to={"/project/" + project.prevProject.id + "/"}
                         className="w-10 h-10 rounded-full bg-background/70 backdrop-blur flex items-center justify-center hover:bg-background hover:scale-110 active:scale-95 transition-all shadow-md"
                       >
                         <ChevronLeft className="h-5 w-5 text-foreground" />
-                      </button>
+                      </Link>
                     </TooltipTrigger>
                     <TooltipContent side="top">
                       <p>Previous: {project.prevProject.title}</p>
@@ -740,13 +453,13 @@ const ProjectDetailV2 = () => {
                 <TooltipProvider>
                   <Tooltip>
                     <TooltipTrigger asChild>
-                      <button
+                      <Link
                         aria-label={`下一個專案：${project.nextProject.title}`}
-                        onClick={() => navigate(`/project/${project.nextProject.id}`)}
+                        to={"/project/" + project.nextProject.id + "/"}
                         className="w-10 h-10 rounded-full bg-background/70 backdrop-blur flex items-center justify-center hover:bg-background hover:scale-110 active:scale-95 transition-all shadow-md"
                       >
                         <ChevronRight className="h-5 w-5 text-foreground" />
-                      </button>
+                      </Link>
                     </TooltipTrigger>
                     <TooltipContent side="top">
                       <p>Next: {project.nextProject.title}</p>
@@ -764,7 +477,7 @@ const ProjectDetailV2 = () => {
         {/* Project Meta */}
         <section className="py-8 md:py-12 px-4 md:px-6 bg-muted/60 shadow-sm">
           <div className="container mx-auto max-w-4xl">
-            <div className={cn("flex flex-col md:flex-row md:items-start gap-6", !isMoldMage && "mb-6")}>
+            <div className="mb-6 flex flex-col gap-6 md:flex-row md:items-start">
               {/* 角色 - flexible width */}
               <div className="flex-1 min-w-0">
                 <h3 className="text-sm font-semibold text-muted-foreground mb-2 uppercase tracking-wider">角色</h3>
@@ -789,15 +502,17 @@ const ProjectDetailV2 = () => {
                 <p className="text-foreground whitespace-nowrap">{project.duration}</p>
               </div>
             </div>
-            {!isMoldMage && (
               <div>
                 <h3 className="text-sm font-semibold text-muted-foreground mb-2 uppercase tracking-wider">簡述</h3>
                 <p className="text-foreground leading-relaxed">{project.summary}</p>
               </div>
-            )}
           </div>
         </section>
       </ScrollReveal>
+      </>
+      )}
+
+      <CaseNotes projectId={projectId} />
 
       {/* Mobile Quick Nav - Below meta section */}
       <MobileQuickNav sections={sections} activeSection={activeSection} isVisible={showNav} />
@@ -976,7 +691,7 @@ const ProjectDetailV2 = () => {
 
                 <ZoomableImage
                   src={imgAipc21}
-                  alt="專案角色與協作關係圖"
+                  alt="AI PC 前期研究中 UX、產品經理與硬體團隊的協作關係"
                   figcaption="與 PM、ID、ME 及新創夥伴的協作網絡"
                   className="mt-10"
                 />
@@ -1050,7 +765,7 @@ const ProjectDetailV2 = () => {
 
                           <ZoomableImage
                             src={imgAipc312}
-                            alt="Top 10 AI PC 功能排序表格"
+                            alt="十項 AI PC 候選功能的 Kano 分類與優先順序"
                             figcaption="創新功能優先序與投資建議"
                           />
                         </div>
@@ -1117,7 +832,7 @@ const ProjectDetailV2 = () => {
 
                           <ZoomableImage
                             src={imgAipc322}
-                            alt="AI Hotkey 與概念設計方案"
+                            alt="AI PC 工作坊紀錄、AI 助理的使用情境與概念方案"
                             figcaption="AI Launcher 與 Agent 的情境展開"
                           />
                         </div>
@@ -1386,12 +1101,12 @@ const ProjectDetailV2 = () => {
               variant="heroOutline" 
               size="lg"
               className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-bold py-6 sm:py-8 px-6 sm:px-8 md:px-12 max-w-full"
-              onClick={() => navigate(`/project/${project.nextProject!.id}`)}
+              asChild
             >
-              <span className="relative z-10 flex items-center truncate">
+              <Link to={"/project/" + project.nextProject.id + "/"} className="relative z-10 flex items-center truncate">
                 {project.nextProject.title}
                 <ArrowRight className="ml-2 h-5 w-5 md:h-6 md:w-6 flex-shrink-0" />
-              </span>
+              </Link>
             </Button>
           </div>
         </section>

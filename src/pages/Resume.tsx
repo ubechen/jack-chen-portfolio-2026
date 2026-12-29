@@ -1,29 +1,15 @@
 import { patents } from "@/content/productReferences";
 import { moldmageStatus } from "@/content/projectStatus";
 import { Link } from "react-router-dom";
-import { Head } from "vite-react-ssg";
+import SearchHead from "@/components/SearchHead";
 import { ArrowRight, Download, ExternalLink, Linkedin, Mail, MapPin } from "lucide-react";
-import { toast } from "sonner";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 
-const title = "陳泰運 Jack Chen 履歷｜B2B／AI 產品經理求職作品集";
-const description = "陳泰運具 8 年以上科技產品設計經驗，帶領 MoldMage 團隊與建名精密合作，負責需求定義、PRD、開發協作及現場驗證。";
 const summary = "我有 8 年以上科技產品設計經驗，做過服務型機器人、穿戴裝置與 AI PC。近期帶領六人團隊與建名精密合作，從報價流程選題到現場實測。希望加入能直接接觸企業使用者的 B2B／AI 產品團隊。";
 const sectionClass = "border-t border-border py-10 md:py-12 print:break-inside-auto print:py-6";
 const headingClass = "mb-7 text-balance text-2xl font-bold leading-snug text-foreground md:text-3xl md:leading-snug print:break-after-avoid";
-
-const jsonLdData = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: "陳泰運 Jack Chen",
-  alternateName: "Jack Chen",
-  url: "https://taiyun.design/resume",
-  address: { "@type": "PostalAddress", addressLocality: "台北", addressCountry: "TW" },
-  sameAs: ["https://www.linkedin.com/in/tai-yun-chen/"],
-  description: `${description}求職方向為產品經理，聚焦 B2B 企業軟體與 AI 應用。`,
-};
 
 const wistronProjects = [
   {
@@ -42,7 +28,7 @@ const wistronProjects = [
     title: "AI PC 前期研究",
     label: "AI PC",
     path: "/project/ai-pc",
-    description: "以 3 個使用情境整理 10 項功能的優先順序，讓 PM 能向客戶提案，設計與工程團隊也能比較不同技術方向。",
+    description: "透過 Kano 問卷比較 10 項功能的優先順序，再以實機工作坊發展 3 個使用情境，讓 PM 能向客戶提案，設計與工程團隊也能比較不同技術方向。",
   },
   {
     title: "無人機地面控制站",
@@ -74,55 +60,14 @@ const otherExperience = [
 ];
 
 const Resume = () => {
-  const handleDownloadResume = async () => {
-    try {
-      // Preserve the existing filename and support deployment under a BASE_URL subpath.
-      const base = import.meta.env.BASE_URL || "/";
-      const url = `${base.replace(/\/$/, "")}/Resume_Tai-Yun_Chen_Jack_tw.pdf`;
-      const res = await fetch(url);
-      if (!res.ok) throw new Error(`Failed to fetch resume: ${res.status}`);
-      const blobUrl = URL.createObjectURL(await res.blob());
-      const a = document.createElement("a");
-      a.href = blobUrl;
-      a.download = "Resume_Tai-Yun_Chen_Jack_tw.pdf";
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(blobUrl);
-    } catch (error) {
-      console.error(error);
-      toast("下載失敗，請稍後再試", { duration: 2000 });
-    }
-  };
-
   return (
     <div className="min-h-screen bg-background">
-      <Head>
-        <title>{title}</title>
-        <meta name="description" content={description} />
-        <link rel="canonical" href="https://taiyun.design/resume" />
-        <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
-        <meta name="author" content="陳泰運 Jack Chen" />
-        <meta property="og:locale" content="zh_TW" />
-        <meta property="og:type" content="website" />
-        <meta property="og:title" content={title} />
-        <meta property="og:description" content={description} />
-        <meta property="og:url" content="https://taiyun.design/resume" />
-        <meta property="og:site_name" content="Jack Chen Portfolio" />
-        <meta property="og:image" content="https://taiyun.design/portrait-jack.webp" />
-        <meta property="og:image:alt" content="陳泰運 Jack Chen" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={title} />
-        <meta name="twitter:description" content={description} />
-        <meta name="twitter:image" content="https://taiyun.design/portrait-jack.webp" />
-        <script type="application/ld+json">{JSON.stringify(jsonLdData)}</script>
-      </Head>
+      <SearchHead />
       <Navigation />
 
       <main className="mx-auto max-w-4xl px-6 pb-16 pt-24 md:pt-28 print:pb-0">
         <section aria-labelledby="resume-name" className="pb-10 md:pb-12 print:break-inside-auto print:pb-6">
-          <h1 id="resume-name" className="text-4xl font-bold leading-snug text-foreground md:text-5xl">Resume 履歷</h1>
-          <h2 className="mt-4 text-xl font-semibold text-foreground md:text-2xl">陳泰運 Jack Chen</h2>
+          <h1 id="resume-name" className="text-4xl font-bold leading-snug text-foreground md:text-5xl">陳泰運 Jack Chen<span className="mt-3 block text-xl font-semibold md:text-2xl">Resume 履歷</span></h1>
           <p className="mt-3 text-balance text-lg font-semibold leading-relaxed text-primary md:text-xl">求職方向｜產品經理 · B2B 企業軟體與 AI 應用</p>
           <p className="mt-5 text-base leading-relaxed text-muted-foreground md:text-lg">{summary}</p>
           <div className="mt-5 flex flex-wrap items-center gap-3 text-sm text-muted-foreground md:gap-4">
@@ -134,8 +79,10 @@ const Resume = () => {
               <a href="https://www.linkedin.com/in/tai-yun-chen/" target="_blank" rel="noopener noreferrer"><span className="relative z-10 flex items-center gap-1.5"><Linkedin aria-hidden="true" className="h-4 w-4" />LinkedIn</span></a>
             </Button>
           </div>
-          <Button onClick={handleDownloadResume} variant="heroOutline" size="lg" className="mt-6 text-lg print:hidden">
-            <span className="relative z-10 flex items-center gap-2"><Download aria-hidden="true" className="h-4 w-4 shrink-0" />下載履歷 PDF</span>
+          <Button asChild variant="heroOutline" size="lg" className="mt-6 text-lg print:hidden">
+            <a href={import.meta.env.BASE_URL + "Resume_Tai-Yun_Chen_Jack_tw.pdf"} download="Resume_Tai-Yun_Chen_Jack_tw.pdf">
+              <span className="relative z-10 flex items-center gap-2"><Download aria-hidden="true" className="h-4 w-4 shrink-0" />下載履歷 PDF</span>
+            </a>
           </Button>
         </section>
 
@@ -154,7 +101,7 @@ const Resume = () => {
             <li><strong className="font-semibold text-foreground">驗證與迭代：</strong>同一位業助處理相同兩張圖，原工具合計約 9 分鐘，MoldMage 不到 6 分鐘。這次是圖面操作初測，完整譯文修正與核對工時仍待驗證。團隊持續改善工程翻譯及 PDF 匯出。</li>
           </ul>
           <Button asChild variant="heroOutline" size="lg" className="mt-5 text-lg">
-            <Link to="/project/moldmage"><span className="relative z-10 flex items-center gap-2">MoldMage<ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" /></span></Link>
+            <Link to="/project/moldmage/"><span className="relative z-10 flex items-center gap-2">MoldMage 報價流程初測<ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" /></span></Link>
           </Button>
         </section>
 

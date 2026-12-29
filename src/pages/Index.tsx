@@ -1,5 +1,5 @@
 import { moldmageStatus } from "@/content/projectStatus";
-import { Head } from "vite-react-ssg";
+import SearchHead from "@/components/SearchHead";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -9,42 +9,30 @@ import Contact from "@/components/Contact";
 import JackAbout from "@/assets/portrait-jack.webp";
 import moldmageWorkbench from "@/assets/moldmage-generic-final-review.jpg";
 
-const title = "陳泰運 Jack Chen｜B2B／AI 產品經理求職作品集";
-const description = "陳泰運具 8 年以上科技產品設計經驗。透過 MoldMage 與建名精密的現場驗證，以及 AI PC、服務型機器人等案例，呈現產品選題、需求取捨與驗證方法。";
 const workPrinciples = [
   {
     title: "找出值得先解的問題",
+    example: "看我如何界定報價前處理的範圍",
+    path: "/project/moldmage/#my-role",
     description: "我會請使用者帶我走一次工作流程。建名業助提到圖面整理不完，下一位同事就無法開始估價，這讓我們有了選題的依據。",
   },
   {
-    title: "和團隊定下第一版",
-    description: "在 MoldMage，我們把第一版的終點定在「業助能交出可估價的檔案」，把客戶追蹤留到之後。",
+    title: "和團隊排出開發順序",
+    example: "看 Kano 問卷與實機工作坊的分工",
+    path: "/project/ai-pc/#product-decision",
+    description: "做 AI PC 前期研究時，我們比較十項功能的使用者回饋，再把技術放進一天的工作情境，讓產品經理和工程師能討論同一個需求。",
   },
   {
     title: "追蹤試用之後的選擇",
+    example: "看 Angleasy 專案結束後的反思",
+    path: "/project/angleasy/#learnings",
     description: "做 Angleasy 時，我參與了產品從提案、試用到結束的過程。後來做 MoldMage，我更在意一個問題：業助處理下一筆真實詢價時，還會不會主動打開這個工具？",
   },
 ];
 
 const Index = () => (
   <div className="min-h-screen">
-    <Head>
-      <title>{title}</title>
-      <meta name="description" content={description} />
-      <link rel="canonical" href="https://taiyun.design/" />
-      <meta property="og:title" content={title} />
-      <meta property="og:description" content={description} />
-      <meta property="og:image" content="https://taiyun.design/images/og-home-b2b-ai.png" />
-      <meta property="og:image:alt" content="陳泰運 Jack Chen 的 B2B／AI 產品經理求職作品集與 MoldMage 案例" />
-      <meta property="og:type" content="website" />
-      <meta property="og:url" content="https://taiyun.design/" />
-      <meta property="og:locale" content="zh_TW" />
-      <meta property="og:site_name" content="Jack Chen Portfolio" />
-      <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content={title} />
-      <meta name="twitter:description" content={description} />
-      <meta name="twitter:image" content="https://taiyun.design/images/og-home-b2b-ai.png" />
-    </Head>
+    <SearchHead />
     <Navigation />
 
     <main>
@@ -74,6 +62,7 @@ const Index = () => (
               <div className="overflow-hidden rounded-lg border border-border bg-muted/50">
                 <img
                   src={moldmageWorkbench}
+                  {...{ fetchpriority: 'high' }}
                   alt="MoldMage 圖面工作台：工程圖、註記與完稿確認功能，Generic 1.1 示範資料"
                   width={1394}
                   height={1005}
@@ -109,7 +98,12 @@ const Index = () => (
             {workPrinciples.map((principle) => (
               <div key={principle.title} className="grid gap-3 py-7 md:grid-cols-[1fr_2fr] md:gap-12">
                 <h3 className="text-xl font-semibold text-foreground">{principle.title}</h3>
-                <p className="text-base leading-relaxed text-muted-foreground md:text-lg">{principle.description}</p>
+                <div>
+                  <p className="text-base leading-relaxed text-muted-foreground md:text-lg">{principle.description}</p>
+                  <Link to={principle.path} className="mt-1 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#174d77] hover:underline">
+                    {principle.example}<ArrowRight size={16} aria-hidden="true" />
+                  </Link>
+                </div>
               </div>
             ))}
           </div>
@@ -119,6 +113,9 @@ const Index = () => (
           <Link to="/workshop" state={{ source: 'traditional_home' }} className="mt-3 flex w-fit items-center gap-2 min-h-11 text-sm font-semibold text-muted-foreground hover:underline">
             Jack 工作室 · 資源與合作 <ArrowRight size={16} aria-hidden="true" />
           </Link>
+          <a href={import.meta.env.BASE_URL + 'play-lab/'} className="flex w-fit min-h-11 items-center gap-2 text-sm font-semibold text-[#174d77] hover:underline">
+            互動實驗 · 試玩 SKY RUSH 網頁賽車 <ArrowRight size={16} aria-hidden="true" />
+          </a>
         </div>
       </section>
     </main>

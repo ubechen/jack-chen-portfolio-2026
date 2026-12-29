@@ -56,6 +56,7 @@ const MoldMageContent = () => (
               <p className={paragraphClass}><strong className="text-foreground">先讓業助走完一件工作。</strong> 我們把同一筆詢價的圖面放在案件裡。業助匯入圖檔，依客戶要求選取要遮蔽的範圍，處理需要翻譯的註記，最後預覽並匯出。工程用語一旦翻錯，下游讀到的就可能是另一個意思，因此在檔案離開業助手上之前，我們保留了人工核對的位置。</p>
               <ZoomableImage
                 src={finalReview}
+                size={[1394, 1005]}
                 alt="MoldMage 圖面工作台，呈現工程圖面、註記與完稿確認功能；Generic 1.1 示範資料"
                 figcaption="原先規劃多人審核。看到建名有些圖由同一位業助整理到交件後，我們讓負責人能直接核對、確認並匯出。（公開示範畫面）"
               />
@@ -74,6 +75,7 @@ const MoldMageContent = () => (
             <p className={paragraphClass}><strong className="text-foreground">讓建名的工作方式決定怎麼改。</strong> 原本的流程設計考慮了多人分工審核，建名現場則有業助自行整理、確認後直接匯出的情境。我們依這個差異調整客製版，讓負責圖面的人可以完成最後確認。課程發表後，團隊持續與建名修改產品；匯出 PDF 的檔案大小、工程用語的翻譯，也都成為後續迭代的重點。</p>
             <ZoomableImage
               src={pdfPreview}
+              size={[1378, 1005]}
               alt="MoldMage 產生的 PDF 預覽，呈現整理後的工程圖面與註記；Generic 1.1 示範資料"
               figcaption="預覽產生的 PDF，核對圖面與註記（Generic 1.1 示範資料）"
             />
@@ -115,12 +117,14 @@ const MoldMageContent = () => (
             <div className="grid items-start gap-8 md:grid-cols-2">
               <ZoomableImage
                 src={translationReview}
+                size={[640, 740]}
                 alt="工程註記的原文與中文翻譯候選，等待人工核對；Generic 1.1 示範資料"
                 className="mx-0"
                 figcaption="對照原文與翻譯候選（Generic 1.1 示範資料）"
               />
               <ZoomableImage
                 src={translationConfirm}
+                size={[640, 333]}
                 alt="確認保留本頁翻譯的操作按鈕，由使用者完成核對；Generic 1.1 示範資料"
                 className="mx-0"
                 figcaption="由使用者確認是否保留譯文（Generic 1.1 示範資料）"
