@@ -13,12 +13,8 @@ import {
 import { menuMusic, musicEnabled } from './menuMusic';
 import './play-lab.css';
 
-const fleetLabels: Record<string,string> = {
-  Patrol: '警車', Hwy: '國道警車', Taxi: '計程車', Uber: '多元計程車', Van: '郵局廂車', Post: '郵局貨車', Bin: '垃圾車',
-};
-const displayCar = (code: string) => fleetLabels[code] ?? code;
-
-type Vehicle = { code: string; tier: string; thumbnail?: string };
+// The catalog is built with the same carLabel() as the garage and standings.
+type Vehicle = { code: string; name: string; tier: string; thumbnail?: string };
 type Course = {
   id: 'exhibit' | 'outer' | 'city';
   name: string;
@@ -45,7 +41,7 @@ function Turntable({ car }: { car: Vehicle }) {
   const [loaded, setLoaded] = useState('');
   const [failed, setFailed] = useState(false);
   const [attempt, retry] = useState(0);
-  const url = gameURL('turntable.html?v=studio3');
+  const url = gameURL('turntable.html?v=units19');
   const ready = loaded === car.code;
 
   function sync() {
@@ -79,11 +75,11 @@ function Turntable({ car }: { car: Vehicle }) {
             重新載入車輛
           </button>
         ) : !ready && <span role="status" className="pl-loading-car">載入車輛中…</span>}
-        <iframe key={attempt} ref={viewer} src={url.href} onLoad={sync} title={displayCar(car.code) + ' 360° 展示，拖曳旋轉'} />
+        <iframe key={attempt} ref={viewer} src={url.href} onLoad={sync} title={car.name + ' 360° 展示，拖曳旋轉'} />
       </div>
       <figcaption aria-live="polite">
         <b>{car.tier}</b>
-        {car.code === 'A80' ? 'Supra A80' : displayCar(car.code)}
+        {car.name}
       </figcaption>
     </figure>
   );
@@ -126,20 +122,24 @@ export default function PlayLab({ initial, initialCar, audio, night }: Props) {
   const [attempt, retry] = useState(0);
   const [courseIndex, setCourseIndex] = useState(0);
   const [code, choose] = useState(initialCar ?? 'Revuelto');
+  const manual = useRef(false);
+  const source = initialCar ? 'garage' : 'playlab';
   const collection = initial === 'collection';
   useEffect(() => {
     const controller = new AbortController();
     const timer = window.setTimeout(() => controller.abort(), 10000);
     let active = true;
     setError(false);
-    fetch(gameURL('catalog.json?v=studio3'), { signal: controller.signal, cache: 'no-cache' })
+    fetch(gameURL('catalog.json?v=units19'), { signal: controller.signal, cache: 'no-cache' })
       .then(async (res) => {
         if (!res.ok) throw Error();
         const data: Catalog = await res.json();
         if (
           !data.cars?.length ||
           !data.courses?.length ||
-          !data.cars.every((car) => /^[\w-]+$/.test(car.code) && typeof car.tier === 'string') ||
+          !data.cars.every((car) =>
+            /^[\w-]+$/.test(car.code) && typeof car.tier === 'string' && typeof car.name === 'string',
+          ) ||
           !data.courses.every(
             (c) =>
               (c.id === 'exhibit' || c.id === 'outer' || c.id === 'city') &&
@@ -192,8 +192,11 @@ export default function PlayLab({ initial, initialCar, audio, night }: Props) {
     // Give the game its own document and release the campus WebGL scene.
     const url = gameURL('./');
     url.search = new URLSearchParams({
-      v: 'studio3', car: car.code, lighting: night ? 'night' : 'day', course: course.id,
+      v: 'units19', car: car.code, lighting: night ? 'night' : 'day', course: course.id,
     }).toString();
+    const selection = manual.current ? 'manual' : initialCar ? 'garage' : 'default';
+    url.searchParams.set('entry', source);
+    url.searchParams.set('selection', selection);
     window.location.assign(url.href);
   }
 
@@ -205,7 +208,7 @@ export default function PlayLab({ initial, initialCar, audio, night }: Props) {
           <span>模型車櫃<small>拖曳旋轉 · 滾輪或雙指縮放</small></span>
           {close}
         </header>
-        <iframe title="模型車櫃" src={gameURL('case.html?v=studio3').href}
+        <iframe title="模型車櫃" src={gameURL('case.html?v=units19').href}
           onLoad={(e) => e.currentTarget.focus()} allow="fullscreen; gamepad; autoplay" />
       </section>
     );
@@ -286,12 +289,15 @@ export default function PlayLab({ initial, initialCar, audio, night }: Props) {
             {catalog.cars.map((v) => (
               <button
                 key={v.code}
-                title={displayCar(v.code)}
-                onClick={() => choose(v.code)}
+                title={v.name}
+                onClick={() => {
+                  manual.current = true;
+                  choose(v.code);
+                }}
                 aria-pressed={v.code === car.code}
               >
                 <img src={gameURL(v.thumbnail ?? ('lineup/' + v.code + '.webp')).href} alt="" />
-                {displayCar(v.code)}
+                {v.name}
               </button>
             ))}
           </div>
