@@ -936,3 +936,15 @@ body:has(#rimEditor[open]){overflow:hidden}
  #photoRoom #shotSteering #shotSteer{grid-row:2;grid-column:1/-1;width:100%;height:29px}
  #photoRoom #shotSteering #straighten{min-width:43px;height:32px;padding-inline:4px}
 }
+
+/* Keep the names and marks legible at the narrowest garage width. */
+#picker #finishTitle{font:inherit;color:inherit}
+#picker #shopPaints.delivery:not([hidden]){
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;padding:3px 2px;margin:2px 0 7px
+}
+#picker #shopPaints.delivery button[aria-pressed]{
+ display:grid;place-items:center;background:var(--paint);width:100%;min-width:0;height:clamp(44px,11.4vw,52px);
+ aspect-ratio:auto;padding:3px 4px;border:1px solid #ffffff47;border-radius:10px;box-shadow:0 2px 4px #08182929
+}
+#picker #shopPaints.delivery button[aria-pressed=true]{box-shadow:0 0 0 2px #142f47,0 0 0 4px #98f7dd}
+#picker #shopPaints.delivery canvas{position:static;display:block;width:100%;height:auto;max-width:84px;max-height:100%;object-fit:contain;pointer-events:none}

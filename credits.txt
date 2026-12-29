@@ -115,13 +115,13 @@ CC BY-NC-SA 4.0
 https://creativecommons.org/licenses/by-nc-sa/4.0/
 車體減面、門板分離、材質、座艙、燈具、輪軸、導航與車隊塗裝。
 
-郵政貨車
+物流貨車
 mekanismo
 mekanismo (https://sketchfab.com/mekanismo)
 https://sketchfab.com/3d-models/isuzu-ffr-29931659dfe84909a226a625cf5a8f75
 CC BY 4.0
 https://creativecommons.org/licenses/by/4.0/
-調整比例與座標、重製材質、合併網格、配置輪軸及車燈，採 Meshopt 壓縮。移除車頭廠徽及銘牌，新增郵政貨箱、門扣與側防護桿。
+調整比例與座標、重製材質、合併網格、配置輪軸及車燈，採 Meshopt 壓縮。移除車頭廠徽及銘牌，新增七種物流塗裝、貨箱、門扣、側防護桿、導流罩及冷凍機組。
 
 垃圾清運車
 mekanismo
@@ -214,6 +214,16 @@ Uber · Uber Technologies · https://commons.wikimedia.org/wiki/File:Uber_logo_2
 LINE GO · https://www.linego.me/
 yoxi · https://www.yoxi.app/assets/images/yoxiLogoRed.svg
 Bolt · https://bolt.eu/en/company/media/
+
+物流貨車 · 塗裝參考與標誌來源
+七款塗裝沿用同一底盤。各品牌名稱與標誌屬各權利人，無合作或代言關係。
+中華郵政 · https://commons.wikimedia.org/wiki/File:Chunghwa_Post_Logo.svg
+黑貓宅急便 · 統一速達 · https://www.t-cat.com.tw/images/logo.svg
+台灣宅配通 · https://www.e-can.com.tw/images/logo.png
+新竹物流 · HCT · 依實車照片重繪 · https://www.hct.com.tw/
+嘉里大榮物流 · https://www.kerrytj.com/assets/img/logo.svg
+FedEx Express · https://commons.wikimedia.org/wiki/File:FedEx_Express.svg
+UPS · https://commons.wikimedia.org/wiki/File:United_Parcel_Service_logo_2014.svg
 
 警徽 · https://commons.wikimedia.org/wiki/File:Republic_of_China_Police_Logo.svg · PD-ROC-exempt
 
