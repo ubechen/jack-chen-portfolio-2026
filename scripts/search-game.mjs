@@ -1,7 +1,20 @@
 import { access, readFile, writeFile } from 'node:fs/promises';
 
-// Only change the exported HTML in the Pages artifact, never the game branch or its scripts.
+// The game ships independently. Adapt only the exported copy for the host
+// serving this build, including the existing HTTPS check for opt-in metrics.
+async function useProductionLinks(root) {
+  if (root !== 'https://taiyun.design/') return;
+  const file = 'dist/play-lab/route.js';
+  const source = await readFile(file, 'utf8');
+  const production = source
+    .replaceAll('https://ubechen.github.io/jack-chen-portfolio-2026/', root)
+    .replaceAll('/jack-chen-portfolio-2026/play-lab/', '/play-lab/')
+    .replace(/location\.hostname\s*===\s*(["'])ubechen\.github\.io\1/g, 'location.hostname==="taiyun.design"');
+  if (production !== source) await writeFile(file, production);
+}
+
 export async function prepareGame(root) {
+  await useProductionLinks(root);
   const canonical = root + 'play-lab/';
   const title = '極速天際 SKY RUSH｜3D 網頁賽車遊戲｜Jack Chen 陳泰運';
   const text = '直接在瀏覽器玩 3D 賽車，免安裝。選車挑戰展場賽道或四彎外圈，也能自由探索 Jack 的產品園區。支援電腦鍵盤和手機橫向觸控。';

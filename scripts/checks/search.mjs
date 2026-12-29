@@ -134,6 +134,11 @@ for (const url of urls) assert(reachable.has(url), 'Orphan page: ' + url);
 
 const omitted = ['404.html', 'admin/index.html', 'about-v1.html', 'index-v1.html', 'campus-preview.html',
   'archive/gallery-2026-v1.html', 'cinematic.html', 'exhibit-preview.html', 'workshop/services/contact.html'];
+if (game && root === 'https://taiyun.design/') {
+  const route = read('play-lab/route.js');
+  assert(!route.includes('/jack-chen-portfolio-2026/'), 'Game still links to the preview site');
+  assert(!route.includes('location.hostname==="ubechen.github.io"'), 'Game still checks the preview hostname');
+}
 if (game) omitted.push(...['case', 'route', 'turntable', 'explore-ended'].map(name => 'play-lab/' + name + '.html'));
 for (const file of omitted) {
   const doc = new JSDOM(read(file)).window.document;

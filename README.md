@@ -1,45 +1,35 @@
-# Jack Chen Portfolio 2026
+# Jack Chen 陳泰運｜B2B 與 AI 產品作品集
 
-Jack’s Product Campus, an interactive Three.js portfolio, built with React, TypeScript and Vite React SSG.
+**[開啟 Jack’s Product Campus](https://taiyun.design/)** · https://taiyun.design/
 
-## Preview
+這是我的個人作品集。我有 8 年以上科技產品設計經驗，關注製造業 AI、使用者研究與軟硬體整合。你可以跟著虛擬 Jack 逛 3D 園區，也可以直接閱讀案例，了解我如何界定問題、安排功能優先順序及驗證設計。
 
-https://ubechen.github.io/jack-chen-portfolio-2026/
+## 快速導覽
 
-This repository deploys only to the GitHub Pages test URL. No custom domain is attached. taiyun.design remains unchanged.
+- [關於我](https://taiyun.design/about/) · [履歷](https://taiyun.design/resume/) · [六個產品案例](https://taiyun.design/index-backup/#projects)
+- [MoldMage｜製造業 AI 報價前處理](https://taiyun.design/project/moldmage/) · [Angleasy｜穿戴式動作訓練](https://taiyun.design/project/angleasy/)
+- [Jack’s Workshop｜教學資源與合作](https://taiyun.design/workshop/)
+- [Sky Rush｜3D 網頁賽車](https://taiyun.design/play-lab/)
+- [舊版作品集](https://ubechen.github.io/jack-chen-portfolio/)
 
-## Pages
+## 本機開發
 
-- `/`: Jack’s Product Campus (current homepage)
-- `/archive/gallery-2026-v1.html`: previous interactive gallery, also available at `/archive/gallery-2026-v1/`
-- `/campus-preview`: campus preview alias
-- `/index-backup`: previous portfolio homepage
-- `/index-v1`: earlier homepage backup
-- `/exhibit-preview`: compatibility alias for the previous interactive gallery
-- `/about`, `/about-v1`, `/resume`, `/project/*`: existing content
-
-## Develop
+網站使用 React、TypeScript、Three.js 與 Vite React SSG。GitHub Actions 使用 Node.js 20。
 
 ```sh
 npm ci
 npm run dev
 ```
 
-## Build for GitHub Pages
+## 建置與發布
 
 ```sh
-GITHUB_PAGES=true npm run build
+CUSTOM_DOMAIN=true npm run build
 npm run check:search
 ```
 
-The postbuild step derives the sitemap from the static HTML and keeps the real 404 page. The Pages build uses self-referencing URLs under the repository path. A root-domain build uses taiyun.design. Use only the build matching the public deployment. A robots.txt inside a Pages project does not control the host root.
+正式站以 `taiyun.design` 根目錄為基準，建置時產生各頁 HTML、分享資訊與 [Sitemap](https://taiyun.design/sitemap.xml)。若要在本機模擬舊的 GitHub Pages 子目錄，改用 `GITHUB_PAGES=true npm run build`。
 
-After copying the independent game into `dist/play-lab/`, the Pages workflow runs `node scripts/prepare-pages.mjs --game` and `npm run check:search -- --game`. The checks cover metadata, structured data, internal links, PDFs and index exclusions. Only the exported game HTML is annotated.
+GitHub Pages 由 GitHub Actions 發布。推送到 `main` 會自動建置網站。Sky Rush 在 `codex/play-lab` 分支獨立更新，工作流程會取用該分支的最新版本，整合到 `/play-lab/`，在部署副本套用正式網址與搜尋資訊，再執行整站檢查。
 
-Push to `main` to build and deploy through GitHub Actions. GitHub Pages must use the GitHub Actions source.
-
-## Included
-
-This repository contains the website source, public assets, and resume. Build output and local work files are excluded.
-
-Ask Jack uses a curated question bank bundled with the site. Optional speech recognition may use the browser provider's online service.
+只有遊戲更新時，在 Actions 選擇「Deploy Jack Chen Portfolio」，從 `main` 執行「Run workflow」即可。無需將遊戲分支合併到主分支。

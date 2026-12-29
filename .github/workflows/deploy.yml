@@ -1,4 +1,4 @@
-name: Deploy portfolio preview
+name: Deploy Jack Chen Portfolio
 on:
   push:
     branches: [main]
@@ -23,7 +23,7 @@ jobs:
       - run: npx tsc -p tsconfig.app.json --noEmit
       - run: npm run build
         env:
-          GITHUB_PAGES: "true"
+          CUSTOM_DOMAIN: "true"
           VITE_WISH_API_URL: ${{ vars.VITE_WISH_API_URL }}
       # The game can be released independently and republished via workflow_dispatch.
       - uses: actions/checkout@v4
@@ -53,6 +53,6 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Deploy preview
+      - name: Deploy taiyun.design
         id: deployment
         uses: actions/deploy-pages@v4
