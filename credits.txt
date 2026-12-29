@@ -84,20 +84,20 @@ https://creativecommons.org/licenses/by-nc-sa/4.0/
 None
 
 市區巡邏車
-David_Holiday
-David_Holiday (https://sketchfab.com/David_Holiday)
-https://sketchfab.com/3d-models/bmw-m3-sedan-2013-3be9ac82a47e4639b7d0698e1697feb9
+TG DIDIEK GAMES（模型頁另列 John Smith）
+TG DIDIEK GAMES (https://sketchfab.com/didiekgames)
+https://sketchfab.com/3d-models/camry-xv80-2025-1cac877105eb4188ba92e8e4991a8213
 CC BY 4.0
 https://creativecommons.org/licenses/by/4.0/
-調整比例與座標、重製材質、合併網格、配置輪軸及車燈，採 Meshopt 壓縮。減面、移除廠徽，重製車門及後視鏡，搭配警示燈與藍白巡邏塗裝。
+分離輪軸、減面壓縮為玩家與對手兩版，移除廠徽與型號，重製材質、燈具、號牌與大安分局 020 藍白塗裝及十輻輪圈。玩家車另分離四扇車門、引擎蓋與行李廂蓋。
 
 國道警車
-David_Holiday
-David_Holiday (https://sketchfab.com/David_Holiday)
-https://sketchfab.com/3d-models/bmw-m3-sedan-2013-3be9ac82a47e4639b7d0698e1697feb9
+Nazh Design
+Nazh Design ✔ (https://sketchfab.com/NazhDesign)
+https://sketchfab.com/3d-models/2023-bmw-i5-m60-207fd872d28b4cafa7fefe061ae98e26
 CC BY 4.0
 https://creativecommons.org/licenses/by/4.0/
-調整比例與座標、重製材質、合併網格、配置輪軸及車燈，採 Meshopt 壓縮。減面、移除廠徽，重製車門及後視鏡，搭配警示燈與紅白國道塗裝。
+分離輪軸、減面壓縮為玩家與對手兩版，移除廠徽與型號，重製材質、燈具、號牌與國道警車 711 紅白塗裝及警示燈。
 
 計程車
 Ddiaz Design

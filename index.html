@@ -7,7 +7,7 @@
 @media(orientation:landscape) and (max-height:500px){
  .cityTour #map{min-height:clamp(205px,calc(100dvh - 144px),370px)}
 }
-</style><link rel="stylesheet" href="race.css?v=studio3"><link rel="stylesheet" href="showroom.css?v=studio3"><body data-page="race" data-picking>
+</style><link rel="stylesheet" href="race.css?v=units4"><link rel="stylesheet" href="showroom.css?v=units19-405d3e57"><body data-page="race" data-picking>
 <dialog id="skyBoard" aria-labelledby="rankTitle">
  <div class="rankHeader"><div><small>SKY RUSH　/　TIME ATTACK</small><h2 id="rankTitle">最速排行榜</h2></div>
  <button id="closeBoard" type="button" aria-label="關閉排行榜">×</button></div>
@@ -61,10 +61,11 @@
    <div id="viewport" tabindex="0" aria-label="車輛 3D 預覽，拖曳旋轉，滾輪縮放"></div>
    <div class="shopTools">
     <div class="segments" role="group" aria-label="環視視角">
-     <button id="outside" aria-pressed="true">外觀 360°</button>
-     <button id="inside" aria-pressed="false" disabled>內裝 360°</button>
+     <button id="outside" aria-pressed="true">外觀</button>
+     <button id="inside" aria-pressed="false" disabled>內裝</button>
     </div>
     <div class="panelTools" role="group" aria-label="車輛操作">
+    <button id="allPanels" type="button" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 17H3v-5l4-1 3-4h5l4 5 2 1v4h-2M9 17h6M7 12h12M7 11 2 6m17 6 3-7"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg><span>全開</span></button>
     <button id="hood" type="button" hidden aria-pressed="false" aria-label="開啟前引擎蓋"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 17H2v-4l5-1 4-5h5l5 5 1 1v4h-2M9 17h6M7 12h14"/><circle cx="6.5" cy="17" r="2.25"/><circle cx="17.5" cy="17" r="2.25"/><path d="M7 12 1.5 5" stroke-width="2.4"/></svg><span>開引擎蓋</span></button>
     <button id="doors" type="button" hidden aria-pressed="false" aria-label="開啟左右車門"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 12 10 4h11v16H3zM3 12h18m-7 3h4"/></svg><span>開車門</span></button>
     <button id="rearDoors" type="button" hidden aria-pressed="false" aria-label="開啟左右後門"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 4h12l6 8-5 8H3zM3 12h18m-10 3h4"/></svg><span>開後門</span></button>
@@ -73,7 +74,7 @@
     <button id="beacon" type="button" hidden aria-pressed="false"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16v-3H4z M6 17l.9-7a5.2 5.2 0 0 1 10.2 0l.9 7 M10 13l.3-2.4M12 2V1M4 6 2 4m18 2 2-2"/></svg><span>警示燈</span></button>
     <button id="callPreview" type="button" hidden aria-pressed="false"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9v6h4l5 4V5L7 9zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg><span>警笛</span></button>
     </div>
-    <button id="lamps" aria-pressed="false" aria-label="車燈"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 6Q23 5 22 13q0 6-12 5a14 14 0 0 1 0-12ZM6 7 1 9m5 2-5 2m5 2-5 2"/></svg><span>車燈</span></button>
+    <button id="lamps" aria-pressed="false" aria-label="車燈"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 6Q23 5 22 13q0 6-12 5a14 14 0 0 1 0-12ZM6 7 1 9m5 2-5 2m5 2-5 2"/></svg></button>
     <button id="homeView" title="重設視角" aria-label="重設視角"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M4 5v5h5M4 10a8.5 8.5 0 1 1 .5 6"/></svg></button>
    </div>
    <div class="viewInfo"><span id="cabInfo"></span><button id="seat" hidden>切換中央視角</button>
@@ -483,4 +484,4 @@
  <p id="leaveNote">開啟連結將離開遊戲，返回時需重新載入。</p>
  <div id="guideLinks"></div>
  <button id="driveOn">繼續探索</button>
-</dialog><script src="route.js?v=studio3"></script></html>
+</dialog><script data-sky-build="units19-405d3e57" src="route.js?v=units19-405d3e57"></script></html>
