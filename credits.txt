@@ -76,12 +76,12 @@ CC BY 4.0
 https://creativecommons.org/licenses/by/4.0/
 Removed display tilt, aligned +Z, batched existing geometry by material, split wheels at tyre centres, adjusted glazing and paint finish. Replaced the flag artwork with white paint on the roof, mirror caps and bonnet stripes. Fitted blank plate panels.
 
-Fiat 500
-Katerina Novakova
-https://sketchfab.com/3d-models/fiat-500-2016-c2fd07f3ec3e4294aed96fdce666fe3e
-CC BY-NC-SA 4.0
-https://creativecommons.org/licenses/by-nc-sa/4.0/
-None
+Fiat Abarth 595
+Racing Carz U3D
+https://sketchfab.com/3d-models/fiat-abarth-595-4fb5ffae29e04abe946e0f365555fe3a
+CC BY 4.0
+https://creativecommons.org/licenses/by/4.0/
+Sky Rush adaptation · badge removal, material and paint changes, belts, buckles, tyre reconstruction, three optimized meshes and game lighting.
 
 市區巡邏車
 TG DIDIEK GAMES（模型頁另列 John Smith）
