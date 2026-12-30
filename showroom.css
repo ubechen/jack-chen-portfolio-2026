@@ -287,6 +287,16 @@ body[data-picking] > :is(main,header),body:not([data-picking]) #picker{display:n
 #studio[data-inside=true] .panelTools,.panelTools:not(:has(button:not([hidden]))){display:none}
 #picker .panelTools button{pointer-events:auto;display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;background:#ffffffed;color:#133451;border:1px solid #1536271f;border-radius:22px;font-size:13px;font-weight:640;height:var(--key);padding:0 12px}
 #picker .panelTools button[aria-pressed=true]{color:white;background:#152f4b}
+#picker #taxiStatus:not([hidden]){
+ display:inline-flex;align-items:center;justify-content:center;pointer-events:auto;flex:none;
+ height:var(--key);min-height:0;min-width:var(--key);padding:0 12px;white-space:nowrap;
+ border:1px solid #1536271f;border-radius:22px;font-size:13px;font-weight:700;
+ background:#ffffffed;color:#133451
+}
+#picker #taxiStatus[aria-pressed=true]{background:#152f4b;color:#ffda77}
+@container garage (max-width:480px){
+ #picker #taxiStatus:not([hidden]){padding-inline:8px;font-size:12px}
+}
 #picker .shopTools button[hidden]{display:none}
 #picker .shopTools :is(#lamps,#beacon,#callPreview,#homeView){box-sizing:border-box;width:var(--key);height:var(--key);min-height:0;flex:none;padding:0;margin:0;border-radius:50%}
 #picker .shopTools :is(#lamps,#beacon,#callPreview,#homeView) svg{width:21px;height:21px;flex:none}
