@@ -665,6 +665,18 @@ body:has(#rimEditor[open]){overflow:hidden}
  #shotPanels{display:grid;grid-template-columns:1fr 1fr;gap:6px}
  #photoRoom #shotPanels button{height:31px;padding-inline:5px;font-size:13px}
 }
+/* Keep the taxi switches on one row alongside the garage editor. */
+@media(max-width:440px) and (orientation:portrait){
+ #photoRoom #shotPanels:has([data-panel=taxiStatus]) button{font-size:13px;padding-inline:6px;min-width:40px}
+ #photoRoom #shotSettings .shotLine:has([data-panel=taxiStatus]) svg{display:none}
+}
+@media(max-width:350px) and (orientation:portrait){
+ #photoRoom #shotPanels:has([data-panel=taxiStatus]){gap:5px}
+ #photoRoom #shotPanels:has([data-panel=taxiStatus]) button{padding-inline:4px;font-size:12px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ #shotSettings .shotLine:has([data-panel=taxiStatus]) #shotLights{grid-column:auto}
+}
 #rimEditor{
  width:min(1140px,96vw);max-width:none;max-height:96dvh;overscroll-behavior:contain;
  margin:auto;padding:0;border:0;border-radius:22px;color:#eef8ff;background:#132f4b;
