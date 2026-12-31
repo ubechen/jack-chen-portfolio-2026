@@ -53,6 +53,7 @@ export async function prepareGame(root) {
     const file = 'dist/play-lab/' + name + '.html';
     let html = await readFile(file, 'utf8');
     if (html.includes('<!-- campus-search -->')) continue;
+    html = html.replaceAll('href="credits.txt"', 'href="../sky-rush/credits.html"');
     const titleTag = /<title>[^<]*<\/title>/i;
     if (!titleTag.test(html)) throw Error('Missing game title in ' + file);
     html = html.replace(titleTag, original => '<!-- campus-search -->' + (name === 'index'

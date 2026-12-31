@@ -1,121 +1,100 @@
 <!doctype html>
 <html lang="zh-Hant-TW">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <meta name="author" content="Jack Chen 陳泰運">
   <meta name="theme-color" content="#070e1d">
   <title>SKY RUSH 極速天際｜從收藏櫃開上賽道｜Jack Chen</title>
   <meta name="description" content="從收藏櫃，開上賽道。這是我做給自己玩的賽車遊戲。來挑一台車，跑兩圈，或者慢慢把玩。">
-  <link rel="icon" href="assets/sky-rush.svg" type="image/svg+xml">
-  <link rel="preload" as="image" href="assets/taipei.webp">
-  <link rel="stylesheet" href="home.css?v=07-score-qr">
-  <script defer src="home.js?v=07-score-qr"></script>
+<link rel="icon" href="art/mark.svg"><link rel="preload" as="image" href="art/F40.webp">
+<link rel="stylesheet" href="showcase.css?v=collection16"><script defer src="showcase.js?v=collection16"></script>
 </head>
-<body id="top">
-  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
-    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
-    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol viewBox="0 0 24 24" id="arrow"><path d="M3 12H21M14 5l7 7-7 7"/></symbol>
+<symbol viewBox="0 0 24 24" id="next"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol viewBox="0 0 24 24" id="external"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol viewBox="0 0 24 24" id="game"><path d="M9 5h6c4 0 5.2 2.6 6.3 8.5s-1.8 7.6-5.2 3.9L14.9 16H9.1l-1.2 1.4c-3.4 3.7-6.3 2-5.2-3.9S5 5 9 5Z"/><path d="M6 11h4M8 9v4M15 12h.1m2.2-2.3h.1"/></symbol>
+<symbol viewBox="0 0 24 24" id="lamp"><path d="M11 5q10 0 11 7-1 7-11 7-3-7 0-14ZM2 7h5M1 11h5M1 15h5M2 19h5"/></symbol>
+<symbol viewBox="0 0 24 24" id="silent"><path d="M3 9h4l5-5v16l-5-5H3ZM17 10l5 5m0-5-5 5"/></symbol>
+<symbol viewBox="0 0 24 24" id="sound"><path d="M3 9h4l5-5v16l-5-5H3ZM16 8q4 4 0 8M19 5q7 7 0 14"/></symbol>
+<symbol viewBox="0 0 24 24" id="play"><path fill="currentColor" stroke="none" d="M6 3.8v16.4q0 1.3 1.3.6L21 12.6q1-.6 0-1.2L7.3 3.2Q6 2.5 6 3.8"/></symbol>
+<symbol viewBox="0 0 24 24" id="close"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+<symbol viewBox="0 0 24 24" id="menu"><path d="M2 8h20M7 16h15"/></symbol>
     <symbol id="triangle" viewBox="0 0 24 24"><path d="m6 3 15 9-15 9z" fill="currentColor" stroke-width="1"/></symbol>
     <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
-    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
     <symbol id="drag" viewBox="0 0 32 24"><path d="m10 6-6 6 6 6m12-12 6 6-6 6"/></symbol>
     <symbol id="speaker" viewBox="0 0 24 24"><path d="M11 4 5.5 9H2v6h3.5l5.5 5zM15 9q3 3 0 6m3-9q6 6 0 12"/></symbol>
     <symbol id="quiet" viewBox="0 0 24 24"><path d="M11 4 5.5 9H2v6h3.5l5.5 5zM16 9l6 6m0-6-6 6"/></symbol>
     <symbol id="enlarge" viewBox="0 0 24 24"><path d="M3 9V4h6m6 0h6v5m0 6v5h-6M9 20H3v-5"/></symbol>
     <symbol id="shrink" viewBox="0 0 24 24"><path d="M9 4v5H3m18 0h-6V4m0 16v-5h6M3 15h6v5"/></symbol>
-    <symbol id="headlamp" viewBox="0 0 26 24"><path d="M12 5q-3 7 0 14C27 21 27 3 12 5ZM2 10l5-2m-5 6 5-2m-5 6 5-2"/></symbol>
-    <symbol id="menu" viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></symbol>
-  </svg>
-  <header>
-    <div class="nav-wrap wrap">
-      <a class="brand" href="#top" aria-label="Play Lab 回到首頁"><i class="stripe"></i>PLAY LAB</a>
-      <button class="menu" aria-label="展開導覽" aria-expanded="false" aria-controls="navigation"><svg><use href="#menu"/></svg></button>
-      <nav id="navigation" aria-label="首頁導覽">
-        <a href="#play">遊戲特色</a>
-        <a href="#story">開發故事</a>
-        <a href="#compare">模型對照</a>
-        <a class="personal" href="../">Jack 的作品集 <svg><use href="#out"/></svg></a>
-      </nav>
-    </div>
-  </header>
+</svg>
+<main>
+<section class="hero" id="top" aria-label="極速天際展示車庫">
+ <div class="stage" aria-hidden="true">
+  <div class="wall"><div class="slats"></div><div class="lightwash"></div>
+   <div class="roof"><i></i><i></i><i></i><i></i></div>
+   <div class="strip"></div>
+  </div>
+  <div class="floor"><div></div></div>
+  <div class="grain"></div>
+ </div>
+ <header>
+  <a class="brand" href="#top" aria-label="Play Lab 首頁"><span class="stripes"></span>PLAY LAB</a>
+  <nav id="nav"><a href="#collection">收藏車庫</a><a href="#features">遊戲玩法</a><a href="#story">關於作品</a></nav>
+  <a href="../" class="jack" rel="noopener" target="_blank">Jack Chen <svg><use href="#external"/></svg></a>
+  <button class="nav-toggle" aria-label="開啟選單" aria-expanded="false" aria-controls="nav"><svg><use href="#menu"/></svg></button>
+ </header>
+ <div class="showroom">
+  <div class="model" id="model">
+   <img class="reflect" src="art/F40-reflect.webp" alt="">
+   <img class="car" src="art/F40.webp" alt="紅色 F40，升起的隱藏式頭燈" fetchpriority="high">
+   <i class="glow l"></i><i class="glow r"></i>
+  </div>
+ </div>
+ <div class="pitch">
+  <h1><img src="art/mark.svg" alt="SKY RUSH"><span>極速天際</span></h1>
+  <p>小時候，我收藏模型車。<br>現在，我做了一個可以開著它們到處跑的世界。</p>
+  <a class="cta" id="start" href="../play-lab/?car=F40"><svg><use href="#game"/></svg>進入遊戲<span class="go"></span></a>
+  <button class="watch"><i><svg><use href="#play"/></svg></i>觀看完整影片　01:31</button>
+ </div>
+ <div class="dash">
+  <div class="selector" role="group" aria-label="切換展示車款">
+   <button aria-label="上一台車" id="prev" class="circle"><svg class="reverse"><use href="#next"/></svg></button>
+   <button class="counter" id="pickCar" aria-haspopup="dialog" title="查看全部車款"><div aria-live="polite"><strong>F40</strong><small><b>01</b> / 16</small></div><div class="progress"></div></button>
+   <button aria-label="下一台車" id="nextCar" class="circle"><svg><use href="#next"/></svg></button>
+  </div>
+  <a href="#collection" class="scroll">往下探索<svg><use href="#next"/></svg></a>
+  <div class="switches">
+   <button id="lampSwitch" class="circle" aria-pressed="true" aria-label="車燈" title="關閉車燈"><svg><use href="#lamp"/></svg></button>
+   <button id="audioSwitch" class="circle" aria-pressed="false" aria-label="背景音樂" title="播放背景音樂"><svg><use href="#silent"/></svg></button>
+  </div>
+ </div>
+ <audio preload="none" loop src="../play-lab/audio/music/sky-lobby.mp3" id="music"></audio>
+</section>
 
-  <main>
-    <section class="hero" aria-labelledby="title">
-      <div class="world" aria-hidden="true">
-        <div class="city"></div>
-        <div class="trails"><i></i><i></i><i></i></div>
-        <div class="foreground"></div>
-      </div>
-      <div class="hero-wrap wrap">
-        <div class="intro">
-          <h1 id="title"><img src="assets/sky-rush.svg" alt="SKY RUSH" width="844" height="286"><span>極速天際</span></h1>
-          <p>從收藏櫃，開上賽道。</p>
-        </div>
-        <div class="model" data-car="F40">
-          <div class="shadow"></div>
-          <img id="lead" src="assets/F40.webp" fetchpriority="high" width="1920" height="1080" alt="紅色 F40，升起頭燈">
-          <div class="glare" aria-hidden="true"></div>
-        </div>
-        <div class="actions">
-          <a href="../play-lab/" class="cta">立即遊玩 <svg><use href="#arrow"/></svg></a>
-          <button class="watch" aria-haspopup="dialog"><span><svg><use href="#triangle"/></svg></span>觀看預告 <small>01:31</small></button>
-        </div>
-        <div class="selector" role="group" aria-label="展示車輛">
-          <button id="lights" aria-label="展示車頭燈" aria-pressed="true" title="切換頭燈"><svg><use href="#headlamp"/></svg></button>
-          <button data-lead="F40" aria-pressed="true"><img src="assets/F40-thumb.webp" alt=""><b>F40</b></button>
-          <button data-lead="GC8" aria-pressed="false"><img src="assets/GC8-thumb.webp" alt=""><b>GC8</b></button>
-          <button data-lead="Revuelto" aria-pressed="false"><img src="assets/Revuelto-thumb.webp" alt=""><b>LB744</b></button>
-          <button data-lead="Taxi" aria-pressed="false"><img src="assets/Taxi-thumb.webp" alt=""><b>計程車</b></button>
-        </div>
-        <a class="scroll" href="#play"><svg><use href="#arrow"/></svg>SCROLL</a>
-      </div>
-    </section>
-
-    <section id="play" class="block play">
-      <div class="wrap content">
-        <div class="eyebrow"><i class="stripe"></i> GAMEPLAY</div>
-        <h2>想飆兩圈，還是玩一下午？</h2>
-        <div class="demo">
-          <div class="features" role="group" aria-label="遊戲特色">
-            <button aria-pressed="true" data-reel="race"><em>01</em> 雙車競賽 <svg><use href="#arrow"/></svg></button>
-            <button aria-pressed="false" data-reel="garage"><em>02</em> 車庫賞車 <svg><use href="#arrow"/></svg></button>
-            <button aria-pressed="false" data-reel="tune"><em>03</em> 改裝零件 <svg><use href="#arrow"/></svg></button>
-            <button aria-pressed="false" data-reel="photo"><em>04</em> 自由攝影 <svg><use href="#arrow"/></svg></button>
-          </div>
-          <div class="reel">
-            <video id="clip" controlslist="nodownload" draggable="false" muted playsinline loop preload="none" poster="assets/race.jpg" aria-label="雙車競賽遊戲畫面"></video>
-            <button id="motion" aria-label="播放片段"><svg><use href="#triangle"/></svg></button>
-          </div>
-          <p class="description" aria-live="polite">挑一台對手，連級距也可以自己決定。切進駕駛座，聽引擎拉轉，出彎再按下氮氣。</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="story" class="story block">
-      <div class="wrap content">
-        <div class="story-photo">
-          <picture>
-            <source media="(max-width: 600px)" srcset="assets/shelf-mobile.webp">
-            <img src="assets/shelf.webp" width="1400" height="788" loading="lazy" alt="我的收藏櫃裡，紅色白頂 MINI 停在一排小車中間">
-          </picture>
-          <img class="snapshot" src="assets/cabinet.webp" width="720" height="900" loading="lazy" alt="擺滿模型車的玻璃櫃">
-        </div>
-        <div class="story-copy">
-          <div class="eyebrow"><i class="stripe"></i> BEHIND SKY RUSH</div>
-          <h2>如果這些模型車，<br>真的能開呢？</h2>
-          <p>我是 Jack，從小就喜歡車，也一直有收藏模型車的習慣。拿起一台，轉個角度，打開車門，湊近看裡面的排檔桿。這樣就能玩很久。</p>
-          <p>後來，我乾脆把自己想玩的樣子做成一款遊戲。想比快就上賽道，有時候只想替一台車試遍所有輪圈，再找個喜歡的角度拍張照。</p>
-          <p>SKY RUSH 是我留給自己練功的地方。每次想到一個想玩的細節，我就回來多做一點。</p>
-          <a class="text-link" href="#compare">看看模型變成遊戲裡的樣子 <svg><use href="#arrow"/></svg></a>
-        </div>
-      </div>
-    </section>
+<section class="collection light block" id="collection">
+ <div class="wrap">
+  <div class="intro">
+   <div><small class="kicker">THE COLLECTION</small>
+    <h2>有些車，光是停著看，<br>就已經很快樂。</h2>
+    <p>我從小就喜歡汽車，也收了不少模型車。偶爾打開車門看看內裝，換個角度研究輪圈，這樣就能玩上好一陣子。</p>
+    <p>做 SKY RUSH 的時候，我終於能把喜歡的車都放進同一座車庫。從收藏櫃裡的 XJ220，到每天在路上遇見的小黃，都能挑一台開出去。</p>
+   </div>
+   <figure class="album">
+    <img src="assets/shelf.webp" loading="lazy" alt="Jack 的模型車收藏櫃">
+    <figcaption><span>我的收藏櫃</span><div class="tabs" id="photos"><button aria-pressed="true">收藏合照</button><button>實體模型</button><button>遊戲車款</button></div></figcaption>
+   </figure>
+  </div>
+  <div class="line"><h3>挑一台，進車庫</h3><div class="tabs" id="filter"><button aria-pressed="true">全部 16</button><button>經典性能</button><button>街頭小車</button><button>台灣日常</button></div></div>
+  <div class="fleet"></div>
+ </div>
+</section>
 
     <section id="compare" class="compare block">
       <div class="wrap content">
-        <div class="eyebrow"><i class="stripe"></i> MODEL TO GAME</div>
+        <div class="kicker">MODEL TO GAME</div>
         <div class="compare-head">
           <h2>收藏櫃與車庫</h2>
           <div class="choices" role="group" aria-label="選擇對照車款">
@@ -127,7 +106,7 @@
           </div>
         </div>
         <figure>
-          <div class="stage" data-match="F40">
+          <div class="splitStage" data-match="F40">
             <img loading="lazy" draggable="false" class="game" alt="遊戲裡的 F40" src="assets/F40-game.webp">
             <img loading="lazy" draggable="false" class="real" alt="實體 F40 模型車" src="assets/F40-model.webp">
             <span class="tag left">模型實拍</span><span class="tag right">遊戲畫面</span>
@@ -141,34 +120,96 @@
         </figure>
       </div>
     </section>
-    <section class="end">
-      <div class="wrap content">
-        <h2>換你挑一台了。</h2>
-        <a href="../play-lab/" class="cta">立即遊玩 <svg><use href="#arrow"/></svg></a>
-      </div>
-    </section>
-  </main>
-  <footer>
-    <div class="wrap">
-      <div class="credits"><i class="stripe"></i><span>SKY RUSH <span>by Jack Chen</span></span></div>
-      <a href="../">看看我的其他作品 <svg><use href="#out"/></svg></a>
-      <a href="#top" aria-label="回到頁首" class="back"><svg><use href="#arrow"/></svg></a>
-    </div>
-  </footer>
-  <dialog aria-label="SKY RUSH 極速天際遊戲預告片">
-    <button class="close" aria-label="關閉預告片" autofocus><svg><use href="#close"/></svg></button>
-    <div class="cinema">
+<section class="features block" id="features">
+ <div class="wrap">
+  <small class="kicker">THE LITTLE DETAILS</small>
+  <h2>大概沒有人會注意到，<br>但我自己會。</h2>
+  <div class="featureGrid">
+   <div class="screen"><video controlslist="nodownload" draggable="false" muted playsinline loop preload="none" poster="media/F40-lights.webp" src="media/F40-awake.mp4"></video><button class="circle pause" aria-label="暫停影片">Ⅱ</button></div>
+   <div class="details">
+    <button aria-pressed="true"><em>01</em><span>F40 的翻燈<small>打開頭燈，看它們慢慢從車身探出來。</small></span></button>
+    <button><em>02</em><span>排檔桿的行程<small>換檔時，金屬排檔桿沿著格柵移動。</small></span></button>
+    <button><em>03</em><span>小黃的空車燈<small>切換載客狀態，車頂和擋風玻璃裡的燈也跟著變。</small></span></button>
+   </div>
+  </div>
+ </div>
+</section>
+<section class="tune light block" id="chiron">
+ <div class="wrap">
+  <div class="paletteHead"><small class="kicker">CHIRON　 /　 12 FINISHES</small><h2>換個顏色看看。</h2></div>
+  <div class="colorPanel">
+   <div class="paintTitle"><strong id="colorName" aria-live="polite">法國藍</strong><small id="colorIndex">01 / 12</small></div>
+   <div id="colors" aria-label="選擇 Chiron 塗裝" role="group"></div>
+   <a class="plain" href="../play-lab/?car=Chiron&amp;paint=0" id="customize">進車庫改裝 <svg><use href="#arrow"/></svg></a>
+  </div>
+  <div class="viewerBox">
+   <div id="orbit">
+    <img id="tuner" loading="lazy" src="art/paint-0.webp" alt="法國藍 Chiron">
+    <canvas tabindex="0" aria-label="Chiron 3D 展示，拖曳或使用方向鍵環繞，按加減鍵縮放"></canvas>
+   </div>
+   <div class="toolRow"><span id="viewHelp" role="status">正在準備 360° 視角…</span>
+    <div class="viewTools" hidden><button id="zoomOut" aria-label="縮小">−</button><button id="zoomIn" aria-label="放大">＋</button><button id="spin" aria-pressed="false">自動旋轉</button><button id="restore">重設視角</button></div>
+   </div>
+  </div>
+ </div>
+</section>
+<section class="drive block" id="play">
+ <div class="wrap">
+  <small class="kicker">FROM MY SHELF TO THE TRACK</small>
+  <h2>收藏的車，<wbr><span>終於可以開了。</span></h2>
+  <div class="race screen"><video controlslist="nodownload" draggable="false" muted playsinline loop src="media/pocket.mp4" poster="art/pocket.jpg" preload="none"></video><button class="circle pause" aria-label="暫停影片">Ⅱ</button></div>
+  <div class="line">
+   <div class="tabs" id="racing"><button aria-pressed="true">雙車對決</button><button>夜間追逐</button><button>實機起跑</button><button>車庫賞車</button><button>改裝零件</button><button>自由攝影</button></div>
+   <a href="../play-lab/?car=500&course=exhibit" class="plain" id="raceLink">準備競賽 <svg><use href="#arrow"/></svg></a>
+  </div>
+ </div>
+</section>
+<section class="tour block light">
+ <div class="wrap">
+  <small class="kicker">SLOW DOWN</small>
+  <h2>偶爾，也想慢慢開。</h2>
+  <div class="line">
+   <div class="tabs" id="course"><button aria-pressed="true">城市景觀線</button><button>展場賽道</button><button>四彎外圈</button></div>
+   <div class="tabs" id="time"><button>白天</button><button aria-pressed="true">黃昏</button><button>夜晚</button></div>
+  </div>
+  <img loading="lazy" id="scenery" src="media/Taxi-dusk.webp" alt="黃昏的城市景觀線">
+  <div class="line"><span id="routeText">開著小黃，到城市裡找個拍照的好位置。</span><a class="plain" id="explore" href="../play-lab/?car=Taxi&mode=explore&course=city&lighting=dusk">自由探索 <svg><use href="#arrow"/></svg></a></div>
+ </div>
+</section>
+<section class="gallery block">
+ <div class="wrap">
+  <small class="kicker">PHOTO MODE</small>
+  <h2>再往左一點，<wbr><span>這個角度更好看。</span></h2>
+  <div class="prints">
+   <button><img loading="lazy" src="media/F40-atelier.webp" alt="F40 · 打開來看"><span>F40 <small>車庫</small></span></button>
+   <button><img loading="lazy" src="art/blue-hour.jpg" alt="959 · 黃昏的觀景台"><span>959 <small>黃昏</small></span></button>
+   <button><img loading="lazy" src="media/JZA80-orange.webp" alt="JZA80 · 橘色改裝"><span>JZA80 <small>改裝</small></span></button>
+   <button><img loading="lazy" src="art/after-dark.jpg" alt="LB744 · 夜晚的城市"><span>LB744 <small>夜景</small></span></button>
+  </div>
+ </div>
+</section>
+<section class="story light block" id="story"><div class="wrap">
+ <small class="kicker">AN ONGOING SIDE PROJECT</small>
+ <h2>長大以後，<wbr><span>還是喜歡玩車。</span></h2>
+ <p>我是 Jack Chen，產品經理，也是模型車收藏者。</p>
+ <p>玩著玩著，總會冒出新點子。小黃能不能真的跳表？拍照時轉動前輪，方向盤是不是也該跟著轉？我把這些念頭一個一個做進 SKY RUSH。只要還有想試的事，這座車庫就會繼續長大。</p>
+ <a class="plain" href="../" rel="noopener" target="_blank">逛逛我的作品集 <svg><use href="#external"/></svg></a>
+</div></section>
+</main>
+<footer><img src="art/mark.svg" alt="Sky Rush"><a href="../play-lab/" class="cta"><svg><use href="#game"/></svg>進入遊戲<span class="go"></span></a><a class="credit" href="credits.html">模型與素材來源</a><a class="circle up" href="#top" aria-label="回到頂端"><svg><use href="#arrow"/></svg></a></footer>
+<dialog id="carList" aria-labelledby="pickTitle"><div class="chooserHead"><h2 id="pickTitle">選擇展示車款</h2><button class="circle" aria-label="關閉選車"><svg><use href="#close"/></svg></button></div><div id="thumbnails"></div></dialog>
+<dialog id="viewer" aria-label="影片與相片檢視"><button class="circle close" aria-label="關閉"><svg><use href="#close"/></svg></button>    <div class="cinema">
       <video id="film" controls controlslist="nodownload" draggable="false" playsinline preload="none" poster="assets/trailer.webp" aria-label="SKY RUSH 極速天際完整預告片"></video>
       <div class="transport" role="group" aria-label="預告片播放控制" hidden>
         <button id="play-film" aria-label="播放"><svg aria-hidden="true"><use href="#triangle"/></svg></button>
-        <span id="time">0:00</span>
+        <span id="elapsed">0:00</span>
         <input type="range" id="seek" min="0" max="91.33" step="0.1" value="0" aria-label="播放進度" disabled>
         <span id="duration">1:31</span>
-        <button id="sound" aria-label="靜音"><svg aria-hidden="true"><use href="#speaker"/></svg></button>
+        <button id="filmSound" aria-label="靜音"><svg aria-hidden="true"><use href="#speaker"/></svg></button>
         <input type="range" id="volume" min="0" max="1" step="0.05" value="1" aria-label="音量">
         <button id="expand-film" aria-label="全螢幕"><svg aria-hidden="true"><use href="#enlarge"/></svg></button>
       </div>
     </div>
-  </dialog>
+<img alt="" hidden></dialog>
 </body>
 </html>

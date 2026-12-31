@@ -1,0 +1,100 @@
+:root{--navy:#0b192e;--gray:#54647a;--line:#d3dce5;--gold:#ffcf07;--link:#13578b}
+*{box-sizing:border-box}
+body{margin:0;color:var(--navy);background:#f4f6f9;font:16px/1.75 "Helvetica Neue",Arial,"PingFang TC",sans-serif;-webkit-font-smoothing:antialiased}
+.content{width:min(1180px,88%);margin:auto}
+a,button{color:inherit;text-decoration:none;cursor:pointer}
+button,input{border:0;background:none;font:inherit;padding:0}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #418fc6;outline-offset:3px}
+header{overflow:hidden;position:relative;background:radial-gradient(ellipse 48% 93% at 75% 76%,#4b7196,#182e48 49%,#091629 85%,#081426);color:white}
+header .content{position:relative}
+nav,footer,.summary,.search,#categories button,.meta,.groupTitle,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+nav{height:83px;font-size:14px;position:relative;z-index:1;border-bottom:1px solid #ffffff26}
+nav img{display:block;width:125px}
+nav a:hover{color:var(--gold)}
+.title{position:relative;padding:52px 0 68px;z-index:1}
+.title small,.original,footer,.summary{font-size:14px;font-weight:600;letter-spacing:.03em}
+.title small{display:flex;align-items:center;color:var(--gold);font-size:12px;letter-spacing:.15em}
+.title small:before,.groupTitle:before{content:'';display:block;width:18px;height:13px;transform:skew(-23deg);background:linear-gradient(90deg,#ffc400 40%,transparent 40% 60%,#ffc400 60%);margin-right:12px}
+h1,h2,h3,p{margin:0}
+h1{margin:14px 0 12px;font-size:clamp(38px,4.4vw,64px);letter-spacing:.02em;line-height:1.28}
+.title p{color:#d4deec}
+.heroCar{width:52%;position:absolute;right:-2%;top:61%;transform:translateY(-50%);filter:contrast(1.1)}
+main.content{padding:55px 0 96px;display:grid;grid-template-columns:242px minmax(0,1fr);gap:clamp(36px,5vw,88px);align-items:start}
+aside{position:sticky;top:32px;max-height:calc(100svh - 48px);overflow:auto}
+.search{border:1px solid #c0cedb;background:white;border-radius:7px;gap:9px;justify-content:start;padding:0 13px}
+.search:focus-within{border-color:#176bab}
+.search svg{width:19px;height:19px;stroke:#55657c;stroke-width:1.8;fill:none;flex:none}
+.search input{width:100%;min-width:0;font-size:15px;color:inherit;height:48px}
+.search input:focus-visible{outline:none}
+#categories{margin:20px 0;padding-bottom:20px;border-bottom:1px solid var(--line)}
+#categories button{color:#46566c;width:100%;padding:10px 15px;font-size:15px;line-height:1.8;text-align:left;border-radius:6px}
+#categories span{font:12px Menlo,monospace;opacity:.8}
+#categories button:hover{background:#e8eef5}
+#categories [aria-pressed=true],#categories [aria-pressed=true]:hover{background:var(--navy);color:white;font-weight:600}
+#categories [aria-pressed=true] span{color:var(--gold);opacity:1}
+.original,.summary{color:var(--gray)}
+.summary{line-height:24px}
+.summary button,.original:hover,a.link,summary{color:var(--link)}
+.original{display:inline-block;padding:0 12px}
+.groupTitle{justify-content:start;gap:0;margin:24px 0 12px}
+.groupTitle h2{font-size:26px}
+.groupTitle:before{height:18px;width:20px}
+section+section{margin-top:50px}
+.desc{color:var(--gray);font-size:15px;margin:10px 0 22px}
+article{border-top:1px solid var(--line);padding:23px 0;overflow-wrap:anywhere}
+article.vehicle{display:grid;grid-template-columns:148px 1fr;gap:24px;align-items:start}
+.thumb{background:linear-gradient(140deg,#e4eaf1,#fff);border:1px solid #dae2ec;border-radius:8px;aspect-ratio:1.55;display:grid;place-items:center;overflow:hidden}
+.thumb img{width:100%}
+.tag{font-size:13px;color:#46566d;font-weight:600}
+h3{line-height:1.4;font-size:19px;letter-spacing:.005em}
+.meta{justify-content:start;flex-wrap:wrap;gap:7px 17px;margin-top:8px;font-size:14px}
+.meta a,.row a,.desc a{font-weight:600}
+.meta a.license{font-size:12px;border:1px solid #c0d2e2;padding:1px 8px;border-radius:4px;letter-spacing:.02em;background:#eaf1f8}
+a.link:hover,summary:hover,.summary button:hover,.original:hover{text-decoration:underline;text-underline-offset:4px}
+article p,.licenseText{color:#475772;font-size:15px;margin-top:9px;line-height:1.78}
+.row{flex-wrap:wrap;justify-content:start;gap:5px 16px}
+.row span,.row a{font-size:15px}.row span{color:#53627a}
+.row a{margin-left:auto}
+details{margin-top:9px}
+summary{font-size:14px;cursor:pointer;width:fit-content}
+.licenseText{white-space:pre-line}
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--gray)}
+[hidden]{display:none!important}
+@media(max-width:980px){
+ .heroCar{width:48%;right:-5%}
+ .title p{max-width:50%}
+ main.content{grid-template-columns:210px minmax(0,1fr);gap:30px}
+ article.vehicle{grid-template-columns:104px 1fr;gap:14px}
+ .search{padding:0 8px}
+}
+@media(max-width:800px){
+ nav{height:65px;font-size:13px}nav img{width:104px}
+ .title{padding:35px 0 42px}
+ .title p{font-size:14px;max-width:52%;text-wrap:balance}
+ main.content{display:block;padding:0 0 38px}
+ aside{background:#f4f6f9;z-index:4;padding:17px 1px 0;top:0;max-height:none;overflow:visible}
+ .search input{font-size:16px;height:44px}
+ #categories{margin:12px 0;display:flex;overflow-x:auto;gap:6px;padding-bottom:12px;scrollbar-width:none}
+ #categories button{font-size:13px;flex:none;width:auto;white-space:nowrap;padding:7px 12px;background:#e6ecf3;gap:7px}
+ .original{position:absolute;top:calc(100% + 12px);right:0;font-size:12px;line-height:24px;padding:0;background:#f4f6f9}
+ .summary{font-size:13px;justify-content:start;gap:9px;padding-right:100px}
+ .groupTitle h2{font-size:22px}
+ .row a{margin-left:0}
+ .summary button{white-space:nowrap}
+}
+@media(max-width:585px){
+ h1{font-size:32px;margin:11px 0 8px}
+ .heroCar{display:none}
+ .title p{max-width:none;line-height:1.6}
+ .title small{font-size:11px}
+ .title{padding:28px 0 33px}
+ article.vehicle{position:relative;display:block;padding:20px 0}
+ .thumb{position:absolute;width:90px;top:17px;right:0}
+ .thumb+div h3{padding-right:95px;min-height:28px}
+ .thumb+div .meta{padding-right:92px;min-height:30px}
+ .meta{gap:6px 11px}
+ .meta a.license{font-size:11px;padding:2px 5px}
+ h3{font-size:17px}
+ footer{font-size:12px}
+}
+@media(max-height:480px){aside{position:static}.original{position:static}}
