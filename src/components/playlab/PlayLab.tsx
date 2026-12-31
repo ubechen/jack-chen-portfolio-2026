@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
 import {
+  ArrowUpRight,
   ChevronLeft,
   ChevronRight,
   Flag,
@@ -192,7 +193,7 @@ export default function PlayLab({ initial, initialCar, audio, night }: Props) {
     // Give the game its own document and release the campus WebGL scene.
     const url = gameURL('./');
     url.search = new URLSearchParams({
-      v: 'units33', car: car.code, lighting: night ? 'night' : 'day', course: course.id,
+      v: 'units34', car: car.code, lighting: night ? 'night' : 'day', course: course.id,
     }).toString();
     const selection = manual.current ? 'manual' : initialCar ? 'garage' : 'default';
     url.searchParams.set('entry', source);
@@ -219,6 +220,9 @@ export default function PlayLab({ initial, initialCar, audio, night }: Props) {
       <header>
         <Gamepad2 aria-hidden />
         <h2>Play Lab</h2>
+        <a className="pl-credit" href={import.meta.env.BASE_URL + 'sky-rush/'} target="_blank" rel="noopener">
+          遊戲介紹<ArrowUpRight aria-hidden /><span className="sr-only">（另開分頁）</span>
+        </a>
         {catalog && (
           <button
             className="pl-music" aria-pressed={musicOn} aria-label="背景音樂"

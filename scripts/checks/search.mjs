@@ -12,7 +12,7 @@ assert(read('robots.txt').includes('Sitemap: ' + root + 'sitemap.xml'));
 assert(!/Disallow:\s*\//i.test(read('robots.txt')));
 const projects = ['moldmage','angleasy','ai-pc','amr-robot','drone','esg-board-game'].map(name => 'project/' + name + '/');
 const paths = ['', 'index-backup/', 'about/', 'resume/', 'studio/', 'workshop/', 'workshop/resources/',
-  'workshop/services/', ...projects, ...(game ? ['play-lab/'] : [])];
+  'workshop/services/', 'sky-rush/', ...projects, ...(game ? ['play-lab/'] : [])];
 assert.deepEqual(urls, paths.map(path => root + path).sort(), 'Unexpected sitemap contents');
 const docs = new Map();
 const titles = new Set();
@@ -124,8 +124,12 @@ for (const [url, doc] of docs) {
 for (const path of [...projects, 'index-backup/', 'studio/', 'resume/', 'about/', 'workshop/resources/', 'workshop/services/']) {
   assert(edges.get(root).has(root + path), 'No direct link: ' + path);
 }
+for (const from of [root, root + 'index-backup/']) {
+  assert(edges.get(from).has(root + 'sky-rush/'), 'Missing game introduction on ' + from);
+}
+assert(edges.get(root + 'sky-rush/').has(root));
 if (game) {
-  assert(edges.get(root + 'index-backup/').has(root + 'play-lab/'));
+  assert(edges.get(root + 'sky-rush/').has(root + 'play-lab/'));
   assert(edges.get(root + 'play-lab/').has(root + 'index-backup/'));
 }
 const reachable = new Set([root]);

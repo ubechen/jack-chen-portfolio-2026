@@ -68,7 +68,8 @@
   margin-right: auto;
 }
 .pl-modal .pl-credit {
-  font-size: 12px;
+  white-space: nowrap;
+  font-size: 13px;
   gap: 3px;
   color: #526579;
 }

@@ -43,6 +43,48 @@ for (const file of await collect(out)) {
 if (!root || !root.endsWith('/') || [...urls].some(url => !url.startsWith(root))) {
   throw Error('Inconsistent site URLs');
 }
+// The standalone introduction lives in public/ so it can load without the campus bundle.
+// Read the source on both build passes to keep canonical and social tags idempotent.
+const introURL = root + 'sky-rush/';
+const image = introURL + 'assets/cover.jpg';
+const intro = await readFile('public/sky-rush/index.html', 'utf8');
+const { window: introWindow } = new JSDOM(intro);
+const head = introWindow.document.head;
+const title = head.querySelector('title').textContent;
+const description = head.querySelector('meta[name="description"]').content;
+const home = new JSDOM(await readFile('dist/index.html', 'utf8'));
+const author = JSON.parse(home.window.document.querySelector('script[type="application/ld+json"]').textContent)
+  ['@graph'].find(node => node['@type'] === 'Person');
+home.window.close();
+introWindow.close();
+const data = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    author,
+    { '@type': 'WebPage', url: introURL, name: title, description, image, inLanguage: 'zh-Hant-TW',
+      author: { '@id': author['@id'] }, isPartOf: { '@type': 'WebSite', url: root },
+      about: { '@type': 'VideoGame', name: 'SKY RUSH 極速天際', url: root + 'play-lab/' } },
+    { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Jack Chen', item: root },
+      { '@type': 'ListItem', position: 2, name: 'SKY RUSH 極速天際', item: introURL },
+    ] },
+  ],
+};
+const tags = [
+  '<link rel="canonical" href="' + introURL + '">',
+  '<meta property="og:type" content="website">',
+  '<meta property="og:url" content="' + introURL + '">',
+  '<meta property="og:locale" content="zh_TW">',
+  '<meta name="twitter:card" content="summary_large_image">',
+  ...Object.entries({title, description, image}).flatMap(([name, value]) => {
+    const escaped = value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
+    return ['<meta property="og:' + name + '" content="' + escaped + '">',
+      '<meta name="twitter:' + name + '" content="' + escaped + '">'];
+  }),
+  '<script type="application/ld+json">' + JSON.stringify(data).replaceAll('<', '\\u003c') + '</script>',
+];
+await writeFile('dist/sky-rush/index.html', intro.replace('</head>', () => tags.join('\n') + '\n</head>'));
+urls.add(introURL);
 if (withGame) urls.add(await prepareGame(root));
 
 const entries = [...urls].sort().map(url => '  <url><loc>' + url.replaceAll('&', '&amp;') + '</loc></url>');

@@ -38,8 +38,7 @@ function DirectoryLinks({ onWorkshop, close }: { onWorkshop?: () => void; close?
       {link('ChatGPT 食品包裝教學與 PDF', '/workshop/resources/')}
       {link('網站與產品體驗諮詢', '/workshop/services/')}
       <h3>個人實驗</h3>
-      {close && link('Play Lab · 遊戲介紹', '/#play-lab')}
-      <a href={import.meta.env.BASE_URL + 'play-lab/'}>極速天際 SKY RUSH · 開啟賽車遊戲<ArrowUpRight size={16} /></a>
+      <a href={import.meta.env.BASE_URL + 'sky-rush/'}>SKY RUSH 極速天際<ArrowUpRight size={16} /></a>
       <a href="https://babyflow-app.vercel.app/official" target="_blank" rel="noopener noreferrer">BabyFlow 官方介紹<span className="sr-only">（另開分頁）</span><ArrowUpRight size={16} /></a>
     </nav>
   );

@@ -113,8 +113,8 @@ const Index = () => (
           <Link to="/workshop" state={{ source: 'traditional_home' }} className="mt-3 flex w-fit items-center gap-2 min-h-11 text-sm font-semibold text-muted-foreground hover:underline">
             Jack 工作室 · 資源與合作 <ArrowRight size={16} aria-hidden="true" />
           </Link>
-          <a href={import.meta.env.BASE_URL + 'play-lab/'} className="flex w-fit min-h-11 items-center gap-2 text-sm font-semibold text-[#174d77] hover:underline">
-            互動實驗 · 試玩 SKY RUSH 網頁賽車 <ArrowRight size={16} aria-hidden="true" />
+          <a href={import.meta.env.BASE_URL + 'sky-rush/'} className="flex w-fit min-h-11 items-center gap-2 text-sm font-semibold text-[#174d77] hover:underline">
+            互動實驗 · SKY RUSH 極速天際 <ArrowRight size={16} aria-hidden="true" />
           </a>
         </div>
       </section>
