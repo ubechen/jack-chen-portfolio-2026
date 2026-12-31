@@ -129,21 +129,16 @@ figcaption{padding:16px 0;font-size:14px;font-weight:600}
 .plain svg{width:20px;transition:transform .2s}
 .plain:hover svg{transform:translateX(4px)}
 .drive{background:#0e1b2e}
-.race,.prints{margin-top:48px}
+.race{margin-top:48px}
 .race video{aspect-ratio:2.15}
 .race.full video{aspect-ratio:16/9}
-#scenery{aspect-ratio:2.5;object-fit:cover;object-position:center 55%}
-.prints{display:grid;grid-template-columns:1fr 1.53fr 1fr;gap:24px}
+#scenery{height:auto;aspect-ratio:16/9}
 .prints button{position:relative;overflow:hidden;cursor:zoom-in}
-.prints button:nth-child(odd){grid-row:span 2}
 .prints img{height:100%;object-fit:cover;transition:transform .5s}
-.prints button:hover img{transform:scale(1.05)}
-.prints span{position:absolute;inset:auto 0 0;padding:52px 20px 14px;font-size:18px;font-weight:bold;font-style:italic;background:linear-gradient(transparent,#040b17b3)}
+@media(hover:hover){.prints button:hover img{transform:scale(1.04)}}
+.prints span{position:absolute;inset:auto 0 0;padding:68px 18px 14px;font-size:18px;font-weight:bold;font-style:italic;background:linear-gradient(transparent,#040b17df)}
 .prints small{font-size:13px;font-style:normal;font-weight:400}
-.story{text-align:center}
-.story .wrap{max-width:750px}
-.story .kicker{justify-content:center}
-.story p{max-width:625px;margin:1.3em auto}
+.story p{margin:1.3em 0}
 footer{gap:40px;padding:64px var(--edge);justify-content:space-between}
 footer img{width:155px}
 footer .cta{width:210px;font-size:16px;height:48px}
@@ -188,10 +183,8 @@ body:has(dialog[open]){overflow:hidden}
  .fleet{grid-template-columns:1fr 1fr}.fleet b{font-size:16px}
  .collection .line{margin-top:36px;gap:16px}
  .tune img{grid-row:1}
- .prints{grid-template-columns:1fr 1fr;gap:12px}.prints button:nth-child(odd){grid-row:auto}
- .prints button:nth-child(3){grid-column:2;grid-row:2}
  .prints span{padding:38px 12px 12px;gap:5px;font-size:15px}
- .race,.featureGrid,.prints{margin-top:30px}.race video,#scenery{aspect-ratio:16/9}
+ .race,.featureGrid{margin-top:30px}.race video,#scenery{aspect-ratio:16/9}
  footer{flex-wrap:wrap;gap:30px 12px}
  footer img{width:105px}footer .cta{width:172px;font-size:14px;height:43px}.credit{margin:0}
  .block{padding-block:68px}.story{text-align:left}.story .kicker{justify-content:flex-start}
@@ -311,9 +304,9 @@ h2 span{white-space:nowrap}
 .seam{width:3px;background:white;position:absolute;inset:0 auto 0 var(--at);transform:translateX(-50%);box-shadow:0 0 12px #060c1830}
 .seam span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--gold);color:#061626;box-shadow:0 2px 14px #060c1850}
 .seam svg{width:32px;height:24px;stroke-width:2.5}
-#split{position:absolute;inset:0;margin:0;width:100%;height:100%;opacity:0;cursor:ew-resize;touch-action:pan-y;-webkit-appearance:none;appearance:none}
-#split::-webkit-slider-thumb{-webkit-appearance:none;width:2px;height:100%}
-#split::-moz-range-thumb{width:2px;height:100%;border:0}
+.splitStage{touch-action:pan-y pinch-zoom;cursor:ew-resize;-webkit-touch-callout:none}
+.splitStage .tag,.splitStage .seam,#split{pointer-events:none}
+#split{position:absolute;inset:0;margin:0;width:100%;height:100%;opacity:0}
 .splitStage:has(:focus-visible){outline:3px solid #66daff;outline-offset:5px}
 #viewer.movie{border:0;padding:0;overflow:visible;background:transparent;margin:auto;width:min(94vw,calc((100svh - 162px)*16/9),1440px);max-width:none;max-height:none;box-shadow:0 0 60px #0008}
 /* Keep the controls off the footage, including the QR and the end card. */
@@ -374,6 +367,9 @@ dialog.wide .close{top:max(6px,env(safe-area-inset-top));right:max(6px,env(safe-
 .model .hub img{width:900%;height:600%}
 .model .light-strip{left:8.636364%;top:39.256198%;width:30.545455%;height:23.801653%}
 .model .light-strip img{width:100%;height:1100%}
+/* XJ220 nose crop in the 2200 × 1210 hero render. */
+.model .light-strip[data-car="XJ220"]{left:10.272727%;top:47.272727%;width:27.272727%;height:15.867769%}
+.model .light-strip[data-car="XJ220"] img{width:500%;height:500%}
 .model .glow{opacity:1;transition:opacity .16s ease-out;z-index:3}
 .model.off .glow,.model.other .glow{opacity:0}
 @media (prefers-reduced-motion:no-preference){
@@ -590,3 +586,103 @@ footer{padding-block:38px}
 }
 .resting .signal{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){.model img.signal{opacity:.65}.model img.signal.amber:not(.first){opacity:0}}
+
+/* The route silhouettes follow the same centre lines as the racing minimap. */
+.trackList{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.6vw,42px);margin-top:clamp(28px,3.7vw,58px)}
+.trackList article{display:flex;flex-direction:column;align-items:flex-start}
+.trackShot{width:100%;position:relative}
+.trackShot img:first-child{height:auto;background:#141f33}
+.trackShot:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 68% 93% at 95% 4%,#061127bd,transparent)}
+.trackShot img+img{position:absolute;z-index:1;width:auto;height:34%;right:4.5%;top:7%;filter:drop-shadow(0 2px 3px #020919b0)}
+.trackInfo{width:100%;display:flex;align-items:center;gap:14px;color:var(--gold);margin:24px 0 10px;font:italic bold 16px/1.2 Arial,sans-serif}
+.trackInfo span{padding-right:14px;border-right:1px solid #8293ac7d}
+.trackInfo small{margin-left:auto;letter-spacing:.05em;font:600 13px/1.4 "Helvetica Neue",Arial,"PingFang TC",sans-serif;color:#c3d2e2}
+.trackList h3{font-size:clamp(24px,2vw,33px);line-height:1.5;letter-spacing:.01em}
+.trackList p{font-size:16px;line-height:1.85;margin:12px 0 0;text-wrap:pretty}
+.trackList p:last-of-type{margin-bottom:20px}
+.trackList .plain{margin-top:auto;font-size:15px}
+.trackList .plain svg{rotate:90deg}
+#routeText{line-height:1.7;color:var(--muted)}
+.tour .line:last-child{padding-bottom:0}
+.story .wrap{display:grid;grid-template-columns:minmax(0, .78fr) minmax(0, 1fr);grid-template-areas:"photo title" "photo body";column-gap:7%;max-width:1180px;align-content:center}
+.storyTitle{grid-area:title;align-self:end}
+.storyTitle h2{font-size:clamp(30px,3vw,46px)}
+.storyBody{grid-area:body;align-self:start}
+.storyLinks{justify-content:flex-start}
+.cabinet{grid-area:photo;align-self:center}
+.cabinet button{display:block;width:100%;position:relative;cursor:zoom-in}
+.cabinet img{height:auto}
+.cabinet span{background:#080f1bc9;border:1px solid #fff6;color:white;border-radius:50%;height:44px;width:44px;display:grid;place-items:center;position:absolute;bottom:15px;right:15px}
+.cabinet figcaption{color:var(--muted);padding:12px 0 0}
+@media(max-width:980px){
+ .trackList{grid-template-columns:1fr;gap:40px}
+ .trackList article{display:grid;grid-template-columns:minmax(0, .94fr) 1fr;column-gap:5%;align-items:start}
+ .trackShot{grid-row:1/6}
+ .trackInfo{margin:0 0 6px}
+ .trackList .plain{justify-self:start}
+ .trackList p:last-of-type{margin-bottom:10px}
+ .story .wrap{max-width:42em;grid-template-columns:1fr;grid-template-areas:"title" "photo" "body"}
+ .cabinet{width:min(100%,440px);margin:28px auto 4px}
+}
+@media(max-width:740px){
+ .trackList article{display:flex}
+ .trackInfo{margin-top:20px}
+ .trackList p{font-size:15px}
+ .trackList article+article{border-top:1px solid var(--line);padding-top:40px}
+ .trackList .plain{font-size:14px}
+ .tour .line:has(#time){flex-direction:row;align-items:center}
+ .tour #time{gap:12px}
+ #routeText{font-size:15px}
+}
+@media(max-width:380px){
+ .trackInfo{gap:9px;font-size:14px}
+ .trackInfo span{padding-right:9px}
+ .trackInfo small{font-size:12px}
+}
+
+/* Gallery: retain the original framing of portrait and landscape photos. */
+.albumBar,.albumBar>div,#photoBrowse{display:flex;align-items:center;gap:12px}
+.albumBar{justify-content:space-between;margin:32px 0 18px;color:var(--muted);font-size:14px}
+.albumBar>div{color:white}
+.albumBar strong{margin-right:8px;color:var(--gold);font-style:italic;white-space:nowrap}
+.albumBar button:disabled{opacity:.35;cursor:default}
+.prints,#photoSlides{display:flex;position:relative;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;user-select:none;-webkit-user-select:none}
+.prints::-webkit-scrollbar,#photoSlides::-webkit-scrollbar{display:none}
+.prints{--frameH:clamp(236px,24vw,350px);gap:clamp(12px,1.3vw,21px)}
+.prints button{flex:0 0 calc(var(--frameH) * 16 / 9);height:var(--frameH);scroll-snap-align:start;touch-action:pan-x pan-y pinch-zoom}
+.prints button.portrait{flex-basis:calc(var(--frameH) * 4 / 5)}
+.prints button:focus-visible{outline-offset:-4px}
+.prints .portrait span{flex-direction:column;align-items:start;gap:2px}
+.prints img,.prints span,#photoSlides img{pointer-events:none}
+.prints.dragging,#photoSlides.dragging{scroll-snap-type:none}
+.prints.dragging button,#photoSlides.dragging{cursor:grabbing}
+#viewer:not(.movie){color:white;width:min(96vw,1600px)}
+#viewer:not(.movie) .close{top:auto;bottom:calc(100% + 8px);right:0;width:44px;height:44px}
+#viewer:not(.movie)::backdrop{background:#030914}
+#photoSlides{height:min(calc(100dvh - 146px),120vw);cursor:grab}
+#photoSlides>div{flex:0 0 100%;display:grid;place-items:center;scroll-snap-align:center;scroll-snap-stop:always;position:relative;min-width:0;min-height:0;grid-template:100% / 100%}
+#photoSlides img{height:100%;max-height:100%;object-fit:contain}
+#photoSlides img:not([src]){visibility:hidden}
+#photoBrowse{justify-content:space-between;max-width:540px;margin:14px auto 0;padding-inline:6px}
+#photoBrowse .circle,.albumBar .circle{flex:none;width:44px;height:44px}
+#photoBrowse div{text-align:center;line-height:1.45}
+#photoNumber{font:italic 700 14px/1.4 Arial,sans-serif;color:var(--gold);letter-spacing:.1em}
+#photoLabel{display:block;font-size:16px}
+@media(max-width:740px){
+ .albumBar{font-size:13px;margin:20px 0 12px;gap:6px}
+ .albumBar>div{gap:7px}
+ .albumBar strong{margin-right:2px}
+ .prints{--frameH:42vw}
+ #photoLabel{font-size:14px}
+ #photoBrowse{gap:5px}
+}
+@media(max-width:380px){
+ .albumBar span{max-width:10em}
+ .albumBar .circle{width:40px;height:40px}
+}
+@media(max-height:510px) and (orientation:landscape){
+ #viewer:not(.movie){width:calc(100vw - 124px)}
+ #photoSlides{height:calc(100dvh - 70px)}
+ #viewer:not(.movie) .close{top:0;right:-52px;bottom:auto}
+ #photoBrowse{margin-top:7px}
+}

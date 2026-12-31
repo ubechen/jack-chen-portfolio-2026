@@ -8,7 +8,7 @@
   <title>SKY RUSH 極速天際｜從模型車收藏，到自己做一款賽車遊戲｜Jack Chen</title>
   <meta name="description" content="從小就喜歡汽車，也收藏了不少模型車。這次透過 AI 輔助開發，終於有機會把喜歡的車搬進遊戲裡，還真的可以開上賽道！">
 <link rel="icon" href="art/mark.svg"><link rel="preload" as="image" href="art/F40.webp">
-<link rel="stylesheet" href="showcase.css?v=studio-copy"><script defer src="showcase.js?v=studio-copy"></script>
+<link rel="stylesheet" href="showcase.css?v=photo-tour-2"><script defer src="showcase.js?v=photo-tour-2"></script>
 </head>
 <body>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -42,7 +42,7 @@
  </div>
  <header>
   <a class="brand" href="#top" aria-label="Play Lab 首頁"><span class="stripes"></span>PLAY LAB</a>
-  <nav id="nav"><a href="#collection">收藏車庫</a><a href="#features">遊戲玩法</a><a href="#story">關於作品</a></nav>
+  <nav id="nav"><a href="#collection">收藏車庫</a><a href="#features">遊戲玩法</a><a href="#tracks">賽道介紹</a><a href="#story">關於作品</a></nav>
   <a href="../" class="jack" rel="noopener" target="_blank">Jack Chen <svg><use href="#external"/></svg></a>
   <button class="nav-toggle" aria-label="開啟選單" aria-expanded="false" aria-controls="nav"><svg><use href="#menu"/></svg></button>
  </header>
@@ -84,8 +84,8 @@
     <p>這些收藏也成為開發 SKY RUSH 的靈感來源。從經典跑車 XJ220、F40，到台灣街頭常見的黃色計程車，都可以在遊戲裡找到。</p>
    </div>
    <figure class="album">
-    <img src="assets/shelf.webp" loading="lazy" alt="Jack 的模型車收藏櫃">
-    <figcaption><span>我的收藏櫃</span><div class="tabs" id="photos"><button aria-pressed="true">收藏合照</button><button>實體模型</button><button>遊戲車款</button></div></figcaption>
+    <img src="assets/shelf.webp" loading="lazy" alt="並排收藏的 MINI 與不同年代的模型車">
+    <figcaption><span>模型車合照</span><div class="tabs" id="photos"><button aria-pressed="true">收藏合照</button><button>實體模型</button><button>遊戲車款</button></div></figcaption>
    </figure>
   </div>
   <div class="line"><h3>選一台你喜歡的車</h3><div class="tabs" id="filter"><button aria-pressed="true">全部 16</button><button>經典性能</button><button>街頭小車</button><button>台灣日常</button></div></div>
@@ -116,7 +116,7 @@
           </div>
           <figcaption>
             <strong id="match-name" aria-live="polite">F40</strong>
-            <span id="hint">左右拖曳，看看實體模型車與遊戲中車輛的細節差異。</span>
+            <span id="hint">在照片上左右拖曳，比較實體模型與遊戲車款。</span>
           </figcaption>
         </figure>
       </div>
@@ -130,7 +130,7 @@
    <div class="screen"><video controlslist="nodownload" draggable="false" muted playsinline loop preload="none" poster="media/F40-lights.webp" src="media/F40-awake.mp4"></video><button class="circle pause" aria-label="暫停影片">Ⅱ</button></div>
    <div class="details">
     <button aria-pressed="true"><em>01</em><span>F40 的隱藏式頭燈<small>開啟頭燈，重現經典的翻燈設計。</small></span></button>
-    <button><em>02</em><span>排檔桿的換檔動作<small>換檔時，排檔桿會沿著金屬格柵移動。</small></span></button>
+    <button><em>02</em><span>Chiron 的升降尾翼<small>在車庫裡升起或收回尾翼，從車尾看支架和翼面怎麼動。</small></span></button>
     <button><em>03</em><span>計程車的空車燈<small>切換載客狀態時，車頂及擋風玻璃內的指示燈也會跟著變化。</small></span></button>
    </div>
   </div>
@@ -169,36 +169,161 @@
   </div>
  </div>
 </section>
-<section class="tour block light">
+<section class="tracks block" id="tracks" aria-labelledby="tracksTitle">
+ <div class="wrap">
+  <small class="kicker">TRACK GUIDE</small>
+  <h2 id="tracksTitle">三條賽道，三種跑法</h2>
+  <div class="trackList">
+   <article>
+    <div class="trackShot">
+     <img loading="lazy" width="960" height="540" src="media/exhibit-cover.webp" alt="綠色 LB744 衝過展場的方格起跑線，前方就是上坡">
+     <img loading="lazy" src="media/exhibit-map.svg" alt="展場賽道路線圖，兩側各有一組連續彎">
+    </div>
+    <div class="trackInfo"><span>01</span> 1.01 km <small>競賽・自由探索</small></div>
+    <h3>展場賽道</h3>
+    <p>我把賽道架在作品集展場裡。一起跑就得爬坡，越過工作室屋頂，接著在展區間連續左右轉彎。整圈高低差將近 25 公尺。</p>
+    <p>想超車，可以在進入北側直線前先把車頭擺正，出彎就加速。直線盡頭的髮夾彎，記得提早煞車。</p>
+    <a class="plain" href="#tour" data-preview="exhibit">看展場沿線風景 <svg><use href="#next"/></svg></a>
+   </article>
+   <article>
+    <div class="trackShot">
+     <img loading="lazy" width="960" height="540" src="media/outer-cover.webp" alt="紅色 F40 沿著高架外圈的大彎駛來，後方是園區拱門">
+     <img loading="lazy" src="media/outer-map.svg" alt="四彎外圈路線圖，四段直線連接四個直角彎">
+    </div>
+    <div class="trackInfo"><span>02</span> 0.75 km <small>競賽・自由探索</small></div>
+    <h3>四彎外圈</h3>
+    <p>第一次上賽道，我會從這裡開始。整圈沿著園區外圍的高架道路跑，路面平坦，四個大彎都轉 90 度，往內看還能俯瞰展場。</p>
+    <p>兩段長直線各有 168 公尺，出彎後可以一路催到底。換到只有 88 公尺的短直線，剛加速就得準備轉彎。</p>
+    <a class="plain" href="#tour" data-preview="outer">看外圈沿線風景 <svg><use href="#next"/></svg></a>
+   </article>
+   <article>
+    <div class="trackShot">
+     <img loading="lazy" width="960" height="540" src="media/city-cover.webp" alt="小黃駛過掛著串燈的林蔭道，遠方可以看到城市燈光">
+     <img loading="lazy" src="media/city-map.svg" alt="城市景觀線路線圖，沿著狹長的環線繞回拱門">
+    </div>
+    <div class="trackInfo"><span>03</span> 0.77 km <small>自由探索限定</small></div>
+    <h3>城市景觀線</h3>
+    <p>這條路我特別留給喜歡兜風、拍照的人。從拱門出發，沿途能看見摩天輪和山邊的纜車。黃昏停在圓山觀景台，還能把圓山飯店和台北 101 一起拍進去。</p>
+    <p>拱門、摩天輪和圓山都有停靠點。看到相機圖示，放慢到時速 20 公里以下，就能停車取景。</p>
+    <a class="plain" href="#tour" data-preview="city">看城市沿線風景 <svg><use href="#next"/></svg></a>
+   </article>
+  </div>
+ </div>
+</section>
+<section class="tour block light" id="tour" tabindex="-1">
  <div class="wrap">
   <small class="kicker">SLOW DOWN</small>
   <h2>不想比賽，也可以到處兜風</h2>
-  <p class="lead">目前設計了三條不同的路線，也可以自由切換白天、黃昏及夜晚的場景。</p>
-  <p class="lead">偶爾開著小黃在城市裡兜風，找個喜歡的角度跟台北 101 合照，也是另一種玩法。</p>
+  <p class="lead">我在三條路線上各挑了幾個拍照的角度。選一條路，換個時段，看看沿途的風景。</p>
   <div class="line">
-   <div class="tabs" id="course"><button aria-pressed="true">城市景觀線</button><button>展場賽道</button><button>四彎外圈</button></div>
-   <div class="tabs" id="time"><button>白天</button><button aria-pressed="true">黃昏</button><button>夜晚</button></div>
+   <div class="tabs" id="course" role="group" aria-label="選擇路線"><button aria-pressed="true">城市景觀線</button><button>展場賽道</button><button>四彎外圈</button></div>
+   <div class="tabs" id="time" role="group" aria-label="選擇時段"><button>白天</button><button aria-pressed="true">黃昏</button><button>夜晚</button></div>
   </div>
-  <img loading="lazy" id="scenery" src="media/Taxi-dusk.webp" alt="黃昏的城市景觀線">
-  <div class="line"><span id="routeText">開著小黃，到城市裡找個拍照的好位置。</span><a class="plain" id="explore" href="../play-lab/?car=Taxi&mode=explore&course=city&lighting=dusk">自由探索 <svg><use href="#arrow"/></svg></a></div>
+  <img loading="lazy" id="scenery" width="1920" height="1080" src="media/Taxi-dusk.webp?v=track-guide-1" alt="城市景觀線的黃昏，小黃與圓山飯店、台北 101 合影">
+  <div class="line"><span id="routeText" aria-live="polite">在圓山觀景台，讓小黃和圓山飯店、台北 101 一起入鏡。</span><a class="plain" id="explore" href="../play-lab/?car=Taxi&mode=explore&course=city&lighting=dusk">自由探索 <svg><use href="#arrow"/></svg></a></div>
  </div>
 </section>
-<section class="gallery block">
+<section class="gallery block" id="gallery">
  <div class="wrap">
   <small class="kicker">PHOTO MODE</small>
   <h2>幫自己喜歡的車拍張照</h2>
-  <p class="lead">除了開車，我自己也很喜歡在遊戲裡找不同的場景與拍攝角度，搭配改裝後的車輛，拍出自己喜歡的照片。</p>
-  <div class="prints">
-   <button><img loading="lazy" src="media/F40-atelier.webp" alt="F40 · 打開來看"><span>F40 <small>車庫</small></span></button>
-   <button><img loading="lazy" src="art/blue-hour.jpg" alt="959 · 黃昏的觀景台"><span>959 <small>黃昏</small></span></button>
-   <button><img loading="lazy" src="media/JZA80-orange.webp" alt="JZA80 · 橘色改裝"><span>JZA80 <small>改裝</small></span></button>
-   <button><img loading="lazy" src="art/after-dark.jpg" alt="LB744 · 夜晚的城市"><span>LB744 <small>夜景</small></span></button>
+  <p class="lead">我喜歡把 F40 的前後蓋都打開，湊近看引擎。偶爾也會把七種塗裝的貨車排成一列，像在家裡擺模型車一樣。</p>
+  <div class="albumBar">
+   <span>左右滑動，點開看大圖</span>
+   <div><strong>18 張</strong>
+    <button id="photoBack" class="circle" aria-controls="photoRail" aria-label="向左瀏覽相簿" disabled><svg class="reverse"><use href="#next"/></svg></button>
+    <button id="photoForward" class="circle" aria-controls="photoRail" aria-label="向右瀏覽相簿"><svg><use href="#next"/></svg></button>
+   </div>
+  </div>
+  <div class="prints" id="photoRail" role="group" aria-label="愛車攝影相簿">
+   <button type="button" aria-haspopup="dialog">
+    <img loading="lazy" draggable="false" src="media/album/hatches-sm.webp" data-full="media/album/hatches.webp" width="896" height="504" alt="595 × F56 · 展場並跑">
+    <span aria-hidden="true">595 × F56<small>展場並跑</small></span>
+   </button>
+   <button type="button" aria-haspopup="dialog" class="portrait">
+    <img loading="lazy" draggable="false" src="media/album/open-sm.webp" data-full="media/F40-atelier.webp" width="640" height="800" alt="F40 · 車庫全開">
+    <span aria-hidden="true">F40<small>車庫全開</small></span>
+   </button>
+   <button type="button" aria-haspopup="dialog">
+    <img loading="lazy" draggable="false" src="media/album/delivery-sm.webp" data-full="media/album/delivery.webp" width="896" height="504" alt="物流車隊 · 七款塗裝">
+    <span aria-hidden="true">物流車隊<small>七款塗裝</small></span>
+   </button>
+   <button type="button" aria-haspopup="dialog" class="portrait">
+    <img loading="lazy" draggable="false" src="media/album/tree-lights-sm.webp" data-full="media/album/tree-lights.webp" width="640" height="800" alt="GC8 · 林間夜跑">
+    <span aria-hidden="true">GC8<small>林間夜跑</small></span>
+   </button>
+   <button type="button" aria-haspopup="dialog">
+    <img loading="lazy" draggable="false" src="media/album/hotel-sm.webp" data-full="art/blue-hour.jpg" width="896" height="504" alt="959 · 圓山暮色">
+    <span aria-hidden="true">959<small>圓山暮色</small></span>
+   </button>
+   <button type="button" aria-haspopup="dialog">
+    <img loading="lazy" draggable="false" src="media/album/pursuit-sm.webp" data-full="media/album/pursuit.webp" width="896" height="504" alt="警車 × 國道警車 · 夜間追逐">
+    <span aria-hidden="true">警車 × 國道警車<small>夜間追逐</small></span>
+   </button>
+   <button type="button" aria-haspopup="dialog" class="portrait">
+    <img loading="lazy" draggable="false" src="media/album/taxi-sm.webp" data-full="media/album/taxi.webp" width="640" height="800" alt="計程車 · 展場巡遊">
+    <span aria-hidden="true">計程車<small>展場巡遊</small></span>
+   </button>
+   <button type="button" aria-haspopup="dialog">
+    <img loading="lazy" draggable="false" src="media/album/wing-sm.webp" data-full="media/album/wing.webp" width="896" height="504" alt="Chiron · 夜色中的尾翼">
+    <span aria-hidden="true">Chiron<small>夜色中的尾翼</small></span>
+   </button>
+   <button type="button" aria-haspopup="dialog">
+    <img loading="lazy" draggable="false" src="media/album/engine-sm.webp" data-full="media/album/engine.webp" width="896" height="504" alt="GC8 · 引擎室">
+    <span aria-hidden="true">GC8<small>引擎室</small></span>
+   </button>
+   <button type="button" aria-haspopup="dialog">
+    <img loading="lazy" draggable="false" src="media/album/service-sm.webp" data-full="media/album/service.webp" width="896" height="504" alt="郵車 × 垃圾車 · 直線對決">
+    <span aria-hidden="true">郵車 × 垃圾車<small>直線對決</small></span>
+   </button>
+   <button type="button" aria-haspopup="dialog" class="portrait">
+    <img loading="lazy" draggable="false" src="media/album/orange-sm.webp" data-full="media/JZA80-orange.webp" width="640" height="800" alt="JZA80 · 橘色改裝">
+    <span aria-hidden="true">JZA80<small>橘色改裝</small></span>
+   </button>
+   <button type="button" aria-haspopup="dialog">
+    <img loading="lazy" draggable="false" src="media/album/patrol-sm.webp" data-full="media/album/patrol.webp" width="896" height="504" alt="雙警車 · 出勤前">
+    <span aria-hidden="true">雙警車<small>出勤前</small></span>
+   </button>
+   <button type="button" aria-haspopup="dialog" class="portrait">
+    <img loading="lazy" draggable="false" src="media/album/xj-sm.webp" data-full="media/album/xj.webp" width="640" height="800" alt="XJ220 · 山城遠眺">
+    <span aria-hidden="true">XJ220<small>山城遠眺</small></span>
+   </button>
+   <button type="button" aria-haspopup="dialog">
+    <img loading="lazy" draggable="false" src="media/album/queue-sm.webp" data-full="media/album/queue.webp" width="896" height="504" alt="小黃與多元計程車 · 排班合照">
+    <span aria-hidden="true">小黃與多元計程車<small>排班合照</small></span>
+   </button>
+   <button type="button" aria-haspopup="dialog">
+    <img loading="lazy" draggable="false" src="media/album/arch-sm.webp" data-full="media/album/arch.webp" width="896" height="504" alt="C12 · 拱門前的彎道">
+    <span aria-hidden="true">C12<small>拱門前的彎道</small></span>
+   </button>
+   <button type="button" aria-haspopup="dialog">
+    <img loading="lazy" draggable="false" src="media/album/city-sm.webp" data-full="art/after-dark.jpg" width="896" height="504" alt="LB744 · 城市夜景">
+    <span aria-hidden="true">LB744<small>城市夜景</small></span>
+   </button>
+   <button type="button" aria-haspopup="dialog" class="portrait">
+    <img loading="lazy" draggable="false" src="media/album/mini-sm.webp" data-full="media/album/mini.webp" width="640" height="800" alt="F56 · 紅白雙色">
+    <span aria-hidden="true">F56<small>紅白雙色</small></span>
+   </button>
+   <button type="button" aria-haspopup="dialog">
+    <img loading="lazy" draggable="false" src="media/album/collection-sm.webp" data-full="media/album/collection.webp" width="896" height="504" alt="全車系 · 16 台大合照">
+    <span aria-hidden="true">全車系<small>16 台大合照</small></span>
+   </button>
   </div>
  </div>
 </section>
 <section class="story light block" id="story"><div class="wrap">
- <small class="kicker">AN ONGOING SIDE PROJECT</small>
- <h2>關於這個 Side Project</h2>
+ <div class="storyTitle">
+  <small class="kicker">AN ONGOING SIDE PROJECT</small>
+  <h2>關於這個 Side Project</h2>
+ </div>
+ <figure class="cabinet">
+  <button type="button" aria-label="放大我的模型車收藏櫃實拍" aria-haspopup="dialog">
+   <img loading="lazy" width="1440" height="1920" src="media/model-cabinet.webp" alt="我的雙列玻璃收藏櫃，層架上擺滿不同年代、顏色和比例的模型車">
+   <span><svg aria-hidden="true"><use href="#enlarge"/></svg></span>
+  </button>
+  <figcaption>我的模型車收藏櫃</figcaption>
+ </figure>
+ <div class="storyBody">
  <p>我是 Jack Chen，過去 8 年多主要從事產品與 UX 設計，平常也喜歡收藏模型車。</p>
  <p>以前一直想自己開發一款遊戲，但受限於自己的程式開發能力，一直沒有機會實現。這次透過 AI 輔助開發，終於完成了第一款自己的賽車遊戲。</p>
  <p>開發過程中最有趣的是，只要想到什麼新功能，就可以試著把它做出來。例如計程車能不能真的跳表？拍照時轉動前輪，方向盤是不是也應該跟著轉？</p>
@@ -207,6 +332,7 @@
  <div class="storyLinks">
   <a class="plain" href="../" rel="noopener" target="_blank">逛逛我的作品集 <svg><use href="#external"/></svg></a>
   <a href="../play-lab/" class="cta"><svg><use href="#game"/></svg>進入遊戲<span class="go"></span></a>
+ </div>
  </div>
 </div></section>
 </main>
@@ -224,6 +350,14 @@
         <button id="expand-film" aria-label="全螢幕"><svg aria-hidden="true"><use href="#enlarge"/></svg></button>
       </div>
     </div>
-<img alt="" hidden></dialog>
+<div id="photoReader" hidden>
+ <div id="photoSlides"></div>
+ <div id="photoBrowse" hidden>
+  <button class="circle" id="photoPrevious" aria-label="上一張"><svg class="reverse"><use href="#next"/></svg></button>
+  <div aria-live="polite" aria-atomic="true"><span id="photoNumber"></span><strong id="photoLabel"></strong></div>
+  <button class="circle" id="photoNext" aria-label="下一張"><svg><use href="#next"/></svg></button>
+ </div>
+</div>
+</dialog>
 </body>
 </html>

@@ -114,7 +114,19 @@ if(!reduced){
 const lightStrip=document.createElement('span')
 lightStrip.className='light-strip'
 lightStrip.setAttribute('aria-hidden','true')
-let frame=10,lights,firstShow=true
+// Frames rendered from the two different in-game hidden-lamp mechanisms.
+const lampRigs={
+ F40:{sheet:'lights.webp',columns:1,rows:11,duration:360},
+ XJ220:{sheet:'xj-shutters.webp',columns:5,rows:5,duration:440}
+}
+let lightProgress=1,firstShow=true
+function lampImages(code){
+ const rig=lampRigs[code]
+ if(!rig.images)rig.images=Promise.all([
+  decode(hubPaths+rig.sheet),decode('art/'+code+'-off.webp'),decode('art/'+code+'.webp')
+ ]).catch(()=>{rig.images=null;return null})
+ return rig.images
+}
 function lampLabel(){
  stageLamp.setAttribute('aria-pressed',lit)
  const group=signalBoxes[cars[active][0]]?'車燈與警示燈':'車燈'
@@ -162,7 +174,8 @@ async function show(step=0){
  }
  reflection.hidden=!mirror&&reflection.getAttribute('src')!==reflected
  lightStrip.remove()
- frame=lit?10:0
+ lightProgress=lit?1:0
+ if(code==='XJ220'&&!reduced)lampImages(code)
  model.classList.toggle('off',!lit)
  model.classList.toggle('other',!!active)
  if(bodyImage.getAttribute('src')!==source)bodyImage.src=source
@@ -195,30 +208,38 @@ $('#nextCar').onclick=()=>show(1)
 async function headlights(on){
  lit=on
  lampLabel()
- if(active||reduced||model.matches('.changing,.preparing'))return show()
- const token=++seq
- const target=on?10:0
- if(!lights)lights=Promise.all([decode(hubPaths+'lights.webp'),decode('art/F40-off.webp'),decode('art/F40.webp')])
- if(!lightStrip.isConnected)waitFor(160).then(()=>{if(seq===token&&!lightStrip.isConnected&&frame!==target)carStatus('車燈載入中')})
- const bundle=await lights.catch(()=>null)
+ const code=featured[active][0],rig=lampRigs[code]
+ if(!rig||reduced||model.matches('.changing,.preparing'))return show()
+ const token=++seq,target=on?1:0
+ if(!lightStrip.isConnected)waitFor(160).then(()=>{
+  if(seq===token&&!lightStrip.isConnected&&lightProgress!==target)carStatus('車燈載入中')
+ })
+ const bundle=await lampImages(code)
  if(token!==seq)return
  carStatus()
- if(!bundle){lights=null;return show()}
+ if(!bundle)return show()
  const [strip,closed,open]=bundle
  strip.alt=''
+ lightStrip.dataset.car=code
  lightStrip.replaceChildren(strip)
  model.append(lightStrip)
  bodyImage.src=closed.src
  model.classList.add('off')
- const from=frame,t0=performance.now()
+ // Reverse from the current position, keeping the timing of the game's hinge.
+ const from=lightProgress,t0=performance.now()
  function move(now){
   if(token!==seq)return
-  const amount=Math.min(1,(now-t0)/(Math.max(1,Math.abs(target-from))*36))
-  frame=Math.round(from+(target-from)*amount)
-  strip.style.transform='translateY('+(-frame*100/11)+'%)'
-  if(amount<1){requestAnimationFrame(move);return}
+  const travel=Math.max(0,now-t0)/rig.duration
+  lightProgress=on?Math.min(1,from+travel):Math.max(0,from-travel)
+  const t=lightProgress
+  const pose=code==='XJ220'?t*t*(3-2*t):t
+  const frame=Math.round(pose*(rig.columns*rig.rows-1))
+  const x=-(frame%rig.columns)*100/rig.columns
+  const y=-Math.floor(frame/rig.columns)*100/rig.rows
+  strip.style.transform='translate('+x+'%,'+y+'%)'
+  if(t!==target){requestAnimationFrame(move);return}
   bodyImage.src=(on?open:closed).src
-  bodyImage.alt='F40'+(on?'，開啟頭燈':'，關閉頭燈')
+  bodyImage.alt=code+(on?'，開啟頭燈':'，關閉頭燈')
   model.classList.toggle('off',!on)
   lightStrip.remove()
  }
@@ -280,7 +301,7 @@ for(const pic of all('.album img,#scenery')){
 tabs('#photos',i=>{
  const f=$('.album img')
  f.src='assets/'+['shelf.webp','XJ220-model.webp','XJ220-game.webp'][i]
- f.alt=$('.album span').textContent=['我的收藏櫃','XJ220 · 實體收藏','XJ220 · 數位車庫'][i]
+ f.alt=$('.album span').textContent=['模型車合照','XJ220 · 實體收藏','XJ220 · 數位車庫'][i]
 })
 function fleet(filter=0){
  $('.fleet').innerHTML=cars.map(([code,asset,title,group],i)=>filter&&filter!==group+1?'':'<a href="'+link(code)+'" aria-label="進入 '+title+' 車庫"><em>NO. '+String(i+1).padStart(2,'0')+'</em><img alt="" loading="lazy" src="media/'+asset+'-alpha.webp"><b>'+title+'</b><svg><use href="#arrow"/></svg></a>').join('')
@@ -311,7 +332,7 @@ const loadModel=new IntersectionObserver(([entry])=>{
  document.head.append(script)
 },{rootMargin:'550px'})
 loadModel.observe($('#orbit'))
-const viewer=$('#viewer'),film=$('#viewer video'),print=$('#viewer img')
+const viewer=$('#viewer'),film=$('#viewer video')
 const clips=all('.screen video')
 const observer=new IntersectionObserver(entries=>{
  for(const entry of entries){
@@ -341,28 +362,46 @@ function clip(el,name,poster){
  el.stopped=false
  sync(el)
 }
-tabs('.details',i=>clip(clips[0],['F40-awake','F40-shift','available'][i],['F40-lights.webp','F40-gate.webp','available.jpg'][i]))
+tabs('.details',i=>clip(clips[0],['F40-awake','wing-rise','available'][i],['F40-lights.webp','wing-rise.webp','available.jpg'][i]))
 tabs('#racing',i=>{
  $('.race').classList.toggle('full',i>=2)
  clip(clips[1],['pocket','intercept','LB744-launch','garage','tune','photo'][i])
  $('#raceLink').firstChild.nodeValue=(i===5?'自由探索':i>=3?'進入車庫':'準備競賽')+' '
  $('#raceLink').href=link(['500','Patrol','Revuelto','Taxi','Patrol','959'][i],i===5?'&course=city&mode=explore':'&course=exhibit'+(i===1?'&lighting=night':''))
 })
+const trips=[
+ {code:'Taxi',tag:'city',file:'Taxi',views:[
+  '沿著高架彎道往前開，左邊是河上的橋，右邊是山腰的纜車。',
+  '在圓山觀景台，讓小黃和圓山飯店、台北 101 一起入鏡。',
+  '入夜後，摩天輪亮了起來，遠處還看得到一整排纜車。'
+ ]},
+ {code:'Revuelto',tag:'exhibit',file:'LB744',views:[
+  '開上展場屋頂，從這裡能看見園區拱門和下一段起伏的彎道。',
+  '傍晚經過我的工作室，沿著橘色護欄，從屋頂繞回展場。',
+  '沿著藍色護欄繞過展示櫃，抬頭還能看見高架賽道。'
+ ]},
+ {code:'F40',tag:'outer',file:'F40',views:[
+  '貼著大彎的內側走，從高處看看工作室和樹梢。',
+  '穿過最後一個彎，夕陽照著拱門和前方的長直線。',
+  '轉過拱門旁的大彎，一邊是城市夜景，一邊是打了燈的園區。'
+ ]}
+]
 let course=0,time=1
 function updateTrip(){
- const [code,tag,name,text]=[
- ['Taxi','city','Taxi','開著小黃，到城市裡找個拍照的好位置。'],
- ['Revuelto','exhibit','LB744','跟著連續彎道，繞一圈作品集展場。'],
- ['F40','outer','F40','帶著 F40，沿著四個大彎繞一圈。']
- ][course]
+ const {code,tag,file,views}=trips[course]
  const period=['day','dusk','night'][time]
- $('#scenery').src='media/'+name+'-'+period+'.webp'
- $('#scenery').alt=all('#time button')[time].textContent+'的'+all('#course button')[course].textContent
- $('#routeText').textContent=text
+ const scenery=$('#scenery')
+ scenery.src='media/'+file+'-'+period+'.webp?v=track-guide-1'
+ scenery.alt=all('#time button')[time].textContent+'的'+all('#course button')[course].textContent+'，'+(file==='Taxi'?'黃色計程車':file)+'。'+views[time]
+ $('#routeText').textContent=views[time]
  $('#explore').href=link(code,'&mode=explore&course='+tag+'&lighting='+period)
 }
 tabs('#course',i=>{course=i;updateTrip()})
 tabs('#time',i=>{time=i;updateTrip()})
+all('[data-preview]').forEach(a=>a.addEventListener('click',()=>{
+ const i=trips.findIndex(t=>t.tag===a.dataset.preview)
+ all('#course button')[i].click()
+}))
 updateTrip()
 const quality=document.createElement('select')
 quality.id='movieQuality'
@@ -434,20 +473,144 @@ for(const v of clips){
  for(const type of ['playing','pause','emptied','canplay'])v.addEventListener(type,ready)
  v.addEventListener('error',()=>status('短片無法載入',()=>{ready();v.load();v.stopped=false;sync(v)}))
 }
-const printStatus=loadStatus(viewer)
-print.onload=()=>printStatus()
-print.onerror=()=>printStatus('相片無法載入',()=>{printStatus('相片載入中');print.src=print.src})
+// Keep the strip and the large viewer native scroll surfaces for touch and trackpads.
+// Mouse drags release onto the nearest photograph without triggering its click.
+function mouseScroll(el, snap) {
+ let drag
+ el.addEventListener('pointerdown',e=>{
+  if(e.pointerType!=='mouse'||e.button!==0||e.target.closest('.loadStatus'))return
+  drag={id:e.pointerId,x:e.clientX,left:el.scrollLeft}
+ })
+ el.addEventListener('pointermove',e=>{
+  if(!drag||drag.id!==e.pointerId||!(e.buttons&1)||el.scrollWidth<=el.clientWidth)return
+  const distance=e.clientX-drag.x
+  if(!drag.moved&&Math.abs(distance)<5)return
+  if(!drag.moved){
+   drag.moved=true
+   el.setPointerCapture(e.pointerId)
+   el.classList.add('dragging')
+  }
+  el.scrollLeft=drag.left-distance
+ })
+ function finish(e){
+  if(!drag||drag.id!==e.pointerId)return
+  const last=drag
+  drag=null
+  if(!last.moved)return
+  const end=el.scrollLeft
+  el.classList.remove('dragging')
+  snap(last.left,end)
+ }
+ for(const type of ['pointerup','lostpointercapture','pointercancel'])el.addEventListener(type,finish)
+}
+const rail=$('.prints'),photos=all('.prints img')
+const back=$('#photoBack'),forward=$('#photoForward')
+$('.albumBar strong').textContent=photos.length+' 張'
+const motion=reduced?'instant':'smooth'
+const photoLeft=i=>photos[i].parentElement.offsetLeft
+function railIndex(left){
+ return photos.reduce((best,_,i)=>Math.abs(photoLeft(i)-left)<Math.abs(photoLeft(best)-left)?i:best,0)
+}
+function panRail(i,behavior=motion){
+ rail.scrollTo({left:photoLeft(Math.max(0,Math.min(photos.length-1,i))),behavior})
+}
+function railEnds(){
+ back.disabled=rail.scrollLeft<=1
+ forward.disabled=rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-1
+}
+back.onclick=()=>panRail(railIndex(rail.scrollLeft)-1)
+forward.onclick=()=>panRail(railIndex(rail.scrollLeft)+1)
+rail.addEventListener('scroll',railEnds,{passive:true})
+new ResizeObserver(railEnds).observe(rail)
+rail.addEventListener('keydown',e=>{
+ if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return
+ const i=photos.indexOf(e.target.querySelector('img'))
+ if(i<0)return
+ e.preventDefault()
+ const next=Math.max(0,Math.min(photos.length-1,i+(e.key==='ArrowRight'?1:-1)))
+ photos[next].parentElement.focus({preventScroll:true})
+ panRail(next)
+})
+mouseScroll(rail,(start,end)=>{
+ const i=railIndex(start)
+ const step=Math.abs(end-start)>35?Math.sign(end-start):0
+ const nearest=railIndex(end)
+ panRail(i===nearest?i+step:nearest)
+})
+const reader=$('#photoReader'),slides=$('#photoSlides'),browse=$('#photoBrowse')
+let currentPhoto=0
+function readPhoto(index){
+ const img=photos[index]
+ currentPhoto=index
+ for(const [i,slide] of Array.from(slides.children).entries()){
+  slide.setAttribute('aria-hidden',i!==index)
+  if(Math.abs(index-i)>2)slide.querySelector('img').removeAttribute('src')
+ }
+ $('#photoNumber').textContent=String(index+1).padStart(2,'0')+' / '+photos.length
+ $('#photoLabel').textContent=img.alt
+ // Only request the full image and neighbours when someone opens the viewer.
+ for(let i=Math.max(index-1,0);i<=Math.min(photos.length-1,index+1);i++){
+  const full=slides.children[i].querySelector('img')
+  if(!full.hasAttribute('src'))full.src=photos[i].dataset.full||photos[i].src
+ }
+}
+function movePhoto(step){
+ const next=(currentPhoto+photos.length+step)%photos.length
+ const wrap=Math.abs(next-currentPhoto)>1
+ readPhoto(next)
+ slides.scrollTo({left:slides.children[next].offsetLeft,behavior:wrap?'instant':motion})
+}
+function showPhotos(img){
+ const index=photos.indexOf(img)
+ browse.hidden=index<0
+ slides.replaceChildren()
+ for(const source of index<0?[img]:photos){
+  const frame=document.createElement('div'),photo=new Image()
+  photo.alt=source.alt
+  photo.draggable=false
+  frame.append(photo)
+  slides.append(frame)
+  const status=loadStatus(frame)
+  status('相片載入中')
+  photo.onload=()=>status()
+  photo.onerror=()=>status('相片無法載入',()=>{status('相片載入中');photo.src=photo.src})
+  if(index<0)photo.src=img.src
+ }
+ if(index>=0)readPhoto(index)
+ slides.scrollLeft=slides.children[Math.max(index,0)].offsetLeft
+}
+slides.addEventListener('scroll',()=>{
+ if(!viewer.open||reader.hidden||browse.hidden||!slides.clientWidth)return
+ const i=Math.max(0,Math.min(photos.length-1,Math.round(slides.scrollLeft/slides.getBoundingClientRect().width)))
+ if(i!==currentPhoto)readPhoto(i)
+},{passive:true})
+mouseScroll(slides,(start,end)=>{
+ if(browse.hidden)return
+ const delta=end-start
+ const step=Math.abs(delta)>Math.min(50,slides.clientWidth*.12)?Math.sign(delta):0
+ const i=Math.round(start/slides.clientWidth)+step
+ slides.scrollTo({left:i*slides.clientWidth,behavior:motion})
+})
+$('#photoPrevious').onclick=()=>movePhoto(-1)
+$('#photoNext').onclick=()=>movePhoto(1)
+viewer.addEventListener('keydown',e=>{
+ if(reader.hidden||browse.hidden||e.altKey||e.metaKey||e.ctrlKey)return
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+  e.preventDefault()
+  movePhoto(e.key==='ArrowRight'?1:-1)
+ }
+})
+
 let resume=false
 function openViewer(img){
  resume=!music.paused
  music.pause()
- print.hidden=!img
+ reader.hidden=!img
  $('.cinema').hidden=!!img
  viewer.classList.toggle('movie',!img)
- viewer.setAttribute('aria-label',img?img.alt:'SKY RUSH 完整預告片')
- printStatus()
- if(img){printStatus('相片載入中');print.src=img.src;print.alt=img.alt}
+ viewer.setAttribute('aria-label',img?(photos.includes(img)?'愛車攝影相簿':img.alt):'SKY RUSH 完整預告片')
  viewer.showModal()
+ if(img)showPhotos(img)
  clips.forEach(sync)
  if(!img){
   $('#elapsed').textContent='0:00';$('#seek').value=0
@@ -456,9 +619,15 @@ function openViewer(img){
  }
 }
 $('.watch').onclick=()=>openViewer()
-all('.prints button').forEach(b=>b.onclick=()=>openViewer(b.querySelector('img')))
+all('.prints button, .cabinet button').forEach(b=>b.onclick=()=>openViewer(b.querySelector('img')))
 viewer.onclick=e=>{if(e.target===viewer||e.target.closest('.close'))viewer.close()}
 viewer.onclose=()=>{
+ if(!reader.hidden&&!browse.hidden){
+  photos[currentPhoto].parentElement.focus({preventScroll:true})
+  panRail(currentPhoto,'instant')
+ }
+ slides.replaceChildren()
+ reader.hidden=true
  viewer.classList.remove('wide')
  $('#seek').disabled=true
  videoReady();resumePoint=null
@@ -610,6 +779,46 @@ document.addEventListener('visibilitychange',()=>{clips.forEach(sync);if(documen
     one('.tag.right').style.opacity = percentage > 80 ? '0' : '1'
   }
   split.addEventListener('input', reveal)
+  // Track the photo surface directly. The native range still provides keyboard
+  // and screen-reader controls without imposing the browser's thumb hit area.
+  let drag = null
+  function positionSplit(x) {
+    const bounds = stage.getBoundingClientRect()
+    if (!bounds.width) return
+    split.valueAsNumber = Math.round(Math.max(0, Math.min(1, (x - bounds.left) / bounds.width)) * 100)
+    reveal()
+  }
+  stage.addEventListener('pointerdown', e => {
+    if (!e.isPrimary || e.button !== 0 || drag || e.target.closest('.loadStatus')) return
+    const mouse = e.pointerType === 'mouse'
+    drag = {id: e.pointerId, x: e.clientX, y: e.clientY, horizontal: mouse}
+    stage.setPointerCapture(e.pointerId)
+    if (mouse) {
+      e.preventDefault()
+      split.focus({preventScroll:true})
+      positionSplit(e.clientX)
+    }
+  })
+  stage.addEventListener('pointermove', e => {
+    if (drag?.id !== e.pointerId) return
+    if (!drag.horizontal) {
+      const dx = Math.abs(e.clientX - drag.x), dy = Math.abs(e.clientY - drag.y)
+      if (Math.max(dx, dy) < 5) return
+      if (dy > dx) { drag = null; return }
+      drag.horizontal = true
+    }
+    positionSplit(e.clientX)
+  })
+  stage.addEventListener('pointerup', e => {
+    if (drag?.id !== e.pointerId) return
+    positionSplit(e.clientX)
+    drag = null
+  })
+  for (const type of ['pointercancel','lostpointercapture']) {
+    stage.addEventListener(type, e => {
+      if (drag?.id === e.pointerId) drag = null
+    })
+  }
   reveal()
   let comparison = 0
   choose('match', async car => {
