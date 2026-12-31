@@ -16,35 +16,165 @@ function link(code,extra=''){
  const path='../play-lab/?car='+encodeURIComponent(code)+extra
  return attribution?path+'&'+attribution:path
 }
-if(attribution)$('footer .cta').href='../play-lab/?'+attribution
+if(attribution)$('.storyLinks .cta').href='../play-lab/?'+attribution
 let active=0,lit=true,seq=0
 const room=$('.showroom'), model=$('#model'),stageLamp=$('#lampSwitch'),sound=$('#audioSwitch'),music=$('#music')
 $('.progress').innerHTML='<span></span>'.repeat(featured.length)
-function show(step=0){
+// A single status per surface, driven by the requested image or actual player events.
+function loadStatus(parent){
+ const status=document.createElement('div')
+ status.className='loadStatus'
+ status.hidden=true
+ status.setAttribute('role','status')
+ status.setAttribute('aria-live','polite')
+ parent.append(status)
+ return (text='',retry=null)=>{
+  status.classList.toggle('failed',!!retry)
+  status.hidden=!text
+  if(status.dataset.message===text&&!retry)return
+  status.dataset.message=text
+  status.replaceChildren()
+  if(text){
+   const label=document.createElement('span')
+   label.textContent=text
+   status.append(label)
+   if(retry){
+    const button=document.createElement('button')
+    button.type='button'
+    button.textContent='重試'
+    button.onclick=retry
+    status.append(button)
+   }
+  }
+ }
+}
+const carStatus=loadStatus(room)
+const waitFor=ms=>new Promise(r=>setTimeout(r,ms))
+function decode(src){
+ const image=new Image()
+ image.src=src
+ return image.decode().then(()=>image)
+}
+const bodyImage=$('.car'),reflection=$('.reflect')
+const hubPaths='art/rolling/'
+// The game's silent light passes use the same 1800 × 990 camera as the wheel rig.
+const signalBoxes={"Patrol":[[719,213,292,117],[868,226,306,122]],"Hwy":[[193,210,814,527],[312,220,859,554]],"Bin":[[422,238,913,134],[422,238,913,134],[422,238,913,134],[422,238,822,133]]}
+function signalPasses(code){
+ const positions=signalBoxes[code]
+ if(!lit||!positions)return []
+ return Promise.all(positions.map(async ([x,y,w,h],i)=>{
+  const img=await decode(hubPaths+code+'-flash-'+i+'.webp')
+  img.alt=''
+  img.className='signal '+(code==='Bin'?'amber':'patrol')+(i===0?' first':'')
+  img.setAttribute('aria-hidden','true')
+  Object.assign(img.style,{left:x/18+'%',top:y/9.9+'%',width:w/18+'%',height:h/9.9+'%',animationDelay:(-((positions.length-i)%positions.length)*(code==='Bin'?187:480))+'ms'})
+  return img
+ })).catch(()=>[])
+}
+const cached=new Map()
+async function wheels(code){
+ if(cached.has(code))return cached.get(code)
+ const request=Promise.all([
+  fetch(hubPaths+code+'.json').then(r=>r.json()),
+  decode(hubPaths+code+'-0-web.webp'),
+  decode(hubPaths+code+'-1-web.webp')
+ ]).then(([data,...images])=>data.rects.map(({x,y,size},i)=>{
+  const hub=document.createElement('span')
+  hub.className='hub'
+  hub.setAttribute('aria-hidden','true')
+  Object.assign(hub.style,{left:x/14.4+'%',top:y/7.92+'%',width:size/14.4+'%',height:size/7.92+'%'})
+  images[i].alt=''
+  hub.append(images[i])
+  return hub
+ })).catch(()=>{cached.delete(code);return []})
+ if(cached.size>=2)cached.delete(cached.keys().next().value)
+ cached.set(code,request)
+ return request
+}
+function stopArrival(){
+ model.classList.remove('arriving')
+ model.querySelectorAll('.hub').forEach(hub=>hub.remove())
+}
+model.addEventListener('animationend',e=>{
+ if(e.animationName==='pull-in')stopArrival()
+})
+if(!reduced){
+ const hero=$('.hero')
+ const streaks=document.createElement('div')
+ streaks.className='traces'
+ streaks.innerHTML='<i></i><i></i><i></i>'
+ $('.grain').before(streaks)
+ let inView=true
+ const pause=()=>hero.classList.toggle('resting',!inView||document.hidden||!!document.querySelector('dialog[open]'))
+ new IntersectionObserver(([e])=>{inView=e.isIntersecting;pause()}).observe(hero)
+ document.addEventListener('visibilitychange',pause)
+ const dialogs=new MutationObserver(pause)
+ all('dialog').forEach(el=>dialogs.observe(el,{attributes:true,attributeFilter:['open']}))
+}
+const lightStrip=document.createElement('span')
+lightStrip.className='light-strip'
+lightStrip.setAttribute('aria-hidden','true')
+let frame=10,lights,firstShow=true
+function lampLabel(){
+ stageLamp.setAttribute('aria-pressed',lit)
+ const group=signalBoxes[cars[active][0]]?'車燈與警示燈':'車燈'
+ stageLamp.title=(lit?'關閉':'打開')+group
+ stageLamp.setAttribute('aria-label',group)
+}
+async function show(step=0){
  const token=++seq
+ const initial=firstShow
+ const enter=!reduced&&(!!step||firstShow&&entry.get('start')!=='parked')
+ if(firstShow)model.classList.add('preparing')
+ firstShow=false
  active=(active+step+featured.length)%featured.length
  const [code,,label]=featured[active]
  $('#pickCar').setAttribute('aria-label',label+'，第 '+(active+1)+' 台，共 16 台。展開全部車款')
- const source='art/'+code+(lit?'':'-off')+'.webp'
- stageLamp.setAttribute('aria-pressed',lit)
- stageLamp.title=lit?'關閉車燈':'打開車燈'
+ lampLabel()
  $('#start').href=link(code)
  $('.counter strong').textContent=label
  $('.counter b').textContent=String(active+1).padStart(2,'0')
  all('.progress span').forEach((s,i)=>s.classList.toggle('current',i===active))
- if(step)model.classList.add('changing')
- const car=new Image()
- car.src=source
- Promise.all([car.decode().catch(()=>{}),new Promise(r=>setTimeout(r,step&&!reduced?190:0))]).then(()=>{
-  if(token!==seq)return
-  frame=lit?10:0
-  model.classList.toggle('off',!lit)
-  model.classList.toggle('other',!!active)
-  $('.car').src=source
-  $('.car').alt=label+(lit?'，開啟頭燈':'，關閉頭燈')
-  $('.reflect').src='art/'+code+'-reflect.webp'
-  model.classList.remove('changing')
- })
+ if(step){
+  stopArrival()
+  model.classList.add('changing')
+ }
+ room.setAttribute('aria-busy','true')
+ if(initial||step)carStatus(initial?'展示車庫載入中':label+' 載入中')
+ else waitFor(160).then(()=>{if(token===seq&&room.getAttribute('aria-busy')==='true')carStatus(label+' 載入中')})
+ if(step&&!reduced)await waitFor(55)
+ if(token!==seq)return
+ const source='art/'+code+(lit?'':'-off')+'.webp'
+ const reflected='art/'+code+'-reflect.webp'
+ const [hubs,body,mirror,signals]=await Promise.all([
+  enter?Promise.race([wheels(code),new Promise(r=>setTimeout(()=>r([]),900))]):[],
+  decode(source).catch(()=>null),
+  reflection.getAttribute('src')===reflected?null:decode(reflected).catch(()=>null),
+  signalPasses(code),
+  step&&!reduced?waitFor(115):null
+ ])
+ if(token!==seq)return
+ room.setAttribute('aria-busy','false')
+ carStatus()
+ if(!body){
+  carStatus('車輛載入失敗',()=>show())
+  return
+ }
+ reflection.hidden=!mirror&&reflection.getAttribute('src')!==reflected
+ lightStrip.remove()
+ frame=lit?10:0
+ model.classList.toggle('off',!lit)
+ model.classList.toggle('other',!!active)
+ if(bodyImage.getAttribute('src')!==source)bodyImage.src=source
+ bodyImage.alt=label+(lit?'，開啟頭燈':'，關閉頭燈')
+ if(mirror)reflection.src=reflected
+ model.querySelectorAll('.signal').forEach(node=>node.remove())
+ model.append(...signals)
+ model.classList.remove('changing','preparing')
+ if(enter&&hubs.length===2){
+  model.append(...hubs)
+  model.classList.add('arriving')
+ }
 }
 const carList=$('#carList')
 $('#thumbnails').innerHTML=cars.map(([,asset,title])=>'<button><img loading="lazy" src="media/'+asset+'-alpha.webp" alt=""><span>'+title+'</span></button>').join('')
@@ -61,39 +191,40 @@ carList.onclick=e=>{if(e.target===carList){const r=carList.getBoundingClientRect
 show()
 $('#prev').onclick=()=>show(-1)
 $('#nextCar').onclick=()=>show(1)
-// The lift positions use the original 3D hinge, with identical camera and lighting.
-let frame=10,frames
-function headlights(on){
+// Only the upper nose changes while the pop-up lamps move. Keep the floor intact.
+async function headlights(on){
  lit=on
- if(active||reduced){show();return}
+ lampLabel()
+ if(active||reduced||model.matches('.changing,.preparing'))return show()
  const token=++seq
- stageLamp.setAttribute('aria-pressed',lit)
- stageLamp.title=lit?'關閉車燈':'打開車燈'
- model.classList.remove('changing','other')
- model.classList.add('off')
- if(!frames)frames=Array.from({length:11},(_,i)=>{
-  const image=new Image()
-  image.src='art/F40'+(i===10?'':i?'-'+i:'-off')+'.webp'
-  return image
- })
  const target=on?10:0
- const move=()=>{
-  if(seq!==token)return
-  frame+=Math.sign(target-frame)
-  $('.car').src=frames[frame].src
-  if(frame!==target)setTimeout(move,35)
-  else show()
- }
- move()
-}
-stageLamp.onclick=()=>{if(model.classList.contains('changing')){lit=!lit;show()}else headlights(!lit)}
-if(!reduced){
- frame=0
+ if(!lights)lights=Promise.all([decode(hubPaths+'lights.webp'),decode('art/F40-off.webp'),decode('art/F40.webp')])
+ if(!lightStrip.isConnected)waitFor(160).then(()=>{if(seq===token&&!lightStrip.isConnected&&frame!==target)carStatus('車燈載入中')})
+ const bundle=await lights.catch(()=>null)
+ if(token!==seq)return
+ carStatus()
+ if(!bundle){lights=null;return show()}
+ const [strip,closed,open]=bundle
+ strip.alt=''
+ lightStrip.replaceChildren(strip)
+ model.append(lightStrip)
+ bodyImage.src=closed.src
  model.classList.add('off')
- $('.car').src='art/F40-off.webp'
- const token=++seq
- setTimeout(()=>{if(seq===token)headlights(true)},450)
+ const from=frame,t0=performance.now()
+ function move(now){
+  if(token!==seq)return
+  const amount=Math.min(1,(now-t0)/(Math.max(1,Math.abs(target-from))*36))
+  frame=Math.round(from+(target-from)*amount)
+  strip.style.transform='translateY('+(-frame*100/11)+'%)'
+  if(amount<1){requestAnimationFrame(move);return}
+  bodyImage.src=(on?open:closed).src
+  bodyImage.alt='F40'+(on?'，開啟頭燈':'，關閉頭燈')
+  model.classList.toggle('off',!on)
+  lightStrip.remove()
+ }
+ move(t0)
 }
+stageLamp.onclick=()=>headlights(!lit)
 let px
 room.onpointerdown=e=>{px=e.clientX;room.setPointerCapture(e.pointerId)}
 room.onpointerup=e=>{if(Math.abs(px-e.clientX)>35)show(Math.sign(px-e.clientX));px=null}
@@ -129,6 +260,23 @@ function tabs(selector,select){
   b.onclick=()=>{buttons.forEach(k=>k.setAttribute('aria-pressed',b===k));select(i,b)}
  })
 }
+// Lazy photographs retain their original aspect ratio while waiting for the network.
+for(const pic of all('.album img,#scenery')){
+ const shell=document.createElement('div')
+ shell.className='photoSurface'
+ pic.before(shell)
+ shell.append(pic)
+ const status=loadStatus(shell)
+ const update=()=>{
+  if(!pic.complete)status('圖片載入中')
+  else if(pic.naturalWidth)status()
+  else status('圖片無法載入',()=>{status('圖片載入中');pic.src=pic.src})
+ }
+ new MutationObserver(update).observe(pic,{attributes:true,attributeFilter:['src']})
+ pic.addEventListener('load',update)
+ pic.addEventListener('error',update)
+ update()
+}
 tabs('#photos',i=>{
  const f=$('.album img')
  f.src='assets/'+['shelf.webp','XJ220-model.webp','XJ220-game.webp'][i]
@@ -149,9 +297,14 @@ tabs('#colors',(i,b)=>{
  $('#tuner').alt=title+' Chiron'
  $('#customize').href=link('Chiron','&paint='+paint)
 })
+const orbitStatus=loadStatus($('.viewerBox'))
+new MutationObserver(()=>{
+ if($('#orbit').classList.contains('ready')||!$('#viewHelp').textContent.includes('正在準備'))orbitStatus()
+}).observe($('.viewerBox'),{attributes:true,attributeFilter:['class'],childList:true,characterData:true,subtree:true})
 const loadModel=new IntersectionObserver(([entry])=>{
  if(!entry.isIntersecting)return
  loadModel.disconnect()
+ orbitStatus('360° 車模載入中')
  const script=document.createElement('script')
  script.src='art/turn.js?v=chiron12'
  script.onerror=()=>$('#viewHelp').textContent='目前顯示配色照片，重新整理可再試一次。'
@@ -211,6 +364,79 @@ function updateTrip(){
 tabs('#course',i=>{course=i;updateTrip()})
 tabs('#time',i=>{time=i;updateTrip()})
 updateTrip()
+const quality=document.createElement('select')
+quality.id='movieQuality'
+quality.setAttribute('aria-label','影片畫質')
+quality.innerHTML='<option value="1080">1080p</option><option value="720">720p</option>'
+$('#expand-film').before(quality)
+const filmStatus=loadStatus($('.cinema'))
+const sourceFor=q=>q==='720'?'art/rolling/trailer-720.mp4':'assets/SKY-RUSH-07.mp4?v=launch-mix-07'
+const net=navigator.connection
+let preferredQuality='',resumePoint=null,bufferTimer=0,stalls=0
+function chooseQuality(){
+ return preferredQuality||((innerWidth<800||net?.saveData||net?.downlink<5)?'720':'1080')
+}
+function videoReady(){
+ clearTimeout(bufferTimer)
+ filmStatus()
+}
+function videoRetry(){
+ clearTimeout(bufferTimer)
+ if(!viewer.open||!film.hasAttribute('src'))return
+ filmStatus('影片暫時無法播放',()=>loadMovie(quality.value==='1080'?'720':quality.value))
+}
+function loadMovie(q,position=film.currentTime||0,playNow=true){
+ clearTimeout(bufferTimer)
+ quality.value=q
+ stalls=0
+ resumePoint=position
+ filmStatus('影片載入中')
+ $('#seek').disabled=true
+ film.preload='auto'
+ film.src=sourceFor(q)
+ if(playNow)film.play().catch(e=>{
+  if(e.name==='AbortError'||!viewer.open)return
+  if(e.name==='NotAllowedError')videoReady()
+  else videoRetry()
+ })
+}
+quality.onchange=()=>{
+ preferredQuality=quality.value
+ loadMovie(preferredQuality,film.currentTime,!film.paused&&!film.ended)
+}
+film.addEventListener('loadedmetadata',()=>{
+ if(resumePoint>0)film.currentTime=Math.min(resumePoint,film.duration)
+ resumePoint=null
+})
+film.addEventListener('playing',videoReady)
+film.addEventListener('ended',videoReady)
+film.addEventListener('error',videoRetry)
+film.addEventListener('canplay',()=>{if(film.paused)videoReady()})
+film.addEventListener('pause',()=>{if(!film.error)videoReady()})
+film.addEventListener('seeking',()=>filmStatus('正在跳轉'))
+film.addEventListener('seeked',()=>{if(film.paused||film.readyState>=3)videoReady()})
+film.addEventListener('waiting',()=>{
+ if(!viewer.open||film.paused)return
+ filmStatus(film.currentTime>0?'影片緩衝中':'影片載入中')
+ clearTimeout(bufferTimer)
+ if(!preferredQuality&&quality.value==='1080'&&!film.seeking&&film.currentTime>.1&&++stalls>=2){
+  loadMovie('720',film.currentTime)
+  return
+ }
+ if(!preferredQuality&&quality.value==='1080')bufferTimer=setTimeout(()=>{
+  if(viewer.open&&!film.paused&&film.readyState<3)loadMovie('720',resumePoint??film.currentTime)
+ },3000)
+})
+for(const v of clips){
+ const status=loadStatus(v.parentElement)
+ const ready=()=>status()
+ v.addEventListener('waiting',()=>{if(!v.paused)status(v.currentTime?'影片緩衝中':'影片載入中')})
+ for(const type of ['playing','pause','emptied','canplay'])v.addEventListener(type,ready)
+ v.addEventListener('error',()=>status('短片無法載入',()=>{ready();v.load();v.stopped=false;sync(v)}))
+}
+const printStatus=loadStatus(viewer)
+print.onload=()=>printStatus()
+print.onerror=()=>printStatus('相片無法載入',()=>{printStatus('相片載入中');print.src=print.src})
 let resume=false
 function openViewer(img){
  resume=!music.paused
@@ -219,13 +445,14 @@ function openViewer(img){
  $('.cinema').hidden=!!img
  viewer.classList.toggle('movie',!img)
  viewer.setAttribute('aria-label',img?img.alt:'SKY RUSH 完整預告片')
- if(img){print.src=img.src;print.alt=img.alt}
+ printStatus()
+ if(img){printStatus('相片載入中');print.src=img.src;print.alt=img.alt}
  viewer.showModal()
  clips.forEach(sync)
  if(!img){
-  film.src='assets/SKY-RUSH-07.mp4?v=launch-mix-07'
+  $('#elapsed').textContent='0:00';$('#seek').value=0
+  loadMovie(chooseQuality(),0)
   $('#play-film').focus({preventScroll:true})
-  film.play().catch(()=>{})
  }
 }
 $('.watch').onclick=()=>openViewer()
@@ -234,6 +461,7 @@ viewer.onclick=e=>{if(e.target===viewer||e.target.closest('.close'))viewer.close
 viewer.onclose=()=>{
  viewer.classList.remove('wide')
  $('#seek').disabled=true
+ videoReady();resumePoint=null
  film.pause();film.removeAttribute('src');film.load()
  clips.forEach(sync)
  if(resume)music.play().catch(()=>{})
@@ -369,6 +597,7 @@ document.addEventListener('visibilitychange',()=>{clips.forEach(sync);if(documen
   one('.transport').hidden = false
 
   const stage = one('.splitStage')
+  const compareStatus=loadStatus(stage)
   const split = one('#split')
   const real = one('.real')
   const game = one('.game')
@@ -385,8 +614,11 @@ document.addEventListener('visibilitychange',()=>{clips.forEach(sync);if(documen
   let comparison = 0
   choose('match', async car => {
     const current = ++comparison
-    const [photo, render] = await Promise.all([imageReady(car + '-model'),imageReady(car + '-game')])
+    compareStatus('對照圖載入中')
+    const [photo, render] = await Promise.all([imageReady(car + '-model'),imageReady(car + '-game')]).catch(()=>[])
     if (current !== comparison) return
+    if(!photo){compareStatus('圖片暫時無法載入',()=>{const btn=one('[data-match="'+car+'"]');btn.setAttribute('aria-pressed','false');btn.click()});return}
+    compareStatus()
     const name = nameFor(car)
     stage.dataset.match = car
     real.src = photo

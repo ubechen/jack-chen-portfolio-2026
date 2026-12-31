@@ -5,10 +5,10 @@
   <meta name="robots" content="index,follow,max-image-preview:large">
   <meta name="author" content="Jack Chen 陳泰運">
   <meta name="theme-color" content="#070e1d">
-  <title>SKY RUSH 極速天際｜從收藏櫃開上賽道｜Jack Chen</title>
-  <meta name="description" content="從收藏櫃，開上賽道。這是我做給自己玩的賽車遊戲。來挑一台車，跑兩圈，或者慢慢把玩。">
+  <title>SKY RUSH 極速天際｜從模型車收藏，到自己做一款賽車遊戲｜Jack Chen</title>
+  <meta name="description" content="從小就喜歡汽車，也收藏了不少模型車。這次透過 AI 輔助開發，終於有機會把喜歡的車搬進遊戲裡，還真的可以開上賽道！">
 <link rel="icon" href="art/mark.svg"><link rel="preload" as="image" href="art/F40.webp">
-<link rel="stylesheet" href="showcase.css?v=collection16"><script defer src="showcase.js?v=collection16"></script>
+<link rel="stylesheet" href="showcase.css?v=studio-copy"><script defer src="showcase.js?v=studio-copy"></script>
 </head>
 <body>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -55,7 +55,8 @@
  </div>
  <div class="pitch">
   <h1><img src="art/mark.svg" alt="SKY RUSH"><span>極速天際</span></h1>
-  <p>小時候，我收藏模型車。<br>現在，我做了一個可以開著它們到處跑的世界。</p>
+  <strong class="tagline">從模型車收藏，到自己做一款賽車遊戲。</strong>
+  <p>從小就喜歡汽車，也收藏了不少模型車。這次透過 AI 輔助開發，終於有機會把<span class="phrase">喜歡的車</span>搬進遊戲裡，還真的可以開上賽道！</p>
   <a class="cta" id="start" href="../play-lab/?car=F40"><svg><use href="#game"/></svg>進入遊戲<span class="go"></span></a>
   <button class="watch"><i><svg><use href="#play"/></svg></i>觀看完整影片　01:31</button>
  </div>
@@ -78,16 +79,16 @@
  <div class="wrap">
   <div class="intro">
    <div><small class="kicker">THE COLLECTION</small>
-    <h2>有些車，光是停著看，<br>就已經很快樂。</h2>
-    <p>我從小就喜歡汽車，也收了不少模型車。偶爾打開車門看看內裝，換個角度研究輪圈，這樣就能玩上好一陣子。</p>
-    <p>做 SKY RUSH 的時候，我終於能把喜歡的車都放進同一座車庫。從收藏櫃裡的 XJ220，到每天在路上遇見的小黃，都能挑一台開出去。</p>
+    <h2>我的模型車收藏</h2>
+    <p>從小就很喜歡汽車，陸續收藏了不同品牌與年代的模型車。除了欣賞車身造型，也很喜歡研究車輛內裝、輪圈及各種設計細節。</p>
+    <p>這些收藏也成為開發 SKY RUSH 的靈感來源。從經典跑車 XJ220、F40，到台灣街頭常見的黃色計程車，都可以在遊戲裡找到。</p>
    </div>
    <figure class="album">
     <img src="assets/shelf.webp" loading="lazy" alt="Jack 的模型車收藏櫃">
     <figcaption><span>我的收藏櫃</span><div class="tabs" id="photos"><button aria-pressed="true">收藏合照</button><button>實體模型</button><button>遊戲車款</button></div></figcaption>
    </figure>
   </div>
-  <div class="line"><h3>挑一台，進車庫</h3><div class="tabs" id="filter"><button aria-pressed="true">全部 16</button><button>經典性能</button><button>街頭小車</button><button>台灣日常</button></div></div>
+  <div class="line"><h3>選一台你喜歡的車</h3><div class="tabs" id="filter"><button aria-pressed="true">全部 16</button><button>經典性能</button><button>街頭小車</button><button>台灣日常</button></div></div>
   <div class="fleet"></div>
  </div>
 </section>
@@ -96,7 +97,7 @@
       <div class="wrap content">
         <div class="kicker">MODEL TO GAME</div>
         <div class="compare-head">
-          <h2>收藏櫃與車庫</h2>
+          <h2>從實體模型到遊戲車款</h2>
           <div class="choices" role="group" aria-label="選擇對照車款">
             <button data-match="F40" aria-pressed="true">F40</button>
             <button data-match="XJ220" aria-pressed="false">XJ220</button>
@@ -115,7 +116,7 @@
           </div>
           <figcaption>
             <strong id="match-name" aria-live="polite">F40</strong>
-            <span id="hint">左右拖曳分隔線，對照實拍與遊戲畫面</span>
+            <span id="hint">左右拖曳，看看實體模型車與遊戲中車輛的細節差異。</span>
           </figcaption>
         </figure>
       </div>
@@ -123,20 +124,23 @@
 <section class="features block" id="features">
  <div class="wrap">
   <small class="kicker">THE LITTLE DETAILS</small>
-  <h2>大概沒有人會注意到，<br>但我自己會。</h2>
+  <h2>開發時特別想呈現的細節</h2>
+  <p class="lead">有些功能其實不影響遊戲玩法，但因為自己喜歡汽車，在開發過程中還是忍不住想把這些細節做出來。</p>
   <div class="featureGrid">
    <div class="screen"><video controlslist="nodownload" draggable="false" muted playsinline loop preload="none" poster="media/F40-lights.webp" src="media/F40-awake.mp4"></video><button class="circle pause" aria-label="暫停影片">Ⅱ</button></div>
    <div class="details">
-    <button aria-pressed="true"><em>01</em><span>F40 的翻燈<small>打開頭燈，看它們慢慢從車身探出來。</small></span></button>
-    <button><em>02</em><span>排檔桿的行程<small>換檔時，金屬排檔桿沿著格柵移動。</small></span></button>
-    <button><em>03</em><span>小黃的空車燈<small>切換載客狀態，車頂和擋風玻璃裡的燈也跟著變。</small></span></button>
+    <button aria-pressed="true"><em>01</em><span>F40 的隱藏式頭燈<small>開啟頭燈，重現經典的翻燈設計。</small></span></button>
+    <button><em>02</em><span>排檔桿的換檔動作<small>換檔時，排檔桿會沿著金屬格柵移動。</small></span></button>
+    <button><em>03</em><span>計程車的空車燈<small>切換載客狀態時，車頂及擋風玻璃內的指示燈也會跟著變化。</small></span></button>
    </div>
   </div>
  </div>
 </section>
 <section class="tune light block" id="chiron">
  <div class="wrap">
-  <div class="paletteHead"><small class="kicker">CHIRON　 /　 12 FINISHES</small><h2>換個顏色看看。</h2></div>
+  <div class="paletteHead"><small class="kicker">CHIRON / 12 FINISHES</small>
+   <h2>試試不同的車身配色</h2>
+   <p class="lead">提供 12 種車身配色，搭配 360° 旋轉視角，也可以進入遊戲車庫進行更多改裝。</p></div>
   <div class="colorPanel">
    <div class="paintTitle"><strong id="colorName" aria-live="polite">法國藍</strong><small id="colorIndex">01 / 12</small></div>
    <div id="colors" aria-label="選擇 Chiron 塗裝" role="group"></div>
@@ -156,7 +160,8 @@
 <section class="drive block" id="play">
  <div class="wrap">
   <small class="kicker">FROM MY SHELF TO THE TRACK</small>
-  <h2>收藏的車，<wbr><span>終於可以開了。</span></h2>
+  <h2>選好車，準備上賽道！</h2>
+  <p class="lead">除了欣賞車輛與改裝，也可以實際開著自己喜歡的車，在不同賽道上挑戰競速。</p>
   <div class="race screen"><video controlslist="nodownload" draggable="false" muted playsinline loop src="media/pocket.mp4" poster="art/pocket.jpg" preload="none"></video><button class="circle pause" aria-label="暫停影片">Ⅱ</button></div>
   <div class="line">
    <div class="tabs" id="racing"><button aria-pressed="true">雙車對決</button><button>夜間追逐</button><button>實機起跑</button><button>車庫賞車</button><button>改裝零件</button><button>自由攝影</button></div>
@@ -167,7 +172,9 @@
 <section class="tour block light">
  <div class="wrap">
   <small class="kicker">SLOW DOWN</small>
-  <h2>偶爾，也想慢慢開。</h2>
+  <h2>不想比賽，也可以到處兜風</h2>
+  <p class="lead">目前設計了三條不同的路線，也可以自由切換白天、黃昏及夜晚的場景。</p>
+  <p class="lead">偶爾開著小黃在城市裡兜風，找個喜歡的角度跟台北 101 合照，也是另一種玩法。</p>
   <div class="line">
    <div class="tabs" id="course"><button aria-pressed="true">城市景觀線</button><button>展場賽道</button><button>四彎外圈</button></div>
    <div class="tabs" id="time"><button>白天</button><button aria-pressed="true">黃昏</button><button>夜晚</button></div>
@@ -179,7 +186,8 @@
 <section class="gallery block">
  <div class="wrap">
   <small class="kicker">PHOTO MODE</small>
-  <h2>再往左一點，<wbr><span>這個角度更好看。</span></h2>
+  <h2>幫自己喜歡的車拍張照</h2>
+  <p class="lead">除了開車，我自己也很喜歡在遊戲裡找不同的場景與拍攝角度，搭配改裝後的車輛，拍出自己喜歡的照片。</p>
   <div class="prints">
    <button><img loading="lazy" src="media/F40-atelier.webp" alt="F40 · 打開來看"><span>F40 <small>車庫</small></span></button>
    <button><img loading="lazy" src="art/blue-hour.jpg" alt="959 · 黃昏的觀景台"><span>959 <small>黃昏</small></span></button>
@@ -190,13 +198,19 @@
 </section>
 <section class="story light block" id="story"><div class="wrap">
  <small class="kicker">AN ONGOING SIDE PROJECT</small>
- <h2>長大以後，<wbr><span>還是喜歡玩車。</span></h2>
- <p>我是 Jack Chen，產品經理，也是模型車收藏者。</p>
- <p>玩著玩著，總會冒出新點子。小黃能不能真的跳表？拍照時轉動前輪，方向盤是不是也該跟著轉？我把這些念頭一個一個做進 SKY RUSH。只要還有想試的事，這座車庫就會繼續長大。</p>
- <a class="plain" href="../" rel="noopener" target="_blank">逛逛我的作品集 <svg><use href="#external"/></svg></a>
+ <h2>關於這個 Side Project</h2>
+ <p>我是 Jack Chen，過去 8 年多主要從事產品與 UX 設計，平常也喜歡收藏模型車。</p>
+ <p>以前一直想自己開發一款遊戲，但受限於自己的程式開發能力，一直沒有機會實現。這次透過 AI 輔助開發，終於完成了第一款自己的賽車遊戲。</p>
+ <p>開發過程中最有趣的是，只要想到什麼新功能，就可以試著把它做出來。例如計程車能不能真的跳表？拍照時轉動前輪，方向盤是不是也應該跟著轉？</p>
+ <p>結果原本只是想做一款簡單的賽車遊戲，後來不知不覺加入了越來越多功能。</p>
+ <p>SKY RUSH 目前仍是持續開發中的個人專案，之後也會陸續加入更多有趣的玩法與細節。</p>
+ <div class="storyLinks">
+  <a class="plain" href="../" rel="noopener" target="_blank">逛逛我的作品集 <svg><use href="#external"/></svg></a>
+  <a href="../play-lab/" class="cta"><svg><use href="#game"/></svg>進入遊戲<span class="go"></span></a>
+ </div>
 </div></section>
 </main>
-<footer><img src="art/mark.svg" alt="Sky Rush"><a href="../play-lab/" class="cta"><svg><use href="#game"/></svg>進入遊戲<span class="go"></span></a><a class="credit" href="credits.html">模型與素材來源</a><a class="circle up" href="#top" aria-label="回到頂端"><svg><use href="#arrow"/></svg></a></footer>
+<footer><img src="art/mark.svg" alt="Sky Rush"><a class="credit" href="credits.html">模型與素材來源</a><a class="circle up" href="#top" aria-label="回到頂端"><svg><use href="#arrow"/></svg></a></footer>
 <dialog id="carList" aria-labelledby="pickTitle"><div class="chooserHead"><h2 id="pickTitle">選擇展示車款</h2><button class="circle" aria-label="關閉選車"><svg><use href="#close"/></svg></button></div><div id="thumbnails"></div></dialog>
 <dialog id="viewer" aria-label="影片與相片檢視"><button class="circle close" aria-label="關閉"><svg><use href="#close"/></svg></button>    <div class="cinema">
       <video id="film" controls controlslist="nodownload" draggable="false" playsinline preload="none" poster="assets/trailer.webp" aria-label="SKY RUSH 極速天際完整預告片"></video>
