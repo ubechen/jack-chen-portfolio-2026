@@ -14,6 +14,7 @@ function facade({ face }: CityPainter, x: number, z: number, yaw: number) {
 export function taipei101(city: CityPainter, x: number, ground: number, z: number, cursor: () => number) {
   const { face, block } = city;
   const { point } = facade(city, x, z, 0.18);
+  const panels: [P, P, P, P][] = [];
   const glass = tone('#40747c', '#134055'),
     side = tone('#30505e', '#0e293f'),
     fin = tone('#9bbdb9', '#779aa2'),
@@ -37,6 +38,11 @@ export function taipei101(city: CityPainter, x: number, ground: number, z: numbe
       };
       const rect = (u0: number, u1: number, v0: number, v1: number, d: number, col: Tone) =>
         face(at(u0, v0, d), at(u1, v0, d), at(u1, v1, d), at(u0, v1, d), col);
+      // Actual sloped glass between the ribs. From the lookout +u is screen left.
+      if (panel === 0 && index >= 2 && index <= 6) {
+        const corner = (u: number, v: number) => at(u * 0.926, v, 0.04);
+        panels[6 - index] = [corner(1, 0.94), corner(-1, 0.94), corner(-1, 0.08), corner(1, 0.08)];
+      }
       const enamel = panel ? side : lower ? baseGlass : glass;
       rect(-1, 1, 0, 1, 0, enamel);
       if (lower) rect(-0.32, 0.32, 0, 0.96, 0.008, mid);
@@ -109,7 +115,7 @@ export function taipei101(city: CityPainter, x: number, ground: number, z: numbe
   block(x, cap + 1.378, z, 0.297, 0.206, 0.297, side);
   block(x, cap + 1.584, z, 0.083, 1.067, 0.083, mid);
   block(x, cap + 2.65, z, 0.094, 0.092, 0.094, black);
-  return { crownStart, crownEnd, tip: cap + 2.696 };
+  return { crownStart, crownEnd, tip: cap + 2.696, panels };
 }
 
 export function nanShanPlaza(city: CityPainter, x: number, ground: number, z: number) {

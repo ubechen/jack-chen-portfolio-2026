@@ -5,6 +5,7 @@ import { airliner } from './flight';
 import { grandHotel, shinKong, mix, tone, type Tone, type P } from './landmarks';
 import { expressZ, roads, portalX } from './viaducts';
 import { taipei101, nanShanPlaza } from './xinyi';
+import { newYearLights } from './newYearLights';
 
 function random(seed: number) {
   return () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -205,7 +206,7 @@ function towerLights(x: number, z: number, tips: P[]) {
     rgba.needsUpdate = true;
   }
   const strength = (i: number) => (beacons.visible ? rgba.getW(i) : 0);
-  return { crown, beacons, blink, strength };
+  return { crown, beacons, blink, strength, map };
 }
 
 // A miniature river valley below the terrace. Geometry is static. All buildings,
@@ -437,7 +438,7 @@ function valley() {
       }
     }
   }
-  const { crownStart, crownEnd, tip } = taipei101(painter, tx, ground, tz, () => positions.length);
+  const { crownStart, crownEnd, tip, panels } = taipei101(painter, tx, ground, tz, () => positions.length);
   // Stylised Xinyi landmarks. The river and skyline are composed for a
   // portrait view as well as a wide one; this is not a geographic map.
   const silver = tone('#c5dee5', '#91d5ed');
@@ -812,8 +813,10 @@ function valley() {
     new T.MeshBasicMaterial({ vertexColors: true, side: T.DoubleSide, fog: false }),
   );
   mesh.name = 'River valley';
-  const { crown, beacons, blink, strength } = towerLights(tx, tz, tips);
+  const { crown, beacons, blink, strength, map } = towerLights(tx, tz, tips);
   mesh.add(crown, beacons);
+  // The installation stays up until retired, independent of Christmas and the calendar.
+  let celebration: ReturnType<typeof newYearLights> | undefined;
   let weekday = -1;
   let nextClockCheck = 0;
   function tintCrown() {
@@ -835,7 +838,14 @@ function valley() {
       color.set(colors[+dark]);
       crown.visible = beacons.visible = dark;
       weekday = -1;
-      if (dark) tintCrown();
+      if (dark) {
+        tintCrown();
+        if (!celebration) {
+          celebration = newYearLights(panels, tips[0], map);
+          mesh.add(celebration.lights);
+        }
+      }
+      if (celebration) celebration.lights.visible = dark;
       color.needsUpdate = true;
     },
     advance(elapsed: number, reduced: boolean) {
@@ -845,12 +855,16 @@ function valley() {
         nextClockCheck = elapsed + 1;
         tintCrown();
       }
+      if (celebration) {
+        celebration.beams.material.opacity = reduced ? 0.8 : 0.8 + 0.12 * Math.sin(elapsed * 1.4);
+      }
       blink(elapsed, reduced);
     },
     rooftopLevels: () => tips.map((_, i) => strength(i)),
     tower: () => ({
       color: crown.visible ? crown.material.color.getHexString() : null,
       beacon: strength(0),
+      ...(celebration?.lights.visible && { newYear: true }),
     }),
   };
 }
