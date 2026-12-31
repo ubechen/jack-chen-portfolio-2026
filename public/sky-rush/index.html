@@ -10,8 +10,8 @@
   <meta name="description" content="從收藏櫃，開上賽道。這是我做給自己玩的賽車遊戲。來挑一台車，跑兩圈，或者慢慢把玩。">
   <link rel="icon" href="assets/sky-rush.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="assets/taipei.webp">
-  <link rel="stylesheet" href="home.css">
-  <script defer src="home.js"></script>
+  <link rel="stylesheet" href="home.css?v=07-score-qr">
+  <script defer src="home.js?v=07-score-qr"></script>
 </head>
 <body id="top">
   <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
@@ -21,6 +21,10 @@
     <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
     <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
     <symbol id="drag" viewBox="0 0 32 24"><path d="m10 6-6 6 6 6m12-12 6 6-6 6"/></symbol>
+    <symbol id="speaker" viewBox="0 0 24 24"><path d="M11 4 5.5 9H2v6h3.5l5.5 5zM15 9q3 3 0 6m3-9q6 6 0 12"/></symbol>
+    <symbol id="quiet" viewBox="0 0 24 24"><path d="M11 4 5.5 9H2v6h3.5l5.5 5zM16 9l6 6m0-6-6 6"/></symbol>
+    <symbol id="enlarge" viewBox="0 0 24 24"><path d="M3 9V4h6m6 0h6v5m0 6v5h-6M9 20H3v-5"/></symbol>
+    <symbol id="shrink" viewBox="0 0 24 24"><path d="M9 4v5H3m18 0h-6V4m0 16v-5h6M3 15h6v5"/></symbol>
     <symbol id="headlamp" viewBox="0 0 26 24"><path d="M12 5q-3 7 0 14C27 21 27 3 12 5ZM2 10l5-2m-5 6 5-2m-5 6 5-2"/></symbol>
     <symbol id="menu" viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></symbol>
   </svg>
@@ -81,7 +85,7 @@
             <button aria-pressed="false" data-reel="photo"><em>04</em> 自由攝影 <svg><use href="#arrow"/></svg></button>
           </div>
           <div class="reel">
-            <video id="clip" muted playsinline loop preload="none" poster="assets/race.jpg" aria-label="雙車競賽遊戲畫面"></video>
+            <video id="clip" controlslist="nodownload" draggable="false" muted playsinline loop preload="none" poster="assets/race.jpg" aria-label="雙車競賽遊戲畫面"></video>
             <button id="motion" aria-label="播放片段"><svg><use href="#triangle"/></svg></button>
           </div>
           <p class="description" aria-live="polite">挑一台對手，連級距也可以自己決定。切進駕駛座，聽引擎拉轉，出彎再按下氮氣。</p>
@@ -153,7 +157,18 @@
   </footer>
   <dialog aria-label="SKY RUSH 極速天際遊戲預告片">
     <button class="close" aria-label="關閉預告片" autofocus><svg><use href="#close"/></svg></button>
-    <video id="film" controls playsinline preload="none" poster="assets/trailer.webp" aria-label="SKY RUSH 極速天際完整預告片"></video>
+    <div class="cinema">
+      <video id="film" controls controlslist="nodownload" draggable="false" playsinline preload="none" poster="assets/trailer.webp" aria-label="SKY RUSH 極速天際完整預告片"></video>
+      <div class="transport" role="group" aria-label="預告片播放控制" hidden>
+        <button id="play-film" aria-label="播放"><svg aria-hidden="true"><use href="#triangle"/></svg></button>
+        <span id="time">0:00</span>
+        <input type="range" id="seek" min="0" max="91.33" step="0.1" value="0" aria-label="播放進度" disabled>
+        <span id="duration">1:31</span>
+        <button id="sound" aria-label="靜音"><svg aria-hidden="true"><use href="#speaker"/></svg></button>
+        <input type="range" id="volume" min="0" max="1" step="0.05" value="1" aria-label="音量">
+        <button id="expand-film" aria-label="全螢幕"><svg aria-hidden="true"><use href="#enlarge"/></svg></button>
+      </div>
+    </div>
   </dialog>
 </body>
 </html>

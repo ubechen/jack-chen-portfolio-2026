@@ -122,7 +122,7 @@
   }
   function updateClip() {
     if (inView && !manualPause && !dialog.open && !document.hidden) {
-      if (!clip.getAttribute('src')) clip.src = 'assets/' + selected + '.mp4'
+      if (!clip.getAttribute('src')) clip.src = 'assets/' + selected + '.mp4?v=07-score-qr'
       clip.play().catch(reflectMotion)
     } else clip.pause()
   }
@@ -136,7 +136,7 @@
     selected = key
     clip.pause()
     clip.removeAttribute('src')
-    clip.poster = 'assets/' + key + '.jpg'
+    clip.poster = 'assets/' + key + '.jpg?v=07-score-qr'
     clip.setAttribute('aria-label', reels[key][0] + '的遊戲畫面')
     one('.description').textContent = reels[key][1]
     clip.load()
@@ -151,16 +151,120 @@
     if (e.matches) {manualPause = true; updateClip()}
   })
 
-  // Keep the original V7 file entirely out of the initial page load.
+  // Restrict the video context menu only. Links, text and controls keep normal browser behaviour.
+  for (const video of [film, clip]) {
+    video.addEventListener('contextmenu', e => e.preventDefault())
+    video.addEventListener('dragstart', e => e.preventDefault())
+  }
+  const cinema = one('.cinema')
+  const play = one('#play-film')
+  const seek = one('#seek')
+  const sound = one('#sound')
+  const volume = one('#volume')
+  const full = one('#expand-film')
+  const clock = t => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0')
+  function buttonState(button, label, glyph) {
+    button.title = label
+    button.setAttribute('aria-label', label)
+    icon(button, glyph)
+  }
+  function showTime() {
+    const time = clock(film.currentTime)
+    one('#time').textContent = time
+    seek.value = film.currentTime
+    seek.setAttribute('aria-valuetext', time + ' / ' + one('#duration').textContent)
+  }
+  function showPlayback() {
+    buttonState(play, film.ended ? '重新播放' : film.paused ? '播放' : '暫停', film.paused ? 'triangle' : 'pause')
+  }
+  function toggleFilm() {
+    if (film.paused) film.play().catch(showPlayback)
+    else film.pause()
+  }
+  function showVolume() {
+    const silent = film.muted || !film.volume
+    volume.value = silent ? 0 : film.volume
+    buttonState(sound, silent ? '開啟聲音' : '靜音', silent ? 'quiet' : 'speaker')
+  }
+  function showSize() {
+    const expanded = document.fullscreenElement === cinema || dialog.classList.contains('wide')
+    buttonState(full, expanded ? '離開全螢幕' : '全螢幕', expanded ? 'shrink' : 'enlarge')
+  }
+  film.addEventListener('loadedmetadata', () => {
+    if (!Number.isFinite(film.duration)) return
+    seek.max = film.duration
+    seek.disabled = false
+    one('#duration').textContent = clock(film.duration)
+    showTime()
+  })
+  for (const event of ['play','pause','ended']) film.addEventListener(event, showPlayback)
+  film.addEventListener('timeupdate', showTime)
+  film.addEventListener('volumechange', showVolume)
+  film.addEventListener('click', toggleFilm)
+  play.addEventListener('click', toggleFilm)
+  seek.addEventListener('input', () => { film.currentTime = Number(seek.value) })
+  sound.addEventListener('click', () => {
+    if (!film.volume) {
+      film.volume = 1
+      film.muted = false
+    } else film.muted = !film.muted
+  })
+  volume.addEventListener('input', () => {
+    film.volume = Number(volume.value)
+    film.muted = !film.volume
+  })
+  // iPhones that cannot expand a container use the system movie player.
+  const canExpand = document.fullscreenEnabled && cinema.requestFullscreen
+  function fitWindow(fit) {
+    dialog.classList.toggle('wide', fit)
+    showSize()
+  }
+  full.addEventListener('click', async () => {
+    if (document.fullscreenElement === cinema) return document.exitFullscreen()
+    if (dialog.classList.contains('wide')) return fitWindow(false)
+    try {
+      if (canExpand) return await cinema.requestFullscreen()
+      if (film.readyState && film.webkitEnterFullscreen) return film.webkitEnterFullscreen()
+    } catch {
+      // Some browsers deny fullscreen for a modal. Keep controls usable in the viewport.
+    }
+    if (dialog.open) fitWindow(true)
+  })
+  dialog.addEventListener('cancel', e => {
+    if (dialog.classList.contains('wide')) {
+      e.preventDefault()
+      fitWindow(false)
+    }
+  })
+  document.addEventListener('fullscreenchange', showSize)
+  dialog.addEventListener('keydown', e => {
+    if (e.ctrlKey || e.altKey || e.metaKey || e.target.matches('input')) return
+    if (e.key === 'k' || (e.key === ' ' && !e.target.matches('button'))) toggleFilm()
+    else if (e.key === 'm') sound.click()
+    else if (e.key === 'f') full.click()
+    else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      if (film.readyState) film.currentTime = Math.max(0, Math.min(film.duration, film.currentTime + (e.key === 'ArrowRight' ? 5 : -5)))
+    } else return
+    e.preventDefault()
+  })
+  showPlayback()
+  showVolume()
+  showSize()
+  film.controls = false
+  one('.transport').hidden = false
+
+  // Request the full trailer only on user interaction.
   one('.watch').addEventListener('click', () => {
     dialog.showModal()
     updateClip()
-    if (!film.getAttribute('src')) film.src = 'assets/SKY-RUSH-07.mp4'
-    film.play().catch(() => film.focus())
+    if (!film.getAttribute('src')) film.src = 'assets/SKY-RUSH-07.mp4?v=07-score-qr'
+    play.focus({preventScroll:true})
+    film.play().catch(showPlayback)
   })
   one('.close').addEventListener('click', () => dialog.close())
   dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close() })
   dialog.addEventListener('close', () => {
+    fitWindow(false)
     film.pause()
     updateClip()
   })
