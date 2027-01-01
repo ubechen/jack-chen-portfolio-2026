@@ -1147,6 +1147,7 @@ export async function createCampus(canvas: HTMLCanvasElement, hooks: Hooks) {
     if (!outside) overlook = false;
     if (doorway !== stage) {
       doorway = stage;
+      if (outside) void campus.landscape.prepareDistrict();
       state();
     }
     if (headingToDeck && !visitor.path.length && !outside) {
@@ -2007,6 +2008,11 @@ export async function createCampus(canvas: HTMLCanvasElement, hooks: Hooks) {
         shade(o, o.obj === campus.pram && family.away ? 0 : 1);
       }
       renderer.render(scene, lens);
+      if (measure && view === 'overlook' && canvas.dataset.stats) {
+        const stats = JSON.parse(canvas.dataset.stats);
+        stats.district = campus.landscape.district();
+        canvas.dataset.stats = JSON.stringify(stats);
+      }
     } finally {
       scene.fog = fog;
       halo.visible = showHalo;
@@ -2741,6 +2747,7 @@ export async function createCampus(canvas: HTMLCanvasElement, hooks: Hooks) {
         flightScale: campus.landscape.flight.plane.scale.x,
         rooftopLights: campus.landscape.rooftopLevels(),
         tower: campus.landscape.tower(),
+        district: campus.landscape.district(),
         barSeat,
         hostStool: hostSit === 1 ? jack.base.position.toArray() : undefined,
         dish: activity === 'sit' ? meal.dish : undefined,
@@ -2941,8 +2948,16 @@ export async function createCampus(canvas: HTMLCanvasElement, hooks: Hooks) {
       const resize = !!guideView !== !!view;
       guideView = view;
       if (resize) size();
-      if (view) drawGuide(view);
-      else if (!snap) {
+      if (view) {
+        drawGuide(view);
+        // The guide pauses the render loop. Refresh its still image once,
+        // provided the visitor has not switched cameras or left the page.
+        if (view === 'overlook' && campus.landscape.district().phase === 'loading') {
+          void campus.landscape.prepareDistrict().then(() => {
+            if (!dropped && guideView === 'overlook') drawGuide(guideView);
+          });
+        }
+      } else if (!snap) {
         // On a jump, the next walking frame positions both actors and the
         // camera together. Do not flash the pre-preview position in between.
         camera.updateProjectionMatrix();
@@ -3011,6 +3026,7 @@ export async function createCampus(canvas: HTMLCanvasElement, hooks: Hooks) {
       window.clearTimeout(shadowTimer);
       signal.abort();
       garage.dispose();
+      campus.landscape.dispose();
       family.dispose();
       visitor.rig.dispose();
       jack.rig.dispose();

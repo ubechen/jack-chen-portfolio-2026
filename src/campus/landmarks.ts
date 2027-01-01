@@ -11,7 +11,8 @@ export function mix(a: Tone, b: Tone, t: number): Tone {
 
 // Emit directly into the city's day and night vertex buffers.
 export type CityPainter = {
-  face: (a: P, b: P, c: P, d: P, colour: Tone) => void;
+  // Optional upper colour lets a curtain wall reflect the sky without extra materials.
+  face: (a: P, b: P, c: P, d: P, colour: Tone, upper?: Tone) => void;
   block: (x: number, y: number, z: number, w: number, h: number, d: number, colour: Tone) => void;
   line: (x: number, y: number, x2: number, y2: number, z: number, r: number, colour: Tone) => void;
 };
@@ -22,7 +23,7 @@ export function grandHotel({ face, block }: CityPainter, x: number, base: number
     shadow = tone('#47222c', '#311a29'),
     green = tone('#255356', '#154047'),
     rail = tone('#f5d8aa', '#ffb967'),
-    glazed = tone('#f5b940', '#ffae31'),
+    glazed = tone('#eea531', '#e48524'),
     gold = tone('#ffe082', '#ffdc84'),
     tiles = tone('#d88327', '#d77326'),
     window = tone('#262e38', '#341c28'),
@@ -97,8 +98,18 @@ export function grandHotel({ face, block }: CityPainter, x: number, base: number
         for (let j = 0; j < 5; j++) {
           const a = j / 5,
             b = (j + 1) / 5;
-          const shade = mix(axis < 2 ? glazed : tiles, gold, (upper ? 0.1 : 0.05) + j * 0.065);
-          face(pt(a), next(a), next(b), pt(b), shade);
+          const sun = axis < 2 ? glazed : tiles;
+          const shade = mix(sun, gold, upper ? 0.46 - j * 0.105 : 0.32 - j * 0.071);
+          face(pt(a), next(a), next(b), pt(b), shade, mix(shade, tiles, 0.22));
+        }
+        // Raised tile ribs meet the curved hip on both cornices.
+        if (upper && axis === 0) {
+          const rib = (t: number) => ring(t, axis, u + 0.009, 0.009);
+          for (let j = 0; j < 5; j++) {
+            const a = j / 5,
+              b = (j + 1) / 5;
+            face(pt(a, 0.009), rib(a), rib(b), pt(b, 0.009), mix(tiles, gold, 0.16));
+          }
         }
         face(pt(0), next(0), next(0, -0.056), pt(0, -0.056), gold);
         face(pt(0, -0.056), next(0, -0.056), next(0, -0.12), pt(0, -0.12), lacquer);
@@ -119,9 +130,10 @@ export function grandHotel({ face, block }: CityPainter, x: number, base: number
   for (let i = -13; i <= 13; i++) block(x + i * 0.25, top + 0.54, z - 1.38, 0.046, 0.22, 0.068, red);
   // Main roof with a recessed triangular gable at each end.
   const spring = top + 0.91,
-    peak = 1.055;
+    peak = 1.26;
   roof(spring, 4.37, 1.98, peak, 3.12, 0.036, true);
   block(x, spring + peak - 0.036, z, 6.38, 0.104, 0.11, tiles);
+  block(x, spring + peak + 0.068, z, 6.41, 0.046, 0.125, gold);
   for (const sign of [-1, 1]) {
     const end = x + sign * 3.12;
     const cap: P = [end + sign * 0.233, spring + peak + 0.245, z];
@@ -153,10 +165,16 @@ export function shinKong({ face, block, line }: CityPainter, x: number, base: nu
   const shaft = base + 8.14;
   block(x, base, z, 2.37, 8.14, 2.12, rose);
   block(x, base, z - 1.073, 1.89, 8.22, 0.149, ivory);
+  for (const s of [-1, 1]) {
+    block(x + s * 1.038, base, z - 1.061, 0.099, 8.15, 0.147, copper);
+    for (const k of [0.47, 0.922]) block(x + s * k, base, z - 1.179, 0.037, 8.14, 0.055, rose);
+  }
   for (let row = 0; row < 29; row++) {
     const y = base + 0.064 + row * 0.278;
-    const band = row % 6 === 2 ? light : glazing;
-    line(x - 0.914, y, x + 0.914, y, z - 1.154, 0.054, band);
+    const band = row % 6 === 2 ? light : mix(navy, glazing, 0.42 + row * 0.016);
+    line(x - 0.914, y, x + 0.914, y, z - 1.154, 0.076, band);
+    const start = -0.9 + ((row * 11) % 7) * 0.228;
+    if (row % 3 !== 1) line(x + start, y, x + start + 0.185, y, z - 1.166, 0.065, row % 4 ? light : gold);
     for (const s of [-1, 1]) {
       const xx = x + s * 1.192;
       face(

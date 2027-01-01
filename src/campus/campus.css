@@ -1195,6 +1195,40 @@
     padding: 8px 12px;
   }
 }
+.cp-city-credit {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  column-gap: 6px;
+  color: #3d556d;
+  margin-top: 14px;
+  font-size: 12px;
+}
+.cp-city-credit a {
+  color: inherit;
+  min-height: 28px;
+  text-underline-offset: 3px;
+}
+.cp-aerial .cp-city-credit {
+  position: absolute;
+  top: calc(max(18px, env(safe-area-inset-top)) + 52px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 94%;
+  margin: 0;
+  padding: 0 10px;
+  border-radius: 12px;
+  color: #fff;
+  background: #0d2743cb;
+}
+@media (max-height: 480px) {
+  .cp-aerial .cp-city-credit {
+    top: 58px;
+    font-size: 11px;
+  }
+}
 .cp-directory summary {
   cursor: pointer;
   font-weight: 600;

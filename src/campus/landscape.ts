@@ -1,10 +1,11 @@
 import * as T from 'three';
+import { district } from './district';
 import { sunlight } from './lighting';
 import { airportZone, songshan } from './songshan';
 import { airliner } from './flight';
 import { grandHotel, shinKong, mix, tone, type Tone, type P } from './landmarks';
 import { expressZ, roads, portalX } from './viaducts';
-import { taipei101, nanShanPlaza } from './xinyi';
+import { taipei101, nanShanPlaza, skyTaipei, fubonTower } from './xinyi';
 import { newYearLights } from './newYearLights';
 
 function random(seed: number) {
@@ -217,12 +218,13 @@ function valley() {
     day: number[] = [],
     night: number[] = [],
     index: number[] = [];
-  function face(a: P, b: P, c: P, d: P, color: Tone) {
+  function face(a: P, b: P, c: P, d: P, color: Tone, upper = color) {
     const n = positions.length / 3;
     positions.push(...a, ...b, ...c, ...d);
     for (let j = 0; j < 4; j++) {
-      day.push(color[0].r, color[0].g, color[0].b);
-      night.push(color[1].r, color[1].g, color[1].b);
+      const t = j < 2 ? color : upper;
+      day.push(t[0].r, t[0].g, t[0].b);
+      night.push(t[1].r, t[1].g, t[1].b);
     }
     index.push(n, n + 1, n + 2, n, n + 2, n + 3);
   }
@@ -326,7 +328,9 @@ function valley() {
       prev = current;
     }
   }
-  const center = (z: number) => 3.9 * Math.sin((z - 43) * 0.224) - 0.041 * (z - 43);
+  // The last bend disappears behind the gondola ridge, beyond both bridges.
+  const center = (z: number) =>
+    3.9 * Math.sin((z - 43) * 0.224) - 0.041 * (z - 43) - 8.7 * T.MathUtils.smoothstep(z, 65, 72);
   const width = (z: number) => 3.34 - 0.024 * (z - 40);
   // Extend the floor beneath all three ridges, including the side slopes.
   flat(0, ground, 32, 154, 108, park);
@@ -365,12 +369,12 @@ function valley() {
     tone('#ebd0b7', '#28365d'),
   ];
   const lamps = [amber, tone('#a0b7c0', '#fee2b5'), tone('#7492ae', '#90d4ed'), tone('#6895ae', '#ffc181')];
-  const tx = 6.55,
-    tz = 55.3;
+  const tx = 6.88,
+    tz = 55.62;
   const nanShan = [-4.48, 50.3],
-    skyTower = [2.8, 60.6],
+    skyTower = [2.8, 60.78],
     fubon = [-9.15, 54.6];
-  const shinKongSite: [number, number] = [9.95, 55.3];
+  const shinKongSite: [number, number] = [9.95, tz];
   const sites = [[tx, tz], nanShan, skyTower, fubon, shinKongSite];
   const painter = { face, block, line };
   const routes = roads(painter, ground, center, random(434));
@@ -379,6 +383,38 @@ function valley() {
     wheelZ = 42;
   const hotelX = 14.75,
     hotelZ = 48;
+  // A low second skyline on the distant bank, in the narrow strip between
+  // the runway and the first ridge. Keep the approach and hotel vista open.
+  const distantBlocks = random(174);
+  const hazyGlass = tone('#87adbd', '#293c60');
+  const hazyWindows = [tone('#a5c3ca', '#8ba3c8'), tone('#dee6dd', '#d5a979')];
+  for (const z of [69.62, 70.67, 71.6]) {
+    for (let x = -8.34; x < 8.15; x += 0.59 + distantBlocks() * 0.44) {
+      if (Math.abs(x - center(z - 0.3)) < width(z) + 1.27) continue;
+      const w = 0.41 + distantBlocks() * 0.16;
+      const h = 0.67 + distantBlocks() ** 2 * 2.89 + (z - 69.62) * 0.56;
+      const glass = mix(hazyGlass, mist, 0.17 + distantBlocks() * 0.62);
+      block(x, ground, z, w, h, 0.59, glass);
+      if (distantBlocks() > 0.38) block(x + 0.05, ground + h, z, w * 0.66, 0.29, 0.46, glass);
+      for (let j = 0; j < 5; j++) {
+        const y = ground + h - 0.19 - j * 0.29;
+        if (y < ground || distantBlocks() < 0.37) continue;
+        const a = x + (distantBlocks() - 0.8) * w * 0.56;
+        line(
+          a,
+          y,
+          Math.min(x + w * 0.46, a + 0.11 + distantBlocks() * 0.16),
+          y,
+          z - 0.31,
+          0.04,
+          hazyWindows[j % 2],
+        );
+      }
+    }
+  }
+  // The central stand-ins occupy the tail of the index buffer. Preserve
+  // their random calls and vertex offsets so outlying blocks and 101 stay put.
+  const fallback: number[] = [];
   for (let row = 0; row < 24; row++) {
     const z = 21 + row * 2.1;
     const haze = Math.max(0, (z - 32) / 65);
@@ -400,13 +436,14 @@ function valley() {
       const avenue = x / (z - 16.8);
       const clearView =
         (z < wheelZ && avenue < -0.35 && avenue > -0.77) ||
-        (z < 55.3 && avenue > 0.191 && avenue < 0.72) ||
+        (z < tz && avenue > 0.191 && avenue < 0.72) ||
         (z < 42 && avenue > 0.64);
       const h = Math.min(
         clearView ? 1.74 : 8,
         (0.75 + rand() * 2.1 + rand() ** 3 * 5.5) * Math.min(1, (z - 17) / 21),
       );
       const paint = mix(fronts[Math.floor(rand() * fronts.length)], mist, haze);
+      const start = index.length;
       flat(x, ground + 0.05, z, 1.92, 1.97, road);
       flat(x - 0.1, ground + 0.07, z + 0.08, w + 0.15, d + 0.15, ash);
       block(x, ground, z, w, h, d, paint);
@@ -436,6 +473,7 @@ function valley() {
             face([a, y, f], [b, y, f], [b, y + 0.16, f], [a, y + 0.16, f], window);
           }
       }
+      if (Math.abs(x) < 19.8 && z < 59.5) fallback.push(...index.splice(start));
     }
   }
   const { crownStart, crownEnd, tip, panels } = taipei101(painter, tx, ground, tz, () => positions.length);
@@ -446,43 +484,10 @@ function valley() {
   const jade = tone('#48a19b', '#167672');
   const gold = tone('#e6d6aa', '#f9c474');
   const nanShanTip = nanShanPlaza(painter, nanShan[0], ground, nanShan[1]);
-  // The Sky Taipei — fluted, rounded green glass with a tapered shoulder.
   const [sx, sz] = skyTower;
-  for (let i = 0; i < 16; i++) {
-    const at = (k: number, r: number, y: number): P => {
-      const a = (k * Math.PI) / 8;
-      return [sx + Math.cos(a) * r, y, sz + Math.sin(a) * r];
-    };
-    const wall = mix(jade, steel, 0.05 + (i % 5) * 0.087);
-    for (const [y0, r0, y1, r1] of [
-      [ground, 1.13, -1.2, 1.04],
-      [-1.2, 1.04, 1.26, 0.84],
-      [1.26, 0.84, 1.86, 0.54],
-    ]) {
-      face(at(i, r0, y0), at(i + 1, r0, y0), at(i + 1, r1, y1), at(i, r1, y1), wall);
-      face(
-        at(i, r0 + 0.01, y0),
-        at(i + 0.12, r0 + 0.01, y0),
-        at(i + 0.12, r1 + 0.01, y1),
-        at(i, r1 + 0.01, y1),
-        i % 2 ? gold : silver,
-      );
-    }
-    face(at(i, 0.55, 1.81), at(i + 1, 0.55, 1.81), at(i + 1, 0.55, 1.9), at(i, 0.55, 1.9), gold);
-  }
-  // Fubon A25 — silver mullions, cool horizontal glass bands and a
-  // recessed roof garden under a light canopy.
   const [fx, fz] = fubon;
-  const facade = mix(cobalt, steel, 0.32);
-  block(fx, ground, fz, 2.08, 10.28, 1.93, facade);
-  for (let k = -4; k <= 4; k++)
-    block(fx + k * 0.244, ground, fz - 1, 0.04, 10.79, 0.055, k % 4 ? steel : silver);
-  for (let k = 1; k < 29; k++) {
-    const y = ground + 0.349 * k;
-    line(fx - 0.996, y, fx + 0.996, y, fz - 1.045, 0.025, k % 7 === 0 ? amber : cobalt);
-  }
-  block(fx, 0.68, fz, 1.79, 0.17, 1.73, park);
-  block(fx, 1.18, fz, 2.33, 0.11, 2.08, silver);
+  const skyRoof = skyTaipei(painter, sx, ground, sz);
+  const fubonRoof = fubonTower(painter, fx, ground, fz);
   // The markers sit on the masts, slightly forward of the cap for depth testing.
   const tips: P[] = [[tx, tip, tz - 0.13]];
   function mast(x: number, base: number, z: number, height: number) {
@@ -491,8 +496,8 @@ function valley() {
     tips.push([x, base + height, z - 0.08]);
   }
   mast(nanShanTip.x, nanShanTip.y, nanShanTip.z, 0.31);
-  mast(sx, 1.89, sz - 0.54, 0.49);
-  mast(fx, 1.29, fz, 0.45);
+  mast(sx, skyRoof, sz - 0.54, 0.34);
+  mast(fx, fubonRoof, fz - 0.84, 0.33);
   // Both towers have the same datum and depth. Apply a uniform scale
   // to the entire Shin Kong model, including its mast.
   const shinStart = positions.length;
@@ -553,7 +558,16 @@ function valley() {
         )
           continue;
         const h = (0.66 + outskirts() ** 2 * 4.6) * Math.min(1, (z - 15) / 13);
-        block(x, ground, z, 1.34, h, 1.49, fronts[Math.floor(outskirts() * fronts.length)]);
+        const paint = fronts[Math.floor(outskirts() * fronts.length)];
+        block(x, ground, z, 1.34, h, 1.49, paint);
+        if (h > 2 && Math.abs(x) < 26) {
+          block(x, ground + h, z, 0.92, 0.29, 0.94, paint);
+          for (let j = 1; j * 0.52 < h; j++) {
+            const a = j % 3 === 1 ? -0.24 : -0.52;
+            const y = ground + h - 0.52 * j;
+            line(x + a, y, x + 0.48, y, z - 0.756, 0.065, (row + j) % 4 ? steel : amber);
+          }
+        }
         for (let y = 0.4; y < h - 0.1; y += 0.61) {
           if (outskirts() < 0.43) continue;
           const wall = x - side * 0.68;
@@ -571,10 +585,53 @@ function valley() {
   // Riverside observation wheel above its shopping arcade.
   const wy = -3.48,
     radius = 3.04;
-  block(wheelX, ground, wheelZ, 7.1, 2.48, 2.76, cobalt);
-  block(wheelX, -7.12, wheelZ, 7.2, 0.18, 2.88, pearl);
-  for (let i = 0; i < 3; i++)
-    block(wheelX, ground + 0.48 + 0.71 * i, wheelZ - 1.39, 6.75, 0.18, 0.06, i === 2 ? gold : steel);
+  const atrium = tone('#3d6979', '#101d39'),
+    fascia = tone('#e2c3a5', '#795265'),
+    storefront = tone('#82b9c9', '#2c5080');
+  // Recessed glass lobby flanked by stepped wings and planted terraces.
+  block(wheelX, ground, wheelZ + 0.15, 6.96, 2.47, 2.41, atrium);
+  for (let j = 0; j < 4; j++) {
+    const x = wheelX + 3.496;
+    const y = ground + j * 0.608;
+    face(
+      [x, y + 0.1, wheelZ - 1.02],
+      [x, y + 0.1, wheelZ + 1.28],
+      [x, y + 0.46, wheelZ + 1.28],
+      [x, y + 0.46, wheelZ - 1.02],
+      storefront,
+      silver,
+    );
+  }
+  for (const s of [-1, 1]) {
+    for (let i = 0; i < 4; i++) {
+      const x = wheelX + 2.12 * s;
+      const y = ground + 0.61 * i;
+      const w = 2.78 - i * 0.13;
+      const z = wheelZ - 1.49 + i * 0.088;
+      block(x, y, z + 0.39, w, 0.59, 0.78, i % 2 ? fascia : steel);
+      block(x, y + 0.51, z + 0.38, w + 0.13, 0.1, 1.01, pearl);
+      for (let j = -2; j <= 2; j++)
+        block(
+          x + j * w * 0.189,
+          y + 0.103,
+          z - 0.018,
+          0.166 * w,
+          0.319,
+          0.049,
+          [storefront, gold, atrium, storefront, silver][(j + 2 + i + s * 2 + 5) % 5],
+        );
+    }
+    block(wheelX + 2.06 * s, -7.13, wheelZ - 0.11, 2.09, 0.158, 1.89, park);
+    block(wheelX + 2.19 * s, -6.972, wheelZ + 0.26, 1.11, 0.267, 0.85, steel);
+    block(wheelX + 2.19 * s, -6.705, wheelZ + 0.26, 1.21, 0.057, 0.96, pearl);
+  }
+  for (let i = -3; i <= 3; i++) {
+    const d = Math.abs(i) * 0.052;
+    block(wheelX + i * 0.228, ground, wheelZ - 1.34 + d, 0.203, 2.58 - d, 0.41, i % 2 ? storefront : cobalt);
+    block(wheelX + i * 0.228, ground + 2.56 - d, wheelZ - 0.63, 0.228, 0.073, 2.06 - d, silver);
+  }
+  for (const y of [0.57, 1.19, 1.81]) block(wheelX, ground + y, wheelZ - 1.56, 1.68, 0.069, 0.38, gold);
+  block(wheelX, -7.134, wheelZ + 0.53, 3.33, 0.184, 1.44, pearl);
   for (const s of [-1, 1]) line(wheelX, wy, wheelX + 1.22 * s, -6.96, wheelZ - 0.04, 0.095, pearl);
   for (let i = 0; i < 28; i++) {
     const a = (i * Math.PI) / 14,
@@ -679,15 +736,11 @@ function valley() {
     }
   for (let i = 0; i < 38; i++) {
     const x = rand() * 31 - 15.5;
-    hill(
-      x,
-      ground + 0.37,
-      expressZ(x) + 1.04,
-      0.57,
-      0.43 + rand() * 0.72,
-      0.59,
-      mix(park, forest, rand() * 0.96),
-    );
+    const z = expressZ(x) + 1.04;
+    const height = 0.43 + rand() * 0.72;
+    const shade = mix(park, forest, rand() * 0.96);
+    if (Math.abs(x - center(z)) < width(z) + 1.54) continue;
+    hill(x, ground + 0.37, z, 0.57, height, 0.59, shade);
   }
   grandHotel(painter, hotelX, base, hotelZ);
 
@@ -807,12 +860,13 @@ function valley() {
   const colors = [day, night].map((a) => new Float32Array(a));
   const color = new T.BufferAttribute(colors[0].slice(), 3);
   geometry.setAttribute('color', color);
-  geometry.setIndex(index);
+  geometry.setIndex(index.concat(fallback));
   const mesh = new T.Mesh(
     geometry,
     new T.MeshBasicMaterial({ vertexColors: true, side: T.DoubleSide, fog: false }),
   );
   mesh.name = 'River valley';
+  const blocks = district(mesh, index.length);
   const { crown, beacons, blink, strength, map } = towerLights(tx, tz, tips);
   mesh.add(crown, beacons);
   // The installation stays up until retired, independent of Christmas and the calendar.
@@ -834,7 +888,9 @@ function valley() {
   }
   return {
     mesh,
+    blocks,
     light(dark: boolean) {
+      blocks.light(dark);
       color.set(colors[+dark]);
       crown.visible = beacons.visible = dark;
       weekday = -1;
@@ -896,6 +952,7 @@ export function landscape(root: T.Group) {
     );
     city.mesh.visible =
       frustum.intersectsBox(skyline) || frustum.intersectsBox(west) || frustum.intersectsBox(east);
+    if (city.mesh.visible) city.blocks.view(camera);
   }
   let previousHour = -1;
   function light(dark: boolean, hour: number) {
@@ -912,5 +969,15 @@ export function landscape(root: T.Group) {
     flight.advance(elapsed, reduced, hour);
     city.advance(elapsed, reduced);
   }
-  return { light, view, flight, advance, tower: city.tower, rooftopLevels: city.rooftopLevels };
+  return {
+    light,
+    view,
+    flight,
+    advance,
+    tower: city.tower,
+    rooftopLevels: city.rooftopLevels,
+    district: city.blocks.status,
+    prepareDistrict: city.blocks.prepare,
+    dispose: city.blocks.dispose,
+  };
 }

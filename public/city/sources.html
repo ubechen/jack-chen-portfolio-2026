@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,follow">
+  <title>城市觀景台的街景資料｜Jack Chen 陳泰運</title>
+  <style>
+    body { margin: 0; background: #fffcf4; color: #152f4b; font: 16px/1.8 system-ui, "PingFang TC", sans-serif }
+    main { max-width: 44rem; margin: auto; padding: clamp(22px,6vw,72px) 22px }
+    h1, h2 { line-height: 1.4; margin: .55em 0 }
+    h1 { font-size: clamp(26px,5vw,38px) }
+    h2 { border-top: 1px solid #d9dbda; padding-top: 1.2em; margin-top: 1.6em; font-size: 21px }
+    small { color: #925300; font-weight: 700; letter-spacing: .1em }
+    a { color: #154c77; text-decoration-thickness: 1px; text-underline-offset: 4px }
+    li + li { margin-top: 10px }
+    ul { padding-left: 1.35em }
+    nav { display: flex; gap: 12px; flex-wrap: wrap }
+    nav a { background: #152f4b; color: white; padding: 10px 18px; border-radius: 30px; font-size: 14px; text-decoration: none }
+    nav a:hover { background: #26547a }
+  </style>
+</head>
+<body>
+<main>
+  <small>JACK’S PRODUCT CAMPUS</small>
+  <h1>城市觀景台的街景資料</h1>
+  <p>觀景台以臺北市信義區約 900 × 900 公尺的街廓為參考。製作時簡化了屋頂輪廓、估算樓高並選取部分樹木，配合園區的河岸、橋梁和地標重新安排。場景比例與實際位置有所調整，僅供觀賞。</p>
+  <h2>模型與地圖來源</h2>
+  <ul>
+    <li><a href="https://tool.baimolab.com/">白模所 BAIMO LAB</a> 提供基地模型。園區採用其中的一般建物、地形高程與樹木資料，另行製作建築立面和日夜燈光。</li>
+    <li><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> 提供道路、公園與建物資料，依 <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a> 授權。</li>
+    <li>補充建物資料經 Overture Maps Foundation 彙整，包含 OpenStreetMap 貢獻者的建築部件，以及 Shi、Zhu、Liu、Guo 等人（2023）的 <a href="https://doi.org/10.5281/zenodo.8174931">East Asian buildings</a>，後者依 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> 授權。</li>
+  </ul>
+  <h2>臺灣政府開放資料</h2>
+  <p>下列資料來源沿用白模所的模型標示，依<a href="https://data.gov.tw/license">政府資料開放授權條款第 1 版</a>提供。</p>
+  <ul>
+    <li>內政部地政司《2024 年版全臺灣 20 公尺網格數值地形模型 DTM 資料》</li>
+    <li>臺北市建築管理工程處《建築執照套繪圖》</li>
+    <li>臺北市政府資訊局《臺北市自動化 3D 近似建物模型》</li>
+    <li>臺北市政府都市發展局《都市計畫使用分區圖 114 年》</li>
+    <li>臺北市政府工務局公園路燈工程管理處《臺北市行道樹及公園樹木分布圖》</li>
+    <li>臺北市政府文化局《臺北市受保護樹木》</li>
+  </ul>
+  <h2>下載街景資料</h2>
+  <p>街景資料庫依 ODbL 1.0 提供。建物和樹位使用園區模型的局部座標，已簡化並縮放，個別資料仍適用原授權。</p>
+  <nav aria-label="街景資料下載">
+    <a href="xinyi.geojson" download>街廓與道路 · GeoJSON</a>
+    <a href="xinyi-blocks.json" download>建物與樹位 · JSON</a>
+  </nav>
+  <p><a href="../">回到園區</a></p>
+</main>
+</body>
+</html>

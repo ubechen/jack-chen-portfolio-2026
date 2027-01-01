@@ -104,6 +104,21 @@ const viewpoints = [
   ['cafe', '咖啡庭院', Coffee],
   ['overlook', '城市觀景台', Mountain],
 ] as const;
+function CityCredit() {
+  return (
+    <div className="cp-city-credit">
+      <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">
+        © OpenStreetMap contributors
+      </a>
+      <span aria-hidden="true">·</span>
+      <a href={import.meta.env.BASE_URL + 'city/sources.html'} target="_blank" rel="noreferrer"
+        aria-label="查看信義區街廓資料來源、授權與下載（另開分頁）">
+        白模所與資料來源
+      </a>
+    </div>
+  );
+}
+
 const selfieViews: Record<SelfieView, string> = {
   here: '原地取景',
   view: '眼前的城市',
@@ -988,6 +1003,7 @@ export default function Campus() {
                     回到人物
                   </Dialog.Close>
                 </div>
+                {preview === 'overlook' && <CityCredit />}
                 <div className="cp-aerial-actions">
                   <div role="group" aria-label="園區視角" className="cp-aerial-options">
                     {viewpoints.map(([key, label, Icon]) => (
@@ -1263,6 +1279,7 @@ export default function Campus() {
                       })}
                   </div>
                 </details>
+                <CityCredit />
               </>
             )}
             {panel === 'jack' && (
