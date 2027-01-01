@@ -1,7 +1,7 @@
 import { copyFile, writeFile, readFile, rm, readdir, mkdir } from 'node:fs/promises';
 import path from 'node:path';
 import { JSDOM } from 'jsdom';
-import { prepareGame } from './search-game.mjs';
+import { prepareGame, skyRushGame } from './search-game.mjs';
 
 const out = 'dist';
 const withGame = process.argv.includes('--game');
@@ -56,14 +56,28 @@ const home = new JSDOM(await readFile('dist/index.html', 'utf8'));
 const author = JSON.parse(home.window.document.querySelector('script[type="application/ld+json"]').textContent)
   ['@graph'].find(node => node['@type'] === 'Person');
 home.window.close();
+const game = skyRushGame(root);
+const film = introWindow.document.querySelector('#film');
+const trailer = {
+  '@type': 'VideoObject', '@id': introURL + '#trailer',
+  name: film.getAttribute('aria-label'),
+  description: '從模型車收藏到 3D 網頁賽車，看看 SKY RUSH 的車庫、改裝、賽道和自由探索畫面。',
+  thumbnailUrl: new URL(film.getAttribute('poster'), introURL).href,
+  contentUrl: new URL(film.getAttribute('src'), introURL).href,
+  uploadDate: '2027-01-01T00:45:12+08:00', duration: 'PT1M31S',
+  inLanguage: 'zh-Hant-TW', author: { '@id': author['@id'] }, about: { '@id': game['@id'] },
+};
 introWindow.close();
 const data = {
   '@context': 'https://schema.org',
   '@graph': [
     author,
-    { '@type': 'WebPage', url: introURL, name: title, description, image, inLanguage: 'zh-Hant-TW',
-      author: { '@id': author['@id'] }, isPartOf: { '@type': 'WebSite', url: root },
-      about: { '@type': 'VideoGame', name: 'SKY RUSH 極速天際', url: root + 'play-lab/' } },
+    { '@type': 'WebPage', '@id': introURL + '#page', url: introURL,
+      name: title, description, image, inLanguage: 'zh-Hant-TW',
+      author: { '@id': author['@id'] }, isPartOf: game.isPartOf,
+      mainEntity: { '@id': game['@id'] }, video: { '@id': trailer['@id'] } },
+    { ...game, author: { '@id': author['@id'] }, trailer: { '@id': trailer['@id'] } },
+    trailer,
     { '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Jack Chen', item: root },
       { '@type': 'ListItem', position: 2, name: 'SKY RUSH 極速天際', item: introURL },
@@ -75,6 +89,8 @@ const tags = [
   '<meta property="og:type" content="website">',
   '<meta property="og:url" content="' + introURL + '">',
   '<meta property="og:locale" content="zh_TW">',
+  '<meta property="og:site_name" content="Jack’s Product Campus">',
+  '<meta property="og:image:alt" content="SKY RUSH 極速天際 3D 網頁賽車遊戲">',
   '<meta name="twitter:card" content="summary_large_image">',
   ...Object.entries({title, description, image}).flatMap(([name, value]) => {
     const escaped = value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');

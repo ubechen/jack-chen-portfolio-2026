@@ -685,3 +685,34 @@ footer{padding-block:38px}
  #viewer:not(.movie) .close{top:0;right:-52px;bottom:auto}
  #photoBrowse{margin-top:7px}
 }
+
+/* Reading and consent controls stay in the document flow, outside the showroom. */
+.guide{border-top:1px solid var(--line)}
+.guide .wrap{display:grid;grid-template-columns:32% 1fr;gap:6%;align-items:start;max-width:1180px}
+.guide .questions{border-top:1px solid var(--line)}
+.guide details{border-bottom:1px solid var(--line)}
+.guide summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:18px;font-size:clamp(17px,1.4vw,21px);font-weight:700;padding:24px 0}
+.guide summary::-webkit-details-marker{display:none}
+.guide summary:after{content:"+";color:var(--gold);font:400 26px/1 Arial}
+.guide details[open] summary:after{content:"−"}
+.guide details p{margin:0 0 26px;max-width:38em}
+.guide a{color:white;text-decoration:underline;text-underline-offset:.26em;text-decoration-color:var(--gold)}
+.guide summary:hover,.guide a:hover,.credit a:hover,.credit button:hover{color:var(--gold)}
+.credit{display:flex;gap:8px 24px;flex-wrap:wrap}
+footer .credit:hover{color:#bccbdd}
+.credit button{font:inherit;color:inherit}
+#statistics{padding:22px var(--edge);background:#101c2b;border-top:1px solid var(--line)}
+#statistics .wrap{display:flex;align-items:center;gap:20px 40px;justify-content:space-between}
+#statistics p{color:var(--muted);font-size:14px;line-height:1.7;max-width:52em;margin-top:4px}
+.choices{display:flex;flex:none;gap:12px}
+.choices button{padding:10px 20px;min-height:44px;border:1px solid #78879b;border-radius:25px;font-size:15px;font-weight:700}
+.choices button:hover,.choices button[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
+.choices button[aria-pressed="true"]:before{content:"✓ "}
+@media(max-width:860px){
+ .guide .wrap{grid-template-columns:1fr;gap:28px}
+ .guide summary{padding:20px 0}
+ #statistics .wrap{display:grid;gap:14px}
+ .choices button{flex:1;padding:8px}
+ footer .credit{order:1;width:100%;justify-content:space-between;align-items:center}
+ footer .credit>*{display:flex;align-items:center;min-height:44px}
+}

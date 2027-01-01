@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { JSDOM } from 'jsdom';
+import { checkSkyMetrics } from './sky-metrics.mjs';
 
 const game = process.argv.includes('--game');
 const read = file => readFileSync('dist/' + file, 'utf8');
@@ -48,6 +49,9 @@ for (const path of paths) {
   if (path === 'play-lab/') {
     assert.equal(data['@type'], 'VideoGame');
     assert.equal(data.url, url);
+    assert.equal(data['@id'], url + '#game');
+    assert.equal(data.subjectOf.url, root + 'sky-rush/');
+    assert.equal(one('#drivingHelp a[href="../sky-rush/"]').href, root + 'sky-rush/');
     assert.equal(data.author['@id'], root + '#jack-chen');
     assert.equal(data.isPartOf.url, root);
     assert(one('#drivingHelp .helpText').textContent.includes('手機'));
@@ -67,6 +71,47 @@ for (const path of paths) {
   assert.equal(person.mainEntityOfPage, root + 'about/');
   assert.equal(person.subjectOf.url, root + 'resume/');
   assert(person.knowsAbout.includes('使用者研究'));
+  if (path === 'sky-rush/') {
+    checkSkyMetrics(read(path + 'index.html'));
+    const entity = nodes.find(node => node['@type'] === 'VideoGame');
+    const video = nodes.find(node => node['@type'] === 'VideoObject');
+    assert.equal(page.mainEntity['@id'], root + 'play-lab/#game');
+    assert.equal(entity['@id'], page.mainEntity['@id']);
+    assert.equal(entity.author['@id'], person['@id']);
+    assert.equal(entity.trailer['@id'], video['@id']);
+    assert.equal(page.video['@id'], video['@id']);
+    assert.equal(video.about['@id'], entity['@id']);
+    assert.equal(video.contentUrl, one('#film').src);
+    assert.equal(video.thumbnailUrl, one('#film').poster);
+    for (const media of [video.contentUrl, video.thumbnailUrl]) {
+      assert(media.startsWith(url) && existsSync('dist/' + media.split('?')[0].slice(root.length)), media);
+    }
+    assert(Number.isFinite(Date.parse(video.uploadDate)) && /^PT\d+M\d+S$/.test(video.duration));
+    assert.match(title, /免安裝.*3D.*賽車/);
+    assert.match(desc, /16 款車/);
+    const cards = [...doc.querySelectorAll('.fleet a')];
+    assert.equal(cards.length, 16);
+    const lineup = new Map(cards.map(card => {
+      const target = new URL(card.href);
+      assert.equal(target.origin + target.pathname, root + 'play-lab/');
+      assert(target.searchParams.get('car') && card.querySelector('b').textContent);
+      return [target.searchParams.get('car'), card.querySelector('b').textContent];
+    }));
+    assert.equal(lineup.size, cards.length);
+    const routes = [...doc.querySelectorAll('#tracks article h3')].map(el => el.textContent);
+    assert.deepEqual(routes, ['展場賽道', '四彎外圈', '城市景觀線']);
+    for (const route of routes) assert(entity.featureList.includes(route));
+    assert(doc.querySelectorAll('#faq details summary + p').length >= 4);
+    assert(!doc.querySelector('script[src*="googletagmanager"]'), 'Unconditional tag on introduction');
+    assert(one('script[src^="metrics.js"]').defer);
+    // Validate the current lineup on request without blocking independent game releases.
+    if (game && process.argv.includes('--catalog')) {
+      const catalog = JSON.parse(read('play-lab/catalog.json'));
+      const cars = new Map(catalog.cars.map(car => [car.code, car.name]));
+      for (const [code, name] of lineup) assert.equal(cars.get(code), name, 'Check garage link ' + code);
+      for (const name of routes) assert(catalog.courses.some(course => course.name === name), name);
+    }
+  }
   if (path === 'workshop/resources/') {
     assert.equal(page.mainEntity['@type'], 'LearningResource');
     assert.equal(page.mainEntity.encoding.contentUrl, one('a[download]').href);

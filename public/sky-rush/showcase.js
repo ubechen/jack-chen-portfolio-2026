@@ -1,10 +1,11 @@
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)]
-const cars=[
- ['F40','F40','F40',0],['XJ220','XJ220','XJ220',0],['959','959','959',0],['Zonda','C12','C12',0],
- ['Revuelto','LB744','LB744',0],['Chiron','Chiron','Chiron',0],['A80','JZA80','JZA80',0],['GC8','GC8','GC8',0],
- ['500','595','595',1],['F56','F56','F56',1],['Taxi','Taxi','計程車',2],['Uber','Uber','多元計程車',2],
- ['Patrol','Patrol','警車',2],['Hwy','Hwy','國道警車',2],['Post','Post','物流貨車',2],['Bin','Bin','垃圾車',2]
-]
+// The static garage is also the source for the showroom and picker.
+const cards=all('.fleet a')
+const cars=cards.map(card=>[
+ new URL(card.href).searchParams.get('car'),
+ card.querySelector('img').getAttribute('src'),
+ card.querySelector('b').textContent
+])
 const featured=cars
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
 // Retain the original photo attribution only for the two in-game QR codes.
@@ -190,7 +191,7 @@ async function show(step=0){
  }
 }
 const carList=$('#carList')
-$('#thumbnails').innerHTML=cars.map(([,asset,title])=>'<button><img loading="lazy" src="media/'+asset+'-alpha.webp" alt=""><span>'+title+'</span></button>').join('')
+$('#thumbnails').innerHTML=cars.map(([,asset,title])=>'<button><img loading="lazy" src="'+asset+'" alt=""><span>'+title+'</span></button>').join('')
 const picks=all('#thumbnails button')
 picks.forEach((button,i)=>button.onclick=()=>{carList.close();show(i-active)})
 $('#pickCar').onclick=()=>{
@@ -303,11 +304,10 @@ tabs('#photos',i=>{
  f.src='assets/'+['shelf.webp','XJ220-model.webp','XJ220-game.webp'][i]
  f.alt=$('.album span').textContent=['模型車合照','XJ220 · 實體收藏','XJ220 · 數位車庫'][i]
 })
-function fleet(filter=0){
- $('.fleet').innerHTML=cars.map(([code,asset,title,group],i)=>filter&&filter!==group+1?'':'<a href="'+link(code)+'" aria-label="進入 '+title+' 車庫"><em>NO. '+String(i+1).padStart(2,'0')+'</em><img alt="" loading="lazy" src="media/'+asset+'-alpha.webp"><b>'+title+'</b><svg><use href="#arrow"/></svg></a>').join('')
-}
-fleet()
-tabs('#filter',fleet)
+if(attribution)cards.forEach((card,i)=>{card.href=link(cars[i][0])})
+tabs('#filter',filter=>{
+ cards.forEach(card=>{card.hidden=filter!==0&&Number(card.dataset.group)!==filter})
+})
 const finishes=[[0, "法國藍", "#208ee8"], [2, "海軍藍", "#122442"], [1, "象牙白", "#eee7d4"], [6, "冰川銀 × 松石綠", "linear-gradient(120deg,#c9d6d7 54%,#005957 56%)"], [5, "向陽黃 × 墨黑", "linear-gradient(120deg,#ffbd00 54%,#111217 56%)"], [4, "競速紅 × 曜石黑", "linear-gradient(120deg,#c71023 54%,#101014 56%)"], [7, "黑夜霧碳", "linear-gradient(120deg,#262830 54%,#0e0f13 56%)"], [3, "黑金漸層", "linear-gradient(125deg,#15151a 30%,#e2bd80 68%,#be985d)"], [8, "300+ · 噴射橘", "linear-gradient(115deg,#16181f 37%,#ff6800 38% 45%,#16181f 46% 54%,#ff6800 55% 62%,#16181f 63%)"], [9, "Grand Prix · 32", "linear-gradient(126deg,#bd1125 0 19%,#daeef1 20% 74%,#cf1127 75% 81%,#942039 82%)"], [10, "110 週年 · 鋼藍", "linear-gradient(130deg,#29435e 44%,#004595 45% 51%,white 52% 58%,#e5223c 59% 65%,#15263f 66%)"], [11, "L’Ultime · 500", "linear-gradient(105deg,#159cf9 26%,#0474d6 47%,#061634 79%)"]]
 $('#colors').innerHTML=finishes.map(([id,title,swatch],i)=>'<button data-paint="'+id+'" aria-pressed="'+(i===0)+'" title="'+title+'" aria-label="'+title+'" style="--c:'+swatch+'"></button>').join('')
 tabs('#colors',(i,b)=>{
@@ -409,7 +409,8 @@ quality.setAttribute('aria-label','影片畫質')
 quality.innerHTML='<option value="1080">1080p</option><option value="720">720p</option>'
 $('#expand-film').before(quality)
 const filmStatus=loadStatus($('.cinema'))
-const sourceFor=q=>q==='720'?'art/rolling/trailer-720.mp4':'assets/SKY-RUSH-07.mp4?v=launch-mix-07'
+const fullFilm=film.getAttribute('src')
+const sourceFor=q=>q==='720'?'art/rolling/trailer-720.mp4':fullFilm
 const net=navigator.connection
 let preferredQuality='',resumePoint=null,bufferTimer=0,stalls=0
 function chooseQuality(){
