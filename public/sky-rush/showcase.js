@@ -312,10 +312,9 @@ const finishes=[[0, "法國藍", "#208ee8"], [2, "海軍藍", "#122442"], [1, "�
 $('#colors').innerHTML=finishes.map(([id,title,swatch],i)=>'<button data-paint="'+id+'" aria-pressed="'+(i===0)+'" title="'+title+'" aria-label="'+title+'" style="--c:'+swatch+'"></button>').join('')
 tabs('#colors',(i,b)=>{
  const [paint,title]=finishes[i]
- $('#colorIndex').textContent=String(i+1).padStart(2,'0')+' / 12'
  $('#colorName').textContent=title
  $('#tuner').src='art/paint-'+paint+'.webp'
- $('#tuner').alt=title+' Chiron'
+ $('#tuner').alt=title+'車身'
  $('#customize').href=link('Chiron','&paint='+paint)
 })
 const orbitStatus=loadStatus($('.viewerBox'))
