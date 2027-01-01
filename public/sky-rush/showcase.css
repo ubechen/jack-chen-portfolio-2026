@@ -726,3 +726,10 @@ footer .credit:hover{color:#bccbdd}
 @media(max-width:359px){
  #colors:has(>:nth-child(7):last-child){grid-template-columns:repeat(4,1fr)}
 }
+
+.paintLinks{display:flex;gap:clamp(16px,2.2vw,32px);align-items:center;flex-wrap:wrap}
+#backToCar{display:inline-flex;align-items:center;min-height:44px;gap:7px;color:#324c64;font-size:15px;font-weight:600}
+#backToCar svg{width:18px;transform:rotate(-90deg)}
+#backToCar:hover{color:#0b1829;text-decoration:underline;text-underline-offset:5px}
+@media(max-width:950px){.paintLinks{justify-content:center;gap:24px}}
+@media(max-width:359px){.paintLinks{gap:12px}.paintLinks .plain,#backToCar{font-size:14px;gap:5px}}

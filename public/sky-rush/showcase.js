@@ -18,6 +18,15 @@ function link(code,extra=''){
  return attribution?path+'&'+attribution:path
 }
 if(attribution)$('.storyLinks .cta').href='../play-lab/?'+attribution
+// One selection per vehicle for this visit. The 595 uses paint 25 as its original finish.
+const remembered=new Map()
+function finishFor(code){
+ const paint=remembered.get(code)
+ const custom=paint!=null&&paint!==(code==='500'?25:0)
+ const key=custom?code+'-'+paint:code
+ return {key,custom,stem:(custom?'art/painted/':'art/')+key,href:link(code,paint==null?'':'&paint='+paint)}
+}
+let paintTimer
 let active=0,lit=true,seq=0
 const room=$('.showroom'), model=$('#model'),stageLamp=$('#lampSwitch'),sound=$('#audioSwitch'),music=$('#music')
 $('.progress').innerHTML='<span></span>'.repeat(featured.length)
@@ -73,12 +82,12 @@ function signalPasses(code){
  })).catch(()=>[])
 }
 const cached=new Map()
-async function wheels(code){
- if(cached.has(code))return cached.get(code)
+async function wheels(code,key){
+ if(cached.has(key))return cached.get(key)
  const request=Promise.all([
   fetch(hubPaths+code+'.json').then(r=>r.json()),
-  decode(hubPaths+code+'-0-web.webp'),
-  decode(hubPaths+code+'-1-web.webp')
+  decode(hubPaths+key+'-0-web.webp'),
+  decode(hubPaths+key+'-1-web.webp')
  ]).then(([data,...images])=>data.rects.map(({x,y,size},i)=>{
   const hub=document.createElement('span')
   hub.className='hub'
@@ -87,9 +96,9 @@ async function wheels(code){
   images[i].alt=''
   hub.append(images[i])
   return hub
- })).catch(()=>{cached.delete(code);return []})
+ })).catch(()=>{if(cached.get(key)===request)cached.delete(key);return []})
  if(cached.size>=2)cached.delete(cached.keys().next().value)
- cached.set(code,request)
+ cached.set(key,request)
  return request
 }
 function stopArrival(){
@@ -121,12 +130,16 @@ const lampRigs={
  XJ220:{sheet:'xj-shutters.webp',columns:5,rows:5,duration:440}
 }
 let lightProgress=1,firstShow=true
+// Keep only the active paint's pop-up frames. The body stays still while the lights move.
+let lampCache
 function lampImages(code){
- const rig=lampRigs[code]
- if(!rig.images)rig.images=Promise.all([
-  decode(hubPaths+rig.sheet),decode('art/'+code+'-off.webp'),decode('art/'+code+'.webp')
- ]).catch(()=>{rig.images=null;return null})
- return rig.images
+ const {stem,custom}=finishFor(code)
+ if(lampCache?.stem===stem)return lampCache.request
+ const sheet=custom?stem+'-lights.webp':hubPaths+lampRigs[code].sheet
+ const request=Promise.all([decode(sheet),decode(stem+'-off.webp'),decode(stem+'.webp')])
+  .catch(()=>{if(lampCache?.request===request)lampCache=null;return null})
+ lampCache={stem,request}
+ return request
 }
 function lampLabel(){
  stageLamp.setAttribute('aria-pressed',lit)
@@ -135,6 +148,7 @@ function lampLabel(){
  stageLamp.setAttribute('aria-label',group)
 }
 async function show(step=0){
+ clearTimeout(paintTimer);paintTimer=0
  const token=++seq
  const initial=firstShow
  const enter=!reduced&&room.getBoundingClientRect().bottom>0&&(!!step||firstShow&&entry.get('start')!=='parked')
@@ -144,7 +158,8 @@ async function show(step=0){
  const [code,,label]=featured[active]
  $('#pickCar').setAttribute('aria-label',label+'，第 '+(active+1)+' 台，共 16 台。展開全部車款')
  lampLabel()
- $('#start').href=link(code)
+ const {key,custom,stem,href}=finishFor(code)
+ $('#start').href=href
  document.dispatchEvent(new Event('showcar'))
  $('.counter strong').textContent=label
  $('.counter b').textContent=String(active+1).padStart(2,'0')
@@ -158,16 +173,16 @@ async function show(step=0){
  else waitFor(160).then(()=>{if(token===seq&&room.getAttribute('aria-busy')==='true')carStatus(label+' 載入中')})
  if(step&&!reduced)await waitFor(55)
  if(token!==seq)return
- const source='art/'+code+(lit?'':'-off')+'.webp'
- const reflected='art/'+code+'-reflect.webp'
+ const source=stem+(lit?'':'-off')+'.webp'
+ const reflected=stem+'-reflect.webp'
  const [hubs,body,mirror,signals]=await Promise.all([
-  enter?Promise.race([wheels(code),new Promise(r=>setTimeout(()=>r([]),900))]):[],
+  enter?Promise.race([wheels(code,key),waitFor(custom?2500:900).then(()=>[])]):[],
   decode(source).catch(()=>null),
   reflection.getAttribute('src')===reflected?null:decode(reflected).catch(()=>null),
   signalPasses(code),
   step&&!reduced?waitFor(115):null
  ])
- if(token!==seq)return
+ if(token!==seq||key!==finishFor(code).key)return
  room.setAttribute('aria-busy','false')
  carStatus()
  if(!body){
@@ -177,10 +192,10 @@ async function show(step=0){
  reflection.hidden=!mirror&&reflection.getAttribute('src')!==reflected
  lightStrip.remove()
  lightProgress=lit?1:0
- if(code==='XJ220'&&!reduced&&room.getBoundingClientRect().bottom>0)lampImages(code)
  model.classList.toggle('off',!lit)
  model.classList.toggle('other',!!active)
  if(bodyImage.getAttribute('src')!==source)bodyImage.src=source
+ if(custom||$('#tuner').getAttribute('src')?.startsWith('art/painted/'))$('#tuner').src=source
  bodyImage.alt=label+(lit?'，開啟頭燈':'，關閉頭燈')
  if(mirror)reflection.src=reflected
  model.querySelectorAll('.signal').forEach(node=>node.remove())
@@ -211,7 +226,7 @@ async function headlights(on){
  lit=on
  lampLabel()
  const code=featured[active][0],rig=lampRigs[code]
- if(!rig||reduced||model.matches('.changing,.preparing'))return show()
+ if(!rig||reduced||model.matches('.changing,.preparing')||paintTimer||room.getAttribute('aria-busy')==='true')return show()
  const token=++seq,target=on?1:0
  if(!lightStrip.isConnected)waitFor(160).then(()=>{
   if(seq===token&&!lightStrip.isConnected&&lightProgress!==target)carStatus('車燈載入中')
@@ -311,7 +326,6 @@ tabs('#filter',filter=>{
 })
 const orbitStatus=loadStatus($('.viewerBox'))
 const orbit=$('#orbit'),swatches=$('#colors'),help=$('#viewHelp')
-const remembered=new Map()
 const paintIntro=$('.paletteHead .lead')
 const introCopy=paintIntro.innerHTML
 let pendingCar
@@ -325,9 +339,9 @@ function selectCar(){
  turntable?.clear()
  paintIntro.innerHTML=introCopy
  $('#paintCar strong').textContent=label
- $('#tuner').src='art/'+code+'.webp'
+ $('#tuner').src=finishFor(code).stem+(lit?'':'-off')+'.webp'
  $('#tuner').alt=label
- $('#customize').href=link(code)
+ $('#customize').href=finishFor(code).href
  $('#colorName').textContent=''
  swatches.replaceChildren()
  $('.viewTools').hidden=true
@@ -344,7 +358,7 @@ function modelLost(){
  $('.viewTools').hidden=true
  swatches.replaceChildren()
  $('#colorName').textContent=''
- $('#customize').href=link(selected)
+ $('#customize').href=finishFor(selected).href
  help.textContent='目前顯示車款照片，360° 瀏覽需要 WebGL。'
  orbitStatus()
 }
@@ -354,9 +368,17 @@ function palette(code,finishes){
  const buttons=[]
  function choose([id,title]){
   turntable.paint(id)
+  const previous=finishFor(code).key
   remembered.set(code,id)
+  const {key,href}=finishFor(code)
+  $('#start').href=href
+  // The orbit updates immediately. Coalesce taps before fetching hero images.
+  if(key!==previous){
+   clearTimeout(paintTimer)
+   paintTimer=setTimeout(()=>{if(code===featured[active][0])show()},240)
+  }
   $('#colorName').textContent=title+(fixed?' · 固定塗裝':'')
-  $('#customize').href=link(code,'&paint='+id)
+  $('#customize').href=href
   for(const b of buttons)b.setAttribute('aria-pressed',Number(b.dataset.paint)===id)
  }
  if(!fixed)for(const finish of finishes){
@@ -404,6 +426,9 @@ async function prepare(){
 }
 selectCar()
 document.addEventListener('showcar',selectCar)
+$('#backToCar').addEventListener('click',()=>{
+ if(paintTimer){clearTimeout(paintTimer);paintTimer=0;show()}
+})
 // A smooth jump to a later section can briefly pass through the 3D viewer.
 let passing
 new IntersectionObserver(([entry])=>{
