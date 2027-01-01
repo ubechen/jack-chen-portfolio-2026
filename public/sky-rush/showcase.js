@@ -71,7 +71,7 @@ const hubPaths='art/rolling/'
 const signalBoxes={"Patrol":[[719,213,292,117],[868,226,306,122]],"Hwy":[[193,210,814,527],[312,220,859,554]],"Bin":[[422,238,913,134],[422,238,913,134],[422,238,913,134],[422,238,822,133]]}
 function signalPasses(code){
  const positions=signalBoxes[code]
- if(!lit||!positions)return []
+ if(!positions||(!lit&&code==='Bin'))return []
  return Promise.all(positions.map(async ([x,y,w,h],i)=>{
   const img=await decode(hubPaths+code+'-flash-'+i+'.webp')
   img.alt=''
@@ -132,18 +132,19 @@ const lampRigs={
 let lightProgress=1,firstShow=true
 // Keep only the active paint's pop-up frames. The body stays still while the lights move.
 let lampCache
+const heroVersion=code=>code==='F40'?'?v=studio-05':''
 function lampImages(code){
  const {stem,custom}=finishFor(code)
  if(lampCache?.stem===stem)return lampCache.request
  const sheet=custom?stem+'-lights.webp':hubPaths+lampRigs[code].sheet
- const request=Promise.all([decode(sheet),decode(stem+'-off.webp'),decode(stem+'.webp')])
+ const request=Promise.all([decode(sheet+heroVersion(code)),decode(stem+'-off.webp'+heroVersion(code)),decode(stem+'.webp'+heroVersion(code))])
   .catch(()=>{if(lampCache?.request===request)lampCache=null;return null})
  lampCache={stem,request}
  return request
 }
 function lampLabel(){
  stageLamp.setAttribute('aria-pressed',lit)
- const group=signalBoxes[cars[active][0]]?'車燈與警示燈':'車燈'
+ const group=cars[active][0]==='Bin'?'車燈與警示燈':'車燈'
  stageLamp.title=(lit?'關閉':'打開')+group
  stageLamp.setAttribute('aria-label',group)
 }
@@ -173,8 +174,8 @@ async function show(step=0){
  else waitFor(160).then(()=>{if(token===seq&&room.getAttribute('aria-busy')==='true')carStatus(label+' 載入中')})
  if(step&&!reduced)await waitFor(55)
  if(token!==seq)return
- const source=stem+(lit?'':'-off')+'.webp'
- const reflected=stem+'-reflect.webp'
+ const source=stem+(lit?'':'-off')+'.webp'+heroVersion(code)
+ const reflected=stem+'-reflect.webp'+heroVersion(code)
  const [hubs,body,mirror,signals]=await Promise.all([
   enter?Promise.race([wheels(code,key),waitFor(custom?2500:900).then(()=>[])]):[],
   decode(source).catch(()=>null),
@@ -200,6 +201,17 @@ async function show(step=0){
  if(mirror)reflection.src=reflected
  model.querySelectorAll('.signal').forEach(node=>node.remove())
  model.append(...signals)
+ if(code==='Patrol'||code==='Hwy'){
+  // The two roof lenses share the same model transform as the baked light passes.
+  const centers=code==='Patrol'?[[858,273],[1022,287]]:[[848,269],[1020,282]]
+  centers.forEach(([x,y],i)=>{
+   const glow=document.createElement('span')
+   glow.className='signal beacon-glow'+(i?' red':'')
+   glow.setAttribute('aria-hidden','true')
+   Object.assign(glow.style,{left:x/18+'%',top:y/9.9+'%',animationDelay:i?'-480ms':'0ms'})
+   model.append(glow)
+  })
+ }
  model.classList.remove('changing','preparing')
  if(enter&&hubs.length===2){
   model.append(...hubs)
@@ -302,6 +314,7 @@ function tabs(selector,select){
 for(const pic of all('.album img,#scenery')){
  const shell=document.createElement('div')
  shell.className='photoSurface'
+ shell.dataset.mark='right'
  pic.before(shell)
  shell.append(pic)
  const status=loadStatus(shell)
@@ -339,7 +352,7 @@ function selectCar(){
  turntable?.clear()
  paintIntro.innerHTML=introCopy
  $('#paintCar strong').textContent=label
- $('#tuner').src=finishFor(code).stem+(lit?'':'-off')+'.webp'
+ $('#tuner').src=finishFor(code).stem+(lit?'':'-off')+'.webp'+heroVersion(code)
  $('#tuner').alt=label
  $('#customize').href=finishFor(code).href
  $('#colorName').textContent=''
@@ -404,7 +417,7 @@ async function prepare(){
  orbitStatus('360° 車模載入中')
  try{
   if(!turntable){
-   const module=await import('./art/turn.js?v=linked-1'+(retry?'-'+retry:''))
+   const module=await import('./art/turn.js?v=beacons-1'+(retry?'-'+retry:''))
    try{turntable=module.setup(modelLost)}catch(err){modelLost();throw err}
   }
   if(code!==selected||!near)return
@@ -455,7 +468,7 @@ clips.forEach(v=>{
  const toggle=v.nextElementSibling
  v.stopped=reduced
  const state=()=>{
-  toggle.innerHTML=v.paused?'<svg><use href="#play"/></svg>':'Ⅱ'
+  toggle.innerHTML=v.paused?'<svg><use href="#playIcon"/></svg>':'Ⅱ'
   toggle.setAttribute('aria-label',v.paused?'播放影片':'暫停影片')
  }
  state()
@@ -464,17 +477,19 @@ clips.forEach(v=>{
  observer.observe(v)
 })
 function clip(el,name,poster){
- el.poster=poster?'media/'+poster:''
- el.src=(['garage','tune','photo'].includes(name)?'assets/':'media/')+name+'.mp4?v=score-qr'
+ el.poster=poster?'media/'+poster+'?v=studio-05':''
+ el.src=(['garage','tune','photo'].includes(name)?'assets/':'media/')+name+'.mp4?v=beacons-1'
  el.stopped=false
  sync(el)
 }
 tabs('.details',i=>clip(clips[0],['F40-awake','wing-rise','available'][i],['F40-lights.webp','wing-rise.webp','available.jpg'][i]))
 tabs('#racing',i=>{
  $('.race').classList.toggle('full',i>=2)
- clip(clips[1],['pocket','intercept','LB744-launch','garage','tune','photo'][i])
+ const name=['pocket','intercept','LB744-launch','garage','tune','photo'][i]
+ clip(clips[1],name)
+ clips[1].poster=(i===0?'art/':i<3?'media/':'assets/')+name+'.jpg?v=beacons-1'
  $('#raceLink').firstChild.nodeValue=(i===5?'自由探索':i>=3?'進入車庫':'準備競賽')+' '
- $('#raceLink').href=link(['500','Patrol','Revuelto','Taxi','Patrol','959'][i],i===5?'&course=city&mode=explore':'&course=exhibit'+(i===1?'&lighting=night':''))
+ $('#raceLink').href=link(['500','Patrol','Revuelto','Taxi','Patrol','Chiron'][i],i===5?'&course=city&mode=explore':'&course=exhibit'+(i===1?'&lighting=night':''))
 })
 const trips=[
  {code:'Taxi',tag:'city',file:'Taxi',views:[
@@ -488,9 +503,9 @@ const trips=[
   '從高處俯瞰，車燈把前方的彎道照亮了。'
  ]},
  {code:'F40',tag:'outer',file:'F40',views:[
-  '把鏡頭轉向彎道外側，讓紅色的 F40 和遠方的摩天輪一起入鏡。',
-  '把鏡頭放低，跟著 F40 駛上拱門旁的長直線。',
-  '入夜後，F40 翻起頭燈，從展示館旁的彎道駛出。'
+  '從彎道上方往下拍，可以透過後擋風玻璃看見 F40 的引擎。',
+  '把鏡頭放低，跟著 F40 朝夕陽駛上長直線。',
+  '入夜後，F40 翻起頭燈，沿著紅白路緣駛出彎道。'
  ]}
 ]
 let course=0,time=1
@@ -498,7 +513,7 @@ function updateTrip(){
  const {code,tag,file,views}=trips[course]
  const period=['day','dusk','night'][time]
  const scenery=$('#scenery')
- scenery.src='media/'+file+'-'+period+'.webp?v=track-angles-2'
+ scenery.src='media/'+file+'-'+period+'.webp?v=studio-05'
  scenery.alt=all('#time button')[time].textContent+'的'+all('#course button')[course].textContent+'，'+(file==='Taxi'?'黃色計程車':file)+'。'+views[time]
  $('#routeText').textContent=views[time]
  $('#explore').href=link(code,'&mode=explore&course='+tag+'&lighting='+period)
@@ -517,7 +532,7 @@ quality.innerHTML='<option value="1080">1080p</option><option value="720">720p</
 $('#expand-film').before(quality)
 const filmStatus=loadStatus($('.cinema'))
 const fullFilm=film.getAttribute('src')
-const sourceFor=q=>q==='720'?'art/rolling/trailer-720.mp4':fullFilm
+const sourceFor=q=>q==='720'?'art/rolling/trailer-720.mp4?v=beacons-1':fullFilm
 const net=navigator.connection
 let preferredQuality='',resumePoint=null,bufferTimer=0,stalls=0
 function chooseQuality(){
@@ -621,7 +636,7 @@ const photoLeft=i=>photos[i].parentElement.offsetLeft
 function expandPhotos(expanded){
  rail.classList.toggle('expanded',expanded)
  morePhotos.setAttribute('aria-expanded',String(expanded))
- morePhotos.textContent=expanded?'收合相簿':'展開全部 '+photos.length+' 張'
+ morePhotos.textContent=expanded?'收合相簿':'展開全部照片'
 }
 function albumLayout(grid){
  if(!overview)selectedPhoto=railIndex(rail.scrollLeft)
@@ -629,8 +644,6 @@ function albumLayout(grid){
  gridButton.setAttribute('aria-pressed',String(grid))
  stripButton.setAttribute('aria-pressed',String(!grid))
  $('#photoArrows').hidden=grid
- $('#photoTotal').hidden=!grid
- $('#photoTotal').textContent='共 '+photos.length+' 張'
  morePhotos.hidden=!grid
  rail.classList.toggle('overview',grid)
  expandPhotos(grid&&selectedPhoto>=(smallAlbum.matches?9:12))
@@ -672,15 +685,32 @@ forward.onclick=()=>panRail(railIndex(rail.scrollLeft)+1)
 rail.addEventListener('scroll',railEnds,{passive:true})
 new ResizeObserver(railEnds).observe(rail)
 rail.addEventListener('keydown',e=>{
- if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return
+ if(!['ArrowRight','ArrowLeft','ArrowUp','ArrowDown'].includes(e.key)||(!overview&&['ArrowUp','ArrowDown'].includes(e.key)))return
  const i=photos.indexOf(e.target.querySelector('img'))
  if(i<0)return
  e.preventDefault()
- const next=Math.max(0,Math.min(photos.length-1,i+(e.key==='ArrowRight'?1:-1)))
+ const direction=e.key==='ArrowLeft'||e.key==='ArrowUp'?-1:1
+ let next=Math.max(0,Math.min(photos.length-1,i+direction))
+ if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+  const current=photos[i].parentElement
+  const center=b=>b.offsetLeft+b.offsetWidth/2
+  let row=null,best=Infinity
+  next=i
+  for(let j=i+direction;j>=0&&j<photos.length;j+=direction){
+   const button=photos[j].parentElement
+   if(!button.offsetWidth){if(direction>0)next=j;break}
+   if(current.offsetTop===button.offsetTop)continue
+   row??=button.offsetTop
+   if(row!==button.offsetTop)break
+   const dx=Math.abs(center(button)-center(current))
+   if(dx<best){best=dx;next=j}
+  }
+ }
  panRail(next)
  photos[next].parentElement.focus({preventScroll:true})
 })
 mouseScroll(rail,(start,end)=>{
+ if(overview)return
  const i=railIndex(start)
  const step=Math.abs(end-start)>35?Math.sign(end-start):0
  const nearest=railIndex(end)
@@ -696,7 +726,6 @@ function readPhoto(index){
   if(Math.abs(index-i)>2)slide.querySelector('img').removeAttribute('src')
  }
  $('#photoLabel').textContent=img.alt
- $('#photoCount').textContent=(index+1)+' / '+photos.length
  // Only request the full image and neighbours when someone opens the viewer.
  for(let i=Math.max(index-1,0);i<=Math.min(photos.length-1,index+1);i++){
   const full=slides.children[i].querySelector('img')
@@ -717,11 +746,19 @@ function showPhotos(img){
   const frame=document.createElement('div'),photo=new Image()
   photo.alt=source.alt
   photo.draggable=false
-  frame.append(photo)
+  // Fit the wordmark to the photograph, excluding the viewer's letterbox.
+  const print=document.createElement('figure')
+  print.append(photo)
+  frame.append(print)
   slides.append(frame)
   const status=loadStatus(frame)
   status('相片載入中')
-  photo.onload=()=>status()
+  photo.onload=()=>{
+   print.style.setProperty('--aspect',photo.naturalWidth/photo.naturalHeight)
+   print.classList.toggle('vertical',photo.naturalHeight>photo.naturalWidth)
+   print.dataset.mark=source.parentElement.dataset.mark
+   status()
+  }
   photo.onerror=()=>status('相片無法載入',()=>{status('相片載入中');photo.src=photo.src})
   if(index<0)photo.src=img.src
  }
@@ -772,8 +809,8 @@ all('.prints button, .cabinet button').forEach(b=>b.onclick=()=>openViewer(b.que
 viewer.onclick=e=>{if(e.target===viewer||e.target.closest('.close'))viewer.close()}
 viewer.onclose=()=>{
  if(!reader.hidden&&!browse.hidden){
-  panRail(currentPhoto,'instant')
   photos[currentPhoto].parentElement.focus({preventScroll:true})
+  panRail(currentPhoto,'instant')
  }
  slides.replaceChildren()
  reader.hidden=true
@@ -808,7 +845,7 @@ document.addEventListener('visibilitychange',()=>{clips.forEach(sync);if(documen
   }
   const imageReady = async filename => {
     const image = new Image()
-    image.src = 'assets/' + filename + '.webp'
+    image.src = 'assets/' + filename + '.webp?v=studio-05'
     await image.decode()
     return image.src
   }
@@ -920,47 +957,65 @@ document.addEventListener('visibilitychange',()=>{clips.forEach(sync);if(documen
   const real = one('.real')
   const game = one('.game')
   const nameFor = code => code === 'Taxi' ? '計程車' : code
-  function reveal() {
-    const percentage = split.valueAsNumber
-    stage.style.setProperty('--at', percentage + '%')
+  function reveal(at=split.valueAsNumber) {
+    const percentage = Math.round(split.valueAsNumber)
+    stage.style.setProperty('--at', at + '%')
     split.setAttribute('aria-valuetext','模型實拍 ' + percentage + '%，遊戲畫面 ' + (100-percentage) + '%')
     one('.tag.left').style.opacity = percentage < 20 ? '0' : '1'
     one('.tag.right').style.opacity = percentage > 80 ? '0' : '1'
   }
-  split.addEventListener('input', reveal)
-  // Track the photo surface directly. The native range still provides keyboard
-  // and screen-reader controls without imposing the browser's thumb hit area.
+  split.addEventListener('input', () => reveal())
+  // Capture the divider immediately. Elsewhere keep vertical page scrolling
+  // until the first deliberate sideways movement, then hold that direction.
   let drag = null
   function positionSplit(x) {
-    const bounds = stage.getBoundingClientRect()
-    if (!bounds.width) return
-    split.valueAsNumber = Math.round(Math.max(0, Math.min(1, (x - bounds.left) / bounds.width)) * 100)
-    reveal()
+    const fraction = (x - drag.left - drag.offset) / drag.width
+    // Move at finger resolution while retaining one-percent keyboard steps.
+    const percent = Math.max(0, Math.min(1, fraction)) * 100
+    split.valueAsNumber = Math.round(percent)
+    reveal(percent)
   }
   stage.addEventListener('pointerdown', e => {
     if (!e.isPrimary || e.button !== 0 || drag || e.target.closest('.loadStatus')) return
-    const mouse = e.pointerType === 'mouse'
-    drag = {id: e.pointerId, x: e.clientX, y: e.clientY, horizontal: mouse}
+    const {left,width} = stage.getBoundingClientRect()
+    if (!width) return
+    const handle = !!e.target.closest('.seam')
+    const direct = e.pointerType !== 'touch'
+    drag = {
+      id:e.pointerId, x:e.clientX, y:e.clientY, left, width,
+      offset:handle && !direct ? e.clientX-left-width*split.valueAsNumber/100 : 0,
+      axis:handle || direct ? 'x' : null
+    }
     stage.setPointerCapture(e.pointerId)
-    if (mouse) {
+    if (direct) {
       e.preventDefault()
       split.focus({preventScroll:true})
       positionSplit(e.clientX)
     }
   })
-  stage.addEventListener('pointermove', e => {
-    if (drag?.id !== e.pointerId) return
-    if (!drag.horizontal) {
-      const dx = Math.abs(e.clientX - drag.x), dy = Math.abs(e.clientY - drag.y)
-      if (Math.max(dx, dy) < 5) return
-      if (dy > dx) { drag = null; return }
-      drag.horizontal = true
+  function lockAxis(x,y) {
+    if (!drag.axis) {
+      const dx = Math.abs(x-drag.x), dy = Math.abs(y-drag.y)
+      if (Math.max(dx,dy) < 6) return
+      drag.axis = dy > dx * 1.7 ? 'y' : 'x'
     }
-    positionSplit(e.clientX)
+    return drag.axis
+  }
+  // Pointer capture alone cannot stop a browser from claiming a diagonal pan.
+  stage.addEventListener('touchmove', e => {
+    if (!drag || e.touches.length !== 1 || !e.cancelable) return
+    const finger = e.touches[0]
+    if (lockAxis(finger.clientX,finger.clientY) === 'x') e.preventDefault()
+  }, {passive:false})
+  stage.addEventListener('touchstart', e => {
+    if (e.touches.length > 1) drag = null
+  }, {passive:true})
+  stage.addEventListener('pointermove', e => {
+    if (drag?.id === e.pointerId && lockAxis(e.clientX,e.clientY) === 'x') positionSplit(e.clientX)
   })
   stage.addEventListener('pointerup', e => {
     if (drag?.id !== e.pointerId) return
-    positionSplit(e.clientX)
+    if (drag.axis !== 'y') positionSplit(e.clientX)
     drag = null
   })
   for (const type of ['pointercancel','lostpointercapture']) {

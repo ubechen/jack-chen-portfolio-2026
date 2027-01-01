@@ -134,10 +134,10 @@ figcaption{padding:16px 0;font-size:14px;font-weight:600}
 .race.full video{aspect-ratio:16/9}
 #scenery{height:auto;aspect-ratio:16/9}
 .prints button{position:relative;overflow:hidden;cursor:zoom-in}
-.prints img{height:100%;object-fit:cover;transition:transform .5s}
-@media(hover:hover){.prints button:hover img{transform:scale(1.04)}}
-.prints span{position:absolute;inset:auto 0 0;padding:68px 18px 14px;font-size:18px;font-weight:bold;font-style:italic;background:linear-gradient(transparent,#040b17df)}
-.prints small{font-size:13px;font-style:normal;font-weight:400}
+.prints img{height:100%;object-fit:cover;transition:transform .5s,clip-path .5s;clip-path:inset(0)}
+@media(hover:hover){.prints button:hover img{transform:scale(1.04);clip-path:inset(1.924%)}}
+.prints span{padding-top:10px;gap:6px;font-size:18px;font-weight:bold;font-style:italic;text-align:left;line-height:1.45}
+.prints small{color:var(--muted);font-size:13px;font-style:normal;font-weight:400}
 .story p{margin:1.3em 0}
 footer{gap:40px;padding:64px var(--edge);justify-content:space-between}
 footer img{width:155px}
@@ -183,7 +183,7 @@ body:has(dialog[open]){overflow:hidden}
  .fleet{grid-template-columns:1fr 1fr}.fleet b{font-size:16px}
  .collection .line{margin-top:36px;gap:16px}
  .tune img{grid-row:1}
- .prints span{padding:38px 12px 12px;gap:5px;font-size:15px}
+ .prints span{padding-top:7px;gap:5px;font-size:15px}
  .race,.featureGrid{margin-top:30px}.race video,#scenery{aspect-ratio:16/9}
  footer{flex-wrap:wrap;gap:30px 12px}
  footer img{width:105px}footer .cta{width:172px;font-size:14px;height:43px}.credit{margin:0}
@@ -308,7 +308,10 @@ h2 span{white-space:nowrap}
 .seam span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--gold);color:#061626;box-shadow:0 2px 14px #060c1850}
 .seam svg{width:32px;height:24px;stroke-width:2.5}
 .splitStage{touch-action:pan-y pinch-zoom;cursor:ew-resize;-webkit-touch-callout:none}
-.splitStage .tag,.splitStage .seam,#split{pointer-events:none}
+.splitStage .tag,#split,.seam span{pointer-events:none}
+/* Lock a one-finger drag on the divider, including its invisible finger margin. */
+.splitStage .seam{touch-action:none;touch-action:pinch-zoom}
+.splitStage .seam::after{content:"";position:absolute;inset:0 -30px}
 #split{position:absolute;inset:0;margin:0;width:100%;height:100%;opacity:0}
 .splitStage:has(:focus-visible){outline:3px solid #66daff;outline-offset:5px}
 #viewer.movie{border:0;padding:0;overflow:visible;background:transparent;margin:auto;width:min(94vw,calc((100svh - 162px)*16/9),1440px);max-width:none;max-height:none;box-shadow:0 0 60px #0008}
@@ -573,12 +576,20 @@ footer{padding-block:38px}
 
 /* The roof lamps share the body transform. Only their brightness changes. */
 .model img.signal{pointer-events:none;position:absolute;object-fit:fill;z-index:3;opacity:0}
-.signal.patrol{animation:patrol-lamp 960ms linear infinite both}
+.signal.patrol{animation:patrol-lamp 960ms linear infinite both;filter:drop-shadow(0 0 3px #ff14208c)}
+.signal.patrol.first{filter:drop-shadow(0 0 3px #2567ff99)}
+.beacon-glow{
+ --rgb:27,103,255;position:absolute;z-index:4;transform:translate(-50%,-50%) rotate(5deg);
+ width:14%;height:14%;pointer-events:none;
+ background:radial-gradient(ellipse 43% 11%,#fff 0%,rgba(255,255,255,.75) 21%,rgba(var(--rgb),.35) 58%,transparent 90%),radial-gradient(ellipse closest-side,rgba(var(--rgb),.96),rgba(var(--rgb),.45) 42%,transparent);
+ animation:patrol-lamp 960ms linear infinite both
+}
+.beacon-glow.red{--rgb:255,34,23}
 .signal.amber{animation:amber-beacon 748ms linear infinite both;filter:drop-shadow(0 0 4px #ffbd2ad9) drop-shadow(0 0 8px #ff930c85)}
 @keyframes patrol-lamp{
- 0%,46%,100%{opacity:0}
- 4%,16%,26%,41%{opacity:1}
- 20%,23%{opacity:.14}
+ 0%,42%{opacity:1}
+ 50%,92%{opacity:.4}
+ 100%{opacity:1}
 }
 @keyframes amber-beacon{
  0%,100%{opacity:1}
@@ -586,7 +597,7 @@ footer{padding-block:38px}
  25%,75%{opacity:0}
 }
 .resting .signal{animation-play-state:paused}
-@media(prefers-reduced-motion:reduce){.model img.signal{opacity:.65}.model img.signal.amber:not(.first){opacity:0}}
+@media(prefers-reduced-motion:reduce){.model img.signal.patrol{animation:none;opacity:.95}.model img.signal{opacity:.65}.model img.signal.amber:not(.first){opacity:0}}
 
 /* The route silhouettes follow the same centre lines as the racing minimap. */
 .trackList{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.6vw,42px);margin-top:clamp(28px,3.7vw,58px)}
@@ -649,10 +660,13 @@ footer{padding-block:38px}
 .prints,#photoSlides{display:flex;position:relative;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;user-select:none;-webkit-user-select:none}
 .prints::-webkit-scrollbar,#photoSlides::-webkit-scrollbar{display:none}
 .prints{--frameH:clamp(236px,24vw,350px);gap:clamp(12px,1.3vw,21px)}
-.prints button{flex:0 0 calc(var(--frameH) * 16 / 9);height:var(--frameH);scroll-snap-align:start;touch-action:pan-x pan-y pinch-zoom}
+.prints:not(.overview) button{display:grid;grid-template:var(--frameH) auto / minmax(0,1fr);align-content:start;align-self:start}
+.prints:not(.overview) button::before,.prints:not(.overview) img{grid-area:1/1/2/2}
+.prints:not(.overview) span{grid-area:2/1}
+.prints button{flex:0 0 calc(var(--frameH) * 16 / 9);scroll-snap-align:start;touch-action:pan-x pan-y pinch-zoom}
 .prints button.portrait{flex-basis:calc(var(--frameH) * 4 / 5)}
 .prints button:focus-visible{outline-offset:-4px}
-.prints .portrait span{flex-direction:column;align-items:start;gap:2px}
+.prints span{flex-direction:column;align-items:start;gap:2px}
 .prints img,.prints span,#photoSlides img{pointer-events:none}
 .prints.dragging,#photoSlides.dragging{scroll-snap-type:none}
 .prints.dragging button,#photoSlides.dragging{cursor:grabbing}
@@ -661,32 +675,16 @@ footer{padding-block:38px}
 #viewer:not(.movie)::backdrop{background:#030914}
 #photoSlides{height:min(calc(100dvh - 146px),120vw);cursor:grab}
 #photoSlides>div{flex:0 0 100%;display:grid;place-items:center;scroll-snap-align:center;scroll-snap-stop:always;position:relative;min-width:0;min-height:0;grid-template:100% / 100%}
-#photoSlides img{height:100%;max-height:100%;object-fit:contain}
+#photoSlides>div{container-type:size}
+#photoSlides figure{position:relative;width:min(100%,100cqh * var(--aspect,1))}
+#photoSlides img{height:auto;max-height:none}
+#photoSlides figure:has(img:not([src]))::before{content:none}
 #photoSlides img:not([src]){visibility:hidden}
 #photoBrowse{justify-content:space-between;max-width:540px;margin:14px auto 0;padding-inline:6px}
 #photoBrowse .circle,.albumBar .circle{flex:none;width:44px;height:44px}
 #photoBrowse div{text-align:center;line-height:1.45}
 #photoLabel{display:block;font-size:16px}
-#photoCount{color:var(--muted);font-variant-numeric:tabular-nums}
-.albumBar .albumMode{gap:2px;padding:3px;background:#142133;border-radius:9px}
-.albumMode button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:0 13px;border-radius:7px;color:var(--muted);font-weight:650}
-.albumMode button[aria-pressed=true]{background:var(--paper);color:var(--night)}
-.albumMode svg{width:16px;height:16px}
-#photoTotal{font-variant-numeric:tabular-nums}
-.prints.overview{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;overflow:visible;scroll-snap-type:none}
-.prints.overview button{height:auto;aspect-ratio:1;width:100%;border-radius:4px;scroll-margin-block:76px}
-.prints.overview span{display:none}
-.prints.overview .subjectRight{object-position:77% 50%}
-.prints.overview:not(.expanded) button:nth-child(n+13){display:none}
-#morePhotos{display:block;margin:18px auto 0;border:1px solid var(--line);border-radius:24px;padding:10px 22px;font-weight:600;font-size:14px}
-#morePhotos:after{content:"";display:inline-block;width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-3px) rotate(45deg);margin-left:13px}
-#morePhotos[aria-expanded=true]:after{transform:translateY(1px) rotate(225deg)}
-@media(max-width:1000px){.prints.overview{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:740px){
- .prints.overview{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
- .prints.overview:not(.expanded) button:nth-child(n+10){display:none}
- .albumMode button{padding:0 11px;min-height:38px}
- #photoTotal{font-size:13px}
  .albumBar{font-size:13px;margin:20px 0 12px;gap:6px}
  .albumBar>div{gap:7px}
  .prints{--frameH:42vw}
@@ -698,7 +696,6 @@ footer{padding-block:38px}
  .albumBar .circle{width:40px;height:40px}
 }
 @media(max-height:510px) and (orientation:landscape){
- #photoCount{display:none}
  #viewer:not(.movie){width:calc(100vw - 124px)}
  #photoSlides{height:calc(100dvh - 70px)}
  #viewer:not(.movie) .close{top:0;right:-52px;bottom:auto}
@@ -753,3 +750,38 @@ footer .credit:hover{color:#bccbdd}
 #backToCar:hover{color:#0b1829;text-decoration:underline;text-underline-offset:5px}
 @media(max-width:950px){.paintLinks{justify-content:center;gap:24px}}
 @media(max-width:359px){.paintLinks{gap:12px}.paintLinks .plain,#backToCar{font-size:14px;gap:5px}}
+
+.albumBar .albumMode{gap:2px;padding:3px;background:#142133;border-radius:9px}
+.albumMode button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:0 13px;border-radius:7px;color:var(--muted);font-weight:650}
+.albumMode button[aria-pressed=true]{background:var(--paper);color:var(--night)}
+.albumMode svg{width:16px;height:16px}
+.prints.overview{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;overflow:visible;scroll-snap-type:none}
+.prints.overview button{height:auto;aspect-ratio:1;width:100%;border-radius:4px;scroll-margin-block:76px}
+.prints.overview span{display:none}
+.prints.overview .subjectRight{object-position:77% 50%}
+.prints.overview:not(.expanded) button:nth-child(n+13){display:none}
+#morePhotos{display:block;margin:18px auto 0;border:1px solid var(--line);border-radius:24px;padding:10px 22px;font-weight:600;font-size:14px}
+#morePhotos:after{content:"";display:inline-block;width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-3px) rotate(45deg);margin-left:13px}
+#morePhotos[aria-expanded=true]:after{transform:translateY(1px) rotate(225deg)}
+@media(max-width:1000px){.prints.overview{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:740px){.prints.overview{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.prints.overview:not(.expanded) button:nth-child(n+10){display:none}.albumMode button{padding:0 11px;min-height:38px}}
+
+/* Keep the whole lineup in the expanded album. */
+@media(min-width:741px){
+ .prints.overview.expanded button:nth-child(n+13){grid-column:span 2;aspect-ratio:16/9}
+}
+@media(max-width:740px){
+ .prints.overview.expanded .wideFleet{grid-column:1/-1;aspect-ratio:16/9}
+}
+
+/* Use one vector mark per print. Keep the artwork separate from captions and controls. */
+[data-mark]::before{
+ content:"";position:absolute;z-index:1;pointer-events:none;
+ bottom:4.5%;right:3%;width:clamp(44px,12%,148px);aspect-ratio:840/281;
+ background:url("art/mark.svg") center/contain no-repeat;
+ filter:drop-shadow(0 0 1px #030b18cf) drop-shadow(0 1px 2px #030b1880)
+}
+[data-mark=left]::before{right:auto;left:3%}
+.prints.overview button::before{width:clamp(27px,20%,54px)}
+.prints .portrait::before,.cabinet [data-mark]::before,#photoSlides .vertical::before{width:clamp(38px,19%,128px);bottom:3%}
+.splitStage::before{bottom:3%;width:clamp(42px,11%,120px)}
