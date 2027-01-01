@@ -645,7 +645,6 @@ footer{padding-block:38px}
 .albumBar,.albumBar>div,#photoBrowse{display:flex;align-items:center;gap:12px}
 .albumBar{justify-content:space-between;margin:32px 0 18px;color:var(--muted);font-size:14px}
 .albumBar>div{color:white}
-.albumBar strong{margin-right:8px;color:var(--gold);font-style:italic;white-space:nowrap}
 .albumBar button:disabled{opacity:.35;cursor:default}
 .prints,#photoSlides{display:flex;position:relative;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;user-select:none;-webkit-user-select:none}
 .prints::-webkit-scrollbar,#photoSlides::-webkit-scrollbar{display:none}
@@ -667,12 +666,10 @@ footer{padding-block:38px}
 #photoBrowse{justify-content:space-between;max-width:540px;margin:14px auto 0;padding-inline:6px}
 #photoBrowse .circle,.albumBar .circle{flex:none;width:44px;height:44px}
 #photoBrowse div{text-align:center;line-height:1.45}
-#photoNumber{font:italic 700 14px/1.4 Arial,sans-serif;color:var(--gold);letter-spacing:.1em}
 #photoLabel{display:block;font-size:16px}
 @media(max-width:740px){
  .albumBar{font-size:13px;margin:20px 0 12px;gap:6px}
  .albumBar>div{gap:7px}
- .albumBar strong{margin-right:2px}
  .prints{--frameH:42vw}
  #photoLabel{font-size:14px}
  #photoBrowse{gap:5px}
@@ -713,4 +710,19 @@ footer .credit:hover{color:#bccbdd}
  #statistics .choices button{flex:1;padding:8px}
  footer .credit{order:1;width:100%;justify-content:space-between;align-items:center}
  footer .credit>*{display:flex;align-items:center;min-height:44px}
+}
+#paintCar{display:inline-flex;align-items:center;gap:20px;color:#142b42;background:#ffffff78;border:1px solid #7892ae70;border-radius:24px;min-height:44px;padding:0 15px 0 19px;margin-top:18px;font-size:16px}
+#paintCar span{display:flex;align-items:center;gap:3px;font-weight:600;font-size:14px;border-left:1px solid #7892ae70;padding-left:14px}
+#paintCar svg{width:16px;height:16px;transform:rotate(90deg)}
+#paintCar:hover{background:#fff;border-color:currentColor}
+#colors:empty{margin:0 0 20px}
+#orbit:not(.ready) img{filter:drop-shadow(0 10px 7px #14233235)}
+#colors:not(:empty){grid-template-columns:repeat(var(--columns,6),minmax(0,1fr));width:min(calc(var(--columns,6) * 58px),100%);margin-inline:0;column-gap:0}
+#colors button{width:min(100%,44px);height:auto;aspect-ratio:1}
+@media(max-width:950px){
+ #colors:not(:empty){margin-inline:auto}
+ .toolRow{min-height:69px}
+}
+@media(max-width:359px){
+ #colors:has(>:nth-child(7):last-child){grid-template-columns:repeat(4,1fr)}
 }

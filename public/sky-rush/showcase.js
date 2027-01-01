@@ -137,7 +137,7 @@ function lampLabel(){
 async function show(step=0){
  const token=++seq
  const initial=firstShow
- const enter=!reduced&&(!!step||firstShow&&entry.get('start')!=='parked')
+ const enter=!reduced&&room.getBoundingClientRect().bottom>0&&(!!step||firstShow&&entry.get('start')!=='parked')
  if(firstShow)model.classList.add('preparing')
  firstShow=false
  active=(active+step+featured.length)%featured.length
@@ -145,6 +145,7 @@ async function show(step=0){
  $('#pickCar').setAttribute('aria-label',label+'，第 '+(active+1)+' 台，共 16 台。展開全部車款')
  lampLabel()
  $('#start').href=link(code)
+ document.dispatchEvent(new Event('showcar'))
  $('.counter strong').textContent=label
  $('.counter b').textContent=String(active+1).padStart(2,'0')
  all('.progress span').forEach((s,i)=>s.classList.toggle('current',i===active))
@@ -176,7 +177,7 @@ async function show(step=0){
  reflection.hidden=!mirror&&reflection.getAttribute('src')!==reflected
  lightStrip.remove()
  lightProgress=lit?1:0
- if(code==='XJ220'&&!reduced)lampImages(code)
+ if(code==='XJ220'&&!reduced&&room.getBoundingClientRect().bottom>0)lampImages(code)
  model.classList.toggle('off',!lit)
  model.classList.toggle('other',!!active)
  if(bodyImage.getAttribute('src')!==source)bodyImage.src=source
@@ -308,29 +309,111 @@ if(attribution)cards.forEach((card,i)=>{card.href=link(cars[i][0])})
 tabs('#filter',filter=>{
  cards.forEach(card=>{card.hidden=filter!==0&&Number(card.dataset.group)!==filter})
 })
-const finishes=[[0, "法國藍", "#208ee8"], [2, "海軍藍", "#122442"], [1, "象牙白", "#eee7d4"], [6, "冰川銀 × 松石綠", "linear-gradient(120deg,#c9d6d7 54%,#005957 56%)"], [5, "向陽黃 × 墨黑", "linear-gradient(120deg,#ffbd00 54%,#111217 56%)"], [4, "競速紅 × 曜石黑", "linear-gradient(120deg,#c71023 54%,#101014 56%)"], [7, "黑夜霧碳", "linear-gradient(120deg,#262830 54%,#0e0f13 56%)"], [3, "黑金漸層", "linear-gradient(125deg,#15151a 30%,#e2bd80 68%,#be985d)"], [8, "300+ · 噴射橘", "linear-gradient(115deg,#16181f 37%,#ff6800 38% 45%,#16181f 46% 54%,#ff6800 55% 62%,#16181f 63%)"], [9, "Grand Prix · 32", "linear-gradient(126deg,#bd1125 0 19%,#daeef1 20% 74%,#cf1127 75% 81%,#942039 82%)"], [10, "110 週年 · 鋼藍", "linear-gradient(130deg,#29435e 44%,#004595 45% 51%,white 52% 58%,#e5223c 59% 65%,#15263f 66%)"], [11, "L’Ultime · 500", "linear-gradient(105deg,#159cf9 26%,#0474d6 47%,#061634 79%)"]]
-$('#colors').innerHTML=finishes.map(([id,title,swatch],i)=>'<button data-paint="'+id+'" aria-pressed="'+(i===0)+'" title="'+title+'" aria-label="'+title+'" style="--c:'+swatch+'"></button>').join('')
-tabs('#colors',(i,b)=>{
- const [paint,title]=finishes[i]
- $('#colorName').textContent=title
- $('#tuner').src='art/paint-'+paint+'.webp'
- $('#tuner').alt=title+'車身'
- $('#customize').href=link('Chiron','&paint='+paint)
-})
 const orbitStatus=loadStatus($('.viewerBox'))
-new MutationObserver(()=>{
- if($('#orbit').classList.contains('ready')||!$('#viewHelp').textContent.includes('正在準備'))orbitStatus()
-}).observe($('.viewerBox'),{attributes:true,attributeFilter:['class'],childList:true,characterData:true,subtree:true})
-const loadModel=new IntersectionObserver(([entry])=>{
- if(!entry.isIntersecting)return
- loadModel.disconnect()
+const orbit=$('#orbit'),swatches=$('#colors'),help=$('#viewHelp')
+const remembered=new Map()
+const paintIntro=$('.paletteHead .lead')
+const introCopy=paintIntro.innerHTML
+let pendingCar
+let near=false,turntable,selected,loading=false,loaded=false,failed=false,retry=0
+$('#paintCar').onclick=$('#pickCar').onclick
+function selectCar(){
+ const [code,,label]=cars[active]
+ if(selected===code)return
+ selected=code
+ loaded=false
+ turntable?.clear()
+ paintIntro.innerHTML=introCopy
+ $('#paintCar strong').textContent=label
+ $('#tuner').src='art/'+code+'.webp'
+ $('#tuner').alt=label
+ $('#customize').href=link(code)
+ $('#colorName').textContent=''
+ swatches.replaceChildren()
+ $('.viewTools').hidden=true
+ help.textContent=failed?'目前顯示車款照片，360° 瀏覽需要 WebGL。':'正在準備 360° 視角…'
+ clearTimeout(pendingCar)
+ if(near&&!failed){
+  orbitStatus('360° 車模載入中')
+  pendingCar=setTimeout(prepare,100)
+ }
+}
+function modelLost(){
+ failed=true
+ orbit.classList.remove('ready')
+ $('.viewTools').hidden=true
+ swatches.replaceChildren()
+ $('#colorName').textContent=''
+ $('#customize').href=link(selected)
+ help.textContent='目前顯示車款照片，360° 瀏覽需要 WebGL。'
+ orbitStatus()
+}
+function palette(code,finishes){
+ const fixed=finishes.length===1
+ if(fixed)paintIntro.innerHTML='拖曳車身，360° 欣賞細節。<br>這台車有專屬塗裝，換台車試試其他配色。'
+ const buttons=[]
+ function choose([id,title]){
+  turntable.paint(id)
+  remembered.set(code,id)
+  $('#colorName').textContent=title+(fixed?' · 固定塗裝':'')
+  $('#customize').href=link(code,'&paint='+id)
+  for(const b of buttons)b.setAttribute('aria-pressed',Number(b.dataset.paint)===id)
+ }
+ if(!fixed)for(const finish of finishes){
+  const [id,title,swatch]=finish
+  const b=document.createElement('button')
+  b.dataset.paint=id
+  b.title=title
+  b.setAttribute('aria-label',title)
+  b.style.setProperty('--c',swatch)
+  b.onclick=()=>choose(finish)
+  buttons.push(b)
+ }
+ swatches.style.setProperty('--columns',buttons.length<=7?buttons.length:6)
+ swatches.replaceChildren(...buttons)
+ choose(finishes.find(([id])=>id===remembered.get(code))||finishes[0])
+ help.textContent='拖曳環繞與俯視，雙指縮放'
+ $('.viewTools').hidden=false
+}
+async function prepare(){
+ if(!near||loading||loaded||failed)return
+ const code=selected
+ loading=true
  orbitStatus('360° 車模載入中')
- const script=document.createElement('script')
- script.src='art/turn.js?v=chiron12'
- script.onerror=()=>$('#viewHelp').textContent='目前顯示配色照片，重新整理可再試一次。'
- document.head.append(script)
-},{rootMargin:'550px'})
-loadModel.observe($('#orbit'))
+ try{
+  if(!turntable){
+   const module=await import('./art/turn.js?v=linked-1'+(retry?'-'+retry:''))
+   try{turntable=module.setup(modelLost)}catch(err){modelLost();throw err}
+  }
+  if(code!==selected||!near)return
+  const finishes=await turntable.load(code,()=>code===selected)
+  if(!finishes||code!==selected)return
+  palette(code,finishes)
+  loaded=true
+  orbitStatus()
+ }catch(err){
+  console.warn(err)
+  if(!failed&&code===selected){
+   help.textContent='目前顯示車款照片。'
+   orbitStatus('車模載入失敗',()=>{retry++;prepare()})
+  }
+ }finally{
+  loading=false
+  if(selected!==code)prepare()
+ }
+}
+selectCar()
+document.addEventListener('showcar',selectCar)
+// A smooth jump to a later section can briefly pass through the 3D viewer.
+let passing
+new IntersectionObserver(([entry])=>{
+ near=entry.isIntersecting
+ clearTimeout(passing)
+ if(!near)return
+ const target=document.getElementById(location.hash.slice(1))
+ if(target&&target.getBoundingClientRect().top>innerHeight)passing=setTimeout(prepare,350)
+ else prepare()
+},{rootMargin:'550px'}).observe(orbit)
 const viewer=$('#viewer'),film=$('#viewer video')
 const clips=all('.screen video')
 const observer=new IntersectionObserver(entries=>{
@@ -372,17 +455,17 @@ const trips=[
  {code:'Taxi',tag:'city',file:'Taxi',views:[
   '沿著高架彎道往前開，左邊是河上的橋，右邊是山腰的纜車。',
   '在圓山觀景台，讓小黃和圓山飯店、台北 101 一起入鏡。',
-  '入夜後，摩天輪亮了起來，遠處還看得到一整排纜車。'
+  '夜裡從側面拍小黃，遠處的纜車沿著山腰排成一列。'
  ]},
  {code:'Revuelto',tag:'exhibit',file:'LB744',views:[
   '開上展場屋頂，從這裡能看見園區拱門和下一段起伏的彎道。',
-  '傍晚經過我的工作室，沿著橘色護欄，從屋頂繞回展場。',
-  '沿著藍色護欄繞過展示櫃，抬頭還能看見高架賽道。'
+  '傍晚站在彎道前方，等綠色跑車從晚霞下轉出來。',
+  '從高處俯瞰，車燈把前方的彎道照亮了。'
  ]},
  {code:'F40',tag:'outer',file:'F40',views:[
-  '貼著大彎的內側走，從高處看看工作室和樹梢。',
-  '穿過最後一個彎，夕陽照著拱門和前方的長直線。',
-  '轉過拱門旁的大彎，一邊是城市夜景，一邊是打了燈的園區。'
+  '把鏡頭轉向彎道外側，讓紅色的 F40 和遠方的摩天輪一起入鏡。',
+  '把鏡頭放低，跟著 F40 駛上拱門旁的長直線。',
+  '入夜後，F40 翻起頭燈，從展示館旁的彎道駛出。'
  ]}
 ]
 let course=0,time=1
@@ -390,7 +473,7 @@ function updateTrip(){
  const {code,tag,file,views}=trips[course]
  const period=['day','dusk','night'][time]
  const scenery=$('#scenery')
- scenery.src='media/'+file+'-'+period+'.webp?v=track-guide-1'
+ scenery.src='media/'+file+'-'+period+'.webp?v=track-angles-2'
  scenery.alt=all('#time button')[time].textContent+'的'+all('#course button')[course].textContent+'，'+(file==='Taxi'?'黃色計程車':file)+'。'+views[time]
  $('#routeText').textContent=views[time]
  $('#explore').href=link(code,'&mode=explore&course='+tag+'&lighting='+period)
@@ -505,7 +588,6 @@ function mouseScroll(el, snap) {
 }
 const rail=$('.prints'),photos=all('.prints img')
 const back=$('#photoBack'),forward=$('#photoForward')
-$('.albumBar strong').textContent=photos.length+' 張'
 const motion=reduced?'instant':'smooth'
 const photoLeft=i=>photos[i].parentElement.offsetLeft
 function railIndex(left){
@@ -546,7 +628,6 @@ function readPhoto(index){
   slide.setAttribute('aria-hidden',i!==index)
   if(Math.abs(index-i)>2)slide.querySelector('img').removeAttribute('src')
  }
- $('#photoNumber').textContent=String(index+1).padStart(2,'0')+' / '+photos.length
  $('#photoLabel').textContent=img.alt
  // Only request the full image and neighbours when someone opens the viewer.
  for(let i=Math.max(index-1,0);i<=Math.min(photos.length-1,index+1);i++){
