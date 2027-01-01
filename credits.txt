@@ -164,43 +164,49 @@ None
 參考下列作者的預覽圖，重新繪製輪輻輪廓、建立輕量 3D 幾何與選單圖示。比例、材質、輪轂和細節均有調整，未使用原模型檔案。
 Sketchfab 參考作品 · CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/
 
-01 · Racing Wheel - Work Emotion CR-KAI · GORDEYKOMARK
+雙叉五輻 · Racing Wheel - Work Emotion CR-KAI · GORDEYKOMARK
 https://sketchfab.com/3d-models/racing-wheel-work-emotion-cr-kai-3025fa1677784df99abcf1cd2a30c5fa
 
-02 · porsche 911 gt3rs rim · joseph.timperley08
+鏤空七叉 · porsche 911 gt3rs rim · joseph.timperley08
 https://sketchfab.com/3d-models/porsche-911-gt3rs-rim-9f5ece33b2554a3687935305c7afd7da
 
-03 · Oz SUPERTURISMO · Casperr0007
+密輻競技 · Oz SUPERTURISMO · Casperr0007
 https://sketchfab.com/3d-models/oz-superturismo-f6ad9f7d27cb43b1b9e803918b987971
 
-04 · BBS CH-R + Goodyear Eagle F1 Supercar 3 · MozzarellaARC
+弧刃七叉 · BBS CH-R + Goodyear Eagle F1 Supercar 3 · MozzarellaARC
 https://sketchfab.com/3d-models/bbs-ch-r-goodyear-eagle-f1-supercar-3-2acc32fc79684a2c8b7df9faaa5a5c35
 
-05 · Veilside Andrew Racing V · Wilbruh
+深唇五輻 · Veilside Andrew Racing V · Wilbruh
 https://sketchfab.com/3d-models/veilside-andrew-racing-v-bd9a2a9eec2f401489709fa0c00c2418
 
-06 · 3D Vossen LC104T · jonver87
+幾何切削 · 3D Vossen LC104T · jonver87
 https://sketchfab.com/3d-models/3d-vossen-lc104t-aa0f85f015d741a5958dc70fea79d863
 
-07 · Rim TE37 · AF1Q
+直列六輻 · Rim TE37 · AF1Q
 https://sketchfab.com/3d-models/rim-te37-e82e2316fd3947f2a1726256a4fe89cb
 
-08 · Enkie Rpf1 · Hasdrubal
+雙肋六輻 · Enkie Rpf1 · Hasdrubal
 https://sketchfab.com/3d-models/enkie-rpf1-43182083d4134e918a81f115905d5483
 
-09 · VOSSEN VFS1 · jonver87
+凹面十輻 · VOSSEN VFS1 · jonver87
 https://sketchfab.com/3d-models/vossen-vfs1-b5ecbbe9ce254c20941d9db6dc3be57b
 
-10 · HRE Vintage Series 501 · 原廠外觀參考，交織輪輻與拋光外唇
+經典交織網 · HRE Vintage Series 501 · 原廠外觀參考，交織輪輻與拋光外唇
 https://www.hrewheels.com/wheels/vintage-series/501
 
-11 · HRE 522M · jonver87
+旋翼五輻 · HRE 522M · jonver87
 https://sketchfab.com/3d-models/hre-522m-17dfb9313e3346d59021dbcca0142762
 另參考原廠 520 Series 旋向五輻造型，遊戲採用亮銀配色
 https://www.hrewheels.com/wheels/520-series/522m
 
-12 · RUF Speedline · gunis.david
+深唇圓孔 · RUF Speedline · gunis.david
 https://sketchfab.com/3d-models/ruf-speedline-93c2088edd4144b3b3ba00de1267b945
+
+競技五輻 · 參考 F40 中央鎖輪圈外型
+https://rmsothebys.com/auctions/lf26/lots/r0008-1988-ferrari-f40
+
+復古風孔碟式 · 參考 HRE Vintage 935 銀色盤面與拋光外唇
+https://www.hrewheels.com/wheels/vintage-series/935
 
 貨車專用 · 六孔鍛造與橢圓孔鋼圈
 依商用車六螺栓、六通風孔結構建模，前凸後凹。孔形、配色與可調尺寸為遊戲設定。

@@ -762,9 +762,9 @@ body:has(#rimEditor[open]){overflow:hidden}
 #picker #caliperGrid button:focus-visible,#picker #stockCaliper:focus-visible{outline:2px solid #ffce4f;outline-offset:1px}
 #picker #caliperGrid button:hover,#picker #stockCaliper:hover:enabled{border-color:#ace2ff}
 #picker #rimGrid button{
- display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;
- min-width:0;min-height:0;padding:9px 4px 5px;border-radius:11px;
- background:linear-gradient(145deg,#2d526f,#10253b);color:#c9e2f6;font-size:12px;font-variant-numeric:tabular-nums
+ display:flex;justify-content:center;align-items:center;
+ min-width:0;min-height:44px;padding:5px;border-radius:11px;
+ background:linear-gradient(145deg,#2d526f,#10253b);color:#c9e2f6
 }
 #rimGrid canvas{position:static;height:auto;width:100%;max-width:65px;aspect-ratio:1;display:block;filter:drop-shadow(0 2px 3px #030a15a6)}
 #picker #rimGrid button:hover,#picker #stockRim:hover{border-color:#ace2ff}
@@ -787,14 +787,14 @@ body:has(#rimEditor[open]){overflow:hidden}
  .caliperBlock{padding-top:6px}
  .caliperHead{margin-bottom:6px;font-size:14px}
  #rimGrid canvas{max-width:42px}
- #picker #rimGrid button{padding:6px 4px 4px;gap:3px}
+ #picker #rimGrid button{padding:4px}
 }
 @media(max-height:860px),(max-width:360px){
  .rimPanel{gap:9px;padding:12px}
  #rimGrid,#caliperGrid{gap:6px}
  .rimRow{padding-top:7px}
- #rimGrid canvas{max-width:34px}
- #picker #rimGrid button{padding:5px 3px 3px;gap:2px}
+ #rimGrid canvas{max-width:38px}
+ #picker #rimGrid button{padding:3px}
  .caliperBlock{padding-top:4px}
  .caliperHead{margin-bottom:4px}
  #picker #caliperGrid button{min-height:38px}
@@ -809,15 +809,15 @@ body:has(#rimEditor[open]){overflow:hidden}
  .rimHead{display:none}
  .rimRow{padding-top:0;border:0}
  .rimPanel{padding:10px 12px;gap:8px}
- #rimGrid canvas{max-width:30px}
+ #rimGrid canvas{max-width:36px}
  #picker .rimActions button,#picker #stockRim{min-height:38px;padding:6px 10px}
 }
 @media(max-height:680px) and (max-width:560px),(max-height:420px) and (min-width:561px){
  .rimHead{display:none}
  .rimRow{padding-top:0;border:0}
- #rimGrid canvas{max-width:26px}
+ #rimGrid canvas{max-width:32px}
  .rimPanel{padding:7px 12px;gap:6px}
- #picker #rimGrid button{padding:3px}
+ #picker #rimGrid button{min-height:40px}
  #picker .rimActions button,#picker #stockRim{min-height:36px;padding:5px 9px}
 }
 @media(max-height:510px) and (min-width:561px){
@@ -836,11 +836,15 @@ body:has(#rimEditor[open]){overflow:hidden}
  #picker #heightGrid button,#picker #caliperGrid button{min-height:33px;padding:3px}
  .rimPanel{gap:5px}
  #picker #stockCaliper{min-height:27px;padding:3px 8px}
- #picker #rimGrid button{flex-direction:row;gap:3px;padding:4px 1px;font-size:10px}
- #rimGrid canvas{max-width:22px;width:53%}
+ #picker #rimGrid button{min-height:34px;padding:2px}
+ #rimGrid canvas{max-width:28px}
 }
+/* Keep simple and split spokes on the first row, mesh and discs below. */
+#rimGrid:not(.truckStyles){grid-template-columns:repeat(14,minmax(0,1fr));gap:clamp(4px,1.3vw,8px)}
+#picker #rimGrid:not(.truckStyles) button{grid-column:span 2;padding-inline:1px}
+#picker #rimGrid button:first-child:nth-last-child(13){grid-column:2/span 2}
 #rimGrid.truckStyles{grid-template-columns:repeat(2,minmax(0,1fr))}
-#picker #rimGrid.truckStyles button{flex-direction:row;gap:10px;padding:6px;font-size:14px}
+#picker #rimGrid.truckStyles button{gap:10px;padding:6px;font-size:14px}
 #rimGrid.truckStyles canvas{width:34%;max-width:52px}
 @media(max-height:446px) and (min-width:561px){
  #rimGrid.truckStyles canvas{max-width:32px}

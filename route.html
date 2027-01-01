@@ -7,7 +7,7 @@
 @media(orientation:landscape) and (max-height:500px){
  .cityTour #map{min-height:clamp(205px,calc(100dvh - 144px),370px)}
 }
-</style><link rel="stylesheet" href="race.css?v=units34"><link rel="stylesheet" href="showroom.css?v=units34-da387f9a"><body data-page="race" data-picking>
+</style><link rel="stylesheet" href="race.css?v=units35"><link rel="stylesheet" href="showroom.css?v=units35-646ddc2b"><body data-page="race" data-picking>
 <dialog id="skyBoard" aria-labelledby="rankTitle">
  <div class="rankHeader"><div><small>SKY RUSH　/　TIME ATTACK</small><h2 id="rankTitle">最速排行榜</h2></div>
  <button id="closeBoard" type="button" aria-label="關閉排行榜">×</button></div>
@@ -443,6 +443,12 @@
     <button id="shotPerson" aria-pressed="true" aria-controls="shotVisitor shotMove shotPose" aria-label="合照人物"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/></svg>人物<b></b></button>
     <input id="shotVisitor" type="text" autocomplete="off" maxlength="12" placeholder="參訪者名字" aria-label="照片上的參訪者名字，選填，最多 12 字">
     <button id="shotMove" title="切換人物站位">換站位</button>
+    <button id="seatCamera" type="button" hidden aria-pressed="false" title="從副駕駛座拍攝">副駕視角</button>
+    <button id="shotDriver" type="button" hidden aria-pressed="false" aria-controls="driverPose">駕駛座</button>
+    <select id="driverPose" hidden aria-label="駕駛姿勢">
+     <option value="wave">揮手</option><option value="peace">比耶</option>
+     <option value="drive">握方向盤</option><option value="look">看鏡頭</option>
+    </select>
     <select id="shotPose" aria-label="人物姿勢">
      <option value="peace">比耶</option><option value="wave">揮手</option><option value="idle">站立</option>
      <option value="cheer">歡呼</option><option value="jump">跳躍</option>
@@ -494,4 +500,4 @@
  <p id="leaveNote">開啟連結將離開遊戲，返回時需重新載入。</p>
  <div id="guideLinks"></div>
  <button id="driveOn">繼續探索</button>
-</dialog><script data-sky-build="units34-da387f9a" src="route.js?v=units34-da387f9a"></script><script type="module" src="entry.js?v=field6"></script></html>
+</dialog><script data-sky-build="units35-646ddc2b" src="route.js?v=units35-646ddc2b"></script><script type="module" src="entry.js?v=field6"></script></html>

@@ -539,6 +539,16 @@ body:has(#photoRoom[open]){overflow:hidden}
 #shotSettings [aria-pressed=false] b:before{content:'關'}
 #photoRoom #shotSettings :is(input,select){color-scheme:dark;border:1px solid #ffffff30;background:#0a203c;min-width:0}
 #shotVisitor{width:140px}
+#shotSettings [hidden]{display:none!important}
+#shotDriver,#seatCamera{white-space:nowrap}
+@media(max-width:480px){
+ #shotSettings .shotLine:has(#shotDriver:not([hidden])) #shotPerson svg{display:none}
+ #shotSettings .shotLine:has(#shotDriver:not([hidden])) #shotVisitor{width:0;min-width:34px}
+ #shotSettings .shotLine:has(#shotDriver:not([hidden])) :is(#shotPose,#driverPose){max-width:24vw}
+}
+@media(max-height:500px) and (orientation:landscape){
+ #shotSettings .shotLine:has(#shotDriver:not([hidden])) :is(#shotMove,#seatCamera):not([hidden]){grid-column:1/-1}
+}
 #shotVisitor::placeholder{color:#adc4d6;font-weight:460}
 #photoRoom #shotSettings :disabled{opacity:.45;cursor:default}
 @media(max-width:905px){
