@@ -8,8 +8,8 @@
   <title>SKY RUSH 極速天際｜免安裝 3D 網頁賽車遊戲・16 款車收藏與改裝｜Jack Chen</title>
   <meta name="description" content="SKY RUSH 極速天際是 Jack Chen 透過 AI 輔助開發的 3D 網頁賽車遊戲。用手機或電腦就能玩，免安裝。挑選 16 款車、改裝配色，在展場賽道和四彎外圈競速，或到城市景觀線自由探索、拍照。">
 <link rel="icon" href="art/mark.svg"><link rel="preload" as="image" href="art/F40.webp">
-<link rel="stylesheet" href="showcase.css?v=paint-sync-1"><script defer src="metrics.js?v=1"></script>
-<script defer src="showcase.js?v=paint-sync-1"></script>
+<link rel="stylesheet" href="showcase.css?v=album-driver-2"><script defer src="metrics.js?v=1"></script>
+<script defer src="showcase.js?v=album-driver-2"></script>
 </head>
 <body>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -257,15 +257,23 @@
  <div class="wrap">
   <small class="kicker">PHOTO MODE</small>
   <h2>幫自己喜歡的車拍張照</h2>
-  <p class="lead">我喜歡把小黃和警車的車門全打開，湊近看看內裝。拍跑車時，我會把鏡頭壓到跟輪圈一樣低，試著拍出賽車電影裡起跑前的那一刻。</p>
+  <p class="lead">我喜歡把小黃和警車的車門全打開，湊近看看內裝。有時把鏡頭壓到跟輪圈一樣低，有時乾脆坐進駕駛座，跟自己喜歡的車合照。</p>
   <div class="albumBar">
-   <span>左右滑動，點開看大圖</span>
-   <div>
+   <div class="albumMode" role="group" aria-label="相簿瀏覽方式">
+    <button id="photoGrid" aria-pressed="false" aria-controls="photoRail"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2h6v6H2zM12 2h6v6h-6zM2 12h6v6H2zM12 12h6v6h-6z"/></svg>總覽</button>
+    <button id="photoStrip" aria-pressed="true" aria-controls="photoRail"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3h12v14H4zM1 5v10M19 5v10"/></svg>橫滑</button>
+   </div>
+   <span id="photoTotal"></span>
+   <div id="photoArrows">
     <button id="photoBack" class="circle" aria-controls="photoRail" aria-label="向左瀏覽相簿" disabled><svg class="reverse"><use href="#next"/></svg></button>
     <button id="photoForward" class="circle" aria-controls="photoRail" aria-label="向右瀏覽相簿"><svg><use href="#next"/></svg></button>
    </div>
   </div>
   <div class="prints" id="photoRail" role="group" aria-label="愛車攝影相簿">
+   <button type="button" aria-haspopup="dialog" class="portrait">
+    <img loading="lazy" draggable="false" src="media/album/gc8-peace-sm.webp" data-full="media/album/gc8-peace.webp" width="480" height="600" alt="GC8 · 右駕比耶">
+    <span aria-hidden="true">GC8<small>右駕比耶</small></span>
+   </button>
    <button type="button" aria-haspopup="dialog">
     <img loading="lazy" draggable="false" src="media/album/taxi-doors-sm.webp" data-full="media/album/taxi-doors.webp" width="896" height="504" alt="計程車 · 四門與尾門全開">
     <span aria-hidden="true">計程車<small>四門與尾門全開</small></span>
@@ -275,8 +283,16 @@
     <span aria-hidden="true">F40<small>翻燈特寫</small></span>
    </button>
    <button type="button" aria-haspopup="dialog">
+    <img loading="lazy" draggable="false" src="media/album/f40-copilot-sm.webp" data-full="media/album/f40-copilot.webp" width="640" height="360" alt="F40 · 從副駕看過去">
+    <span aria-hidden="true">F40<small>從副駕看過去</small></span>
+   </button>
+   <button type="button" aria-haspopup="dialog">
     <img loading="lazy" draggable="false" src="media/album/patrol-doors-sm.webp" data-full="media/album/patrol-doors.webp" width="896" height="504" alt="警車 · 引擎蓋與車門全開">
     <span aria-hidden="true">警車<small>引擎蓋與車門全開</small></span>
+   </button>
+   <button type="button" aria-haspopup="dialog">
+    <img loading="lazy" draggable="false" src="media/album/taxi-wave-sm.webp" data-full="media/album/taxi-wave.webp" width="640" height="360" alt="計程車 · 小黃司機揮手">
+    <span aria-hidden="true">計程車<small>小黃司機揮手</small></span>
    </button>
    <button type="button" aria-haspopup="dialog">
     <img loading="lazy" draggable="false" src="media/album/launch-green-sm.webp" data-full="media/album/launch-green.webp" width="896" height="504" alt="LB744 · 貼地看尾翼">
@@ -286,9 +302,17 @@
     <img loading="lazy" draggable="false" src="media/album/hatches-sm.webp" data-full="media/album/hatches.webp" width="896" height="504" alt="595 × F56 · 展場並跑">
     <span aria-hidden="true">595 × F56<small>展場並跑</small></span>
    </button>
+   <button type="button" aria-haspopup="dialog">
+    <img loading="lazy" draggable="false" src="media/album/post-wave-sm.webp" data-full="media/album/post-wave.webp" width="640" height="360" alt="物流貨車 · 夕陽下的招呼">
+    <span aria-hidden="true">物流貨車<small>夕陽下的招呼</small></span>
+   </button>
    <button type="button" aria-haspopup="dialog" class="portrait">
     <img loading="lazy" draggable="false" src="media/album/supra-open-sm.webp" data-full="media/album/supra-open.webp" width="640" height="800" alt="JZA80 · 前後蓋全開">
     <span aria-hidden="true">JZA80<small>前後蓋全開</small></span>
+   </button>
+   <button type="button" aria-haspopup="dialog">
+    <img class="subjectRight" loading="lazy" draggable="false" src="media/album/gc8-show-sm.webp" data-full="media/album/gc8-show.webp" width="640" height="360" alt="GC8 · 來看看我的拉力車">
+    <span aria-hidden="true">GC8<small>來看看我的拉力車</small></span>
    </button>
    <button type="button" aria-haspopup="dialog">
     <img loading="lazy" draggable="false" src="media/album/rally-low-sm.webp" data-full="media/album/rally-low.webp" width="896" height="504" alt="GC8 · 藍光下的金色輪圈">
@@ -301,6 +325,10 @@
    <button type="button" aria-haspopup="dialog" class="portrait">
     <img loading="lazy" draggable="false" src="media/album/tree-lights-sm.webp" data-full="media/album/tree-lights.webp" width="640" height="800" alt="GC8 · 林間夜跑">
     <span aria-hidden="true">GC8<small>林間夜跑</small></span>
+   </button>
+   <button type="button" aria-haspopup="dialog" class="portrait">
+    <img loading="lazy" draggable="false" src="media/album/f40-wave-sm.webp" data-full="media/album/f40-wave.webp" width="480" height="600" alt="F40 · 翻燈跑車與我">
+    <span aria-hidden="true">F40<small>翻燈跑車與我</small></span>
    </button>
    <button type="button" aria-haspopup="dialog">
     <img loading="lazy" draggable="false" src="media/album/hotel-sm.webp" data-full="art/blue-hour.jpg" width="896" height="504" alt="959 · 圓山暮色">
@@ -317,6 +345,10 @@
    <button type="button" aria-haspopup="dialog">
     <img loading="lazy" draggable="false" src="media/album/f40-rosso-sm.webp" data-full="media/album/f40-rosso.webp" width="896" height="504" alt="F40 · 紅色尾翼">
     <span aria-hidden="true">F40<small>紅色尾翼</small></span>
+   </button>
+   <button type="button" aria-haspopup="dialog">
+    <img class="subjectRight" loading="lazy" draggable="false" src="media/album/taxi-coffee-sm.webp" data-full="media/album/taxi-coffee.webp" width="640" height="360" alt="計程車 · 夜班前的咖啡">
+    <span aria-hidden="true">計程車<small>夜班前的咖啡</small></span>
    </button>
    <button type="button" aria-haspopup="dialog">
     <img loading="lazy" draggable="false" src="media/album/wing-sm.webp" data-full="media/album/wing.webp" width="896" height="504" alt="Chiron · 夜色中的尾翼">
@@ -337,6 +369,10 @@
    <button type="button" aria-haspopup="dialog">
     <img loading="lazy" draggable="false" src="media/album/chiron-front-sm.webp" data-full="media/album/chiron-front.webp" width="896" height="504" alt="Chiron · 迎面而來">
     <span aria-hidden="true">Chiron<small>迎面而來</small></span>
+   </button>
+   <button type="button" aria-haspopup="dialog" class="portrait">
+    <img loading="lazy" draggable="false" src="media/album/post-cheer-sm.webp" data-full="media/album/post-cheer.webp" width="480" height="600" alt="物流貨車 · 送完最後一件">
+    <span aria-hidden="true">物流貨車<small>送完最後一件</small></span>
    </button>
    <button type="button" aria-haspopup="dialog">
     <img loading="lazy" draggable="false" src="media/album/patrol-sm.webp" data-full="media/album/patrol.webp" width="896" height="504" alt="雙警車 · 出勤前">
@@ -379,6 +415,7 @@
     <span aria-hidden="true">全車系<small>16 台大合照</small></span>
    </button>
   </div>
+  <button id="morePhotos" hidden aria-controls="photoRail" aria-expanded="false"></button>
  </div>
 </section>
 <section class="guide block" id="faq" aria-labelledby="faq-title">
@@ -450,7 +487,7 @@
  <div id="photoSlides"></div>
  <div id="photoBrowse" hidden>
   <button class="circle" id="photoPrevious" aria-label="上一張"><svg class="reverse"><use href="#next"/></svg></button>
-  <div aria-live="polite" aria-atomic="true"><strong id="photoLabel"></strong></div>
+  <div aria-live="polite" aria-atomic="true"><strong id="photoLabel"></strong><small id="photoCount"></small></div>
   <button class="circle" id="photoNext" aria-label="下一張"><svg><use href="#next"/></svg></button>
  </div>
 </div>

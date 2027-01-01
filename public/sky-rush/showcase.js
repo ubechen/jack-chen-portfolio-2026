@@ -613,12 +613,54 @@ function mouseScroll(el, snap) {
 }
 const rail=$('.prints'),photos=all('.prints img')
 const back=$('#photoBack'),forward=$('#photoForward')
+const gridButton=$('#photoGrid'),stripButton=$('#photoStrip'),morePhotos=$('#morePhotos')
+const smallAlbum=matchMedia('(max-width:740px)')
+let overview=false,albumChoice=false,selectedPhoto=0
 const motion=reduced?'instant':'smooth'
 const photoLeft=i=>photos[i].parentElement.offsetLeft
+function expandPhotos(expanded){
+ rail.classList.toggle('expanded',expanded)
+ morePhotos.setAttribute('aria-expanded',String(expanded))
+ morePhotos.textContent=expanded?'收合相簿':'展開全部 '+photos.length+' 張'
+}
+function albumLayout(grid){
+ if(!overview)selectedPhoto=railIndex(rail.scrollLeft)
+ overview=grid
+ gridButton.setAttribute('aria-pressed',String(grid))
+ stripButton.setAttribute('aria-pressed',String(!grid))
+ $('#photoArrows').hidden=grid
+ $('#photoTotal').hidden=!grid
+ $('#photoTotal').textContent='共 '+photos.length+' 張'
+ morePhotos.hidden=!grid
+ rail.classList.toggle('overview',grid)
+ expandPhotos(grid&&selectedPhoto>=(smallAlbum.matches?9:12))
+ if(!grid)panRail(selectedPhoto,'instant')
+}
+gridButton.onclick=stripButton.onclick=e=>{
+ albumChoice=true
+ if(overview!==(e.currentTarget===gridButton))albumLayout(!overview)
+}
+smallAlbum.addEventListener('change',()=>{if(!albumChoice)albumLayout(smallAlbum.matches)})
+morePhotos.onclick=()=>{
+ const collapse=rail.classList.contains('expanded')
+ expandPhotos(!collapse)
+ if(collapse){
+  selectedPhoto=0
+  gridButton.focus({preventScroll:true})
+  gridButton.scrollIntoView({behavior:motion,block:'start'})
+ }
+}
+albumLayout(smallAlbum.matches)
 function railIndex(left){
  return photos.reduce((best,_,i)=>Math.abs(photoLeft(i)-left)<Math.abs(photoLeft(best)-left)?i:best,0)
 }
 function panRail(i,behavior=motion){
+ if(overview){
+  selectedPhoto=i
+  if(!photos[i].parentElement.offsetWidth)expandPhotos(true)
+  photos[i].parentElement.scrollIntoView({block:'nearest',behavior})
+  return
+ }
  rail.scrollTo({left:photoLeft(Math.max(0,Math.min(photos.length-1,i))),behavior})
 }
 function railEnds(){
@@ -635,8 +677,8 @@ rail.addEventListener('keydown',e=>{
  if(i<0)return
  e.preventDefault()
  const next=Math.max(0,Math.min(photos.length-1,i+(e.key==='ArrowRight'?1:-1)))
- photos[next].parentElement.focus({preventScroll:true})
  panRail(next)
+ photos[next].parentElement.focus({preventScroll:true})
 })
 mouseScroll(rail,(start,end)=>{
  const i=railIndex(start)
@@ -654,6 +696,7 @@ function readPhoto(index){
   if(Math.abs(index-i)>2)slide.querySelector('img').removeAttribute('src')
  }
  $('#photoLabel').textContent=img.alt
+ $('#photoCount').textContent=(index+1)+' / '+photos.length
  // Only request the full image and neighbours when someone opens the viewer.
  for(let i=Math.max(index-1,0);i<=Math.min(photos.length-1,index+1);i++){
   const full=slides.children[i].querySelector('img')
@@ -729,8 +772,8 @@ all('.prints button, .cabinet button').forEach(b=>b.onclick=()=>openViewer(b.que
 viewer.onclick=e=>{if(e.target===viewer||e.target.closest('.close'))viewer.close()}
 viewer.onclose=()=>{
  if(!reader.hidden&&!browse.hidden){
-  photos[currentPhoto].parentElement.focus({preventScroll:true})
   panRail(currentPhoto,'instant')
+  photos[currentPhoto].parentElement.focus({preventScroll:true})
  }
  slides.replaceChildren()
  reader.hidden=true

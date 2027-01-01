@@ -667,7 +667,26 @@ footer{padding-block:38px}
 #photoBrowse .circle,.albumBar .circle{flex:none;width:44px;height:44px}
 #photoBrowse div{text-align:center;line-height:1.45}
 #photoLabel{display:block;font-size:16px}
+#photoCount{color:var(--muted);font-variant-numeric:tabular-nums}
+.albumBar .albumMode{gap:2px;padding:3px;background:#142133;border-radius:9px}
+.albumMode button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:0 13px;border-radius:7px;color:var(--muted);font-weight:650}
+.albumMode button[aria-pressed=true]{background:var(--paper);color:var(--night)}
+.albumMode svg{width:16px;height:16px}
+#photoTotal{font-variant-numeric:tabular-nums}
+.prints.overview{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;overflow:visible;scroll-snap-type:none}
+.prints.overview button{height:auto;aspect-ratio:1;width:100%;border-radius:4px;scroll-margin-block:76px}
+.prints.overview span{display:none}
+.prints.overview .subjectRight{object-position:77% 50%}
+.prints.overview:not(.expanded) button:nth-child(n+13){display:none}
+#morePhotos{display:block;margin:18px auto 0;border:1px solid var(--line);border-radius:24px;padding:10px 22px;font-weight:600;font-size:14px}
+#morePhotos:after{content:"";display:inline-block;width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-3px) rotate(45deg);margin-left:13px}
+#morePhotos[aria-expanded=true]:after{transform:translateY(1px) rotate(225deg)}
+@media(max-width:1000px){.prints.overview{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:740px){
+ .prints.overview{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ .prints.overview:not(.expanded) button:nth-child(n+10){display:none}
+ .albumMode button{padding:0 11px;min-height:38px}
+ #photoTotal{font-size:13px}
  .albumBar{font-size:13px;margin:20px 0 12px;gap:6px}
  .albumBar>div{gap:7px}
  .prints{--frameH:42vw}
@@ -679,6 +698,7 @@ footer{padding-block:38px}
  .albumBar .circle{width:40px;height:40px}
 }
 @media(max-height:510px) and (orientation:landscape){
+ #photoCount{display:none}
  #viewer:not(.movie){width:calc(100vw - 124px)}
  #photoSlides{height:calc(100dvh - 70px)}
  #viewer:not(.movie) .close{top:0;right:-52px;bottom:auto}
