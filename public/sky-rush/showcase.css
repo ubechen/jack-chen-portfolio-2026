@@ -367,6 +367,8 @@ dialog.wide .close{top:max(6px,env(safe-area-inset-top));right:max(6px,env(safe-
 .model .hub img{width:900%;height:600%}
 .model .light-strip{left:8.636364%;top:39.256198%;width:30.545455%;height:23.801653%}
 .model .light-strip img{width:100%;height:1100%}
+/* Keep the F40 lamp frames clear of the translucent windshield and adjacent sprite rows. */
+.model .light-strip[data-car="F40"]{clip-path:polygon(7% 10%,33% 10%,46% 30%,98% 30%,98% 94%,57% 94%,43% 68%,7% 68%)}
 /* XJ220 nose crop in the 2200 × 1210 hero render. */
 .model .light-strip[data-car="XJ220"]{left:10.272727%;top:47.272727%;width:27.272727%;height:15.867769%}
 .model .light-strip[data-car="XJ220"] img{width:500%;height:500%}
@@ -490,9 +492,10 @@ dialog.wide .close{top:max(6px,env(safe-area-inset-top));right:max(6px,env(safe-
 .model .hub{filter:none;contain:strict;isolation:isolate}
 .model .hub img,.model.arriving{will-change:transform}
 
-/* Keep the complete introduction with the play controls on narrow displays. */
-.pitch .tagline{font-size:clamp(17px,1.42vw,26px);line-height:1.45;font-weight:750;letter-spacing:.01em;margin-top:clamp(18px,3.6svh,44px);text-wrap:balance}
-.pitch p{max-width:min(27em,89%);font-size:clamp(14px,1.14vw,20px);line-height:1.8;letter-spacing:.02em;margin:12px 0 clamp(20px,3.3svh,42px);color:#d8e1ee;text-wrap:balance}
+/* Keep each line of the hero copy together, including on narrow phones. */
+.pitch .tagline,.pitch p{white-space:nowrap}
+.pitch .tagline{font-size:clamp(20px,1.85vw,32px);line-height:1.35;font-weight:750;letter-spacing:.035em;margin-top:clamp(16px,2.8svh,32px)}
+.pitch p{font-size:clamp(14px,1.14vw,20px);line-height:1.5;letter-spacing:.02em;margin:7px 0 clamp(16px,2.7svh,32px);color:#d8e1ee}
 .block h2{text-wrap:balance}
 .block p.lead{max-width:42em;line-height:1.9;margin:1.05em 0 0;text-wrap:pretty}
 .block p.lead+.lead{margin-top:.45em}
@@ -510,10 +513,10 @@ footer{padding-block:38px}
  .compare .compare-head{gap:18px;margin-bottom:20px}
 }
 @media(max-width:850px),(max-aspect-ratio:11/10) and (max-width:1100px){
- .pitch{top:65%;width:92%}
+ .pitch{top:63.5%;width:92%}
  .pitch h1{width:min(60vw,28svh);gap:7px}
- .pitch .tagline{font-size:clamp(15px,4.18vw,22px);margin-top:2.05svh}
- .pitch p{font-size:clamp(14px,1.83svh,18px);line-height:1.65;margin:1.05svh 0 2svh;max-width:min(24em,96%);letter-spacing:0}
+ .pitch .tagline{font-size:clamp(17px,5.1vw,24px);margin-top:clamp(10px,1.6svh,18px)}
+ .pitch p{font-size:clamp(12px,3.95vw,18px);letter-spacing:0;margin:4px 0 clamp(10px,1.65svh,18px)}
  .pitch .watch{margin-top:.9svh}
  .paletteHead .lead{margin-inline:auto!important}
  .story .wrap{max-width:42em}
@@ -528,16 +531,13 @@ footer{padding-block:38px}
  .storyLinks .plain{font-size:14px;gap:6px}
  .storyLinks .go{display:none}
  .hero{--cy:27.5%;--horizon:30%}
- .pitch p{max-width:96%;font-size:clamp(13px,3.72vw,16px)}
- .pitch .tagline{font-size:clamp(14px,4.1vw,19px)}
 }
 @media(max-height:750px) and (max-width:599px){
- .pitch{top:63.5%}
  .hero{--cy:26%;--horizon:28%;--w:min(108vw,62svh);min-height:612px}
  .pitch h1{width:min(52vw,25svh);gap:5px}
  .pitch h1 span{font-size:16px}
- .pitch .tagline{margin-top:12px}
- .pitch p{margin:6px 0 12px;line-height:1.55;font-size:13px}
+ .pitch .tagline{margin-top:10px}
+ .pitch p{margin:4px 0 10px}
  .pitch .cta{height:46px}
  .pitch .watch{margin-top:4px}
  .dash{bottom:16px}
@@ -547,12 +547,11 @@ footer{padding-block:38px}
  .pitch{top:51%;left:76%;width:44%}
  .pitch h1{width:min(24vw,37svh);gap:4px}
  .pitch h1 span{font-size:15px}
- .pitch .tagline{font-size:clamp(12px,1.65vw,16px);margin-top:10px}
- .pitch p{font-size:clamp(11px,1.48vw,14px);max-width:92%;line-height:1.45;margin:6px 0 11px}
+ .pitch .tagline{font-size:clamp(15px,2vw,19px);margin-top:8px}
+ .pitch p{font-size:clamp(12px,1.65vw,14px);margin:3px 0 9px}
  .pitch .watch{margin-top:3px}
  .pitch .cta{height:40px}
 }
-.pitch .phrase{white-space:nowrap}
 @media(max-height:650px) and (min-width:600px) and (orientation:landscape){
  .hero{min-height:360px}
  .pitch{top:50%}
@@ -563,7 +562,7 @@ footer{padding-block:38px}
  .pitch{top:63%}
  .pitch h1{width:min(49vw,24svh)}
  .pitch .tagline{margin-top:9px}
- .pitch p{margin:5px 0 9px}
+ .pitch p{margin:3px 0 9px}
  .dash{bottom:12px}
 }
 .storyLinks .cta{--gold:#ffcf0a;background:var(--gold);color:#0a1221}
