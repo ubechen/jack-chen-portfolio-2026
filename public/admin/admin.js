@@ -104,7 +104,8 @@ function resetFilters() {
   const rules=kind==='keywords', pending=kind==='review'
   $('rules').hidden=!rules
   $('reviewHint').hidden=!pending
-  $('filters').hidden=rules
+  $('filters').hidden=rules||kind==='inbox'
+  $('inboxHint').hidden=kind!=='inbox'
   const filters=pending ? [['all','全部'],['scores','排行榜'],['cards','聖誕卡片']] :
     [['all','全部'],['visible','公開'],['hidden','已隱藏']]
   buttons('#filters button').forEach((button,i)=>{
@@ -112,7 +113,7 @@ function resetFilters() {
     button.textContent=filters[i][1]
   })
   $('search').placeholder={scores:'搜尋暱稱或車款',cards:'搜尋署名或卡片內容',
-    keywords:'搜尋關鍵字',review:'搜尋內容、車款或攔截原因'}[kind]
+    inbox:'搜尋留言、類別或信箱',keywords:'搜尋關鍵字',review:'搜尋內容、車款或攔截原因'}[kind]
 }
 function element(tag, text, cls) {
   const node = document.createElement(tag)
@@ -124,6 +125,32 @@ function item(row) {
   const card=element('article',''), body=element('div',''), opts=element('div','','actions')
   const detail=element('div','','detail')
   const time=new Date(row.stamp).toLocaleString('zh-TW',{dateStyle:'short',timeStyle:'short',hour12:false})
+  if(kind==='inbox'){
+    card.className='letter'
+    detail.append(element('span',row.category,'mode'),element('time',time))
+    body.append(detail,element('p',row.message,'wish'))
+    if(row.email){
+      const reply=element('a','回覆 '+row.email)
+      reply.href='mailto:'+encodeURIComponent(row.email).replace('%40','@')+'?subject='+encodeURIComponent('Re: SKY RUSH｜'+row.category)
+      body.append(reply)
+    }
+    const remove=element('button','刪除','danger')
+    remove.onclick=async()=>{
+      if(!confirm('確定永久刪除這則私人留言？'))return
+      const seq=version
+      remove.disabled=true
+      try{
+        await request('/rest/v1/rpc/sky_inbox',{p_remove:row.id})
+        if(seq===version)await load(false,'留言已刪除。')
+      }catch(e){
+        remove.disabled=false
+        if(seq===version)feedback(describe(e),true)
+      }
+    }
+    opts.append(remove)
+    card.append(body,opts)
+    return card
+  }
   const pending=kind==='review', rule=kind==='keywords'
   const modes={contains:'包含關鍵字',exact:'整段相同',word:'完整單字'}
   const status=rule ? modes[row.mode] : pending ? (row.kind==='cards'?'聖誕卡片':'排行榜') : row.hidden?'已隱藏':'公開'
@@ -169,10 +196,13 @@ async function load(first=false, note='') {
   $('count').textContent='讀取中…'
   feedback(note)
   try {
-    const data=await admin({p_filter:filter,p_page:page,p_search:$('search').value.trim()})
+    const search={p_page:page,p_search:$('search').value.trim()}
+    const data=kind==='inbox'?await request('/rest/v1/rpc/sky_inbox',search):await admin({p_filter:filter,...search})
     if (seq!==version) return
-    $('badge').hidden=!data.pending
-    $('badge').textContent=data.pending>99?'99+':String(data.pending||0)
+    if(kind!=='inbox'){
+      $('badge').hidden=!data.pending
+      $('badge').textContent=data.pending>99?'99+':String(data.pending||0)
+    }
     const total=kind==='review'||filter==='all'?data.total:filter==='hidden'?data.hidden:data.total-data.hidden
     if (!data.rows.length && page>0) { page--;return load(first,note) }
     $('count').textContent=total+' 筆紀錄'

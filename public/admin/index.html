@@ -7,8 +7,8 @@
 <meta name="robots" content="noindex,nofollow">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self' https://*.supabase.co; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
 <title>訪客內容管理 · Jack Chen</title>
-<link rel="stylesheet" href="./admin.css?v=review1">
-<script type="module" src="./admin.js?v=field6"></script>
+<link rel="stylesheet" href="./admin.css?v=inbox1">
+<script type="module" src="./admin.js?v=inbox1"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
@@ -26,7 +26,7 @@
 <main class="wrap">
  <section id="entry">
   <div class="stripe"></div><small>PORTFOLIO ADMIN</small><h1>訪客內容管理</h1>
-  <p>登入後管理賽車排行榜和聖誕樹卡片</p>
+  <p>登入後管理私人留言、賽車排行榜和聖誕樹卡片</p>
   <form id="login" method="post">
    <label>管理員信箱<input required type="email" id="email" autocomplete="username" autocapitalize="off" inputmode="email"></label>
    <label>後台密碼<input required type="password" id="pass" autocomplete="current-password"></label>
@@ -41,7 +41,9 @@
    <button data-kind="cards"><svg><use href="#mail"/></svg>聖誕樹卡片</button>
    <button data-kind="review"><svg><use href="#review"/></svg>待審核<span id="badge" hidden></span></button>
    <button data-kind="keywords"><svg><use href="#words"/></svg>過濾關鍵字</button>
+   <button data-kind="inbox"><svg><use href="#mail"/></svg>私人留言</button>
   </nav>
+  <p id="inboxHint" hidden>SKY RUSH 最近 30 天的私人留言。只有管理員能查看，刪除後無法復原。</p>
   <section id="rules" hidden>
    <div class="bar"><strong>過濾關鍵字</strong><button class="primary" id="add">＋ 新增關鍵字</button></div>
    <p>套用於新送出的暱稱、署名及卡片內容。變更規則不會自動公開待審資料。網址與隱形字元另由系統檢查。</p>

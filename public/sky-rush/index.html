@@ -10,6 +10,7 @@
 <link rel="icon" href="art/mark.svg"><link rel="preload" as="image" href="art/F40.webp?v=studio-05">
 <link rel="stylesheet" href="showcase.css?v=photo-mark-1"><script defer src="metrics.js?v=1"></script>
 <script defer src="showcase.js?v=photo-mark-1"></script>
+<link rel="stylesheet" href="feedback.css?v=1"><script defer src="feedback.js?v=1"></script>
 </head>
 <body>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -43,7 +44,7 @@
  </div>
  <header>
   <a class="brand" href="#top" aria-label="Play Lab 首頁"><span class="stripes"></span>PLAY LAB</a>
-  <nav id="nav"><a href="#collection">收藏車庫</a><a href="#features">遊戲玩法</a><a href="#tracks">賽道介紹</a><a href="#story">關於作品</a></nav>
+  <nav id="nav"><a href="#collection">收藏車庫</a><a href="#features">遊戲玩法</a><a href="#tracks">賽道介紹</a><a href="#story">關於作品</a><a href="#feedback">留言給我</a></nav>
   <a href="../" class="jack" rel="noopener" target="_blank">Jack Chen <svg><use href="#external"/></svg></a>
   <button class="nav-toggle" aria-label="開啟選單" aria-expanded="false" aria-controls="nav"><svg><use href="#menu"/></svg></button>
  </header>
@@ -420,8 +421,33 @@
  </div>
  </div>
 </div></section>
+<section class="feedback block" id="feedback" aria-labelledby="contactTitle">
+ <div class="wrap">
+  <div>
+   <small class="kicker">PADDOCK TALK</small>
+   <h2 id="contactTitle">想跟我說些什麼？</h2>
+   <p class="lead">有想開的車、想挑戰的賽道，或是在遊戲裡遇到問題，都可以留言給我。</p>
+   <p class="contactNote">只有我看得到你的留言。想收到回覆，記得留下信箱。<br>遇到寄送問題也可以<a href="mailto:taiyun0614@gmail.com">直接寫信給我 ↗</a></p>
+  </div>
+  <form id="letter" method="dialog">
+   <fieldset><legend>留言類別</legend>
+    <div class="topics"><label><input type="radio" name="category" value="鼓勵打氣" checked><span>鼓勵打氣</span></label><label><input type="radio" name="category" value="許願清單" ><span>許願清單</span></label><label><input type="radio" name="category" value="意見回饋" ><span>意見回饋</span></label><label><input type="radio" name="category" value="合作洽詢" ><span>合作洽詢</span></label><label><input type="radio" name="category" value="版權申訴" ><span>版權申訴</span></label></div>
+   </fieldset>
+   <div class="formRow"><label for="bodyText">留言內容</label><output id="lettersLeft" for="bodyText" aria-live="off">0 / 1500</output></div>
+   <textarea id="bodyText" name="body" required maxlength="1500" rows="5" placeholder="你最喜歡遊戲裡的哪個細節？"></textarea>
+   <label class="formRow" for="reply" id="replyLabel">回覆信箱（選填）</label>
+   <input id="reply" name="email" type="email" autocomplete="email" maxlength="254" placeholder="希望我回信的話，請留下 Email">
+   <input type="text" hidden name="website" autocomplete="off" tabindex="-1">
+   <div class="sendRow"><span id="messageHint">此留言不會顯示在公開頁面。</span>
+    <button id="sendLetter" class="cta" disabled><span id="sendLabel">送出留言</span> <svg><use href="#arrow"/></svg></button>
+   </div>
+   <noscript>請啟用 JavaScript，或直接寫信給我。</noscript>
+   <div id="receipt" role="status" tabindex="-1"></div>
+  </form>
+ </div>
+</section>
 </main>
-<footer><img src="art/mark.svg" alt="Sky Rush"><div class="credit"><a href="credits.html">模型與素材來源</a><button hidden id="settings" type="button" aria-controls="statistics" aria-expanded="false">統計設定</button></div><a class="circle up" href="#top" aria-label="回到頂端"><svg><use href="#arrow"/></svg></a></footer>
+<footer><img src="art/mark.svg" alt="Sky Rush"><div class="credit"><a href="#feedback">留言給我</a><a href="credits.html">模型與素材來源</a><button hidden id="settings" type="button" aria-controls="statistics" aria-expanded="false">統計設定</button></div><a class="circle up" href="#top" aria-label="回到頂端"><svg><use href="#arrow"/></svg></a></footer>
 <dialog id="carList" aria-labelledby="pickTitle"><div class="chooserHead"><h2 id="pickTitle">選擇展示車款</h2><button class="circle" aria-label="關閉選車"><svg><use href="#close"/></svg></button></div><div id="thumbnails"></div></dialog>
 <dialog id="viewer" aria-label="影片與相片檢視"><button class="circle close" aria-label="關閉"><svg><use href="#close"/></svg></button>    <div class="cinema">
       <video id="film" src="assets/SKY-RUSH-07.mp4?v=beacons-1" controls controlslist="nodownload" draggable="false" playsinline preload="none" poster="assets/trailer.webp?v=beacons-1" aria-label="SKY RUSH 極速天際完整預告片"></video>
