@@ -668,7 +668,7 @@ body:has(#rimEditor[open]){overflow:hidden}
 /* Keep the taxi switches on one row alongside the garage editor. */
 @media(max-width:440px) and (orientation:portrait){
  #photoRoom #shotPanels:has([data-panel=taxiStatus]) button{font-size:13px;padding-inline:6px;min-width:40px}
- #photoRoom #shotSettings .shotLine:has([data-panel=taxiStatus]) svg{display:none}
+ #photoRoom #shotSettings .shotLine:has([data-panel=taxiStatus]) :is(#shotHours,#shotLights) svg{display:none}
 }
 @media(max-width:350px) and (orientation:portrait){
  #photoRoom #shotPanels:has([data-panel=taxiStatus]){gap:5px}
@@ -955,7 +955,7 @@ body:has(#rimEditor[open]){overflow:hidden}
  #shotSteering{width:min(100%,450px);font-size:13px}
 }
 @media(max-height:500px) and (orientation:landscape){
- #photoRoom #shotModes button{min-width:0;font-size:12px;padding-inline:5px}
+ #photoRoom #shotModes button{min-width:0;font-size:12px;padding-inline:3px}
  #shotModes span{display:none}
  #steerValue{width:50px;font-size:12px}
  #shotSteering{display:grid;grid-template-columns:1fr auto auto;width:100%;gap:2px 4px;font-size:12px}

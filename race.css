@@ -435,7 +435,7 @@ body[data-solo=true] #overlay #summary{font-size:13px}
 body:has(#photoRoom[open]){overflow:hidden}
 #photoRoom{position:fixed;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:max(12px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));color:#f5fbff;background:radial-gradient(ellipse at 45% 30%,#17314d,#081a31 79%);border:0;overflow:hidden;overscroll-behavior:none;--sky:#7fc7fe}
 #photoRoom::backdrop{background:#081a31}
-#photoRoom[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;gap:10px}
+#photoRoom[open]{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto;gap:10px}
 #composition{display:flex;align-items:center;gap:12px}
 #photoRoom #autoShot{background:#7fc7fe;color:#092542;box-shadow:0 2px 12px #03132566}
 @media(max-width:540px){
@@ -1011,4 +1011,57 @@ body #trackLoad:not([hidden])~main{visibility:hidden}
 #map[data-state=finished] #overlay[data-outcome] #summary:not(:empty){
  display:block;color:#a7e9db;margin:7px 0 0;font-size:clamp(11px,3.25vw,14px);
  font-variant-numeric:tabular-nums;line-height:1.45
+}
+
+/* Switch in place so studio colours never consume another row of the finder. */
+#photoRoom :is(#garageScenes,#shotHours,#beamOptions)[hidden]{display:none}
+#photoRoom #beamShot::before{
+ content:"";width:12px;height:15px;transform:skewX(-20deg);
+ background:linear-gradient(90deg,#ff79ae 20%,transparent 20% 40%,#f7eaff 40% 60%,transparent 60% 80%,#82baff 80%);
+ filter:drop-shadow(0 0 4px #af90ff)
+}
+#photoRoom #beamOptions{grid-column:1/-1;min-width:0;gap:2px}
+#shotSettings #beamOptions{flex:1 1 256px;max-width:264px}
+#photoRoom #beamOptions button{
+ padding:0;min-width:0;width:40px;height:36px;flex:1 1 40px;position:relative;
+ overflow:hidden;border-radius:8px
+}
+#photoRoom #beamOptions button svg{display:block;width:20px;height:20px}
+#photoRoom #beamOptions button[data-beams]{
+ background:linear-gradient(120deg,var(--left-beam) -45%,#101832 48%,var(--right-beam) 142%);
+ border:1px solid #ffffff30
+}
+#photoRoom #beamOptions button[data-beams]::before,
+#photoRoom #beamOptions button[data-beams]::after{
+ content:"";position:absolute;height:145%;width:2px;top:-22%;left:25%;transform:skewX(-19deg);
+ background:var(--left-beam);box-shadow:0 0 5px 1px var(--left-beam)
+}
+#photoRoom #beamOptions button[data-beams]::after{
+ left:auto;right:25%;background:var(--right-beam);box-shadow:0 0 5px 1px var(--right-beam)
+}
+#photoRoom #beamOptions button[data-beams=tunnel]::before,
+#photoRoom #beamOptions button[data-beams=tunnel]::after{height:65%;top:23%;transform:none}
+#photoRoom #beamOptions button[data-beams=speed]::before,
+#photoRoom #beamOptions button[data-beams=speed]::after{width:100%;height:2px;left:0;top:35%;transform:none}
+#photoRoom #beamOptions button[data-beams=speed]::after{top:62%}
+#photoRoom #beamOptions button[aria-pressed=true]{border:2px solid white;box-shadow:0 0 5px #98c9ff8c}
+@media(max-width:700px){
+ #photoRoom.garageShot #autoShot span,#photoRoom.garageShot #formats i{display:none}
+ #photoRoom #beamOptions button{width:34px;flex-basis:34px}
+ #photoRoom.garageShot #composition button{padding-inline:7px}
+ #photoRoom.garageShot #composition #beamOptions button{padding:0}
+ #photoRoom #shotHours svg{display:none}
+}
+@media(max-width:460px){
+ #photoRoom.garageShot #composition{min-width:0}
+ #photoRoom.garageShot #composition #beamOptions{flex:1 1 0;max-width:226px}
+ #photoRoom.garageShot #composition button{padding-inline:5px}
+ #photoRoom.garageShot #composition{gap:4px}
+ #photoRoom #beamOptions button{height:32px}
+ #photoRoom.garageShot #beamOptions button{width:auto}
+}
+@media(max-width:364px),(orientation:landscape) and (max-height:500px){
+ #photoRoom #beamShot::before{display:none}
+ #photoRoom #beamOptions button{height:31px}
+ #photoRoom #shotSettings #shotHours button{padding-inline:4px}
 }
